@@ -498,7 +498,7 @@
     if (TOTAL_CHECK_ACTS > 0) {
       const checkPct = Math.round((doneCheck / TOTAL_CHECK_ACTS) * 100);
       badges.push({
-        icon: '🃏',
+        icon: '🎯',
         cA: '#fbbf24', cB: '#ea580c',
         title: '觀念檢核達人',
         unlocked: checkPct >= 80,
@@ -586,7 +586,8 @@
           <div class="cert-scan-row">
             <span class="cert-scan-code" style="font-size:0.68rem;">${scanStr}</span>
           </div>
-          <div class="cert-actions" style="justify-content:center;">
+          <div class="cert-actions" style="justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="cs-reset-btn" id="csDownloadBtn" style="background:#0f766e;color:#fff;border-color:#0f172a;">📥 下載證書 PNG</button>
             <button type="button" class="cs-reset-btn" data-open-cast="1">✏️ 改學號／頭像</button>
             <button type="button" class="cs-reset-btn" id="csResetBtn">↺ 重置統計</button>
           </div>
@@ -611,6 +612,16 @@
       </div>
     `;
 
+    const dlBtn = badgeSlideBody.querySelector('#csDownloadBtn');
+    if (dlBtn) {
+      dlBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadCertificatePng({
+          chCode, sName, sNo, score100, rawPctInt, unlockedCount, badges, scanStr, stampDate, crestTier
+        });
+      });
+    }
+
     const rbtn = badgeSlideBody.querySelector('#csResetBtn');
     if (rbtn) {
       rbtn.addEventListener('click', (e) => {
@@ -630,6 +641,274 @@
         refreshPageStatusIndicators();
       });
     }
+  }
+
+  function downloadCertificatePng(info) {
+    const W = 1280, H = 760;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Background paper + subtle halftone dots
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, '#fffdf7');
+    bgGrad.addColorStop(0.55, '#f0fdfa');
+    bgGrad.addColorStop(1, '#fef9c3');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.045)';
+    for (let x = 18; x < W; x += 24) {
+      for (let y = 18; y < H; y += 24) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Outer double certificate frame
+    roundRect(24, 24, W - 48, H - 48, 26);
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#0f172a';
+    ctx.stroke();
+
+    roundRect(38, 38, W - 76, H - 76, 18);
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 6]);
+    ctx.strokeStyle = '#0f766e';
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Top Header Ribbon
+    ctx.fillStyle = '#0f766e';
+    ctx.font = '800 18px "JetBrains Mono", monospace';
+    ctx.fillText('nLearn // PYTHON INTERACTIVE LEARNING CERTIFICATE', 72, 90);
+
+    // Status Stamp top-right
+    const stampTxt = info.score100 >= 100 ? '🏆 CHAPTER MASTER 100!' : (info.score100 >= 80 ? '🎓 CERTIFIED!' : '📖 IN PROGRESS');
+    ctx.save();
+    ctx.translate(W - 220, 78);
+    ctx.rotate(0.04);
+    roundRect(-125, -24, 250, 44, 10);
+    ctx.fillStyle = info.score100 >= 100 ? '#d97706' : '#0f766e';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0f172a';
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 18px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(stampTxt, 0, 5);
+    ctx.restore();
+
+    // Left Card: Chapter Crest + Student Info + Score
+    // Shield Crest
+    ctx.save();
+    ctx.translate(148, 225);
+    ctx.beginPath();
+    ctx.moveTo(0, -68);
+    ctx.lineTo(58, -46);
+    ctx.lineTo(52, 18);
+    ctx.quadraticCurveTo(48, 50, 0, 70);
+    ctx.quadraticCurveTo(-48, 50, -52, 18);
+    ctx.lineTo(-58, -46);
+    ctx.closePath();
+    const crestGrad = ctx.createLinearGradient(-50, -60, 50, 60);
+    if (info.crestTier === 'perfect') {
+      crestGrad.addColorStop(0, '#fef08a');
+      crestGrad.addColorStop(0.5, '#f59e0b');
+      crestGrad.addColorStop(1, '#d97706');
+    } else if (info.crestTier === 'cert') {
+      crestGrad.addColorStop(0, '#2dd4bf');
+      crestGrad.addColorStop(1, '#0f766e');
+    } else {
+      crestGrad.addColorStop(0, '#e2e8f0');
+      crestGrad.addColorStop(1, '#cbd5e1');
+    }
+    ctx.fillStyle = crestGrad;
+    ctx.fill();
+    ctx.lineWidth = 4.5;
+    ctx.strokeStyle = '#0f172a';
+    ctx.stroke();
+    ctx.fillStyle = info.crestTier === 'perfect' ? '#78350f' : (info.crestTier === 'cert' ? '#ffffff' : '#475569');
+    ctx.textAlign = 'center';
+    ctx.font = '900 22px "JetBrains Mono", monospace';
+    ctx.fillText(info.chCode, 0, 8);
+    ctx.font = '800 13px "Noto Sans TC", sans-serif';
+    ctx.fillText(info.crestTier === 'perfect' ? '★ PERFECT ★' : (info.crestTier === 'cert' ? 'CERTIFIED' : 'IN PROG'), 0, 32);
+    ctx.restore();
+
+    // Student Name & ID
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '900 34px "Noto Sans TC", sans-serif';
+    ctx.fillText(info.sName, 232, 198);
+
+    roundRect(232, 214, 230, 38, 10);
+    ctx.fillStyle = '#0f172a';
+    ctx.fill();
+    ctx.fillStyle = '#fde047';
+    ctx.font = '900 19px "JetBrains Mono", monospace';
+    ctx.fillText('學號：' + (info.sNo || '未填寫'), 248, 240);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '700 16px "Noto Sans TC", sans-serif';
+    ctx.fillText(`簽發時間：${info.stampDate}`, 232, 278);
+
+    // Big Score Box
+    roundRect(72, 330, 430, 128, 18);
+    ctx.fillStyle = '#0f172a';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#f59e0b';
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde047';
+    ctx.font = '900 68px "JetBrains Mono", monospace';
+    ctx.fillText(String(info.score100), 102, 412);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '800 24px "JetBrains Mono", monospace';
+    ctx.fillText('/ 100', 228, 412);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 19px "Noto Sans TC", sans-serif';
+    ctx.fillText('本章學習總分', 322, 378);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 15px "Noto Sans TC", sans-serif';
+    ctx.fillText(`互動率 ${info.rawPctInt}%（90% 滿分）`, 322, 408);
+    ctx.fillText(`已解鎖 ${info.unlockedCount}/${info.badges.length} 徽章`, 322, 432);
+
+    // 90% Progress Bar
+    roundRect(72, 488, 430, 18, 9);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#0f172a';
+    ctx.stroke();
+    const fillW = Math.max(8, Math.round((430 * Math.min(100, info.rawPctInt)) / 100));
+    roundRect(72, 488, fillW, 18, 9);
+    const barG = ctx.createLinearGradient(72, 0, 502, 0);
+    barG.addColorStop(0, '#14b8a6');
+    barG.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = barG;
+    ctx.fill();
+
+    // 90% marker
+    const mX = 72 + Math.round(430 * 0.9);
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(mX, 480, 4, 34);
+    ctx.font = '800 13px "Noto Sans TC", sans-serif';
+    ctx.fillText('90% 滿分線', mX - 32, 530);
+
+    // Right Side: Skill Badges (2x2 Trophy Grid)
+    const gridX = 560, gridY = 148, colW = 325, rowH = 220;
+    info.badges.slice(0, 4).forEach((b, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const cx = gridX + col * colW + 155;
+      const cy = gridY + row * rowH + 62;
+
+      // Ambient gold glow if unlocked
+      if (b.unlocked) {
+        const rg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 74);
+        rg.addColorStop(0, 'rgba(250, 204, 21, 0.36)');
+        rg.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Hexagon emblem
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const ang = (Math.PI / 3) * k - Math.PI / 2;
+        const px = Math.cos(ang) * 52;
+        const py = Math.sin(ang) * 52;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      if (b.unlocked) {
+        const hg = ctx.createLinearGradient(-45, -45, 45, 45);
+        hg.addColorStop(0, b.cA);
+        hg.addColorStop(1, b.cB);
+        ctx.fillStyle = hg;
+      } else {
+        ctx.fillStyle = '#e2e8f0';
+      }
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = b.unlocked ? '#0f172a' : '#94a3b8';
+      ctx.stroke();
+
+      ctx.font = '38px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.globalAlpha = b.unlocked ? 1 : 0.45;
+      ctx.fillText(b.icon, 0, 2);
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // Status pill
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      roundRect(cx - 58, cy + 60, 116, 24, 12);
+      ctx.fillStyle = b.unlocked ? '#0f172a' : '#e2e8f0';
+      ctx.fill();
+      ctx.fillStyle = b.unlocked ? '#fde047' : '#64748b';
+      ctx.font = '900 12px "JetBrains Mono", monospace';
+      ctx.fillText(b.unlocked ? '★ UNLOCKED' : `進度 ${b.pct}%`, cx, cy + 76);
+
+      // Title & description
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 20px "Noto Sans TC", sans-serif';
+      ctx.fillText(b.title, cx, cy + 106);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 13.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(b.desc.slice(0, 28), cx, cy + 130);
+    });
+
+    // Bottom verification strip
+    roundRect(72, H - 122, W - 144, 52, 12);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = '#334155';
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 15px "JetBrains Mono", monospace';
+    ctx.fillText(info.scanStr, W / 2, H - 90);
+
+    // Trigger download
+    const a = document.createElement('a');
+    const safeId = (info.sNo || info.sName || 'student').replace(/[^A-Za-z0-9_\-\u4e00-\u9fff]/g, '');
+    a.download = `nLearn_${info.chCode}_${safeId}.png`;
+    a.href = canvas.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   window.addEventListener('nlh:cast-updated', () => renderChapterStats());
