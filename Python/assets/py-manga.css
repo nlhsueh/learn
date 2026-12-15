@@ -1590,7 +1590,7 @@ body.dark-mode .head-media-btn.demo-btn { background: #2b1416; color: #fca5a5; b
   min-height: 0;
 }
 .manga-split > .panel {
-  overflow-y: auto;
+  overflow: visible;
   padding: 12px 14px;
   gap: 8px;
 }
