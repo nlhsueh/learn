@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漫畫學日語（初級會話）| nlh-learn 互動有聲教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --sakura: #e11d48;
+      --sakura-soft: #fff1f2;
+      --amber: #d97706;
+      --sky: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(30, 41, 59, 0.06) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 0.72rem 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.55rem;
+      font-weight: 800; font-size: 1.08rem; color: var(--sakura); text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.4rem 0.85rem; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
+      color: var(--ink); text-decoration: none; border: 2px solid var(--ink); background: #fff;
+      box-shadow: 2px 2px 0 var(--ink); transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .nav-btn:hover { transform: translate(-1px, -1px); background: #fef9c3; }
+    .hero {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #fb7185 100%);
+      color: #fff; padding: 3rem 1.5rem 2.7rem;
+      border-bottom: 3px solid var(--ink);
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px;
+      background: #fde047; color: var(--ink); border: 2px solid var(--ink);
+      font-size: 0.84rem; font-weight: 800; margin-bottom: 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .hero h1 { font-size: 2.35rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .hero p { max-width: 780px; color: #ffe4e6; font-size: 1.04rem; font-weight: 600; margin-bottom: 1.35rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .stat-pill {
+      background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.45);
+      padding: 0.42rem 0.92rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 3.5rem; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 1.3rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .section-head h2 { font-size: 1.42rem; font-weight: 800; }
+    .section-head span { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.35rem; }
+    .unit-card {
+      background: var(--surface); border: 2.5px solid var(--ink); border-radius: 16px;
+      padding: 1.35rem 1.4rem; box-shadow: 5px 5px 0 var(--ink);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .unit-card:hover { transform: translate(-2px, -3px); box-shadow: 8px 8px 0 var(--sakura); }
+    .unit-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+    .unit-num {
+      display: inline-block; padding: 0.2rem 0.7rem; border-radius: 8px;
+      background: #ffe4e6; color: var(--sakura); border: 2px solid var(--sakura);
+      font-weight: 800; font-size: 0.82rem;
+    }
+    .unit-meta { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .unit-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .unit-jp { font-size: 0.9rem; font-weight: 800; color: var(--sakura); margin-bottom: 0.45rem; }
+    .unit-desc { font-size: 0.91rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 999px;
+      background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1;
+    }
+    .unit-actions { padding-top: 0.65rem; border-top: 2px dashed #e2e8f0; }
+    .btn-primary {
+      display: block; text-align: center; text-decoration: none;
+      background: var(--sakura); color: #fff; font-weight: 800; font-size: 0.94rem;
+      padding: 0.65rem 1rem; border-radius: 10px; border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary:hover { background: #be123c; transform: translate(-1px, -1px); }
+    .tips-box {
+      margin-top: 2.2rem; background: #fffbeb; border: 2.5px solid var(--ink);
+      border-radius: 14px; padding: 1.25rem 1.45rem; box-shadow: 5px 5px 0 #d97706;
+    }
+    .tips-box h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 0.45rem; color: #b45309; }
+    .tips-box p { font-size: 0.92rem; color: #78350f; font-weight: 600; }
+    footer {
+      text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: 0.86rem;
+      border-top: 2px solid var(--ink); background: #fff; font-weight: 600;
+    }
+    footer a { color: var(--sakura); text-decoration: none; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">🇯🇵 漫畫學日語（初級會話）</a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">← 學習中心 (nlh-learn)</a>
+        <a class="nav-btn" href="../Quantum/index.html">⚛️ 量子電腦</a>
+        <a class="nav-btn" href="../InfoSec/index.html">🛡️ 資訊安全</a>
+        <a class="nav-btn" href="../../gr.index.html">🏠 gRESEARCH 總入口</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">nlh-learn · 圖文音並茂 · 初級五十音友善</div>
+      <h1>🇯🇵 漫畫學日語：超實用生活會話</h1>
+      <p>專為「剛學完五十音、想立刻開口講日文」設計的彩色漫畫互動教材！跟著翔太、美咲與もち老師，每一句都能點擊即時真人日語發音、切換慢速跟讀與隱藏羅馬拼音，邊看四格漫畫邊學會最道地的旅遊與日常對話！</p>
+      <div class="hero-stats">
+        <div class="stat-pill">📚 5 個生活主題 · 共 100+ 頁</div>
+        <div class="stat-pill">🔊 全句型點擊即唸（標準／0.7x 慢速）</div>
+        <div class="stat-pill">🎬 每單元 3 篇四格漫畫對話</div>
+        <div class="stat-pill">💡 初學 Q&amp;A ＋ 互動聽力測驗</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>漫畫單元總覽</h2>
+      <span>點開任一單元即可開始有聲漫畫學習（支援 <strong>← / →</strong> 翻頁、<strong>S</strong> 朗讀本頁、<strong>R</strong> 切換拼音、<strong>Esc</strong> 返回）</span>
+    </div>
+
+    <div class="unit-grid">
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 01</span>
+            <span class="unit-meta">20+ 頁 · 3 篇漫畫 · 有聲互動</span>
+          </div>
+          <h3>🌅 初次見面與日常寒暄</h3>
+          <div class="unit-jp">あいさつと自己紹介</div>
+          <p class="unit-desc">早午晚問候、萬用神句「すみません」、自信介紹自己來自台灣、以及初學者最常搞混的助詞「は」發音與禮貌形解析。</p>
+          <div class="tag-row">
+            <span class="tag">おはよう / こんにちは</span>
+            <span class="tag">すみません</span>
+            <span class="tag">自我介紹</span>
+            <span class="tag">Q&amp;A 辨析</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/jp01_greetings.html">📖 開啟 Unit 01 漫畫課</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 02</span>
+            <span class="unit-meta">20+ 頁 · 3 篇漫畫 · 有聲互動</span>
+          </div>
+          <h3>🍜 日本餐廳點餐與美食</h3>
+          <div class="unit-jp">レストランと注文</div>
+          <p class="unit-desc">進店告知幾位、指菜單點餐、拉麵與咖啡廳客製化（冰熱／外帶／不要蔥）、開動與吃飽感謝，以及結帳必備實用句。</p>
+          <div class="tag-row">
+            <span class="tag">これをお願いします</span>
+            <span class="tag">おすすめ</span>
+            <span class="tag">量詞 ひとつ・ふたつ</span>
+            <span class="tag">結帳用語</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/jp02_restaurant.html">📖 開啟 Unit 02 漫畫課</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 03</span>
+            <span class="unit-meta">20+ 頁 · 3 篇漫畫 · 有聲互動</span>
+          </div>
+          <h3>🛍️ 逛街購物與超商結帳</h3>
+          <div class="unit-jp">買い物とコンビニ</div>
+          <p class="unit-desc">問價錢、試穿挑尺寸、攻略日本超商店員超快「袋子／加熱／集點卡」三連問，還有刷卡、免稅與「これ・それ・あれ」圖解。</p>
+          <div class="tag-row">
+            <span class="tag">いくらですか</span>
+            <span class="tag">超商三連問</span>
+            <span class="tag">免稅 / 刷卡</span>
+            <span class="tag">これ・それ・あれ</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/jp03_shopping.html">📖 開啟 Unit 03 漫畫課</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 04</span>
+            <span class="unit-meta">20+ 頁 · 3 篇漫畫 · 有聲互動</span>
+          </div>
+          <h3>🚃 交通問路與旅遊移動</h3>
+          <div class="unit-jp">交通と道案内</div>
+          <p class="unit-desc">找車站與廁所、聽懂左右直走方向、確認電車目的地與 IC 卡加值、飯店寄放行李，以及日本車站必看漢字標示音檔牆。</p>
+          <div class="tag-row">
+            <span class="tag">〜はどこですか</span>
+            <span class="tag">電車 / IC 卡</span>
+            <span class="tag">飯店寄放行李</span>
+            <span class="tag">車站漢字</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/jp04_transport.html">📖 開啟 Unit 04 漫畫課</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 05</span>
+            <span class="unit-meta">20+ 頁 · 3 篇漫畫 · 有聲互動</span>
+          </div>
+          <h3>💬 日常聊天、喜好與救急日語</h3>
+          <div class="unit-jp">日常会話と困ったとき</div>
+          <p class="unit-desc">聊喜歡的事與邀約出遊、學日本人最自然的「相槌」附和語氣、聽不懂請對方說慢一點、請路人幫忙拍照與緊急求助。</p>
+          <div class="tag-row">
+            <span class="tag">〜が好きです</span>
+            <span class="tag">相槌附和詞</span>
+            <span class="tag">請說慢一點</span>
+            <span class="tag">旅遊救急句</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/jp05_daily_smalltalk.html">📖 開啟 Unit 05 漫畫課</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="tips-box">
+      <h3>🐱 もち老師的初學高效練習法</h3>
+      <p>1️⃣ <strong>先聽再看</strong>：點擊任何漫畫對話泡泡都會立刻發出日語朗讀，聽不清就按右上角 <strong>🐢 慢速 (0.7x)</strong>！<br>
+      2️⃣ <strong>戒掉羅馬拼音</strong>：熟悉五十音後，按鍵盤 <strong>R</strong> 鍵隱藏羅馬拼音，只看平假名與漢字注音（振假名）跟著唸，進步最快！<br>
+      3️⃣ <strong>連續播放跟讀</strong>：四格漫畫頁右上角有 <strong>▶ 連續播放對話</strong>，把整段對話當成動畫片跟著配音練習吧！</p>
+    </div>
+  </main>
+
+  <footer>
+    nlh-learn 漫畫學日語 · 圖文音並茂互動教材 · <a href="../index.html">返回學習中心</a>
+  </footer>
+</body>
+</html>

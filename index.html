@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nLearn 學習中心 | 圖文音並茂互動語言教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+KR:wght@500;700;800&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --indigo: #4338ca;
+      --indigo-dark: #312e81;
+      --sakura: #e11d48;
+      --sakura-dark: #be123c;
+      --sakura-soft: #fff1f2;
+      --royal: #2563eb;
+      --royal-dark: #1d4ed8;
+      --royal-soft: #eff6ff;
+      --yellow: #fde047;
+      --amber: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(30, 41, 59, 0.06) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 0.72rem 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      background: #fff;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .nav-btn:hover {
+      transform: translate(-1px, -1px);
+      background: #fef9c3;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%);
+      color: #fff;
+      padding: 3.3rem 1.5rem 2.9rem;
+      border-bottom: 3px solid var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.32rem 0.95rem;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.7rem;
+    }
+    .hero p {
+      max-width: 760px;
+      color: #e0e7ff;
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 1.45rem;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      padding: 0.44rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.3rem 1.5rem 3.5rem;
+    }
+
+    /* Section Header & Filter Bar */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .section-head h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .section-head .sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0.42rem 0.92rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .filter-btn:hover {
+      transform: translate(-1px, -1px);
+      background: #fef9c3;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.48rem 0.9rem 0.48rem 2.25rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      outline: none;
+      transition: box-shadow 0.12s ease;
+    }
+    .search-input:focus {
+      box-shadow: 3px 3px 0 var(--indigo);
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.72rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    /* Course Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+    @media (max-width: 860px) {
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .course-card.theme-jp:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 9px 9px 0 var(--sakura);
+    }
+    .course-card.theme-kr:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 9px 9px 0 var(--royal);
+    }
+    .course-card.hidden {
+      display: none;
+    }
+
+    .course-banner {
+      padding: 1.35rem 1.5rem 1.2rem;
+      color: #fff;
+      border-bottom: 2.5px solid var(--ink);
+      position: relative;
+    }
+    .theme-jp .course-banner {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 58%, #fb7185 100%);
+    }
+    .theme-kr .course-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #0ea5e9 100%);
+    }
+    .course-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .course-pill {
+      display: inline-block;
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .course-count {
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 0.2rem 0.62rem;
+      border-radius: 8px;
+    }
+    .course-banner h3 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.25rem;
+    }
+    .course-native {
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .course-body {
+      padding: 1.35rem 1.5rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 1.05rem;
+    }
+    .course-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .tag {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    /* Quick Unit List inside Course Card */
+    .unit-list-wrap {
+      border-top: 2px dashed #e2e8f0;
+      padding-top: 0.95rem;
+    }
+    .unit-list-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .unit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .unit-item.hidden {
+      display: none;
+    }
+    .unit-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.52rem 0.75rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.87rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .theme-jp .unit-link:hover {
+      background: var(--sakura-soft);
+      border-color: var(--sakura);
+      transform: translateX(3px);
+    }
+    .theme-kr .unit-link:hover {
+      background: var(--royal-soft);
+      border-color: var(--royal);
+      transform: translateX(3px);
+    }
+    .unit-link-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+    .unit-code {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      border: 1.5px solid currentColor;
+    }
+    .theme-jp .unit-code {
+      background: #ffe4e6;
+      color: var(--sakura);
+    }
+    .theme-kr .unit-code {
+      background: #dbeafe;
+      color: var(--royal-dark);
+    }
+    .unit-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .unit-arrow {
+      flex-shrink: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .course-actions {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.72rem 1.05rem;
+      border-radius: 11px;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary:hover {
+      transform: translate(-1px, -1px);
+    }
+    .theme-jp .btn-primary {
+      background: var(--sakura);
+    }
+    .theme-jp .btn-primary:hover {
+      background: var(--sakura-dark);
+    }
+    .theme-kr .btn-primary {
+      background: var(--royal);
+    }
+    .theme-kr .btn-primary:hover {
+      background: var(--royal-dark);
+    }
+    .btn-secondary {
+      flex: 0 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: 11px;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-secondary:hover {
+      transform: translate(-1px, -1px);
+      background: #fef9c3;
+    }
+
+    /* Empty search state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: #fff;
+      border: 2.5px dashed #94a3b8;
+      border-radius: 16px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .empty-state.show {
+      display: block;
+    }
+
+    /* Features Strip */
+    .features-section {
+      margin-top: 2.8rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.15rem;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #fef9c3;
+      border: 2px solid var(--ink);
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+    }
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .feature-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Tips Box */
+    .tips-box {
+      margin-top: 2.2rem;
+      background: #fffbeb;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.45rem;
+      box-shadow: 5px 5px 0 var(--amber);
+    }
+    .tips-box h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+      color: #b45309;
+    }
+    .tips-box p {
+      font-size: 0.92rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+    kbd {
+      display: inline-block;
+      padding: 0.05rem 0.42rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 2px solid var(--ink);
+      background: #fff;
+      font-weight: 600;
+    }
+    footer a {
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 800;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="brand-mark">📚</span>
+        <span>nLearn 學習中心</span>
+      </a>
+      <nav class="nav-links" aria-label="主選單">
+        <a class="nav-btn" href="./Japanese/index.html">🇯🇵 漫畫學日語</a>
+        <a class="nav-btn" href="./Korean/index.html">🇰🇷 漫畫學韓語</a>
+        <a class="nav-btn" href="#features">✨ 學習特色</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">nlh-learn · 圖文音並茂 · 互動有聲漫畫教材</div>
+      <h1>看漫畫、點發音，輕鬆開口學外語！</h1>
+      <p>歡迎來到 nLearn 學習中心！這裡收錄專為初學者打造的彩色互動漫畫課程，每一句對話都配有即時真人發音、慢速跟讀與文法解析，讓你用最輕鬆無壓力的方式建立聽說實力。</p>
+      <div class="hero-stats">
+        <div class="stat-pill">🌍 2 門精選語言課程</div>
+        <div class="stat-pill">📖 10 個循序單元 · 共 200+ 互動頁</div>
+        <div class="stat-pill">🔊 全句型真人 MP3（標準／0.7x 慢速）</div>
+        <div class="stat-pill">🎯 四格漫畫 ＋ 互動聽力測驗</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h2>課程總覽</h2>
+        <div class="sub">選擇一門語言課程開始學習，或直接點擊下方單元快速跳轉</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label="課程篩選">
+        <button class="filter-btn active" type="button" data-filter="all">全部課程 (2)</button>
+        <button class="filter-btn" type="button" data-filter="jp">🇯🇵 日語會話</button>
+        <button class="filter-btn" type="button" data-filter="kr">🇰🇷 韓語零基礎</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="courseSearch"
+          class="search-input"
+          type="search"
+          placeholder="搜尋課程或單元（如：點餐、母音、超商…）"
+          aria-label="搜尋課程或單元"
+        >
+      </div>
+    </div>
+
+    <section class="course-grid" id="courseGrid" aria-label="課程列表">
+      <!-- Japanese Course Card -->
+      <article class="course-card theme-jp" data-course="jp" data-keywords="日語 日文 japanese 五十音 會話 漫畫 翔太 美咲 もち老師 旅遊">
+        <div class="course-banner">
+          <div class="course-banner-top">
+            <span class="course-pill">初級會話 · 五十音友善</span>
+            <span class="course-count">5 單元 · 100+ 頁</span>
+          </div>
+          <h3>🇯🇵 漫畫學日語：超實用生活會話</h3>
+          <div class="course-native">あいさつ・レストラン・買い物・交通・日常会話</div>
+        </div>
+
+        <div class="course-body">
+          <p class="course-desc">
+            專為「剛學完五十音、想立刻開口講日文」設計的彩色漫畫教材！跟著翔太、美咲與もち老師，邊看四格漫畫邊點擊真人發音，快速掌握日本旅遊與日常對話。
+          </p>
+
+          <div class="feature-tags">
+            <span class="tag">🎬 每單元 3 篇四格漫畫</span>
+            <span class="tag">🔊 標準／0.7x 慢速</span>
+            <span class="tag">🔤 可隱藏羅馬拼音</span>
+            <span class="tag">💡 聽力測驗 &amp; Q&amp;A</span>
+          </div>
+
+          <div class="unit-list-wrap">
+            <div class="unit-list-label">
+              <span>單元快速直達</span>
+              <span>共 5 章</span>
+            </div>
+            <ul class="unit-list">
+              <li class="unit-item" data-keywords="unit 01 初次見面 寒暄 自我介紹 おはよう こんにちは すみません あいさつ">
+                <a class="unit-link" href="./Japanese/Slide/jp01_greetings.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U01</span>
+                    <span class="unit-title-text">🌅 初次見面與日常寒暄</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 02 日本餐廳 點餐 美食 拉麵 咖啡廳 結帳 レストラン 注文">
+                <a class="unit-link" href="./Japanese/Slide/jp02_restaurant.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U02</span>
+                    <span class="unit-title-text">🍜 日本餐廳點餐與美食</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 03 逛街 購物 超商 結帳 免稅 刷卡 問價錢 買い物 コンビニ">
+                <a class="unit-link" href="./Japanese/Slide/jp03_shopping.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U03</span>
+                    <span class="unit-title-text">🛍️ 逛街購物與超商結帳</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 04 交通 問路 旅遊 電車 車站 ic卡 飯店 行李 交通 道案内">
+                <a class="unit-link" href="./Japanese/Slide/jp04_transport.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U04</span>
+                    <span class="unit-title-text">🚃 交通問路與旅遊移動</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 05 日常聊天 喜好 救急日語 相槌 拍照 求助 日常会話">
+                <a class="unit-link" href="./Japanese/Slide/jp05_daily_smalltalk.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U05</span>
+                    <span class="unit-title-text">💬 日常聊天、喜好與救急日語</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-actions">
+            <a class="btn-primary" href="./Japanese/index.html">📖 進入日語課程總覽</a>
+            <a class="btn-secondary" href="./Japanese/Slide/jp01_greetings.html">▶ 從 Unit 01 開始</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Korean Course Card -->
+      <article class="course-card theme-kr" data-course="kr" data-keywords="韓語 韓文 korean 零基礎 拼音 積木 漫畫 阿明 智秀 小熊老師 곰쌤 yuna 首爾">
+        <div class="course-banner">
+          <div class="course-banner-top">
+            <span class="course-pill">零基礎起點 · 積木拼字</span>
+            <span class="course-count">5 單元 · 100 頁</span>
+          </div>
+          <h3>🇰🇷 漫畫學韓語：零基礎從拼音到開口說</h3>
+          <div class="course-native">기본 모음・자음・받침・연음・인사와 여행 회화</div>
+        </div>
+
+        <div class="course-body">
+          <p class="course-desc">
+            完全沒學過韓文也能輕鬆起步！跟著阿明、智秀與小熊老師（곰쌤），從母音與子音的「積木拼字原理」手把手開始，一路學到收尾音、連音與首爾旅遊點餐實戰。
+          </p>
+
+          <div class="feature-tags">
+            <span class="tag">🧩 積木拼字零基礎</span>
+            <span class="tag">🔊 Yuna 真人 MP3</span>
+            <span class="tag">📖 每句逐詞文法解析</span>
+            <span class="tag">« » 一鍵跨章跳轉</span>
+          </div>
+
+          <div class="unit-list-wrap">
+            <div class="unit-list-label">
+              <span>單元快速直達</span>
+              <span>共 5 章</span>
+            </div>
+            <ul class="unit-list">
+              <li class="unit-item" data-keywords="unit 01 基本母音 10個 拼字積木 嘴型 모음 아 어 오 우 으 이">
+                <a class="unit-link" href="./Korean/Slide/kr01_hangul_vowels.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U01</span>
+                    <span class="unit-title-text">🔤 10 個基本母音與拼字積木</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 02 基本子音 14個 組字 平音 送氣音 招牌 자음">
+                <a class="unit-link" href="./Korean/Slide/kr02_hangul_consonants.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U02</span>
+                    <span class="unit-title-text">🧩 14 個基本子音與組字實戰</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 03 收尾音 複合母音 緊音 連音 받침 된소리 연음">
+                <a class="unit-link" href="./Korean/Slide/kr03_batchim_rules.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U03</span>
+                    <span class="unit-title-text">✨ 收尾音、複合母音、緊音與連音</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 04 打招呼 感謝 道歉 自我介紹 안녕하세요 감사합니다 道別 인사">
+                <a class="unit-link" href="./Korean/Slide/kr04_greetings_intro.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U04</span>
+                    <span class="unit-title-text">👋 打招呼、感謝、道歉與自我介紹</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+              <li class="unit-item" data-keywords="unit 05 韓國旅遊 點餐 逛街 問路 救急 數字 刷卡 首爾 釜山 식당 쇼핑">
+                <a class="unit-link" href="./Korean/Slide/kr05_food_travel.html">
+                  <span class="unit-link-left">
+                    <span class="unit-code">U05</span>
+                    <span class="unit-title-text">🍲 韓國旅遊點餐、逛街、問路與救急</span>
+                  </span>
+                  <span class="unit-arrow">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-actions">
+            <a class="btn-primary" href="./Korean/index.html">📖 進入韓語課程總覽</a>
+            <a class="btn-secondary" href="./Korean/Slide/kr01_hangul_vowels.html">▶ 從 Unit 01 開始</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty-state" id="emptyState">
+      找不到符合條件的課程或單元，試試其他關鍵字（例如：點餐、母音、超商、連音）吧！
+    </div>
+
+    <section class="features-section" id="features">
+      <div class="section-head">
+        <div>
+          <h2>教材互動特色</h2>
+          <div class="sub">所有課程皆採用一致的互動操作設計，上手零門檻</div>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔊</div>
+          <h3>點擊即唸 ＋ 慢速跟讀</h3>
+          <p>每張對話泡泡與單字卡皆可即時播放真人語音，支援切換 0.7x 慢速仔細聽清咬字。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>彩色漫畫情境記憶</h3>
+          <p>透過生活化的四格漫畫與角色互動，把句子放進真實旅遊與日常場景，記憶更牢固。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3>逐詞解析與拼音切換</h3>
+          <p>隨手打開文法拆解與發音提示，熟悉字形後可一鍵隱藏羅馬拼音，訓練直覺閱讀。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⌨️</div>
+          <h3>鍵盤快捷操作</h3>
+          <p>電腦閱讀時支援快捷鍵翻頁、整頁連續朗讀與拼音切換，像看簡報一樣順暢學習。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="tips-box">
+      <h3>💡 通用快捷鍵小抄</h3>
+      <p>
+        進入任一漫畫單元後，可使用鍵盤：
+        <kbd>←</kbd> <kbd>→</kbd> 切換上下頁、
+        <kbd>S</kbd> 朗讀本頁內容、
+        <kbd>R</kbd> 顯示或隱藏羅馬拼音、
+        <kbd>Esc</kbd> 返回該課程目錄。建議每天挑 1 個小節跟著唸 10 分鐘，效果最好！
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    nLearn (nlh-learn) 互動有聲學習中心 ·
+    <a href="./Japanese/index.html">🇯🇵 漫畫學日語</a> ·
+    <a href="./Korean/index.html">🇰🇷 漫畫學韓語</a>
+  </footer>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const searchInput = document.getElementById('courseSearch');
+      const courseCards = document.querySelectorAll('.course-card');
+      const emptyState = document.getElementById('emptyState');
+
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCourses = 0;
+
+        courseCards.forEach((card) => {
+          const courseType = card.dataset.course;
+          const courseKeywords = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+          const unitItems = card.querySelectorAll('.unit-item');
+
+          const matchesType = activeFilter === 'all' || courseType === activeFilter;
+          if (!matchesType) {
+            card.classList.add('hidden');
+            return;
+          }
+
+          if (!query) {
+            card.classList.remove('hidden');
+            unitItems.forEach((item) => item.classList.remove('hidden'));
+            visibleCourses += 1;
+            return;
+          }
+
+          let matchedUnits = 0;
+          unitItems.forEach((item) => {
+            const unitText = (item.dataset.keywords + ' ' + item.textContent).toLowerCase();
+            if (unitText.includes(query)) {
+              item.classList.remove('hidden');
+              matchedUnits += 1;
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+
+          if (matchedUnits > 0) {
+            card.classList.remove('hidden');
+            visibleCourses += 1;
+          } else if (courseKeywords.includes(query)) {
+            card.classList.remove('hidden');
+            unitItems.forEach((item) => item.classList.remove('hidden'));
+            visibleCourses += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        emptyState.classList.toggle('show', visibleCourses === 0);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>
