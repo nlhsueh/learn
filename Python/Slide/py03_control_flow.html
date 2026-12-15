@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 03：Python 流程控制與底層慣用法 | nlh-learn</title>
+  <link rel="stylesheet" href="../assets/py-manga.css">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="topbar-left">
+      <a class="tb-btn" href="../index.html">← Python 首頁</a>
+      <div class="jump-wrap">
+        <button type="button" id="jumpBtn" class="tb-btn">📑 章節跳頁 ▾</button>
+        <div id="jumpMenu" class="jump-menu"></div>
+      </div>
+      <span class="deck-title-pill">Ch 03：流程控制與 Pythonic 底層慣用法</span>
+    </div>
+    <div class="topbar-right">
+      <span id="slideCounter" class="slide-counter">1 / 25</span>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-cover" data-title="封面：Python 流程控制與底層慣用法">
+  <div class="cover-badge">CS CORE · PYTHON GRAPHIC LECTURE · CH 03</div>
+  <h1 class="cover-title">Python 流程控制：從語法結構到 Pythonic 底層慣用法</h1>
+  <div class="cover-sub">if / elif · Short-Circuit · for...else · Walrus (:=) · match/case · Iterator Protocol</div>
+  <p class="cover-desc">專為大學資工與軟體工程學習者設計的技術漫畫講義：前半部快速建立精準語法直覺，後半部深入 Guard Clause、惰性求值、<code>match/case</code> 結構化模式比對、Iterator 底層協定與閉包延遲綁定陷阱。</p>
+  <div class="cover-cast">
+    <div class="cover-cast-item" data-open-cast="1" title="點擊自訂你的頭像與姓名">
+      <span class="cast-avatar" data-role="student" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.82rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="student">宇軒</span>（你自己）</div>
+    </div>
+    <div class="cover-cast-item" data-open-cast="1" title="點擊更換助教造型與稱呼">
+      <span class="cast-avatar" data-role="ta" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.82rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="ta">陳助教</span>（助教）</div>
+    </div>
+    <div class="cover-cast-item" data-open-cast="1" title="點擊更換薛教授裝扮">
+      <span class="cast-avatar" data-role="prof" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.82rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="prof">薛教授</span>（授課教授）</div>
+    </div>
+  </div>
+  <div>
+    <button type="button" class="tb-btn primary" data-open-cast="1" style="padding:7px 18px;font-size:0.88rem;">🎭 點此自訂薛教授裝扮、助教與你的照片／小名（跨章自動記憶）</button>
+  </div>
+</section><section class="slide" data-title="學習路線圖：由淺入深四大層次">
+  <div class="slide-head">
+    <span class="slide-tag">ROADMAP</span>
+    <h2 class="slide-h2">本章由淺入深四階段（共 25 頁）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-grid-2">
+      <div class="panel bg-mint"><span class="panel-num">LEVEL 1 · 基礎核心</span><div style="font-weight:800;font-size:1rem;margin-top:4px;">條件分流、真值判定與短路求值</div><div style="font-size:0.86rem;color:#475569;">縮排區塊、<code>if/elif/else</code>、Truthy/Falsy、短路求值回傳值、鏈式比較與 Guard Clause 早退重構。</div></div>
+      <div class="panel bg-sky"><span class="panel-num">LEVEL 2 · 迴圈進階</span><div style="font-weight:800;font-size:1rem;margin-top:4px;">惰性 range、海象運算子與 for...else</div><div style="font-size:0.86rem;color:#475569;"><code>range()</code> O(1) 記憶體、<code>enumerate/zip</code>、Walrus <code>:=</code>、<code>for...else</code> 語意與降維優化 <code>O(n<sup>2</sup>) → O(n)</code>。</div></div>
+      <div class="panel bg-indigo"><span class="panel-num">LEVEL 3 · 現代 Pythonic</span><div style="font-weight:800;font-size:1rem;margin-top:4px;">推導式、生成器、match/case 與 Iterator 底層</div><div style="font-size:0.86rem;color:#475569;">Comprehensions、Generator + <code>any/all</code>、Python 3.10+ 結構化模式比對、<code>iter()/next()</code> 底層協定。</div></div>
+      <div class="panel bg-amber"><span class="panel-num">LEVEL 4 · 資工深坑與測驗</span><div style="font-weight:800;font-size:1rem;margin-top:4px;">原地修改、閉包延遲綁定與 3 題進階追蹤</div><div style="font-size:0.86rem;color:#475569;">迴圈內 <code>remove()</code> 漏元素、<code>lambda</code> 閉包延遲綁定、<code>is</code> vs <code>==</code> 與面試級預測輸出測驗。</div></div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>建議先點每頁右側的「👣 逐步追蹤」觀察變數狀態變化，再切到「🌙 深色模式」（D 鍵）舒適閱讀。</div>
+  
+</div>
+</section><section class="slide" data-title="縮排即語法區塊：if / elif / else 互斥分流">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">LEVEL 1 · 基礎</span>
+    <h2 class="slide-h2">縮排即語法區塊：if / elif / else 互斥分流</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:center;">
+        <span class="sfx">SYNTAX</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="prof" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div><button type="button" class="voice-btn" data-audio-id="s03_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button></div>
+            Python 在詞法分析（Lexer）階段就會產生 <code>INDENT</code> 與 <code>DEDENT</code> Token，以 <strong>4 格空白</strong>取代 C/Java 的 <code>{ }</code>。<code>if / elif / else</code> 則是嚴格互斥的單一分支。
+          </div>
+        </div>
+        <div class="key-points"><strong>對比獨立 if：</strong>若把 <code>elif</code> 全改成獨立 <code>if</code>，每個條件都會被重複評估，且可能互相覆寫結果。</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="score=84 -&gt; tier=B" data-steps="[{&quot;line&quot;: 1, &quot;vars&quot;: [&quot;score=84&quot;], &quot;note&quot;: &quot;初始化變數&quot;}, {&quot;line&quot;: 2, &quot;vars&quot;: [&quot;84 &gt;= 90 -&gt; False&quot;], &quot;note&quot;: &quot;第一分支不成立，跳至下一個 elif&quot;}, {&quot;line&quot;: 4, &quot;vars&quot;: [&quot;84 &gt;= 80 -&gt; True&quot;], &quot;note&quot;: &quot;第二分支命中！進入該縮排區塊&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;tier=&#x27;B&#x27;&quot;], &quot;note&quot;: &quot;賦值後直接跳出整組 if-elif-else，不檢查 &gt;=60&quot;}, {&quot;line&quot;: 10, &quot;vars&quot;: [&quot;tier=&#x27;B&#x27;&quot;], &quot;note&quot;: &quot;輸出結果&quot;, &quot;out&quot;: &quot;score=84 -&gt; tier=B&quot;}]" data-explain="[&quot;Python 強制以縮排表達區塊階層，避免 C 語言常見的「懸空 else（Dangling Else）」與大括號漏寫 bug。&quot;, &quot;&lt;code&gt;elif&lt;/code&gt; 鏈由上而下求值，一旦命中即刻跳離，條件順序必須由「最嚴格」排到「最寬鬆」。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>grade_tier.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>score = <span class="num">84</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">if</span> score &gt;= <span class="num">90</span>:</span></div><div class="code-line"><span class="ln-num">3</span><span>    tier = <span class="str">&#x27;A&#x27;</span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="kw">elif</span> score &gt;= <span class="num">80</span>:</span></div><div class="code-line"><span class="ln-num">5</span><span>    tier = <span class="str">&#x27;B&#x27;</span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="kw">elif</span> score &gt;= <span class="num">60</span>:</span></div><div class="code-line"><span class="ln-num">7</span><span>    tier = <span class="str">&#x27;C&#x27;</span></span></div><div class="code-line"><span class="ln-num">8</span><span><span class="kw">else</span>:</span></div><div class="code-line"><span class="ln-num">9</span><span>    tier = <span class="str">&#x27;F&#x27;</span></span></div><div class="code-line"><span class="ln-num">10</span><span><span class="fn">print</span>(<span class="str">f&#x27;score={score} -&gt; tier={tier}&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>PEP 8 規範一律使用 4 格空白（Space），切勿與 Tab 混用，否則 Python 3 會直接拋出 TabError。</div>
+  
+</div>
+</section><section class="slide" data-title="Truthy / Falsy 真值判定與短路求值（Short-Circuit）">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 1 · 進階觀念</span>
+    <h2 class="slide-h2">Truthy / Falsy 真值判定與短路求值（Short-Circuit）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:center;">
+        <span class="sfx">PYTHONIC</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="ta" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s04_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+            寫 Python 不要寫 <code>if len(items) == 0:</code>！在 Python 裡，任何物件都有真值：<strong>空容器（<code>[] {} '' set()</code>）、<code>0</code>、<code>0.0</code>、<code>None</code> 全是 Falsy</strong>，其餘皆為 Truthy！
+          </div>
+        </div>
+        <div class="key-points"><strong>Falsy 全集：</strong><code>False</code>、<code>None</code>、<code>0</code>、<code>0.0</code>、<code>''</code>、<code>[]</code>、<code>()</code>、<code>{}</code>、<code>set()</code>。</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="role=guest, 購物車為空
+safe_check = False" data-steps="[{&quot;line&quot;: 3, &quot;vars&quot;: [&quot;user.get(&#x27;role&#x27;)=&#x27;&#x27; (Falsy)&quot;, &quot;role=&#x27;guest&#x27;&quot;], &quot;note&quot;: &quot;空字串為 Falsy，or 繼續求值並直接回傳 &#x27;guest&#x27;&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;items=[] (Falsy)&quot;, &quot;not items -&gt; True&quot;], &quot;note&quot;: &quot;空清單為 Falsy，直接用 if not items 判斷&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;role=&#x27;guest&#x27;&quot;], &quot;note&quot;: &quot;印出結果&quot;, &quot;out&quot;: &quot;role=guest, 購物車為空&quot;}, {&quot;line&quot;: 9, &quot;vars&quot;: [&quot;n=0&quot;, &quot;n != 0 -&gt; False&quot;], &quot;note&quot;: &quot;短路發生！右側 100 / n 完全不執行，避開 ZeroDivisionError&quot;}, {&quot;line&quot;: 10, &quot;vars&quot;: [&quot;ok=False&quot;], &quot;note&quot;: &quot;安全輸出 False&quot;, &quot;out&quot;: &quot;safe_check = False&quot;}]" data-explain="[&quot;&lt;strong&gt;重要底層行為&lt;/strong&gt;：&lt;code&gt;A or B&lt;/code&gt; 若 A 為 Truthy 則回傳 A，否則回傳 B；&lt;code&gt;A and B&lt;/code&gt; 若 A 為 Falsy 則回傳 A，否則回傳 B。&quot;, &quot;第 9 行利用 &lt;code&gt;and&lt;/code&gt; 短路特性保護除法運算，避免 &lt;code&gt;ZeroDivisionError&lt;/code&gt;。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>short_circuit.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>user = {<span class="str">&#x27;name&#x27;</span>: <span class="str">&#x27;YuXuan&#x27;</span>, <span class="str">&#x27;role&#x27;</span>: <span class="str">&#x27;&#x27;</span>}</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="cm"># and / or 回傳「決定結果的那個運算元」，不一定是 bool！</span></span></div><div class="code-line"><span class="ln-num">3</span><span>role = user.get(<span class="str">&#x27;role&#x27;</span>) <span class="kw">or</span> <span class="str">&#x27;guest&#x27;</span></span></div><div class="code-line"><span class="ln-num">4</span><span>items = []</span></div><div class="code-line"><span class="ln-num">5</span><span><span class="kw">if</span> <span class="kw">not</span> items:</span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="fn">print</span>(<span class="str">f&#x27;role={role}, 購物車為空&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">7</span><span><span class="cm"># 短路防禦：前項為 False 時，後項根本不會執行（防除以零）</span></span></div><div class="code-line"><span class="ln-num">8</span><span>n = <span class="num">0</span></span></div><div class="code-line"><span class="ln-num">9</span><span>ok = (n != <span class="num">0</span>) <span class="kw">and</span> (<span class="num">100</span> / n &gt; <span class="num">10</span>)</span></div><div class="code-line"><span class="ln-num">10</span><span><span class="fn">print</span>(<span class="str">&#x27;safe_check =&#x27;</span>, ok)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>注意陷阱：若合法值包含 0（如 count = 0），用 count or 10 會誤把 0 當成 Falsy 換成 10！此時應改寫 10 if count is None else count。</div>
+  
+</div>
+</section><section class="slide" data-title="鏈式比較（Chained Comparisons）與三元條件表達式">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">LEVEL 1 · 慣用法</span>
+    <h2 class="slide-h2">鏈式比較（Chained Comparisons）與三元條件表達式</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:center;">
+        <span class="sfx">CLEAN CODE</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="student" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+            以前寫 C 要寫 <code>0 <= x && x <= 100</code>，沒想到 Python 可以直接寫成數學不等式 <code>0 <= x <= 100</code>！而且還只求值一次 <code>x</code>？
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="讀取感測器...
+comfort=True, mode=節能待機" data-steps="[{&quot;line&quot;: 6, &quot;vars&quot;: [&quot;fetch_temp() -&gt; 24&quot;], &quot;note&quot;: &quot;只呼叫一次感測器，等價於 18 &lt;= 24 and 24 &lt;= 26&quot;, &quot;out&quot;: &quot;讀取感測器...&quot;}, {&quot;line&quot;: 8, &quot;vars&quot;: [&quot;is_comfort=True&quot;, &quot;mode=&#x27;節能待機&#x27;&quot;], &quot;note&quot;: &quot;三元表達式單行完成條件賦值&quot;}, {&quot;line&quot;: 9, &quot;vars&quot;: [&quot;mode=&#x27;節能待機&#x27;&quot;], &quot;note&quot;: &quot;輸出最終狀態&quot;, &quot;out&quot;: &quot;comfort=True, mode=節能待機&quot;}]" data-explain="[&quot;&lt;code&gt;a &lt; f() &lt; b&lt;/code&gt; 在位元組碼層級會把 &lt;code&gt;f()&lt;/code&gt; 的回傳值暫存於堆疊並比對兩端，避免重複執行具副作用的函式。&quot;, &quot;三元條件表達式僅適合單層簡單賦值；切勿巢狀寫成 &lt;code&gt;a if c1 else b if c2 else c&lt;/code&gt; 破壞可讀性。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>chained_ternary.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> fetch_temp():</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="fn">print</span>(<span class="str">&#x27;讀取感測器...&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">return</span> <span class="num">24</span></span></div><div class="code-line"><span class="ln-num">4</span><span></span></div><div class="code-line"><span class="ln-num">5</span><span><span class="cm"># 鏈式比較：fetch_temp() 只會被呼叫一次！</span></span></div><div class="code-line"><span class="ln-num">6</span><span>is_comfort = <span class="num">18</span> &lt;= fetch_temp() &lt;= <span class="num">26</span></span></div><div class="code-line"><span class="ln-num">7</span><span><span class="cm"># 三元條件表達式：value_if_true if cond else value_if_false</span></span></div><div class="code-line"><span class="ln-num">8</span><span>mode = <span class="str">&#x27;節能待機&#x27;</span> <span class="kw">if</span> is_comfort <span class="kw">else</span> <span class="str">&#x27;啟動冷氣&#x27;</span></span></div><div class="code-line"><span class="ln-num">9</span><span><span class="fn">print</span>(<span class="str">f&#x27;comfort={is_comfort}, mode={mode}&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>鏈式比較甚至支援 a == b == c 或 a != b != c（注意：a != b != c 並不會檢查 a != c！）。</div>
+  <button type="button" class="voice-btn" data-audio-id="s05_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button>
+</div>
+</section><section class="slide" data-title="實務劇本：Code Review 現場：用 Guard Clause 消滅四層巢狀箭頭碼">
+  <div class="slide-head">
+    <span class="slide-tag tag-manga">SCENE // 工程實務漫畫</span>
+    <h2 class="slide-h2">Code Review 現場：用 Guard Clause 消滅四層巢狀箭頭碼</h2>
+  </div>
+  <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-slate">
+  <span class="panel-num">PANEL 01</span>
+  <span class="sfx">PR REVIEW</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      學姊，我的 API 驗證寫好了：<code>if user:</code> 裡面包 <code>if user.active:</code> 再包 <code>if has_perm:</code>……縮排已經推到第 16 格了。
+    </div>
+  </div>
+</div><div class="panel bg-indigo">
+  <span class="panel-num">PANEL 02</span>
+  <span class="sfx">ARROW CODE</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s06_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+      這種向右凸出的結構叫「<strong>箭頭反模式（Arrow Anti-Pattern）</strong>」，閱讀者的大腦堆疊必須同時記住三層前提才能看懂核心邏輯。
+    </div>
+  </div>
+</div><div class="panel bg-mint">
+  <span class="panel-num">PANEL 03</span>
+  <span class="sfx">REFACTOR</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+      改用 <strong>Guard Clause（早退防禦）</strong>：把不合法條件反轉並提早 <code>return</code>！<br><code>if not user: return 401</code><br><code>if not user.active: return 403</code>
+    </div>
+  </div>
+</div><div class="panel bg-sky">
+  <span class="panel-num">PANEL 04</span>
+  <span class="sfx">FLAT > NESTED</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="prof" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+      《Zen of Python》名言：<strong>Flat is better than nested（扁平勝於巢狀）</strong>。主流程留在最外層，維護成本立刻砍半！
+    </div>
+  </div>
+</div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>在撰寫函式內的條件檢查時，優先處理錯誤／邊界情況並提早 return 或 raise，讓正常業務邏輯保持在 1 層縮排。</div>
+  
+</div>
+</section><section class="slide" data-title="for 與 range() 的秘密：O(1) 惰性序列，不是清單！">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 2 · 效能底層</span>
+    <h2 class="slide-h2">for 與 range() 的秘密：O(1) 惰性序列，不是清單！</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:center;">
+        <span class="sfx">O(1) MEM</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="prof" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div><button type="button" class="voice-btn" data-audio-id="s07_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button></div>
+            很多初學者以為 <code>range(10**9)</code> 會先在記憶體建出 10 億個整數清單。其實 Python 3 的 <code>range</code> 是<strong>惰性不可變序列物件</strong>，只存 <code>start, stop, step</code> 三個數字！
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="range(10)   bytes: 48
+range(10^9) bytes: 48
+999_999_999 in r_huge: True" data-steps="[{&quot;line&quot;: 3, &quot;vars&quot;: [&quot;r_huge = range(0, 1000000000)&quot;], &quot;note&quot;: &quot;瞬間建立，幾乎不花記憶體&quot;}, {&quot;line&quot;: 4, &quot;vars&quot;: [&quot;sizeof = 48B&quot;], &quot;note&quot;: &quot;只佔 48 bytes&quot;, &quot;out&quot;: &quot;range(10)   bytes: 48&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;sizeof = 48B&quot;], &quot;note&quot;: &quot;十億範圍依然只佔 48 bytes！&quot;, &quot;out&quot;: &quot;range(10^9) bytes: 48&quot;}, {&quot;line&quot;: 7, &quot;vars&quot;: [&quot;數學算術判斷 O(1)&quot;], &quot;note&quot;: &quot;直接用 (x - start) % step == 0 算出來，不需掃描！&quot;, &quot;out&quot;: &quot;999_999_999 in r_huge: True&quot;}]" data-explain="[&quot;Python 3 的 &lt;code&gt;range&lt;/code&gt; 屬於 Sequence Protocol（非 Generator），可重複迭代、可切片 &lt;code&gt;r_huge[5:10]&lt;/code&gt;，且記憶體恆為 &lt;strong&gt;O(1)&lt;/strong&gt;。&quot;, &quot;如果誤寫成 &lt;code&gt;list(range(10**9))&lt;/code&gt; 則會瞬間吃掉數十 GB RAM 導致 OOM 當機！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>range_memory.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>import <span class="fn">sys</span></span></div><div class="code-line"><span class="ln-num">2</span><span>r_small = <span class="fn">range</span>(<span class="num">10</span>)</span></div><div class="code-line"><span class="ln-num">3</span><span>r_huge  = <span class="fn">range</span>(<span class="num">10</span>**<span class="num">9</span>)  <span class="cm"># 十億個數字的範圍</span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="fn">print</span>(<span class="str">&#x27;range(10)   bytes:&#x27;</span>, <span class="fn">sys</span>.getsizeof(r_small))</span></div><div class="code-line"><span class="ln-num">5</span><span><span class="fn">print</span>(<span class="str">&#x27;range(10^9) bytes:&#x27;</span>, <span class="fn">sys</span>.getsizeof(r_huge))</span></div><div class="code-line"><span class="ln-num">6</span><span><span class="cm"># 而且 range 支援 O(1) 隨機索引與 O(1) 成員檢查 in！</span></span></div><div class="code-line"><span class="ln-num">7</span><span><span class="fn">print</span>(<span class="str">&#x27;999_999_999 in r_huge:&#x27;</span>, 999_999_999 <span class="kw">in</span> r_huge)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>在需要大範圍計數或抽樣時，永遠保持 range 物件形態，絕不無故包一層 list()。</div>
+  
+</div>
+</section><section class="slide" data-title="多序列同步走訪：enumerate()、zip(strict=True) 與 .items()">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">LEVEL 2 · 慣用法</span>
+    <h2 class="slide-h2">多序列同步走訪：enumerate()、zip(strict=True) 與 .items()</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:center;">
+        <span class="sfx">ITERTOOLS</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="ta" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s08_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+            看到 <code>for i in range(len(names)):</code> 通常代表還沒切換成 Python 思維！搭配 <code>enumerate</code> 與 <code>zip</code> 可以直接解包（Unpacking），可讀性大勝索引存取。
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="#1 Alice: 92
+#2 Bob: 78
+#3 Carol: 88" data-steps="[{&quot;line&quot;: 4, &quot;vars&quot;: [&quot;rank=1&quot;, &quot;name=&#x27;Alice&#x27;&quot;, &quot;sc=92&quot;], &quot;note&quot;: &quot;雙重解包：同時拆開排名與 (姓名, 分數)&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;rank=1&quot;], &quot;note&quot;: &quot;輸出第 1 筆&quot;, &quot;out&quot;: &quot;#1 Alice: 92&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;rank=2&quot;, &quot;name=&#x27;Bob&#x27;&quot;, &quot;sc=78&quot;], &quot;note&quot;: &quot;輸出第 2 筆&quot;, &quot;out&quot;: &quot;#2 Bob: 78&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;rank=3&quot;, &quot;name=&#x27;Carol&#x27;&quot;, &quot;sc=88&quot;], &quot;note&quot;: &quot;輸出第 3 筆&quot;, &quot;out&quot;: &quot;#3 Carol: 88&quot;}]" data-explain="[&quot;&lt;code&gt;zip(a, b)&lt;/code&gt; 預設會在較短序列結束時靜默截斷，容易隱藏資料筆數錯位 bug；Python 3.10+ 加入 &lt;code&gt;strict=True&lt;/code&gt; 可在長度不符時主動拋出 &lt;code&gt;ValueError&lt;/code&gt;。&quot;, &quot;走訪字典時請用 &lt;code&gt;for k, v in data.items():&lt;/code&gt; 同時取鍵與值。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>zip_enum.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>students = [<span class="str">&#x27;Alice&#x27;</span>, <span class="str">&#x27;Bob&#x27;</span>, <span class="str">&#x27;Carol&#x27;</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span>scores   = [<span class="num">92</span>, <span class="num">78</span>, <span class="num">88</span>]</span></div><div class="code-line"><span class="ln-num">3</span><span><span class="cm"># zip 同步走訪多個序列；Python 3.10+ 建議加 strict=True 防長度不一致！</span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="kw">for</span> rank, (name, sc) <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="fn">zip</span>(students, scores, strict=<span class="kw">True</span>), <span class="num">1</span>):</span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="fn">print</span>(<span class="str">f&#x27;#{rank} {name}: {sc}&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>善用 Tuple Unpacking（例如 for k, (x, y) in ...），能讓迴圈本體完全消滅魔術索引 [0]、[1]。</div>
+  
+</div>
+</section><section class="slide" data-title="while 迴圈與海象運算子（Walrus Operator :=, Py 3.8+）">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 2 · 現代語法</span>
+    <h2 class="slide-h2">while 迴圈與海象運算子（Walrus Operator :=, Py 3.8+）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:center;">
+        <span class="sfx">PEP 572</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="prof" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div><button type="button" class="voice-btn" data-audio-id="s09_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button></div>
+            讀取串流或分批讀檔時，傳統 <code>while</code> 常被迫寫兩次讀取函式，或寫成 <code>while True: ... if not chunk: break</code>。海象運算子 <code>:=</code> 讓「<strong>賦值同時判斷</strong>」一氣呵成！
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="處理封包 -&gt; data-1
+處理封包 -&gt; data-2
+處理封包 -&gt; data-3
+串流結束" data-steps="[{&quot;line&quot;: 4, &quot;vars&quot;: [&quot;chunk=&#x27;data-1&#x27;&quot;], &quot;note&quot;: &quot;賦值並檢查 != &#x27;&#x27; -&gt; True&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;chunk=&#x27;data-1&#x27;&quot;], &quot;note&quot;: &quot;處理第 1 筆封包&quot;, &quot;out&quot;: &quot;處理封包 -&gt; data-1&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;chunk=&#x27;data-2&#x27;&quot;], &quot;note&quot;: &quot;處理第 2 筆封包&quot;, &quot;out&quot;: &quot;處理封包 -&gt; data-2&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;chunk=&#x27;data-3&#x27;&quot;], &quot;note&quot;: &quot;處理第 3 筆封包&quot;, &quot;out&quot;: &quot;處理封包 -&gt; data-3&quot;}, {&quot;line&quot;: 4, &quot;vars&quot;: [&quot;chunk=&#x27;&#x27;&quot;], &quot;note&quot;: &quot;讀到空字串，條件變 False 結束 while&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;結束&quot;], &quot;note&quot;: &quot;印出串流結束&quot;, &quot;out&quot;: &quot;串流結束&quot;}]" data-explain="[&quot;&lt;code&gt;:=&lt;/code&gt; 正式名稱為賦值表達式（Assignment Expression），因長得像海象眼睛與獠牙而得名。&quot;, &quot;括號 &lt;code&gt;(chunk := next(it)) != &#x27;&#x27;&lt;/code&gt; 不可省，否則會因為運算子優先權變成把布林值存進 &lt;code&gt;chunk&lt;/code&gt;！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>walrus_while.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>chunks = [<span class="str">&#x27;data-1&#x27;</span>, <span class="str">&#x27;data-2&#x27;</span>, <span class="str">&#x27;data-3&#x27;</span>, <span class="str">&#x27;&#x27;</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span>it = <span class="fn">iter</span>(chunks)</span></div><div class="code-line"><span class="ln-num">3</span><span><span class="cm"># 在條件內把 next(it) 存進 chunk，同時檢查是否為空字串</span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="kw">while</span> (chunk := <span class="fn">next</span>(it)) != <span class="str">&#x27;&#x27;</span>:</span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="fn">print</span>(<span class="str">&#x27;處理封包 -&gt;&#x27;</span>, chunk)</span></div><div class="code-line"><span class="ln-num">6</span><span><span class="fn">print</span>(<span class="str">&#x27;串流結束&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>在讀檔迴圈 while (line := f.readline()): 或正則比對 if (m := re.search(...)): 中，海象運算子特別好用。</div>
+  
+</div>
+</section><section class="slide" data-title="Python 獨門語法：for ... else（沒被 break 才執行！）">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 2 · Python 獨門</span>
+    <h2 class="slide-h2">Python 獨門語法：for ... else（沒被 break 才執行！）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-amber" style="justify-content:center;">
+        <span class="sfx">NO-BREAK!</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="student" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+            教授！<code>for</code> 後面居然可以接 <code>else:</code>？！它到底什麼時候會執行？跟 <code>if...else</code> 一樣嗎？
+          </div>
+        </div>
+        <div class="key-points"><strong>對比記憶：</strong>觸發 <code>break</code> ➔ 跳過 <code>else</code>；正常跑完（無 <code>break</code>）➔ 執行 <code>else</code>。</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="29 是質數！✅" data-steps="[{&quot;line&quot;: 1, &quot;vars&quot;: [&quot;n=29&quot;, &quot;√29 ≈ 5.38&quot;], &quot;note&quot;: &quot;只需檢查 d = 2, 3, 4, 5&quot;}, {&quot;line&quot;: 2, &quot;vars&quot;: [&quot;d=2..5&quot;], &quot;note&quot;: &quot;29 % 2,3,4,5 皆不為 0，全程未觸發 break&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;無 break 正常結束&quot;], &quot;note&quot;: &quot;進入 for 的 else 區塊！&quot;}, {&quot;line&quot;: 8, &quot;vars&quot;: [&quot;結果&quot;], &quot;note&quot;: &quot;省去額外宣告 found = False 旗標變數！&quot;, &quot;out&quot;: &quot;29 是質數！✅&quot;}]" data-explain="[&quot;把迴圈的 &lt;code&gt;else&lt;/code&gt; 在心裡讀成 &lt;strong&gt;「no-break（若全程未中斷）」&lt;/strong&gt; 就永遠不會搞混！&quot;, &quot;這能優雅取代傳統 C/Java 必須多寫一個 &lt;code&gt;is_prime = True&lt;/code&gt; 布林旗標的寫法。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>for_else_prime.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>n = <span class="num">29</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">for</span> d <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, int(n ** <span class="num">0</span>.<span class="num">5</span>) + <span class="num">1</span>):</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">if</span> n % d == <span class="num">0</span>:</span></div><div class="code-line"><span class="ln-num">4</span><span>        <span class="fn">print</span>(<span class="str">f&#x27;{n} 不是質數（可被 {d} 整除）&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">5</span><span>        <span class="kw">break</span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="kw">else</span>:</span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="cm"># 只有整個迴圈「完全沒觸發 break」才執行！</span></span></div><div class="code-line"><span class="ln-num">8</span><span>    <span class="fn">print</span>(<span class="str">f&#x27;{n} 是質數！✅&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>注意：如果迴圈一開始就是空的（例如 range(0)），因為沒觸發 break，else 依然會執行喔！</div>
+  <button type="button" class="voice-btn" data-audio-id="s10_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button>
+</div>
+</section><section class="slide" data-title="巢狀迴圈時間複雜度：把 O(n²) 降維成 O(n)">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 2 · 演算法思維</span>
+    <h2 class="slide-h2">巢狀迴圈時間複雜度：把 O(n²) 降維成 O(n)</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:center;">
+        <span class="sfx">O(N^2)->O(N)</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="ta" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s11_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+            雙層迴圈很直覺，但當資料量到 10 萬筆時，<code>O(n<sup>2</sup>)</code> 要跑 100 億次會直接卡死！善用雜湊集合 <code>set</code> 的 <code>O(1)</code> 查找，立刻降成單層 <code>O(n)</code>。
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="找到配對：(2, 7)" data-steps="[{&quot;line&quot;: 4, &quot;vars&quot;: [&quot;x=2&quot;, &quot;need=7&quot;, &quot;seen={}&quot;], &quot;note&quot;: &quot;7 不在 seen 中 -&gt; 加入 2&quot;}, {&quot;line&quot;: 9, &quot;vars&quot;: [&quot;seen={2}&quot;], &quot;note&quot;: &quot;seen 更新為 {2}&quot;}, {&quot;line&quot;: 4, &quot;vars&quot;: [&quot;x=11&quot;, &quot;need=-2&quot;, &quot;seen={2}&quot;], &quot;note&quot;: &quot;-2 不在 seen 中 -&gt; 加入 11&quot;}, {&quot;line&quot;: 9, &quot;vars&quot;: [&quot;seen={2, 11}&quot;], &quot;note&quot;: &quot;seen 更新為 {2, 11}&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;x=7&quot;, &quot;need=2&quot;, &quot;2 in seen -&gt; True&quot;], &quot;note&quot;: &quot;O(1) 瞬間命中！印出配對並 break&quot;, &quot;out&quot;: &quot;找到配對：(2, 7)&quot;}]" data-explain="[&quot;暴力雙層 &lt;code&gt;for i ... for j ...&lt;/code&gt; 時間複雜度為 &lt;code&gt;O(n&lt;sup&gt;2&lt;/sup&gt;)&lt;/code&gt;。&quot;, &quot;用空間換時間：記錄看過的數字到 &lt;code&gt;set&lt;/code&gt;，只需單層迴圈 &lt;code&gt;O(n)&lt;/code&gt; 即可完成（經典 LeetCode Two Sum 思維）。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>two_sum_fast.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>nums = [<span class="num">2</span>, <span class="num">11</span>, <span class="num">7</span>, <span class="num">15</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span>target = <span class="num">9</span></span></div><div class="code-line"><span class="ln-num">3</span><span>seen = <span class="fn">set</span>()  <span class="cm"># 雜湊集合查找只需 O(1)</span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="kw">for</span> x <span class="kw">in</span> nums:</span></div><div class="code-line"><span class="ln-num">5</span><span>    need = target - x</span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="kw">if</span> need <span class="kw">in</span> seen:</span></div><div class="code-line"><span class="ln-num">7</span><span>        <span class="fn">print</span>(<span class="str">f&#x27;找到配對：({need}, {x})&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">8</span><span>        <span class="kw">break</span></span></div><div class="code-line"><span class="ln-num">9</span><span>    seen.add(x)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>在迴圈內寫 if x in my_list: 其實隱含了一層 O(n) 線性搜尋！若會反覆查詢成員，請先轉成 set()。</div>
+  
+</div>
+</section><section class="slide" data-title="實務劇本：效能調校實戰：藏在 if x in list 裡的隱形雙層迴圈">
+  <div class="slide-head">
+    <span class="slide-tag tag-manga">SCENE // 工程實務漫畫</span>
+    <h2 class="slide-h2">效能調校實戰：藏在 if x in list 裡的隱形雙層迴圈</h2>
+  </div>
+  <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">
+  <span class="panel-num">PANEL 01</span>
+  <span class="sfx">TIMEOUT</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      學姊！我明明只寫了一層 <code>for uid in active_users:</code>，為什麼比對 5 萬筆黑名單跑了快 30 秒？
+    </div>
+  </div>
+</div><div class="panel bg-indigo">
+  <span class="panel-num">PANEL 02</span>
+  <span class="sfx">BOTTLENECK</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s12_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+      你看第 4 行：<code>if uid in blacklist:</code>——你的 <code>blacklist</code> 是 <code>list</code>，每次 <code>in</code> 都要從頭掃描 5 萬次，合起來就是 <code>O(n × m)</code>！
+    </div>
+  </div>
+</div><div class="panel bg-mint">
+  <span class="panel-num">PANEL 03</span>
+  <span class="sfx">1-LINE FIX</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+      在迴圈外面加一行 <code>black_set = set(blacklist)</code>，雜湊表查找變成 <code>O(1)</code>，總複雜度降回 <code>O(n + m)</code>！
+    </div>
+  </div>
+</div><div class="panel bg-sky">
+  <span class="panel-num">PANEL 04</span>
+  <span class="sfx">0.02 SEC</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      天啊，從 30 秒變 0.02 秒（快 1500 倍）！原來挑對資料結構跟控制流一樣關鍵！
+    </div>
+  </div>
+</div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>永遠留意迴圈內部的每個操作複雜度：list 的 in / remove 都是 O(n)，set / dict 的 in 才是平均 O(1)。</div>
+  
+</div>
+</section><section class="slide" data-title="推導式（Comprehensions）：宣告式建立 List / Dict / Set">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 3 · Pythonic</span>
+    <h2 class="slide-h2">推導式（Comprehensions）：宣告式建立 List / Dict / Set</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:center;">
+        <span class="sfx">DECLARATIVE</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="prof" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div><button type="button" class="voice-btn" data-audio-id="s13_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button></div>
+            Python 推導式結合了迴圈與條件過濾，在 CPython 底層使用專用的 <code>LIST_APPEND</code> 指令，通常比手動 <code>for + append()</code> <strong>更快且更精煉</strong>。
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="[&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Carol&#x27;]
+{&#x27;Alice&#x27;: 5, &#x27;Bob&#x27;: 3, &#x27;Carol&#x27;: 5}
+[&#x27;長&#x27;, &#x27;短&#x27;, &#x27;長&#x27;]" data-steps="[{&quot;line&quot;: 3, &quot;vars&quot;: [&quot;clean=[&#x27;Alice&#x27;,&#x27;Bob&#x27;,&#x27;Carol&#x27;]&quot;], &quot;note&quot;: &quot;過濾掉空字串並標準化大小寫&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;lengths={&#x27;Alice&#x27;:5,&#x27;Bob&#x27;:3,&#x27;Carol&#x27;:5}&quot;], &quot;note&quot;: &quot;一行建出字典&quot;}, {&quot;line&quot;: 7, &quot;vars&quot;: [&quot;labels=[&#x27;長&#x27;,&#x27;短&#x27;,&#x27;長&#x27;]&quot;], &quot;note&quot;: &quot;三元 if-else 放在 for 左邊做值轉換&quot;}, {&quot;line&quot;: 8, &quot;vars&quot;: [&quot;輸出&quot;], &quot;note&quot;: &quot;印出三種結果&quot;, &quot;out&quot;: &quot;[&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Carol&#x27;]\n{&#x27;Alice&#x27;: 5, &#x27;Bob&#x27;: 3, &#x27;Carol&#x27;: 5}\n[&#x27;長&#x27;, &#x27;短&#x27;, &#x27;長&#x27;]&quot;}]" data-explain="[&quot;&lt;strong&gt;語法位置差別&lt;/strong&gt;：&lt;code&gt;if&lt;/code&gt; 寫在 &lt;code&gt;for&lt;/code&gt; &lt;strong&gt;右邊&lt;/strong&gt;是「過濾器（決定要不要留）」；&lt;code&gt;A if cond else B&lt;/code&gt; 寫在 &lt;code&gt;for&lt;/code&gt; &lt;strong&gt;左邊&lt;/strong&gt;是「映射轉換（每個都留但改值）」。&quot;, &quot;工程紀律：若邏輯超過 2 層迴圈或太長超過 80 字元，請改回一般 &lt;code&gt;for&lt;/code&gt; 迴圈以維持可讀性。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>comprehensions.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>raw = [<span class="str">&#x27; alice &#x27;</span>, <span class="str">&#x27;&#x27;</span>, <span class="str">&#x27;BOB&#x27;</span>, <span class="str">&#x27;  carol&#x27;</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="cm"># 1. List Comprehension（轉換 + 過濾空字串）</span></span></div><div class="code-line"><span class="ln-num">3</span><span>clean = [s.strip().title() <span class="kw">for</span> s <span class="kw">in</span> raw <span class="kw">if</span> s.strip()]</span></div><div class="code-line"><span class="ln-num">4</span><span><span class="cm"># 2. Dict Comprehension（建立字長對照表）</span></span></div><div class="code-line"><span class="ln-num">5</span><span>lengths = {name: <span class="fn">len</span>(name) <span class="kw">for</span> name <span class="kw">in</span> clean}</span></div><div class="code-line"><span class="ln-num">6</span><span><span class="cm"># 3. 條件轉換（if-else 要寫在 for 前面！）</span></span></div><div class="code-line"><span class="ln-num">7</span><span>labels = [<span class="str">&#x27;長&#x27;</span> <span class="kw">if</span> <span class="fn">len</span>(n) &gt;= <span class="num">5</span> <span class="kw">else</span> <span class="str">&#x27;短&#x27;</span> <span class="kw">for</span> n <span class="kw">in</span> clean]</span></div><div class="code-line"><span class="ln-num">8</span><span><span class="fn">print</span>(clean)</span></div><div class="code-line"><span class="ln-num">9</span><span><span class="fn">print</span>(lengths)</span></div><div class="code-line"><span class="ln-num">10</span><span><span class="fn">print</span>(labels)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>推導式不應用來產生副作用（例如 [print(x) for x in arr] 會白白建立一個全是 None 的垃圾清單！）。</div>
+  
+</div>
+</section><section class="slide" data-title="生成器表達式（Generator）搭配 any() / all()：零記憶體浪費">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 3 · 惰性求值</span>
+    <h2 class="slide-h2">生成器表達式（Generator）搭配 any() / all()：零記憶體浪費</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:center;">
+        <span class="sfx">LAZY EVAL</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="ta" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s14_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+            只要把推導式的中括號 <code>[...]</code> 換成小括號 <code>(...)</code>，就變成<strong>生成器表達式</strong>——每次只算一筆，搭配 <code>any()</code> / <code>all()</code> 還能觸發短路提前結束！
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="檢查 2...
+檢查 4...
+檢查 6...
+檢查 7...
+包含奇數嗎？ True" data-steps="[{&quot;line&quot;: 7, &quot;vars&quot;: [&quot;x=2,4,6 -&gt; False&quot;], &quot;note&quot;: &quot;依序惰性產生並檢查&quot;, &quot;out&quot;: &quot;檢查 2...\n檢查 4...\n檢查 6...&quot;}, {&quot;line&quot;: 7, &quot;vars&quot;: [&quot;x=7 -&gt; True!&quot;], &quot;note&quot;: &quot;一命中 True，any() 立刻短路回傳！後面 8, 10 根本不跑&quot;, &quot;out&quot;: &quot;檢查 7...&quot;}, {&quot;line&quot;: 8, &quot;vars&quot;: [&quot;has_odd=True&quot;], &quot;note&quot;: &quot;印出結果&quot;, &quot;out&quot;: &quot;包含奇數嗎？ True&quot;}]" data-explain="[&quot;若寫成 &lt;code&gt;any([is_odd(x) for x in nums])&lt;/code&gt;（多加中括號），Python 會先跑完所有元素建出完整清單，完全喪失短路優勢！&quot;, &quot;&lt;code&gt;all(...)&lt;/code&gt; 則是「一遇到 False 就立刻短路回傳 False」。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>gen_any_all.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>nums = [<span class="num">2</span>, <span class="num">4</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">8</span>, <span class="num">10</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">def</span> is_odd(x):</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="fn">print</span>(<span class="str">f&#x27;檢查 {x}...&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">return</span> x % <span class="num">2</span> == <span class="num">1</span></span></div><div class="code-line"><span class="ln-num">5</span><span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="cm"># 生成器 + any()：一找到 7 是奇數就立刻短路停止！8 和 10 不會被檢查！</span></span></div><div class="code-line"><span class="ln-num">7</span><span>has_odd = <span class="fn">any</span>(is_odd(x) <span class="kw">for</span> x <span class="kw">in</span> nums)</span></div><div class="code-line"><span class="ln-num">8</span><span><span class="fn">print</span>(<span class="str">&#x27;包含奇數嗎？&#x27;</span>, has_odd)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>處理大型日誌檔或資料庫游標時，sum(len(line) for line in file) 只需 O(1) 記憶體，完全不怕檔案超過 RAM。</div>
+  
+</div>
+</section><section class="slide" data-title="結構化模式比對 match ... case ①：不只是 switch！">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 3 · Py 3.10+</span>
+    <h2 class="slide-h2">結構化模式比對 match ... case ①：不只是 switch！</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:center;">
+        <span class="sfx">PEP 634</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="prof" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div><button type="button" class="voice-btn" data-audio-id="s15_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button></div>
+            Python 3.10 引入的 <code>match / case</code> 不是傳統 C 的 <code>switch</code>，而是源自函數式語言的<strong>結構化模式比對（Structural Pattern Matching）</strong>：能同時比對形狀、型別並解構變數！
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="點擊座標 (120, 45)
+收到資料：OK" data-steps="[{&quot;line&quot;: 3, &quot;vars&quot;: [&quot;event=(&#x27;click&#x27;,120,45)&quot;, &quot;x=120&quot;, &quot;y=45&quot;], &quot;note&quot;: &quot;比對 3 元組形狀並自動綁定 x, y！&quot;}, {&quot;line&quot;: 11, &quot;vars&quot;: [&quot;回傳&quot;], &quot;note&quot;: &quot;印出點擊座標&quot;, &quot;out&quot;: &quot;點擊座標 (120, 45)&quot;}, {&quot;line&quot;: 7, &quot;vars&quot;: [&quot;status=200&quot;, &quot;payload=&#x27;OK&#x27;&quot;], &quot;note&quot;: &quot;比對字典鍵值並自動解構出 payload！&quot;}, {&quot;line&quot;: 12, &quot;vars&quot;: [&quot;回傳&quot;], &quot;note&quot;: &quot;印出 API 結果&quot;, &quot;out&quot;: &quot;收到資料：OK&quot;}]" data-explain="[&quot;&lt;code&gt;case (&#x27;key&#x27;, &#x27;Escape&#x27; | &#x27;q&#x27;):&lt;/code&gt; 用 &lt;code&gt;|&lt;/code&gt; 表示 OR 多重比對。&quot;, &quot;&lt;code&gt;case _:&lt;/code&gt; 是萬用通配符（Wildcard），匹配所有其餘情況，且 Python 的 &lt;code&gt;match&lt;/code&gt; &lt;strong&gt;不會 fall-through&lt;/strong&gt;（不需寫 &lt;code&gt;break&lt;/code&gt;）。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>match_basic.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> handle_event(event):</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="kw">match</span> event:</span></div><div class="code-line"><span class="ln-num">3</span><span>        <span class="kw">case</span> (<span class="str">&#x27;click&#x27;</span>, x, y):</span></div><div class="code-line"><span class="ln-num">4</span><span>            <span class="kw">return</span> <span class="str">f&#x27;點擊座標 ({x}, {y})&#x27;</span></span></div><div class="code-line"><span class="ln-num">5</span><span>        <span class="kw">case</span> (<span class="str">&#x27;key&#x27;</span>, <span class="str">&#x27;Escape&#x27;</span> | <span class="str">&#x27;q&#x27;</span>):</span></div><div class="code-line"><span class="ln-num">6</span><span>            <span class="kw">return</span> <span class="str">&#x27;退出程式&#x27;</span></span></div><div class="code-line"><span class="ln-num">7</span><span>        <span class="kw">case</span> {<span class="str">&#x27;type&#x27;</span>: <span class="str">&#x27;http&#x27;</span>, <span class="str">&#x27;status&#x27;</span>: <span class="num">200</span>, <span class="str">&#x27;data&#x27;</span>: payload}:</span></div><div class="code-line"><span class="ln-num">8</span><span>            <span class="kw">return</span> <span class="str">f&#x27;收到資料：{payload}&#x27;</span></span></div><div class="code-line"><span class="ln-num">9</span><span>        <span class="kw">case</span> _:</span></div><div class="code-line"><span class="ln-num">10</span><span>            <span class="kw">return</span> <span class="str">&#x27;未知事件&#x27;</span></span></div><div class="code-line"><span class="ln-num">11</span><span><span class="fn">print</span>(handle_event((<span class="str">&#x27;click&#x27;</span>, <span class="num">120</span>, <span class="num">45</span>)))</span></div><div class="code-line"><span class="ln-num">12</span><span><span class="fn">print</span>(handle_event({<span class="str">&#x27;type&#x27;</span>: <span class="str">&#x27;http&#x27;</span>, <span class="str">&#x27;status&#x27;</span>: <span class="num">200</span>, <span class="str">&#x27;data&#x27;</span>: <span class="str">&#x27;OK&#x27;</span>}))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>在解析 JSON API 回應、編譯器 AST 節點、或實作有限狀態機（FSM）時，match/case 比一連串 if/isinstance 清晰數倍。</div>
+  
+</div>
+</section><section class="slide" data-title="match ... case ②：守衛條件（Guard）與星號收集">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 3 · Py 3.10+</span>
+    <h2 class="slide-h2">match ... case ②：守衛條件（Guard）與星號收集</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:center;">
+        <span class="sfx">GUARDS</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="ta" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s16_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+            在 <code>case</code> 後面可以再接 <code>if</code> 守衛條件，並支援用 <code>*rest</code> 收集不定長度的剩餘參數，寫 CLI 指令解析器超優雅！
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="🚀 部署至 prod 環境
+🗑️ 準備刪除 2 個檔案：[&#x27;a.log&#x27;, &#x27;b.log&#x27;]" data-steps="[{&quot;line&quot;: 3, &quot;vars&quot;: [&quot;cmd.split()=[&#x27;deploy&#x27;,&#x27;prod&#x27;]&quot;, &quot;env=&#x27;prod&#x27;&quot;], &quot;note&quot;: &quot;形狀匹配且 Guard 條件成立！&quot;}, {&quot;line&quot;: 4, &quot;vars&quot;: [&quot;env=&#x27;prod&#x27;&quot;], &quot;note&quot;: &quot;執行部署&quot;, &quot;out&quot;: &quot;🚀 部署至 prod 環境&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;files=[&#x27;a.log&#x27;,&#x27;b.log&#x27;]&quot;], &quot;note&quot;: &quot;*files 收集所有後續檔名，且 if files 確認非空&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;len=2&quot;], &quot;note&quot;: &quot;輸出刪除清單&quot;, &quot;out&quot;: &quot;🗑️ 準備刪除 2 個檔案：[&#x27;a.log&#x27;, &#x27;b.log&#x27;]&quot;}]" data-explain="[&quot;只有當&lt;strong&gt;結構比對成功&lt;/strong&gt;且 &lt;strong&gt;Guard 條件為 True&lt;/strong&gt; 時才會進入該分支；若 Guard 為 False，會繼續往下比對下一個 &lt;code&gt;case&lt;/code&gt;。&quot;, &quot;注意：在 &lt;code&gt;case&lt;/code&gt; 中寫純變數名（如 &lt;code&gt;case x:&lt;/code&gt;）會捕獲任何值；要比對常數請用點屬性（如 &lt;code&gt;Status.OK&lt;/code&gt;）。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>match_guard.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> run_cmd(cmd):</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="kw">match</span> cmd.split():</span></div><div class="code-line"><span class="ln-num">3</span><span>        <span class="kw">case</span> [<span class="str">&#x27;deploy&#x27;</span>, env] <span class="kw">if</span> env <span class="kw">in</span> (<span class="str">&#x27;staging&#x27;</span>, <span class="str">&#x27;prod&#x27;</span>):</span></div><div class="code-line"><span class="ln-num">4</span><span>            <span class="fn">print</span>(<span class="str">f&#x27;🚀 部署至 {env} 環境&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">5</span><span>        <span class="kw">case</span> [<span class="str">&#x27;delete&#x27;</span>, *files] <span class="kw">if</span> files:</span></div><div class="code-line"><span class="ln-num">6</span><span>            <span class="fn">print</span>(<span class="str">f&#x27;🗑️ 準備刪除 {len(files)} 個檔案：{files}&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">7</span><span>        <span class="kw">case</span> _:</span></div><div class="code-line"><span class="ln-num">8</span><span>            <span class="fn">print</span>(<span class="str">&#x27;❌ 無效指令或參數不足&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">9</span><span>run_cmd(<span class="str">&#x27;deploy prod&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">10</span><span>run_cmd(<span class="str">&#x27;delete a.log b.log&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>星號解包同樣適用一般賦值：first, *middle, last = [10, 20, 30, 40]，middle 會拿到 [20, 30]。</div>
+  
+</div>
+</section><section class="slide" data-title="for 迴圈的真相：Iterator Protocol（iter / next / StopIteration）">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 3 · 底層揭密</span>
+    <h2 class="slide-h2">for 迴圈的真相：Iterator Protocol（iter / next / StopIteration）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:center;">
+        <span class="sfx">INTERNALS</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="prof" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div><button type="button" class="voice-btn" data-audio-id="s17_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button></div>
+            為什麼 Python 的 <code>for</code> 可以走訪 list、dict、file、range、甚至你自己寫的類別？因為底層其實完全依賴<strong>迭代器協定（Iterator Protocol）</strong>！
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="取得： 10
+取得： 20
+收到 StopIteration，安全結束迴圈！" data-steps="[{&quot;line&quot;: 3, &quot;vars&quot;: [&quot;it = list_iterator&quot;], &quot;note&quot;: &quot;向可迭代物件要一個獨立的迭代器游標&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;x = 10&quot;], &quot;note&quot;: &quot;第一次呼叫 next(it) 吐出 10&quot;}, {&quot;line&quot;: 7, &quot;vars&quot;: [&quot;x = 10&quot;], &quot;note&quot;: &quot;執行迴圈本體&quot;, &quot;out&quot;: &quot;取得： 10&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;x = 20&quot;], &quot;note&quot;: &quot;第二次呼叫 next(it) 吐出 20&quot;, &quot;out&quot;: &quot;取得： 20&quot;}, {&quot;line&quot;: 8, &quot;vars&quot;: [&quot;StopIteration!&quot;], &quot;note&quot;: &quot;第三次 next(it) 耗盡拋出例外，for 自動捕捉並 break！&quot;, &quot;out&quot;: &quot;收到 StopIteration，安全結束迴圈！&quot;}]" data-explain="[&quot;&lt;strong&gt;Iterable（可迭代物件）&lt;/strong&gt;：實作 &lt;code&gt;__iter__()&lt;/code&gt;（如 list, range），可重複被 &lt;code&gt;for&lt;/code&gt; 走訪。&quot;, &quot;&lt;strong&gt;Iterator（迭代器）&lt;/strong&gt;：同時實作 &lt;code&gt;__iter__()&lt;/code&gt; 與 &lt;code&gt;__next__()&lt;/code&gt;（如 generator, file），屬於&lt;strong&gt;一次性消耗品&lt;/strong&gt;，走完就空了！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>iterator_hood.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>nums = [<span class="num">10</span>, <span class="num">20</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="cm"># for x in nums: 在 Python 底層其實等價於以下這段！</span></span></div><div class="code-line"><span class="ln-num">3</span><span>it = <span class="fn">iter</span>(nums)       <span class="cm"># 1. 呼叫 nums.__iter__() 取得迭代器</span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="kw">while</span> <span class="kw">True</span>:</span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="kw">try</span>:</span></div><div class="code-line"><span class="ln-num">6</span><span>        x = <span class="fn">next</span>(it)  <span class="cm"># 2. 呼叫 it.__next__() 取下一個元素</span></span></div><div class="code-line"><span class="ln-num">7</span><span>        <span class="fn">print</span>(<span class="str">&#x27;取得：&#x27;</span>, x)</span></div><div class="code-line"><span class="ln-num">8</span><span>    <span class="kw">except</span> <span class="fn">StopIteration</span>:</span></div><div class="code-line"><span class="ln-num">9</span><span>        <span class="fn">print</span>(<span class="str">&#x27;收到 StopIteration，安全結束迴圈！&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">10</span><span>        <span class="kw">break</span></span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>這解釋了為什麼同一個 Generator 跑完第二次 for 迴圈時什麼都印不出來——因為它的迭代器已經耗盡了！</div>
+  
+</div>
+</section><section class="slide" data-title="實務劇本：深夜 Debug 實錄：為什麼在 for 迴圈裡 remove() 會漏刪元素？">
+  <div class="slide-head">
+    <span class="slide-tag tag-manga">SCENE // 工程實務漫畫</span>
+    <h2 class="slide-h2">深夜 Debug 實錄：為什麼在 for 迴圈裡 remove() 會漏刪元素？</h2>
+  </div>
+  <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">
+  <span class="panel-num">PANEL 01</span>
+  <span class="sfx">BUG!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      怪了！清單是 <code>[2, 4, 5, 6]</code>，我寫 <code>for x in nums: if x % 2 == 0: nums.remove(x)</code>，結果 4 居然活下來了？！
+    </div>
+  </div>
+</div><div class="panel bg-indigo">
+  <span class="panel-num">PANEL 02</span>
+  <span class="sfx">SHIFT!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div><button type="button" class="voice-btn ta-voice" data-audio-id="s18_ta" title="點擊收聽自然口吻語音詳解">🔊 聽助教補充</button></div>
+      畫出記憶體索引你就懂了！索引 0 刪掉 <code>2</code> 後，後面的 <code>4</code> 立刻往前補位到索引 0；但迭代器下一步卻往索引 1 走，<strong>直接跳過了 4</strong>！
+    </div>
+  </div>
+</div><div class="panel bg-mint">
+  <span class="panel-num">PANEL 03</span>
+  <span class="sfx">SAFE WAY</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+      鐵律：<strong>永遠不要在走訪 List 時原地增刪它的元素！</strong>改用 Comprehension 建新清單：<code>nums = [x for x in nums if x % 2 != 0]</code>。
+    </div>
+  </div>
+</div><div class="panel bg-sky">
+  <span class="panel-num">PANEL 04</span>
+  <span class="sfx">IN-PLACE</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="prof" data-size="68" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+      若其他地方有參照這份清單、必須原地更新，請用切片賦值 <code>nums[:] = [x for x in nums if x % 2 != 0]</code>！
+    </div>
+  </div>
+</div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>同樣的規則也適用於字典：在 for k in d: 途中刪除鍵值會直接拋出 RuntimeError: dictionary changed size during iteration！</div>
+  
+</div>
+</section><section class="slide" data-title="面試必考大坑：迴圈中的閉包延遲綁定（Late-Binding Closure）">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">LEVEL 4 · 資工經典深坑</span>
+    <h2 class="slide-h2">面試必考大坑：迴圈中的閉包延遲綁定（Late-Binding Closure）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-amber" style="justify-content:center;">
+        <span class="sfx">TRAP!</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cast-avatar" data-role="prof" data-size="80" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div><button type="button" class="voice-btn" data-audio-id="s19_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button></div>
+            在迴圈裡建立多個 callback 或 <code>lambda</code> 時，新手最容易中招：函式內部記住的是「<strong>變數 <code>i</code> 本身的參考</strong>」，而不是當下的值！等迴圈跑完才呼叫，全部都會拿到最後的 <code>i = 2</code>！
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="bad : [2, 2, 2]
+good: [0, 1, 2]" data-steps="[{&quot;line&quot;: 2, &quot;vars&quot;: [&quot;迴圈結束後 i=2&quot;], &quot;note&quot;: &quot;bad 內 3 個 lambda 都指向同一個外層 i&quot;}, {&quot;line&quot;: 4, &quot;vars&quot;: [&quot;預設參數鎖定 0,1,2&quot;], &quot;note&quot;: &quot;good 透過 i=i 在建立當下即刻求值並複製&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;呼叫 bad&quot;], &quot;note&quot;: &quot;三個全回傳 2！&quot;, &quot;out&quot;: &quot;bad : [2, 2, 2]&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;呼叫 good&quot;], &quot;note&quot;: &quot;正確回傳 [0, 1, 2]！&quot;, &quot;out&quot;: &quot;good: [0, 1, 2]&quot;}]" data-explain="[&quot;Python 的閉包採 &lt;strong&gt;Late Binding（延遲綁定）&lt;/strong&gt;：變數的值是在「函式被呼叫時」才去外層作用域查找，而非建立函式時。&quot;, &quot;解法除了預設參數 &lt;code&gt;lambda i=i: i&lt;/code&gt;，也可以改用 &lt;code&gt;functools.partial&lt;/code&gt;。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>late_binding.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># ❌ 錯誤示範：三個函式共享同一個變數 i（迴圈結束時 i=2）</span></span></div><div class="code-line"><span class="ln-num">2</span><span>bad  = [<span class="kw">lambda</span>: i <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>)]</span></div><div class="code-line"><span class="ln-num">3</span><span><span class="cm"># ✅ 正確解法：用預設參數 i=i 在「定義當下」就把值鎖住！</span></span></div><div class="code-line"><span class="ln-num">4</span><span>good = [<span class="kw">lambda</span> i=i: i <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>)]</span></div><div class="code-line"><span class="ln-num">5</span><span><span class="fn">print</span>(<span class="str">&#x27;bad :&#x27;</span>, [f() <span class="kw">for</span> f <span class="kw">in</span> bad])</span></div><div class="code-line"><span class="ln-num">6</span><span><span class="fn">print</span>(<span class="str">&#x27;good:&#x27;</span>, [f() <span class="kw">for</span> f <span class="kw">in</span> good])</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>在寫 GUI 按鈕事件（Tkinter/PyQt）或非同步迴圈註冊 callback 時，這個坑極為常見！</div>
+  
+</div>
+</section><section class="slide" data-title="Q&A：大學資工常混淆觀念 ①：身分比對、for...else 與真值">
+  <div class="slide-head">
+    <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
+    <h2 class="slide-h2">大學資工常混淆觀念 ①：身分比對、for...else 與真值</h2>
+  </div>
+  <div class="slide-body"><div class="qa-stack"><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q1</span><span><code>is</code> 和 <code>==</code> 到底差在哪？為什麼 PEP 8 規定檢查 <code>None</code> 要寫 <code>x is None</code>？</span></div><div class="qa-a"><code>==</code> 呼叫 <code>__eq__()</code> 比較「<strong>值是否相等</strong>」；<code>is</code> 比較 <code>id()</code>（<strong>是否指向記憶體同一個物件</strong>）。因為 <code>None</code> 在整個 Python 直譯器是唯一單例物件，<code>is None</code> 不僅更快，也不會被自訂類別覆寫 <code>__eq__</code> 而誤判！</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q2</span><span>為什麼 <code>a = 256; b = 256; a is b</code> 是 True，但 <code>257</code> 在互動模式可能是 False？</span></div><div class="qa-a">這是 CPython 的 <strong>Small Integer Caching</strong> 最佳化（預先快取 -5 到 256 的整數物件）。<strong>切記：比較數字與字串內容永遠只能用 <code>==</code>，絕不可依賴 <code>is</code>！</strong></div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q3</span><span><code>for ... else</code> 既然容易讓沒學過 Python 的隊友誤解，實務上到底該不該用？</span></div><div class="qa-a">若迴圈短小（如 5–8 行搜尋未命中處理）且團隊熟悉 Python，<code>for...else</code> 非常精煉；若迴圈很長，抽成獨立函式並用 <code>return</code> 早退通常比 <code>for...else</code> 更易讀！</div></div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>理解 CPython 物件模型（值 vs. 記憶體位址），許多看似玄學的 Python 行為都會瞬間合理化。</div>
+  <button type="button" class="voice-btn" data-audio-id="s20_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button>
+</div>
+</section><section class="slide" data-title="Q&A：大學資工常混淆觀念 ②：Comprehension、Generator 與 match/case">
+  <div class="slide-head">
+    <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
+    <h2 class="slide-h2">大學資工常混淆觀念 ②：Comprehension、Generator 與 match/case</h2>
+  </div>
+  <div class="slide-body"><div class="qa-stack"><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q1</span><span><code>match / case</code> 跟 C/Java 的 <code>switch</code> 有什麼本質差異？</span></div><div class="qa-a">C 的 <code>switch</code> 只能比對整數／列舉常數（編譯成 jump table）且需手動 <code>break</code>；Python 的 <code>match / case</code> 是<strong>由上而下的結構解構比對</strong>，可匹配巢狀 dict/list/dataclass 並綁定變數，且不需 <code>break</code>。</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q2</span><span>既然 List Comprehension 比 <code>for</code> 迴圈快，那是不是所有迴圈都該硬改成 Comprehension？</span></div><div class="qa-a"><strong>絕對不是！</strong>Comprehension 適合「純資料轉換與過濾（1 層為主）」。只要邏輯包含多重副作用（寫檔、發請求）、<code>try/except</code> 例外處理、或需要 <code>break</code> 中斷，就該老老實實寫 <code>for</code> 迴圈。</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q3</span><span>如何避免不小心把同一個 Generator 消耗兩次？</span></div><div class="qa-a">記住：<code>range</code>、<code>list</code>、<code>tuple</code> 是可重複走訪的 <strong>Iterable</strong>；而 <code>(x for x in ...)</code>、<code>zip()</code>、<code>map()</code>、<code>filter()</code> 都是<strong>一次性 Iterator</strong>，若需重複使用（或算兩次 <code>len</code>/<code>sum</code>），請先物化成 <code>list</code> 或 <code>tuple</code>。</div></div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>寫給人讀的程式碼才是好程式碼：Pythonic 的本質是「清晰表達意圖」，而不是把所有程式擠成一行炫技。</div>
+  <button type="button" class="voice-btn" data-audio-id="s21_prof" title="點擊收聽自然口吻語音詳解">🔊 聽老師講解</button>
+</div>
+</section><section class="slide" data-title="測驗：進階追蹤 ①：for ... else 執行路徑">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">進階追蹤 ①：for ... else 執行路徑</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div><div class="py-runner" data-output="(先在右側作答，再核對解析！)" data-steps="[]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      
+      
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>nums = [<span class="num">3</span>, <span class="num">6</span>, <span class="num">9</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">for</span> x <span class="kw">in</span> nums:</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">if</span> x % <span class="num">4</span> == <span class="num">0</span>:</span></div><div class="code-line"><span class="ln-num">4</span><span>        <span class="fn">print</span>(<span class="str">&#x27;A&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">5</span><span>        <span class="kw">break</span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="kw">else</span>:</span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="fn">print</span>(<span class="str">&#x27;B&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">8</span><span><span class="fn">print</span>(<span class="str">&#x27;C&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="B" data-explain="3、6、9 都不能被 4 整除，全程沒有觸發 break！因此迴圈正常結束後會執行 else 印出 B，接著再執行最外層印出 C。">
+        <div class="quiz-q">請問執行左邊程式碼後，依序會印出哪幾個字母？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> 只印出 A、C</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> 印出 B、C</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> 只印出 C（因為迴圈不是空的，不走 else）</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> 印出 A、B、C</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>面試與期中考最常考的正是這類「反直覺的邊界行為」，務必親手追蹤一次執行軌跡！</div>
+  
+</div>
+</section><section class="slide" data-title="測驗：進階追蹤 ②：短路求值的實際回傳值">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">進階追蹤 ②：短路求值的實際回傳值</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div><div class="py-runner" data-output="(先在右側作答，再核對解析！)" data-steps="[]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      
+      
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>a = <span class="str">&#x27;&#x27;</span> <span class="kw">or</span> <span class="num">0</span> <span class="kw">or</span> <span class="str">&#x27;Python&#x27;</span> <span class="kw">or</span> <span class="str">&#x27;Rust&#x27;</span></span></div><div class="code-line"><span class="ln-num">2</span><span>b = <span class="str">&#x27;OK&#x27;</span> <span class="kw">and</span> [] <span class="kw">and</span> <span class="str">&#x27;Done&#x27;</span></span></div><div class="code-line"><span class="ln-num">3</span><span><span class="fn">print</span>(repr(a), repr(b))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="B" data-explain="or 會回傳第一個 Truthy 值（跳過 &#x27;&#x27; 與 0，命中 &#x27;Python&#x27; 即短路回傳）；and 會回傳第一個 Falsy 值（&#x27;OK&#x27; 為真，遇到空清單 [] 即短路回傳 []）！">
+        <div class="quiz-q">Python 的 <code>and / or</code> 不會強轉成布林值！請問螢幕上會印出什麼？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> True False</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> 'Python' []</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> 'Rust' 'Done'</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> 'Python' False</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>面試與期中考最常考的正是這類「反直覺的邊界行為」，務必親手追蹤一次執行軌跡！</div>
+  
+</div>
+</section><section class="slide" data-title="測驗：進階追蹤 ③：迴圈內原地刪除元素陷阱">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">進階追蹤 ③：迴圈內原地刪除元素陷阱</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div><div class="py-runner" data-output="(先在右側作答，再核對解析！)" data-steps="[]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      
+      
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>data = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">3</span>]</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">for</span> x <span class="kw">in</span> data:</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">if</span> x == <span class="num">2</span>:</span></div><div class="code-line"><span class="ln-num">4</span><span>        data.remove(x)</span></div><div class="code-line"><span class="ln-num">5</span><span><span class="fn">print</span>(data)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="B" data-explain="索引 1 刪掉第一個 2 後，第二個 2 立刻左移到索引 1，但迭代器下一輪讀取索引 2（變成 3），導致第二個 2 逃過一劫！字典修改才會報 RuntimeError，List 則是靜默漏刪，更危險！">
+        <div class="quiz-q">這段看似「刪掉所有 2」的程式碼，實際執行結果是什麼？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> [1, 3]（兩個 2 都被成功刪掉）</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> [1, 2, 3]（第二個 2 因為索引左移被跳過了！）</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> 拋出 RuntimeError（禁止在迴圈中修改 list）</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> [1, 2, 2, 3]（remove 不會改變原清單）</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>面試與期中考最常考的正是這類「反直覺的邊界行為」，務必親手追蹤一次執行軌跡！</div>
+  
+</div>
+</section><section class="slide" data-title="總結：大學資工級重點檢核">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">SUMMARY // Ch 03 核心檢核表</span>
+    <h2 class="slide-h2">點擊底線檢核六大進階概念</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-grid-2">
+      <div class="panel bg-mint">
+        <div style="font-weight:800;font-size:0.94rem;">1. 消滅多層巢狀 <code>if</code> 的重構模式稱為？</div>
+        <div><span class="reveal-pill" data-answer="Guard Clause（早退防禦模式）">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-sky">
+        <div style="font-weight:800;font-size:0.94rem;">2. <code>for ... else</code> 的 <code>else</code> 何時執行？</div>
+        <div><span class="reveal-pill" data-answer="整個迴圈完全未觸發 break 而正常結束時">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-indigo">
+        <div style="font-weight:800;font-size:0.94rem;">3. <code>range(10**9)</code> 的空間複雜度是？</div>
+        <div><span class="reveal-pill" data-answer="O(1)（僅存 start/stop/step 的惰性序列）">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-amber">
+        <div style="font-weight:800;font-size:0.94rem;">4. <code>for</code> 底層依賴哪兩個函式與哪個例外結束？</div>
+        <div><span class="reveal-pill" data-answer="iter()、next() 與 StopIteration">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-slate">
+        <div style="font-weight:800;font-size:0.94rem;">5. 如何修復迴圈 <code>[lambda: i for i in range(3)]</code>？</div>
+        <div><span class="reveal-pill" data-answer="預設參數綁定：lambda i=i: i">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-mint">
+        <div style="font-weight:800;font-size:0.94rem;">6. <code>None</code> 比對為何一律用 <code>is None</code>？</div>
+        <div><span class="reveal-pill" data-answer="比對物件身分 id()，快速且不受 __eq__ 覆寫干擾">點擊揭曉</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
+    <a class="tb-btn primary" href="../../index.html">返回 nlh-learn 學習中心</a>
+  </div>
+</section>
+  </main>
+
+  <footer class="deck-bottombar">
+    <button type="button" id="prevBtn" class="tb-btn">← 上一頁</button>
+    <div id="progressTrack" class="progress-track" title="點擊進度條快速跳頁">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <button type="button" id="nextBtn" class="tb-btn">下一頁 →</button>
+  </footer>
+
+  <script src="../assets/py-audio-map.js"></script>
+  <script src="../assets/py-manga.js"></script>
+  <script src="../assets/py-cast.js"></script>
+</body>
+</html>

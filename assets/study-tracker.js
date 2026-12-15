@@ -6,6 +6,19 @@
 
   const COURSES = [
     {
+      id: 'python',
+      cat: 'cs',
+      emoji: '🐍',
+      name: 'Python 技術漫畫',
+      accent: '#ca8a04',
+      indexPath: 'Python/index.html',
+      units: [
+        { id: 'py01', code: 'Ch01', title: '導論：AI 時代的程式思維、Python 特色與開發環境', path: 'Python/Slide/py01_intro.html' },
+        { id: 'py02', code: 'Ch02', title: '基本元素：變數型態、算數、字串、邏輯與檔案讀寫', path: 'Python/Slide/py02_basics.html' },
+        { id: 'py03', code: 'Ch03', title: '流程控制與 Pythonic 底層慣用法（if / for / while）', path: 'Python/Slide/py03_control_flow.html' }
+      ]
+    },
+    {
       id: 'infosec',
       cat: 'cs',
       emoji: '🛡️',
@@ -69,6 +82,39 @@
 
   // Built-in Mini Quiz Bank across all 4 courses
   const QUIZ_BANK = [
+    // Python
+    {
+      id: 'q_py_1', course: 'python',
+      q: '🐍 在 Python 中，變數賦值 `a = [1, 2]; b = a` 的底層機制最接近哪種模型？',
+      opts: ['把記憶體盒子完整複製一份給 b', '貼標籤模型：a 與 b 指向同一個 list 物件參考', 'b 變成唯讀常數', '自動轉成 tuple'],
+      ans: 1,
+      front: 'Python 變數＝物件參考（貼標籤模型）',
+      meaning: 'Python 變數是貼在物件上的名稱標籤，b = a 只是多貼一張標籤指向同一個 list，修改 b 也會影響 a。'
+    },
+    {
+      id: 'q_py_2', course: 'python',
+      q: '🐍 為什麼讀寫檔案時強烈建議使用 `with open(...) as f:`？',
+      opts: ['執行速度會快 100 倍', '離開區塊時會自動關閉檔案資源，即使發生例外也不會漏關', '可以自動加密檔案', '只有 with 才能讀取 UTF-8'],
+      ans: 1,
+      front: 'Context Manager：with open(...) as f:',
+      meaning: 'with 語句保證離開區塊（無論正常結束或拋出例外）都會自動呼叫 __exit__ 關閉檔案句柄。'
+    },
+    {
+      id: 'q_py_3', course: 'python',
+      q: '🐍 Python 的 `for ... else:` 結構中，`else` 區塊什麼時候會執行？',
+      opts: ['迴圈一次都沒執行時', '迴圈正常跑完且「沒有被 break 中斷」時', '每次迭代都會執行', '發生例外時'],
+      ans: 1,
+      front: 'for ... else:（無 break 才執行 else）',
+      meaning: 'for...else 常用於搜尋情境：找到目標就 break；如果整圈跑完都沒觸發 break，就會進入 else。'
+    },
+    {
+      id: 'q_py_4', course: 'python',
+      q: '🐍 在 Python 中，判斷 `if x in my_set:` 相較於 `if x in my_list:` 的主要優勢是？',
+      opts: ['set 的成員檢查平均為 O(1)，可將 O(n²) 降維成 O(n)', 'set 會自動排序所有元素', 'list 不能用 in 運算子', 'set 佔用更少程式碼字元'],
+      ans: 0,
+      front: 'Hash Set 查詢 O(1) 降維優化',
+      meaning: 'list 線性掃描為 O(n)，改用 set 雜湊表查詢平均僅 O(1)，能大幅優化雙層迴圈效能。'
+    },
     // Japanese
     {
       id: 'q_jp_1', course: 'japanese',
@@ -316,7 +362,7 @@
 
   function inferUnitIdFromHref(href) {
     if (!href) return null;
-    const m = href.match(/(sec0[1-5]|qc0[1-5]|jp0[1-5]|kr0[1-5])/i);
+    const m = href.match(/(py0[1-3]|sec0[1-5]|qc0[1-5]|jp0[1-5]|kr0[1-5])/i);
     return m ? m[1].toLowerCase() : null;
   }
 
@@ -977,6 +1023,7 @@
 
     const filters = [
       { id: 'all', label: '全部隨機' },
+      { id: 'python', label: '🐍 Python' },
       { id: 'japanese', label: '🇯🇵 日語' },
       { id: 'korean', label: '🇰🇷 韓語' },
       { id: 'infosec', label: '🛡️ 資安' },

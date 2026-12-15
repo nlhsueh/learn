@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python 技術漫畫講義 | nlh-learn 互動程式教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fcfcfd; --surface: #ffffff; --ink: #0f172a; --muted: #475569; --accent: #0f766e; --accent-dark: #115e59; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink); line-height: 1.65;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px); border-bottom: 2px solid var(--ink); padding: 0.72rem 1.5rem;
+    }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav-brand { font-weight: 800; font-size: 1.08rem; color: var(--accent-dark); text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem;
+      border-radius: 8px; font-size: 0.86rem; font-weight: 700; color: var(--ink);
+      text-decoration: none; border: 1.8px solid #334155; background: #fff;
+      box-shadow: 2px 2px 0 #1e293b; transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .nav-btn:hover { transform: translate(-1px, -1px); background: #f1f5f9; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #115e59 100%);
+      color: #fff; padding: 3rem 1.5rem 2.7rem; border-bottom: 2.5px solid var(--ink);
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block; padding: 0.28rem 0.85rem; border-radius: 6px;
+      background: rgba(20, 184, 166, 0.2); color: #5eead4; border: 1.5px solid #2dd4bf;
+      font-size: 0.82rem; font-weight: 800; margin-bottom: 0.85rem; letter-spacing: 0.04em;
+    }
+    .hero h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .hero p { max-width: 780px; color: #cbd5e1; font-size: 1.02rem; font-weight: 500; margin-bottom: 1.35rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .stat-pill { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.3); padding: 0.4rem 0.9rem; border-radius: 8px; font-size: 0.86rem; font-weight: 700; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 3.5rem; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.35rem; }
+    .unit-card {
+      background: var(--surface); border: 2px solid #1e293b; border-radius: 12px;
+      padding: 1.35rem 1.4rem; box-shadow: 4px 4px 0 #1e293b;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .unit-card:hover { transform: translate(-2px, -3px); box-shadow: 7px 7px 0 var(--accent); }
+    .unit-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+    .unit-num { padding: 0.2rem 0.68rem; border-radius: 6px; background: #f0fdfa; color: #115e59; border: 1.5px solid var(--accent); font-weight: 800; font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; }
+    .unit-meta { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .unit-card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .unit-desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 6px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-primary {
+      display: block; text-align: center; text-decoration: none; background: var(--accent); color: #fff;
+      font-weight: 800; font-size: 0.94rem; padding: 0.65rem 1rem; border-radius: 8px;
+      border: 1.8px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    footer { text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: 0.86rem; border-top: 2px solid var(--ink); background: #fff; font-weight: 600; }
+    footer a { color: var(--accent-dark); text-decoration: none; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">🐍 Python 技術漫畫講義</a>
+      <nav class="nav-links" id="siteNav"></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">CS CORE · 大學資工技術漫畫 × 單步變數追蹤 × 自訂角色</div>
+      <h1>🐍 Python 技術漫畫講義：由淺入深打通底層慣用法</h1>
+      <p>專為大學資工與軟體工程學生設計的互動講義！支援<strong>自訂薛教授裝扮、5 種助教與學生頭像／姓名（跨章自動記憶）</strong>、<strong>▶ 一鍵模擬執行</strong>、<strong>👣 逐步變數追蹤</strong>、<strong>📖 逐行技術解析</strong>與護眼<strong>深色模式（D 鍵）</strong>。</p>
+      <div class="hero-stats">
+        <div class="stat-pill">📚 3 個完整章節 · 共 71 頁</div>
+        <div class="stat-pill">🎭 跨章記憶自訂角色與照片</div>
+        <div class="stat-pill">👣 內建單步變數追蹤器</div>
+        <div class="stat-pill">« 上一章 / 下一章 » 無縫切換</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="st-dash" data-study-dash="python"></div>
+
+    <div class="unit-grid">
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Ch 01</span>
+            <span class="unit-meta">22 頁 · 導論與環境</span>
+          </div>
+          <h3>導論：AI 時代的程式思維、Python 特色與開發環境</h3>
+          <p class="unit-desc">探討為何在 AI 時代程式語言反而更關鍵、Python 由來與 Zen 哲學、五大應用領域、線上（Colab/Codespaces）與地端（VS Code/venv/uv）工具配置，以及正確使用 AI 協作寫程式的方法。</p>
+          <div class="tag-row">
+            <span class="tag">AI 時代程式思維</span>
+            <span class="tag">Colab / VS Code</span>
+            <span class="tag">venv / uv</span>
+            <span class="tag">AI 協作防雷</span>
+          </div>
+        </div>
+        <div>
+          <a class="btn-primary" href="./Slide/py01_intro.html">🚀 開啟 Ch 01 講義</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Ch 02</span>
+            <span class="unit-meta">24 頁 · 基本元素與 I/O</span>
+          </div>
+          <h3>基本元素：變數型態、算數、字串、邏輯與檔案讀寫</h3>
+          <p class="unit-desc">深入程式基本架構與 <code>__main__</code>、物件參考貼標籤模型、IEEE 754 浮點數陷阱、字串切片與 f-string、邏輯運算、<code>input/print</code>、<code>with open</code> 檔案讀寫與 <code>pathlib</code>，以及註解／Docstring／Type Hints。</p>
+          <div class="tag-row">
+            <span class="tag">變數貼標籤模型</span>
+            <span class="tag">字串切片 / f-string</span>
+            <span class="tag">with open 檔案讀寫</span>
+            <span class="tag">Type Hints</span>
+          </div>
+        </div>
+        <div>
+          <a class="btn-primary" href="./Slide/py02_basics.html">🚀 開啟 Ch 02 講義</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Ch 03</span>
+            <span class="unit-meta">25 頁 · 含 Gemini 語音</span>
+          </div>
+          <h3>流程控制與 Pythonic 底層慣用法（if / for / while）</h3>
+          <p class="unit-desc">由淺入深涵蓋 <code>if/elif</code>、Truthy 與短路求值、Guard Clause、惰性 <code>range()</code>、海象運算子 <code>:=</code>、<code>for...else</code>、<code>O(n²)→O(n)</code> 降維、推導式與生成器、<code>match/case</code>、Iterator 協定與閉包陷阱。</p>
+          <div class="tag-row">
+            <span class="tag">Short-Circuit</span>
+            <span class="tag">for...else / :=</span>
+            <span class="tag">match / case</span>
+            <span class="tag">🎙️ 27 段語音</span>
+          </div>
+        </div>
+        <div>
+          <a class="btn-primary" href="./Slide/py03_control_flow.html">🚀 開啟 Ch 03 講義</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    nlh-learn Python 技術漫畫講義 · 大學資工互動教材 · <a href="../index.html">返回學習中心</a>
+  </footer>
+  <script src="../assets/site-nav.js"></script>
+  <script src="../assets/study-tracker.js"></script>
+  <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'python' });
+    window.NLearnStudy && window.NLearnStudy.init({ base: '../', course: 'python' });
+  </script>
+</body>
+</html>
