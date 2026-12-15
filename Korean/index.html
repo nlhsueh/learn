@@ -122,9 +122,7 @@
       <nav class="nav-links">
         <a class="nav-btn" href="../index.html">← 學習中心 (nlh-learn)</a>
         <a class="nav-btn" href="../Japanese/index.html">🇯🇵 漫畫日語</a>
-        <a class="nav-btn" href="../Quantum/index.html">⚛️ 量子電腦</a>
-        <a class="nav-btn" href="../InfoSec/index.html">🛡️ 資訊安全</a>
-        <a class="nav-btn" href="../../gr.index.html">🏠 gRESEARCH</a>
+        <button type="button" class="nav-btn" data-open-cc="kr" style="cursor:pointer;font-family:inherit;">🎨 角色設定</button>
       </nav>
     </div>
   </header>
@@ -144,6 +142,8 @@
   </section>
 
   <main class="container">
+    <div class="cc-cast-bar" data-cast-bar="kr"></div>
+
     <div class="section-head">
       <h2>漫畫單元總覽</h2>
       <span>點開 Unit 01 即可從零開始（支援 <strong>← / →</strong> 翻頁、<strong>S</strong> 朗讀本頁、<strong>R</strong> 切換拼音、<strong>Esc</strong> 返回）</span>
@@ -262,5 +262,7 @@
   <footer>
     nlh-learn 漫畫學韓語 · 零基礎圖文音並茂互動教材 · <a href="../index.html">返回學習中心</a>
   </footer>
+  <script src="../assets/char-customizer.js"></script>
+  <script>window.NLearnCustomizer && window.NLearnCustomizer.init('kr');</script>
 </body>
 </html>

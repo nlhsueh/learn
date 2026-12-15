@@ -126,9 +126,8 @@
       <a class="nav-brand" href="./index.html">🇯🇵 漫畫學日語（初級會話）</a>
       <nav class="nav-links">
         <a class="nav-btn" href="../index.html">← 學習中心 (nlh-learn)</a>
-        <a class="nav-btn" href="../Quantum/index.html">⚛️ 量子電腦</a>
-        <a class="nav-btn" href="../InfoSec/index.html">🛡️ 資訊安全</a>
-        <a class="nav-btn" href="../../gr.index.html">🏠 gRESEARCH 總入口</a>
+        <a class="nav-btn" href="../Korean/index.html">🇰🇷 漫畫韓語</a>
+        <button type="button" class="nav-btn" data-open-cc="jp" style="cursor:pointer;font-family:inherit;">🎨 角色設定</button>
       </nav>
     </div>
   </header>
@@ -148,6 +147,8 @@
   </section>
 
   <main class="container">
+    <div class="cc-cast-bar" data-cast-bar="jp"></div>
+
     <div class="section-head">
       <h2>漫畫單元總覽</h2>
       <span>點開任一單元即可開始有聲漫畫學習（支援 <strong>← / →</strong> 翻頁、<strong>S</strong> 朗讀本頁、<strong>R</strong> 切換拼音、<strong>Esc</strong> 返回）</span>
@@ -271,5 +272,7 @@
   <footer>
     nlh-learn 漫畫學日語 · 圖文音並茂互動教材 · <a href="../index.html">返回學習中心</a>
   </footer>
+  <script src="../assets/char-customizer.js"></script>
+  <script>window.NLearnCustomizer && window.NLearnCustomizer.init('jp');</script>
 </body>
 </html>

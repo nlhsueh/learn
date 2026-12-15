@@ -297,10 +297,28 @@
       applyTheme(next);
     });
     const counterRef = document.getElementById('slideCounter');
+    if (window.NLearnCustomizer) {
+      const charBtn = document.createElement('button');
+      charBtn.type = 'button';
+      charBtn.className = 'tb-btn';
+      charBtn.textContent = '🎨 角色';
+      charBtn.title = '自訂老師、朋友與本人的頭像與名字';
+      charBtn.addEventListener('click', () => window.NLearnCustomizer.open('kr'));
+      topbarRight.insertBefore(charBtn, counterRef || null);
+    }
     topbarRight.insertBefore(themeBtn, counterRef || null);
     let savedDark = false;
     try { savedDark = localStorage.getItem('nlh_lang_theme') === 'dark'; } catch (_) {}
     applyTheme(savedDark);
+  }
+
+  if (window.NLearnCustomizer) {
+    const modalHeadTitle = modalBackdrop.querySelector('.kr-modal-head h3');
+    window.NLearnCustomizer.init('kr', (prefs) => {
+      if (modalHeadTitle) {
+        modalHeadTitle.textContent = '🐻 ' + prefs.kr.teacher.name + '（곰쌤）拼讀與文法解析';
+      }
+    });
   }
 
   // 4. Click handlers
@@ -463,7 +481,7 @@
       else window.location.href = '../index.html';
       return;
     }
-    if (modalBackdrop.classList.contains('open') || ipaRefBackdrop.classList.contains('open')) return;
+    if (modalBackdrop.classList.contains('open') || ipaRefBackdrop.classList.contains('open') || (window.NLearnCustomizer && window.NLearnCustomizer.isOpen())) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
     else if (e.key === 'Home') goTo(0);

@@ -349,10 +349,28 @@
       applyTheme(next);
     });
     const counterRef = document.getElementById('slideCounter');
+    if (window.NLearnCustomizer) {
+      const charBtn = document.createElement('button');
+      charBtn.type = 'button';
+      charBtn.className = 'tb-btn';
+      charBtn.textContent = '🎨 角色';
+      charBtn.title = '自訂老師、朋友與本人的頭像與名字';
+      charBtn.addEventListener('click', () => window.NLearnCustomizer.open('jp'));
+      topbarRight.insertBefore(charBtn, counterRef || null);
+    }
     topbarRight.insertBefore(themeBtn, counterRef || null);
     let savedDark = false;
     try { savedDark = localStorage.getItem('nlh_lang_theme') === 'dark'; } catch (_) {}
     applyTheme(savedDark);
+  }
+
+  if (window.NLearnCustomizer) {
+    const modalHeadTitle = modalBackdrop.querySelector('.jp-modal-head h3');
+    window.NLearnCustomizer.init('jp', (prefs) => {
+      if (modalHeadTitle) {
+        modalHeadTitle.textContent = '🐱 ' + prefs.jp.teacher.name + '句型與文法解析';
+      }
+    });
   }
 
   // Inject large side < and > arrows flanking the slide card
@@ -470,7 +488,7 @@
       }
       return;
     }
-    if (modalBackdrop.classList.contains('open')) return;
+    if (modalBackdrop.classList.contains('open') || (window.NLearnCustomizer && window.NLearnCustomizer.isOpen())) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
       goTo(current + 1);

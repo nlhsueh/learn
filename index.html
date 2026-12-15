@@ -630,6 +630,7 @@
       <nav class="nav-links" aria-label="主選單">
         <a class="nav-btn" href="./Japanese/index.html">🇯🇵 漫畫學日語</a>
         <a class="nav-btn" href="./Korean/index.html">🇰🇷 漫畫學韓語</a>
+        <button type="button" class="nav-btn" data-open-cc="jp" style="cursor:pointer;font-family:inherit;">🎨 角色設定</button>
         <a class="nav-btn" href="#features">✨ 學習特色</a>
       </nav>
     </div>
@@ -756,6 +757,7 @@
           <div class="course-actions">
             <a class="btn-primary" href="./Japanese/index.html">📖 進入日語課程總覽</a>
             <a class="btn-secondary" href="./Japanese/Slide/jp01_greetings.html">▶ 從 Unit 01 開始</a>
+            <button type="button" class="btn-secondary" data-open-cc="jp" style="cursor:pointer;font-family:inherit;">🎨 換角色</button>
           </div>
         </div>
       </article>
@@ -840,6 +842,7 @@
           <div class="course-actions">
             <a class="btn-primary" href="./Korean/index.html">📖 進入韓語課程總覽</a>
             <a class="btn-secondary" href="./Korean/Slide/kr01_hangul_vowels.html">▶ 從 Unit 01 開始</a>
+            <button type="button" class="btn-secondary" data-open-cc="kr" style="cursor:pointer;font-family:inherit;">🎨 換角色</button>
           </div>
         </div>
       </article>
@@ -898,6 +901,11 @@
     <a href="./Japanese/index.html">🇯🇵 漫畫學日語</a> ·
     <a href="./Korean/index.html">🇰🇷 漫畫學韓語</a>
   </footer>
+
+  <script src="./assets/char-customizer.js"></script>
+  <script>
+    window.NLearnCustomizer && window.NLearnCustomizer.init('hub');
+  </script>
 
   <script>
     (function () {
