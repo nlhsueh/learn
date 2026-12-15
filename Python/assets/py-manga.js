@@ -536,22 +536,22 @@
   }
 
   const ytModal = document.createElement('div');
-  ytModal.className = 'py-modal-backdrop';
+  ytModal.className = 'py-modal-backdrop yt-fullscreen-backdrop';
   ytModal.innerHTML = `
-    <div class="py-modal-card" style="max-width:780px;" role="dialog" aria-modal="true" aria-label="教學影片播放器">
+    <div class="py-modal-card yt-fullscreen-card" role="dialog" aria-modal="true" aria-label="教學影片播放器">
       <div class="py-modal-head">
-        <h3 id="ytModalTitle">🎬 教學影片（防快轉學習追蹤）</h3>
+        <h3 id="ytModalTitle">🎬 教學影片（滿版防快轉學習追蹤）</h3>
         <button type="button" class="py-modal-close" aria-label="關閉">✕</button>
       </div>
-      <div class="py-modal-body">
-        <div class="yt-modal-player-wrap"><div id="ytPlayerMount"></div></div>
+      <div class="py-modal-body yt-fullscreen-body">
+        <div class="yt-modal-player-wrap yt-fullscreen-player"><div id="ytPlayerMount"></div></div>
         <div class="yt-progress-panel">
           <div class="yt-prog-head">
             <span id="ytProgText">有效觀看進度：0%</span>
             <span id="ytProgStatus" style="color:#b91c1c;">尚未達標（目標 80%）</span>
           </div>
           <div class="yt-prog-bar"><div class="yt-prog-fill" id="ytProgFill" style="width:0%;"></div></div>
-          <div class="yt-prog-note" id="ytProgNote">系統以每 2 秒為單位記錄實際看過的區段（直接拉動進度條不會計分），看滿 80% 自動計入本章互動分數！</div>
+          <div class="yt-prog-note" id="ytProgNote">系統以每 2 秒為單位記錄實際看過的區段（直接拉動進度條不會計分），看滿 80% 自動解鎖 🎬 專注觀影徽章！</div>
         </div>
       </div>
     </div>

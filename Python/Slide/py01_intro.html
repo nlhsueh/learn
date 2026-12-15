@@ -442,33 +442,24 @@ str -&gt; Python 3.12
   </div>
   <div class="slide-body">
     <div class="manga-split">
-      <div class="panel bg-mint" style="justify-content:space-between;gap:14px;">
+      <div class="panel bg-mint" style="justify-content:space-between;gap:8px;padding:12px 14px;">
         <span class="sfx">COLAB</span>
-        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
-          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
-          <div class="comic-bubble" style="flex:1;">
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-top:2px;">
+          <span class="cast-avatar" data-role="ta" data-size="64" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;font-size:0.86rem;line-height:1.48;padding:8px 11px;">
             <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
-            只要有瀏覽器與 Google 帳號，打開 <a href="https://colab.research.google.com" target="_blank" rel="noopener" style="color:#c2410c;font-weight:800;text-decoration:underline;">colab.research.google.com ↗</a> 就能立刻寫 Python！它把程式碼拆成一格一格的 <strong>Cell（儲存格）</strong>，按 <code>Shift + Enter</code> 就能分段執行並立刻看見圖表與輸出。
+            打開 <a href="https://colab.research.google.com" target="_blank" rel="noopener" style="color:#c2410c;font-weight:800;text-decoration:underline;">colab.research.google.com ↗</a> 就能立刻寫 Python！程式碼拆成一格一格 <strong>Cell</strong>，按 <code>Shift + Enter</code> 分段執行並即時看輸出。
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <a class="colab-link-btn" href="https://colab.research.google.com" target="_blank" rel="noopener" style="align-self:flex-start;">🚀 立即開啟 Google Colab ↗</a>
-          <button type="button" class="yt-video-trigger yt-video-card" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80">
-            <div class="yt-thumb-wrap">
-              <img src="https://img.youtube.com/vi/inN8seMm7UI/hqdefault.jpg" alt="Google Colab 官方教學縮圖" loading="lazy">
-              <div class="yt-play-dot"><span>▶</span></div>
-            </div>
-            <div class="yt-card-info">
-              <div class="yt-card-title">🎬 3 分鐘 Google Colab 官方教學（防快轉觀看追蹤實驗）</div>
-              <div class="yt-card-sub">📊 尚未觀看（0%）· 看滿 80% 自動解鎖 🎬 專注觀影徽章</div>
-            </div>
-          </button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a class="colab-link-btn" href="https://colab.research.google.com" target="_blank" rel="noopener">🚀 開啟 Google Colab ↗</a>
+          <button type="button" class="yt-video-trigger" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Colab 教學影片" data-yt-goal="80">🎬 3 分鐘 Colab 教學影片（滿版 · 已看 0%）</button>
         </div>
-        <div class="key-points"><strong>Colab 實戰四大必知技巧：</strong>
-    <ul>
-      <li><strong>切換硬體加速器：</strong>選單「執行階段 → 變更執行階段類型」即可免費啟用 T4 GPU 跑深度學習。</li>
-      <li><strong>驚嘆號執行終端指令：</strong>在儲存格輸入 <code>!pip install ...</code> 或 <code>!nvidia-smi</code> 可直接操作底層 Linux。</li>
-      <li><strong>檔案持久化：</strong>Colab 虛擬機閒置會清空，重要資料務必掛載 Google Drive 保存！</li>
+        <div class="key-points" style="font-size:0.84rem;line-height:1.45;padding:8px 11px;"><strong>Colab 實戰三大必知技巧：</strong>
+    <ul style="margin-top:4px;">
+      <li><strong>免費 GPU：</strong>選單「執行階段 → 變更執行階段類型」可啟用 T4 GPU。</li>
+      <li><strong>終端指令：</strong>在 Cell 輸入 <code>!pip install ...</code> 或 <code>!nvidia-smi</code> 操作 Linux。</li>
+      <li><strong>保存檔案：</strong>閒置會清空，重要資料務必掛載 Google Drive 保存！</li>
     </ul></div>
       </div>
       <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
@@ -772,58 +763,31 @@ Installed 12 packages in 19ms
     <span class="slide-tag tag-deep">STAGE 4 · 資安與除雷</span>
     <h2 class="slide-h2">盲貼 AI 程式碼必踩的四大隱形地雷</h2>
   </div>
-  <div class="slide-body reveal-deck">
-    <div class="reveal-controls">
-      <span class="reveal-progress-pill">已揭曉 1 / 4 張</span>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="tb-btn primary reveal-next-btn">▶ 揭曉下一張卡</button>
-        <button type="button" class="tb-btn reveal-all-btn">👁️ 全部顯示</button>
-      </div>
-    </div>
+  <div class="slide-body">
     <div class="manga-grid-2" style="flex:1;">
-      <div class="panel bg-amber reveal-card">
+      <div class="panel bg-amber">
         <span class="panel-num">TRAP 01 · 套件幻覺</span>
         <span class="sfx">SLOPSQUATTING</span>
-        <div class="reveal-card-content">
-          <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">捏造不存在的套件名稱（供應鏈投毒）</div>
-          <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">AI 常叫你 <code>pip install</code> 不存在的套件名；駭客搶註這些幻覺名稱上傳惡意程式（<strong>Slopsquatting</strong>）！<br><strong>防禦：</strong>安裝前務必上 PyPI 確認官方作者與下載量。</div>
-        </div>
+        <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">捏造不存在的套件名稱（供應鏈投毒）</div>
+        <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">AI 常叫你 <code>pip install</code> 不存在的套件名；駭客搶註這些幻覺名稱上傳惡意程式（<strong>Slopsquatting</strong>）！<br><strong>防禦：</strong>安裝前務必上 PyPI 確認官方作者與下載量。</div>
       </div>
-      <div class="panel bg-indigo reveal-card is-locked">
+      <div class="panel bg-indigo">
         <span class="panel-num">TRAP 02 · 過時 API</span>
         <span class="sfx">DEPRECATED</span>
-        <div class="reveal-card-cover">
-          <div style="font-weight:800;font-size:0.96rem;color:#334155;">第二個隱形地雷：過時 API</div>
-          <button type="button" class="reveal-card-lock-btn">🔓 點擊揭曉 TRAP 02</button>
-        </div>
-        <div class="reveal-card-content">
-          <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">混用舊版語法或已移除的函式介面</div>
-          <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">模型訓練資料混雜舊版本，常寫出 <code>DataFrame.append()</code>（Pandas 2.0 已移除）等舊寫法。<br><strong>防禦：</strong>在 Prompt 指定套件版本，並以官方文件為準。</div>
-        </div>
+        <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">混用舊版語法或已移除的函式介面</div>
+        <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">模型訓練資料混雜舊版本，常寫出 <code>DataFrame.append()</code>（Pandas 2.0 已移除）等舊寫法。<br><strong>防禦：</strong>在 Prompt 指定套件版本，並以官方文件為準。</div>
       </div>
-      <div class="panel bg-sky reveal-card is-locked">
+      <div class="panel bg-sky">
         <span class="panel-num">TRAP 03 · 效能陷阱</span>
         <span class="sfx">O(N²) LAG</span>
-        <div class="reveal-card-cover">
-          <div style="font-weight:800;font-size:0.96rem;color:#334155;">第三個隱形地雷：效能陷阱</div>
-          <button type="button" class="reveal-card-lock-btn">🔓 點擊揭曉 TRAP 03</button>
-        </div>
-        <div class="reveal-card-content">
-          <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">小資料能動、大資料直接卡死的暴力寫法</div>
-          <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">AI 傾向給直覺但低效寫法：例如迴圈內反覆 <code>if x in big_list</code>（<code>O(n<sup>2</sup>)</code>）或把 10GB 檔一次 <code>read()</code>。<br><strong>防禦：</strong>審查資料結構（改用 <code>set/dict</code>）與串流讀取。</div>
-        </div>
+        <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">小資料能動、大資料直接卡死的暴力寫法</div>
+        <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">AI 傾向給直覺但低效寫法：例如迴圈內反覆 <code>if x in big_list</code>（<code>O(n<sup>2</sup>)</code>）或把 10GB 檔一次 <code>read()</code>。<br><strong>防禦：</strong>審查資料結構（改用 <code>set/dict</code>）與串流讀取。</div>
       </div>
-      <div class="panel bg-slate reveal-card is-locked">
+      <div class="panel bg-slate">
         <span class="panel-num">TRAP 04 · 安全漏洞</span>
         <span class="sfx">SECURITY!</span>
-        <div class="reveal-card-cover">
-          <div style="font-weight:800;font-size:0.96rem;color:#334155;">第四個隱形地雷：安全漏洞</div>
-          <button type="button" class="reveal-card-lock-btn">🔓 點擊揭曉 TRAP 04</button>
-        </div>
-        <div class="reveal-card-content">
-          <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">濫用 <code>eval()</code>、SQL 拼接與硬編碼密鑰</div>
-          <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">AI 省事常寫出 <code>eval(user_input)</code> 或直接拼接 SQL，造成嚴重安全漏洞。<br><strong>防禦：</strong>絕不直接信任外部輸入，改用安全解析與參數化查詢！</div>
-        </div>
+        <div style="font-weight:800;font-size:1.02rem;margin-top:6px;">濫用 <code>eval()</code>、SQL 拼接與硬編碼密鑰</div>
+        <div style="font-size:0.9rem;color:#334155;line-height:1.55;margin-top:4px;">AI 省事常寫出 <code>eval(user_input)</code> 或直接拼接 SQL，造成嚴重安全漏洞。<br><strong>防禦：</strong>絕不直接信任外部輸入，改用安全解析與參數化查詢！</div>
       </div>
     </div>
   </div>

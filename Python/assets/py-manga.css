@@ -1061,3 +1061,38 @@ body.dark-mode .yt-video-card.done { background: #102a22; border-color: #22c55e;
 body.dark-mode .yt-card-title { color: #f8fafc; }
 body.dark-mode .yt-card-sub { color: #fca5a5; }
 body.dark-mode .yt-video-card.done .yt-card-sub { color: #86efac; }
+
+/* Full-Screen (滿版) YouTube Learning Player Modal */
+.yt-fullscreen-backdrop {
+  padding: 12px !important;
+}
+.yt-fullscreen-card {
+  width: 96vw !important;
+  max-width: 1440px !important;
+  height: 94vh !important;
+  max-height: 94vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.yt-fullscreen-body {
+  flex: 1 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 12px 16px !important;
+  overflow: hidden !important;
+}
+.yt-fullscreen-player {
+  flex: 1 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+}
+.yt-fullscreen-player iframe,
+.yt-fullscreen-player > div {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
