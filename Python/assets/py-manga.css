@@ -784,3 +784,280 @@ body.dark-mode .voice-btn.ta-voice.playing { background: #4f46e5; color: #ffffff
   .manga-grid-2, .manga-split { grid-template-columns: 1fr; }
   .deck-title-pill { display: none; }
 }
+
+/* ===== Dedicated Final Slide: Gamified Badge Learning Record ===== */
+.slide-badges .slide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.badge-hero-card {
+  background: linear-gradient(135deg, #f0fdfa 0%, #eef2ff 60%, #fef9c3 100%);
+  border: 2.5px solid #0f172a;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 5px 5px 0 #0f172a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.badge-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.badge-score-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #0f172a;
+  color: #ffffff;
+  border: 2.5px solid #0f172a;
+  border-radius: 14px;
+  padding: 10px 18px;
+  box-shadow: 4px 4px 0 #f59e0b;
+}
+.badge-score-big {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fde047;
+  line-height: 1;
+}
+.badge-score-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.badge-score-meta strong { font-size: 0.88rem; color: #ffffff; }
+.badge-score-meta span { font-size: 0.74rem; color: #cbd5e1; font-weight: 700; }
+
+.badge-bar-wrap {
+  position: relative;
+  height: 14px;
+  background: #e2e8f0;
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  overflow: visible;
+}
+.badge-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #14b8a6 0%, #3b82f6 65%, #f59e0b 100%);
+  transition: width 0.35s ease;
+}
+.badge-bar-marker {
+  position: absolute;
+  left: 90%;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  background: #dc2626;
+  border-radius: 2px;
+}
+.badge-bar-marker::after {
+  content: "90% 滿分線";
+  position: absolute;
+  top: -19px;
+  right: -24px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  color: #dc2626;
+  white-space: nowrap;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+}
+.ach-badge-card {
+  background: #ffffff;
+  border: 2.5px dashed #94a3b8;
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ach-badge-card.unlocked {
+  border-style: solid;
+  border-color: #0f172a;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  box-shadow: 4px 4px 0 #f59e0b;
+}
+.ach-badge-card.unlocked:hover {
+  transform: translateY(-2px);
+}
+.ach-badge-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ach-medal {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+  border: 2.5px solid #94a3b8;
+  background: #f1f5f9;
+  filter: grayscale(0.75);
+}
+.ach-badge-card.unlocked .ach-medal {
+  border-color: #0f172a;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  box-shadow: 2px 2px 0 #0f172a;
+  filter: none;
+}
+.ach-badge-title {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.25;
+}
+.ach-badge-status {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+}
+.ach-badge-card.unlocked .ach-badge-status {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #16a34a;
+}
+.ach-badge-desc {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+}
+.ach-mini-track {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #94a3b8;
+}
+.ach-mini-fill {
+  height: 100%;
+  background: #0f766e;
+  transition: width 0.3s ease;
+}
+.ach-badge-card.unlocked .ach-mini-fill {
+  background: linear-gradient(90deg, #16a34a, #eab308);
+}
+
+/* Prominent YouTube Video Preview Card in Slide */
+.yt-video-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: #ffffff;
+  border: 2.5px solid #0f172a;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #dc2626;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.yt-video-card:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 6px 6px 0 #dc2626;
+}
+.yt-video-card.done {
+  box-shadow: 4px 4px 0 #16a34a;
+  background: #f0fdf4;
+}
+.yt-thumb-wrap {
+  position: relative;
+  width: 112px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #0f172a;
+  flex-shrink: 0;
+  background: #0f172a;
+}
+.yt-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.yt-play-dot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.35);
+}
+.yt-play-dot span {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  padding-left: 2px;
+}
+.yt-card-info {
+  flex: 1;
+  min-width: 0;
+}
+.yt-card-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.3;
+}
+.yt-card-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin-top: 3px;
+}
+.yt-video-card.done .yt-card-sub {
+  color: #15803d;
+}
+
+/* Dark mode for new Badge Slide & YouTube Card */
+body.dark-mode .badge-hero-card {
+  background: linear-gradient(135deg, #0f2928 0%, #1e1b4b 70%, #3b2f0b 100%);
+  border-color: #2dd4bf;
+}
+body.dark-mode .ach-badge-card {
+  background: #162033;
+  border-color: #475569;
+}
+body.dark-mode .ach-badge-card.unlocked {
+  background: linear-gradient(180deg, #1e293b 0%, #2d2612 100%);
+  border-color: #fde047;
+}
+body.dark-mode .ach-badge-title { color: #f8fafc; }
+body.dark-mode .ach-badge-desc { color: #cbd5e1; }
+body.dark-mode .yt-video-card { background: #1e293b; border-color: #64748b; }
+body.dark-mode .yt-video-card.done { background: #102a22; border-color: #22c55e; }
+body.dark-mode .yt-card-title { color: #f8fafc; }
+body.dark-mode .yt-card-sub { color: #fca5a5; }
+body.dark-mode .yt-video-card.done .yt-card-sub { color: #86efac; }

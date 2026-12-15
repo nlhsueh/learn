@@ -1,5 +1,20 @@
 /* nlh-learn Python Manga Interactive Deck Runtime (Live Step-by-Step Runner + Quiz + Dark Mode) */
 (function () {
+  const stageForBadge = document.querySelector('.deck-stage');
+  if (stageForBadge && !document.querySelector('.slide-badges')) {
+    const badgeSec = document.createElement('section');
+    badgeSec.className = 'slide slide-badges';
+    badgeSec.setAttribute('data-title', '🏆 本章學習徽章與總分');
+    badgeSec.innerHTML = `
+      <div class="slide-head">
+        <span class="slide-tag tag-quiz">LEARNING BADGES // 本章互動學習紀錄與總分</span>
+        <h2 class="slide-h2">🏆 本章學習徽章與閱讀證明（互動達 90% 即滿分 100）</h2>
+      </div>
+      <div class="slide-body" id="badgeSlideBody"></div>
+    `;
+    stageForBadge.appendChild(badgeSec);
+  }
+
   const slides = Array.from(document.querySelectorAll('.slide'));
   if (!slides.length) return;
   let current = 0;
@@ -271,8 +286,9 @@
   const TOTAL_SLIDES = slides.length;
   const TOTAL_CODE_ACTS = allRunners.length * 3; // run + step + explain
   const TOTAL_YT_ACTS = allYtTriggers.length * 2; // start + watched >= goal%
-  const TOTAL_CHECK_ACTS = allRevealCards.length + allRevealPills.length + allQuizzes.length + allVoices.length;
-  const TOTAL_INTERACTIVE = TOTAL_SLIDES + TOTAL_CODE_ACTS + TOTAL_YT_ACTS + TOTAL_CHECK_ACTS;
+  const TOTAL_VOICE_ACTS = allVoices.length;
+  const TOTAL_CHECK_ACTS = allRevealCards.length + allRevealPills.length + allQuizzes.length;
+  const TOTAL_INTERACTIVE = TOTAL_SLIDES + TOTAL_CODE_ACTS + TOTAL_YT_ACTS + TOTAL_VOICE_ACTS + TOTAL_CHECK_ACTS;
 
   function saveStats() {
     try { localStorage.setItem(STATS_KEY, JSON.stringify(Array.from(completedInteractions))); } catch (_) {}
@@ -287,31 +303,114 @@
     renderChapterStats();
   }
 
-  // Inject Manga Reading Certificate into the last slide
-  let statsCardEl = null;
-  const lastSlide = slides[slides.length - 1];
-  if (lastSlide) {
-    statsCardEl = document.createElement('div');
-    statsCardEl.className = 'chapter-stats-card';
-    const lastNav = lastSlide.querySelector(':scope > div:last-child');
-    if (lastNav) lastSlide.insertBefore(statsCardEl, lastNav);
-    else lastSlide.appendChild(statsCardEl);
-  }
+  // Dedicated Final Badge Slide Mount
+  const badgeSlideBody = document.getElementById('badgeSlideBody');
 
   function getChapterCode() {
     const m = curFileForStats.match(/py(\d+)/i);
     return m ? ('PY-CH' + m[1]) : curFileForStats.replace(/\.html$/i, '').toUpperCase();
   }
 
+  function getYtSummary() {
+    let totalPct = 0;
+    let totalWatchedSec = 0;
+    let totalDurSec = 0;
+    let doneVideos = 0;
+    allYtTriggers.forEach((btn) => {
+      const ytId = btn.getAttribute('data-yt-id');
+      const goal = parseInt(btn.getAttribute('data-yt-goal') || '80', 10);
+      const iid = btn.dataset.iid;
+      const buckets = loadYtBuckets(ytId);
+      let dur = 0;
+      try { dur = Number(localStorage.getItem('nlh_py_yt_dur_' + curFileForStats + '_' + ytId) || 0); } catch (_) {}
+      const totalBuckets = dur > 0 ? Math.max(1, Math.ceil(dur / 2)) : 0;
+      const pct = totalBuckets > 0 ? Math.min(100, Math.round((buckets.size / totalBuckets) * 100)) : (completedInteractions.has(iid + '-done') ? 100 : 0);
+      const watchedSec = dur > 0 ? Math.min(Math.round(dur), buckets.size * 2) : buckets.size * 2;
+      totalPct += pct;
+      totalWatchedSec += watchedSec;
+      totalDurSec += Math.round(dur);
+      if (pct >= goal || completedInteractions.has(iid + '-done')) doneVideos += 1;
+    });
+    const avgPct = allYtTriggers.length ? Math.round(totalPct / allYtTriggers.length) : 0;
+    return { count: allYtTriggers.length, doneVideos, avgPct, totalWatchedSec, totalDurSec };
+  }
+
   function renderChapterStats() {
-    if (!statsCardEl || TOTAL_INTERACTIVE <= 0) return;
+    if (!badgeSlideBody || TOTAL_INTERACTIVE <= 0) return;
     const validIds = Array.from(completedInteractions);
     const doneSlides = validIds.filter(x => x.startsWith('slide-')).length;
     const doneCode = validIds.filter(x => x.startsWith('runner-')).length;
     const doneYt = validIds.filter(x => x.startsWith('yt-')).length;
-    const doneCheck = validIds.filter(x => x.startsWith('rcard-') || x.startsWith('rpill-') || x.startsWith('quiz-') || x.startsWith('voice-')).length;
-    const doneTotal = Math.min(TOTAL_INTERACTIVE, doneSlides + doneCode + doneYt + doneCheck);
-    const score100 = Math.min(100, Math.round((doneTotal / TOTAL_INTERACTIVE) * 100));
+    const doneVoice = validIds.filter(x => x.startsWith('voice-')).length;
+    const doneCheck = validIds.filter(x => x.startsWith('rcard-') || x.startsWith('rpill-') || x.startsWith('quiz-')).length;
+    const doneTotal = Math.min(TOTAL_INTERACTIVE, doneSlides + doneCode + doneYt + doneVoice + doneCheck);
+
+    // 90% overall interaction -> full 100 score!
+    const rawPct = Math.min(100, (doneTotal / TOTAL_INTERACTIVE) * 100);
+    const rawPctInt = Math.round(rawPct);
+    const score100 = Math.min(100, Math.round((rawPct / 90) * 100));
+
+    const ytInfo = getYtSummary();
+
+    // Build distinct Badges for each interaction type present in this chapter
+    const badges = [];
+    const slidePct = TOTAL_SLIDES ? Math.round((doneSlides / TOTAL_SLIDES) * 100) : 100;
+    badges.push({
+      icon: '📖',
+      title: '漫畫探索者',
+      unlocked: slidePct >= 90,
+      pct: slidePct,
+      desc: `已閱讀 ${doneSlides} / ${TOTAL_SLIDES} 頁（達 90% 解鎖）`
+    });
+
+    if (TOTAL_CODE_ACTS > 0) {
+      const codePct = Math.round((doneCode / TOTAL_CODE_ACTS) * 100);
+      badges.push({
+        icon: '💻',
+        title: '程式除錯大師',
+        unlocked: codePct >= 80,
+        pct: codePct,
+        desc: `執行／單步／解析 ${doneCode} / ${TOTAL_CODE_ACTS} 次（達 80% 解鎖）`
+      });
+    }
+
+    if (TOTAL_YT_ACTS > 0) {
+      const ytUnlocked = ytInfo.doneVideos >= ytInfo.count;
+      const secText = ytInfo.totalDurSec > 0
+        ? `實看 ${ytInfo.totalWatchedSec}s / ${ytInfo.totalDurSec}s（${ytInfo.avgPct}%）`
+        : (ytInfo.totalWatchedSec > 0 ? `實看約 ${ytInfo.totalWatchedSec}s（${ytInfo.avgPct}%）` : '尚未開始觀看（看滿 80% 解鎖）');
+      badges.push({
+        icon: '🎬',
+        title: '專注觀影者',
+        unlocked: ytUnlocked,
+        pct: ytInfo.avgPct,
+        desc: secText
+      });
+    }
+
+    if (TOTAL_CHECK_ACTS > 0) {
+      const checkPct = Math.round((doneCheck / TOTAL_CHECK_ACTS) * 100);
+      badges.push({
+        icon: '🃏',
+        title: '觀念檢核達人',
+        unlocked: checkPct >= 80,
+        pct: checkPct,
+        desc: `翻牌／測驗／填空 ${doneCheck} / ${TOTAL_CHECK_ACTS} 項（達 80% 解鎖）`
+      });
+    }
+
+    if (TOTAL_VOICE_ACTS > 0) {
+      const voicePct = Math.round((doneVoice / TOTAL_VOICE_ACTS) * 100);
+      badges.push({
+        icon: '🎙️',
+        title: '聽覺專注學者',
+        unlocked: voicePct >= 50,
+        pct: voicePct,
+        desc: `收聽語音導讀 ${doneVoice} / ${TOTAL_VOICE_ACTS} 段（達 50% 解鎖）`
+      });
+    }
+
+    const unlockedCount = badges.filter(b => b.unlocked).length;
 
     const cast = (window.NLH_CAST && window.NLH_CAST.get) ? window.NLH_CAST.get() : { studentName: '宇軒', studentNo: '' };
     const avatarHtml = (window.NLH_CAST && window.NLH_CAST.renderAvatar) ? window.NLH_CAST.renderAvatar('student', 62) : '';
@@ -320,40 +419,64 @@
     const chCode = getChapterCode();
     const now = new Date();
     const stampDate = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-    const scanStr = `NLH-CERT | ${chCode} | ID:${sNo || 'UNSET'} | NAME:${sName} | SCORE:${score100}/100 | ITEMS:${doneTotal}/${TOTAL_INTERACTIVE} | ${stampDate}`;
+    const ytScan = TOTAL_YT_ACTS > 0 ? ` | YT:${ytInfo.avgPct}%(${ytInfo.totalWatchedSec}s)` : '';
+    const scanStr = `NLH-CERT | ${chCode} | ID:${sNo || 'UNSET'} | NAME:${sName} | SCORE:${score100}/100 (RAW:${rawPctInt}%) | BADGES:${unlockedCount}/${badges.length}${ytScan} | ${stampDate}`;
 
-    statsCardEl.innerHTML = `
-      <span class="cert-stamp">${score100 >= 80 ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖'}</span>
-      <div class="cert-top">
-        <div class="cert-student">
-          ${avatarHtml}
-          <div class="cert-id-box">
-            <div class="cert-title-tag">MANGA READING CERTIFICATE // 本章閱讀證明（可截圖繳交）</div>
-            <div class="cert-name-line">
-              <span class="cert-name">${sName}</span>
-              ${sNo
-                ? `<span class="cert-sid">學號：${sNo}</span>`
-                : `<span class="cert-sid missing" data-open-cast="1" title="點此補填學號">⚠️ 點此填寫學號</span>`}
-              <span style="font-size:0.74rem;font-weight:800;color:#64748b;">${chCode}</span>
+    const CHAPTER_NEXT = {
+      'py01_intro.html': { href: 'py02_basics.html', label: '前往 Ch 02：基本元素與檔案讀寫 →' },
+      'py02_basics.html': { href: 'py03_control_flow.html', label: '前往 Ch 03：流程控制與底層慣用法 →' }
+    };
+    const nextInfo = CHAPTER_NEXT[curFileForStats];
+
+    badgeSlideBody.innerHTML = `
+      <div class="badge-hero-card">
+        <span class="cert-stamp">${score100 >= 100 ? '🏆 PERFECT 100!' : (score100 >= 80 ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖')}</span>
+        <div class="badge-hero-top">
+          <div class="cert-student">
+            ${avatarHtml}
+            <div class="cert-id-box">
+              <div class="cert-title-tag">MANGA LEARNING RECORD // 本章徽章紀錄（可截圖繳交）</div>
+              <div class="cert-name-line">
+                <span class="cert-name">${sName}</span>
+                ${sNo
+                  ? `<span class="cert-sid">學號：${sNo}</span>`
+                  : `<span class="cert-sid missing" data-open-cast="1" title="點此補填學號">⚠️ 點此填寫學號</span>`}
+                <span style="font-size:0.76rem;font-weight:800;color:#64748b;">${chCode} · 已獲 ${unlockedCount}/${badges.length} 枚徽章</span>
+              </div>
+            </div>
+          </div>
+          <div class="badge-score-box">
+            <div class="badge-score-big">${score100}</div>
+            <div class="badge-score-meta">
+              <strong>學習總分 / 100</strong>
+              <span>實際互動率 ${rawPctInt}%（達 90% 即滿分）</span>
             </div>
           </div>
         </div>
-        <div class="cert-metrics">
-          <div class="cs-score-badge">
-            <div class="cs-score-num">${score100} / 100</div>
-            <div class="cs-score-lbl">互動完成分數</div>
-          </div>
-          <div class="cs-detail">
-            <div class="cs-bar-track"><div class="cs-bar-fill" style="width:${score100}%;"></div></div>
-            <div class="cs-breakdown">
-              <span>📖 翻頁 ${doneSlides}/${TOTAL_SLIDES}</span>
-              ${TOTAL_CODE_ACTS ? `<span>▶ 程式 ${doneCode}/${TOTAL_CODE_ACTS}</span>` : ''}
-              ${TOTAL_YT_ACTS ? `<span>🎬 影片 ${doneYt}/${TOTAL_YT_ACTS}</span>` : ''}
-              ${TOTAL_CHECK_ACTS ? `<span>🃏 檢核 ${doneCheck}/${TOTAL_CHECK_ACTS}</span>` : ''}
-            </div>
+        <div style="margin-top:8px;">
+          <div class="badge-bar-wrap">
+            <div class="badge-bar-fill" style="width:${rawPctInt}%;"></div>
+            <div class="badge-bar-marker" title="互動達 90% 即得 100 分"></div>
           </div>
         </div>
       </div>
+
+      <div class="badge-grid">
+        ${badges.map(b => `
+          <div class="ach-badge-card ${b.unlocked ? 'unlocked' : ''}">
+            <div class="ach-badge-top">
+              <div class="ach-medal">${b.icon}</div>
+              <div>
+                <div class="ach-badge-title">${b.title}</div>
+                <span class="ach-badge-status">${b.unlocked ? '🏅 徽章已解鎖' : '⏳ 進行中 ' + b.pct + '%'}</span>
+              </div>
+            </div>
+            <div class="ach-badge-desc">${b.desc}</div>
+            <div class="ach-mini-track"><div class="ach-mini-fill" style="width:${b.pct}%;"></div></div>
+          </div>
+        `).join('')}
+      </div>
+
       <div class="cert-scan-row">
         <span class="cert-scan-code">${scanStr}</span>
         <div class="cert-actions">
@@ -361,12 +484,26 @@
           <button type="button" class="cs-reset-btn" id="csResetBtn">↺ 重置統計</button>
         </div>
       </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;">
+        <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
+        ${nextInfo ? `<a class="tb-btn primary" href="${nextInfo.href}">${nextInfo.label}</a>` : `<a class="tb-btn primary" href="../index.html">🎉 完成全部章節！回課程首頁</a>`}
+      </div>
     `;
-    const rbtn = statsCardEl.querySelector('#csResetBtn');
+
+    const rbtn = badgeSlideBody.querySelector('#csResetBtn');
     if (rbtn) {
       rbtn.addEventListener('click', (e) => {
         e.stopPropagation();
         completedInteractions.clear();
+        allYtTriggers.forEach((btn) => {
+          const ytId = btn.getAttribute('data-yt-id');
+          try {
+            localStorage.removeItem('nlh_py_yt_' + curFileForStats + '_' + ytId);
+            localStorage.removeItem('nlh_py_yt_dur_' + curFileForStats + '_' + ytId);
+          } catch (_) {}
+          updateYtTriggerLabel(btn, 0, false, 0, 0);
+        });
         completedInteractions.add('slide-' + current);
         saveStats();
         renderChapterStats();
@@ -434,10 +571,18 @@
     try { localStorage.setItem('nlh_py_yt_' + curFileForStats + '_' + ytId, JSON.stringify(Array.from(set))); } catch (_) {}
   }
 
-  function updateYtTriggerLabel(btn, pct, done) {
+  function updateYtTriggerLabel(btn, pct, done, watchedSec, dur) {
     const base = btn.getAttribute('data-yt-title') || '教學影片';
     btn.classList.toggle('done', done);
-    btn.textContent = done ? `✅ ${base}（已看 ${pct}%）` : `🎬 ${base}（已看 ${pct}%）`;
+    const subEl = btn.querySelector('.yt-card-sub');
+    if (subEl) {
+      const secInfo = dur > 0 ? `（實看 ${watchedSec}s / ${Math.round(dur)}s）` : (watchedSec > 0 ? `（實看約 ${watchedSec}s）` : '');
+      subEl.textContent = done
+        ? `✅ 已看 ${pct}% ${secInfo} · 🎬 專注觀影徽章已解鎖！`
+        : `📊 目前有效觀看 ${pct}% ${secInfo} · 目標 80% 解鎖觀影徽章`;
+    } else {
+      btn.textContent = done ? `✅ ${base}（已看 ${pct}%）` : `🎬 ${base}（已看 ${pct}%）`;
+    }
   }
 
   function closeYtModal() {
@@ -470,6 +615,9 @@
     const progFill = ytModal.querySelector('#ytProgFill');
 
     function refreshProgress(dur) {
+      if (dur > 0) {
+        try { localStorage.setItem('nlh_py_yt_dur_' + curFileForStats + '_' + ytId, String(Math.round(dur))); } catch (_) {}
+      }
       const totalBuckets = dur > 0 ? Math.max(1, Math.ceil(dur / 2)) : 0;
       const pct = totalBuckets > 0 ? Math.min(100, Math.round((buckets.size / totalBuckets) * 100)) : 0;
       const watchedSec = Math.min(Math.round(dur || 0), buckets.size * 2);
@@ -479,11 +627,12 @@
         : `有效觀看進度：${pct}%`;
       if (progFill) progFill.style.width = pct + '%';
       if (progStatus) {
-        progStatus.textContent = done ? '✅ 已達標！已計入本章互動分數' : `尚未達標（目標 ${goal}%）`;
+        progStatus.textContent = done ? '✅ 已達標！已解鎖 🎬 專注觀影徽章' : `尚未達標（目標 ${goal}%）`;
         progStatus.style.color = done ? '#15803d' : '#b91c1c';
       }
-      updateYtTriggerLabel(btn, pct, done);
+      updateYtTriggerLabel(btn, pct, done, watchedSec, dur);
       if (pct >= goal) recordInteraction(iid + '-done');
+      else renderChapterStats();
     }
 
     ensureYtApi(() => {
@@ -517,9 +666,18 @@
 
   // Restore saved YouTube button badges on load
   allYtTriggers.forEach(btn => {
+    const ytId = btn.getAttribute('data-yt-id');
+    const goal = parseInt(btn.getAttribute('data-yt-goal') || '80', 10);
     const iid = btn.dataset.iid;
-    if (completedInteractions.has(iid + '-done')) {
-      updateYtTriggerLabel(btn, 100, true);
+    const buckets = loadYtBuckets(ytId);
+    let dur = 0;
+    try { dur = Number(localStorage.getItem('nlh_py_yt_dur_' + curFileForStats + '_' + ytId) || 0); } catch (_) {}
+    const totalBuckets = dur > 0 ? Math.max(1, Math.ceil(dur / 2)) : 0;
+    const pct = totalBuckets > 0 ? Math.min(100, Math.round((buckets.size / totalBuckets) * 100)) : (completedInteractions.has(iid + '-done') ? 100 : 0);
+    const watchedSec = dur > 0 ? Math.min(Math.round(dur), buckets.size * 2) : buckets.size * 2;
+    const done = pct >= goal || completedInteractions.has(iid + '-done');
+    if (pct > 0 || done) {
+      updateYtTriggerLabel(btn, pct, done, watchedSec, dur);
     }
   });
 
