@@ -744,12 +744,45 @@
     ctx.lineWidth = 4.5;
     ctx.strokeStyle = '#0f172a';
     ctx.stroke();
+    // Inner shield outline + top 5-pointed star (matching on-screen SVG crest)
+    const starColor = info.crestTier === 'perfect' ? '#fef08a' : (info.crestTier === 'cert' ? '#5eead4' : '#cbd5e1');
+    ctx.beginPath();
+    ctx.moveTo(0, -56);
+    ctx.lineTo(47, -38);
+    ctx.lineTo(42, 16);
+    ctx.quadraticCurveTo(38, 42, 0, 58);
+    ctx.quadraticCurveTo(-38, 42, -42, 16);
+    ctx.lineTo(-47, -38);
+    ctx.closePath();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = starColor;
+    if (info.crestTier === 'progress') ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 5-pointed star at top of shield
+    ctx.beginPath();
+    for (let s = 0; s < 10; s++) {
+      const r = s % 2 === 0 ? 13 : 5.5;
+      const a = (Math.PI / 5) * s - Math.PI / 2;
+      const sx = Math.cos(a) * r;
+      const sy = -34 + Math.sin(a) * r;
+      if (s === 0) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
+    }
+    ctx.closePath();
+    ctx.fillStyle = starColor;
+    ctx.fill();
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = '#0f172a';
+    ctx.stroke();
+
     ctx.fillStyle = info.crestTier === 'perfect' ? '#78350f' : (info.crestTier === 'cert' ? '#ffffff' : '#475569');
     ctx.textAlign = 'center';
-    ctx.font = '900 22px "JetBrains Mono", monospace';
-    ctx.fillText(info.chCode, 0, 8);
-    ctx.font = '800 13px "Noto Sans TC", sans-serif';
-    ctx.fillText(info.crestTier === 'perfect' ? '★ PERFECT ★' : (info.crestTier === 'cert' ? 'CERTIFIED' : 'IN PROG'), 0, 32);
+    ctx.font = '900 20px "JetBrains Mono", monospace';
+    ctx.fillText(info.chCode, 0, 12);
+    ctx.font = '800 12.5px "Noto Sans TC", sans-serif';
+    ctx.fillText(info.crestTier === 'perfect' ? 'PERFECT' : (info.crestTier === 'cert' ? 'CERTIFIED' : 'IN PROG'), 0, 34);
     ctx.restore();
 
     // Student Name & ID
@@ -854,8 +887,22 @@
         ctx.fillStyle = '#e2e8f0';
       }
       ctx.fill();
-      ctx.lineWidth = 3.5;
+      ctx.lineWidth = 3.8;
       ctx.strokeStyle = b.unlocked ? '#0f172a' : '#94a3b8';
+      ctx.stroke();
+
+      // Inner white hexagon line (matching on-screen SVG)
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const ang = (Math.PI / 3) * k - Math.PI / 2;
+        const px = Math.cos(ang) * 43;
+        const py = Math.sin(ang) * 43;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
       ctx.stroke();
 
       ctx.font = '38px sans-serif';
@@ -864,6 +911,20 @@
       ctx.globalAlpha = b.unlocked ? 1 : 0.45;
       ctx.fillText(b.icon, 0, 2);
       ctx.globalAlpha = 1;
+
+      // Top-right golden star circle when unlocked (matching on-screen SVG)
+      if (b.unlocked) {
+        ctx.beginPath();
+        ctx.arc(32, -32, 11, 0, Math.PI * 2);
+        ctx.fillStyle = '#fde047';
+        ctx.fill();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#0f172a';
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 13px sans-serif';
+        ctx.fillText('★', 32, -31.5);
+      }
       ctx.restore();
 
       // Status pill
@@ -879,11 +940,27 @@
       // Title & description
       ctx.fillStyle = '#0f172a';
       ctx.font = '900 20px "Noto Sans TC", sans-serif';
-      ctx.fillText(b.title, cx, cy + 106);
+      ctx.fillText(b.title, cx, cy + 105);
 
       ctx.fillStyle = '#475569';
       ctx.font = '700 13.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(b.desc.slice(0, 28), cx, cy + 130);
+      ctx.fillText(b.desc.slice(0, 28), cx, cy + 127);
+
+      // Slim progress bar under badge
+      roundRect(cx - 80, cy + 138, 160, 7, 3.5);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.fill();
+      const miniW = Math.max(4, Math.round((160 * Math.min(100, b.pct)) / 100));
+      roundRect(cx - 80, cy + 138, miniW, 7, 3.5);
+      if (b.unlocked) {
+        const mg = ctx.createLinearGradient(cx - 80, 0, cx + 80, 0);
+        mg.addColorStop(0, '#10b981');
+        mg.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = mg;
+      } else {
+        ctx.fillStyle = '#64748b';
+      }
+      ctx.fill();
     });
 
     // Bottom verification strip
