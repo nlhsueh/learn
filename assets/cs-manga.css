@@ -1,0 +1,509 @@
+/* nLearn Manga / Neo-Brutalist Theme for InfoSec & Quantum Marp Slides */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;600;700;800&display=swap');
+
+:root {
+  --cs-ink: #1e293b;
+  --cs-paper: #fffdf7;
+  --cs-accent: #0f766e;
+  --cs-accent-dark: #115e59;
+  --cs-accent-soft: #ccfbf1;
+  --cs-hero-grad: linear-gradient(135deg, #042f2e 0%, #0f766e 52%, #14b8a6 100%);
+  --cs-yellow: #fde047;
+}
+
+body[data-cs-theme="quantum"] {
+  --cs-accent: #0284c7;
+  --cs-accent-dark: #0369a1;
+  --cs-accent-soft: #e0f2fe;
+  --cs-hero-grad: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #0ea5e9 100%);
+}
+
+/* Outer stage background: warm manga halftone paper instead of harsh black */
+html, body {
+  background-color: #f4efe1 !important;
+  background-image: radial-gradient(rgba(30, 41, 59, 0.08) 1.4px, transparent 1.4px) !important;
+  background-size: 18px 18px !important;
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+body.dark-mode,
+body.dark-mode html {
+  background-color: #0b1120 !important;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1.3px, transparent 1.3px) !important;
+}
+
+/* Give the slide frame a crisp manga card feel */
+body[data-bespoke-view=""] .bespoke-marp-parent {
+  top: 56px !important;
+  bottom: 14px !important;
+  left: 56px !important;
+  right: 56px !important;
+}
+
+body[data-bespoke-view=""] .bespoke-progress-parent {
+  position: fixed !important;
+  top: 50px !important;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: 5px !important;
+  background: #cbd5e1 !important;
+}
+body[data-bespoke-view=""] .bespoke-progress-parent .bespoke-progress-bar {
+  background: var(--cs-accent) !important;
+}
+
+/* Hide Marp's default dark floating OSC bar so our manga toolbar shines */
+body[data-bespoke-view=""] .bespoke-marp-parent > .bespoke-marp-osc {
+  bottom: 10px !important;
+  background: rgba(30, 41, 59, 0.88) !important;
+  border: 2px solid #fde047 !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+}
+
+/* ===== Marp Slide Section: Full Manga Style ===== */
+div#\:\$p > svg > foreignObject > section {
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--cs-paper) !important;
+  background-image: radial-gradient(rgba(30, 41, 59, 0.055) 1.5px, transparent 1.5px) !important;
+  background-size: 20px 20px !important;
+  color: var(--cs-ink) !important;
+  border: 5px solid var(--cs-ink) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7) !important;
+  padding: 44px 48px 54px !important;
+}
+
+/* Cover / Lead Slides */
+div#\:\$p > svg > foreignObject > section.lead {
+  background: var(--cs-hero-grad) !important;
+  color: #ffffff !important;
+  border: 5px solid var(--cs-ink) !important;
+}
+div#\:\$p > svg > foreignObject > section.lead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.8px, transparent 1.8px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+div#\:\$p > svg > foreignObject > section.lead h1 {
+  color: #ffffff !important;
+  text-shadow: 4px 4px 0 rgba(15, 23, 42, 0.65) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+}
+div#\:\$p > svg > foreignObject > section.lead h2,
+div#\:\$p > svg > foreignObject > section.lead h3 {
+  color: #fde047 !important;
+  background: rgba(15, 23, 42, 0.35);
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: 2.5px solid #fde047;
+  margin: 12px auto !important;
+  box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.55);
+}
+div#\:\$p > svg > foreignObject > section.lead p,
+div#\:\$p > svg > foreignObject > section.lead li {
+  color: #f1f5f9 !important;
+  font-weight: 700 !important;
+}
+div#\:\$p > svg > foreignObject > section.lead footer,
+div#\:\$p > svg > foreignObject > section.lead footer a,
+div#\:\$p > svg > foreignObject > section.lead header {
+  color: #e2e8f0 !important;
+}
+
+/* Section Headings */
+div#\:\$p > svg > foreignObject > section:not(.lead) h1,
+div#\:\$p > svg > foreignObject > section:not(.lead) h2 {
+  color: var(--cs-ink) !important;
+  font-weight: 800 !important;
+  border-bottom: 4px solid var(--cs-accent) !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 18px !important;
+  display: inline-block;
+}
+div#\:\$p > svg > foreignObject > section:not(.lead) h3 {
+  color: var(--cs-accent-dark) !important;
+  font-weight: 800 !important;
+}
+
+/* Header & Footer inside slide */
+div#\:\$p > svg > foreignObject > section header {
+  background: #fde047 !important;
+  color: #1e293b !important;
+  border: 2px solid #1e293b !important;
+  border-radius: 999px !important;
+  padding: 3px 14px !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  box-shadow: 2px 2px 0 #1e293b !important;
+  top: 14px !important;
+  right: 28px !important;
+}
+div#\:\$p > svg > foreignObject > section footer {
+  font-weight: 700 !important;
+  color: #475569 !important;
+}
+div#\:\$p > svg > foreignObject > section footer a {
+  color: var(--cs-accent-dark) !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+
+/* Manga Tables */
+div#\:\$p > svg > foreignObject > section table {
+  border: 3px solid var(--cs-ink) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 5px 5px 0 var(--cs-ink) !important;
+  background: #ffffff !important;
+  width: 100% !important;
+}
+div#\:\$p > svg > foreignObject > section table thead th {
+  background: var(--cs-accent) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border: 2px solid var(--cs-ink) !important;
+  padding: 9px 12px !important;
+}
+div#\:\$p > svg > foreignObject > section table td {
+  border: 1.8px solid #cbd5e1 !important;
+  padding: 8px 12px !important;
+  color: var(--cs-ink) !important;
+  font-weight: 600 !important;
+}
+div#\:\$p > svg > foreignObject > section table tbody tr:nth-child(even) td {
+  background: #f8fafc !important;
+}
+
+/* Callout & Blockquote as Manga Speech / Tip Boxes */
+div#\:\$p > svg > foreignObject > section .callout,
+div#\:\$p > svg > foreignObject > section blockquote {
+  background: #fffbeb !important;
+  border: 3px solid var(--cs-ink) !important;
+  border-radius: 16px !important;
+  padding: 14px 18px !important;
+  box-shadow: 5px 5px 0 #d97706 !important;
+  color: #78350f !important;
+  font-weight: 700 !important;
+  margin-top: 14px !important;
+}
+div#\:\$p > svg > foreignObject > section blockquote::before,
+div#\:\$p > svg > foreignObject > section blockquote::after {
+  display: none !important;
+}
+
+/* Two-column / Split panels */
+div#\:\$p > svg > foreignObject > section .left,
+div#\:\$p > svg > foreignObject > section .right,
+div#\:\$p > svg > foreignObject > section .outline-columns > div {
+  background: #ffffff !important;
+  border: 2.5px solid var(--cs-ink) !important;
+  border-radius: 16px !important;
+  padding: 16px 20px !important;
+  box-shadow: 4px 4px 0 var(--cs-ink) !important;
+}
+
+/* Code blocks */
+div#\:\$p > svg > foreignObject > section pre {
+  background: #1e293b !important;
+  border: 3px solid #0f172a !important;
+  border-radius: 14px !important;
+  box-shadow: 5px 5px 0 var(--cs-accent) !important;
+  padding: 12px 16px !important;
+}
+div#\:\$p > svg > foreignObject > section :not(pre) > code {
+  background: #fef9c3 !important;
+  color: #1e293b !important;
+  border: 1.5px solid #1e293b !important;
+  border-radius: 6px !important;
+  padding: 1px 6px !important;
+  font-weight: 700 !important;
+}
+
+/* CCQ Interactive Manga Quiz Panel */
+div#\:\$p > svg > foreignObject > section .ccq-box {
+  background: #ffffff !important;
+  border: 3px solid var(--cs-ink) !important;
+  border-radius: 18px !important;
+  padding: 18px 22px !important;
+  box-shadow: 6px 6px 0 var(--cs-accent) !important;
+  margin-top: 10px !important;
+}
+div#\:\$p > svg > foreignObject > section .ccq-box > p {
+  font-size: 0.98em !important;
+  color: var(--cs-ink) !important;
+  margin-bottom: 14px !important;
+  margin-top: 0 !important;
+}
+div#\:\$p > svg > foreignObject > section .ccq-box ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  gap: 10px !important;
+}
+div#\:\$p > svg > foreignObject > section .ccq-box li {
+  background: #f8fafc !important;
+  border: 2.5px solid #1e293b !important;
+  border-radius: 12px !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  box-shadow: 3px 3px 0 #1e293b !important;
+  transition: transform 0.12s ease, background 0.12s ease !important;
+  font-weight: 700 !important;
+}
+div#\:\$p > svg > foreignObject > section .ccq-box li:hover {
+  background: #fef9c3 !important;
+  transform: translate(-1px, -1px) !important;
+}
+div#\:\$p > svg > foreignObject > section .ccq-box li.ccq-correct {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  box-shadow: 3px 3px 0 #16a34a !important;
+  color: #166534 !important;
+}
+div#\:\$p > svg > foreignObject > section .ccq-box li.ccq-wrong {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  box-shadow: 3px 3px 0 #dc2626 !important;
+  color: #991b1b !important;
+}
+.ccq-feedback {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2.5px solid #1e293b;
+  font-size: 0.86em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ccq-feedback.ok { background: #dcfce7; color: #166534; border-color: #16a34a; }
+.ccq-feedback.no { background: #fef2f2; color: #991b1b; border-color: #dc2626; }
+.ccq-bm-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 2px solid #1e293b;
+  background: #fde047;
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.85em;
+  box-shadow: 2px 2px 0 #1e293b;
+}
+
+/* Fill-in-the-blank Reveal Pill */
+div#\:\$p > svg > foreignObject > section .quiz-blank {
+  display: inline-block !important;
+  padding: 2px 12px !important;
+  margin: 0 4px !important;
+  border-radius: 999px !important;
+  background: #fef08a !important;
+  color: #1e293b !important;
+  border: 2px solid #1e293b !important;
+  box-shadow: 2px 2px 0 #1e293b !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: all 0.14s ease !important;
+}
+div#\:\$p > svg > foreignObject > section .quiz-blank:hover {
+  transform: translateY(-1px);
+  background: #fde047 !important;
+}
+div#\:\$p > svg > foreignObject > section .quiz-blank.revealed {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border-color: #16a34a !important;
+  box-shadow: 2px 2px 0 #16a34a !important;
+}
+
+/* Cute Mascot Badge inside cover & callout */
+.cs-mascot-corner {
+  position: absolute;
+  bottom: 42px;
+  right: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fffdf7;
+  border: 2.5px solid #1e293b;
+  border-radius: 999px;
+  padding: 5px 14px 5px 6px;
+  box-shadow: 4px 4px 0 #1e293b;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 800;
+  z-index: 20;
+}
+
+/* Dark Mode for Slides */
+body.dark-mode div#\:\$p > svg > foreignObject > section:not(.lead) {
+  background-color: #1e293b !important;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1.5px, transparent 1.5px) !important;
+  color: #f1f5f9 !important;
+  border-color: #64748b !important;
+}
+body.dark-mode div#\:\$p > svg > foreignObject > section:not(.lead) h1,
+body.dark-mode div#\:\$p > svg > foreignObject > section:not(.lead) h2 {
+  color: #f8fafc !important;
+}
+body.dark-mode div#\:\$p > svg > foreignObject > section:not(.lead) h3 {
+  color: #7dd3fc !important;
+}
+body.dark-mode div#\:\$p > svg > foreignObject > section .left,
+body.dark-mode div#\:\$p > svg > foreignObject > section .right,
+body.dark-mode div#\:\$p > svg > foreignObject > section .ccq-box,
+body.dark-mode div#\:\$p > svg > foreignObject > section table {
+  background: #0f172a !important;
+  border-color: #64748b !important;
+  color: #f1f5f9 !important;
+}
+body.dark-mode div#\:\$p > svg > foreignObject > section table td,
+body.dark-mode div#\:\$p > svg > foreignObject > section .ccq-box li,
+body.dark-mode div#\:\$p > svg > foreignObject > section .ccq-box > p {
+  color: #f1f5f9 !important;
+  background: #1e293b !important;
+}
+body.dark-mode div#\:\$p > svg > foreignObject > section .callout,
+body.dark-mode div#\:\$p > svg > foreignObject > section blockquote {
+  background: #422006 !important;
+  color: #fef3c7 !important;
+  border-color: #f59e0b !important;
+}
+
+/* ===== Floating Manga Topbar & Side Arrows ===== */
+.cs-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2.5px solid #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 8px;
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', sans-serif;
+}
+body.dark-mode .cs-topbar {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: #475569;
+  color: #f1f5f9;
+}
+.cs-tb-left, .cs-tb-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.cs-tb-btn {
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1e293b;
+  background: #ffffff;
+  border: 2px solid #1e293b;
+  box-shadow: 2px 2px 0 #1e293b;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+.cs-tb-btn:hover { background: #fef9c3; transform: translate(-1px, -1px); }
+.cs-tb-btn.active { background: #fde047; }
+.cs-tb-btn.done { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.cs-tb-btn.disabled { opacity: 0.45; pointer-events: none; }
+body.dark-mode .cs-tb-btn {
+  background: #1e293b; color: #f8fafc; border-color: #64748b; box-shadow: 2px 2px 0 #020617;
+}
+.cs-jump-wrap { position: relative; }
+.cs-jump-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 340px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fffdf7;
+  border: 2.5px solid #1e293b;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #1e293b;
+  padding: 6px;
+  z-index: 2000;
+}
+.cs-jump-menu.open { display: block; }
+body.dark-mode .cs-jump-menu { background: #1e293b; border-color: #64748b; }
+.cs-jump-item {
+  width: 100%;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #1e293b;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+.cs-jump-item:hover { background: #fef9c3; }
+body.dark-mode .cs-jump-item { color: #f1f5f9; }
+body.dark-mode .cs-jump-item:hover { background: #334155; }
+.cs-jump-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 22px; border-radius: 6px;
+  background: #e2e8f0; color: #1e293b; font-size: 11px; font-weight: 800;
+}
+
+.cs-side-arrow {
+  position: fixed;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 950;
+  width: 40px;
+  height: 64px;
+  border-radius: 12px;
+  border: 2.5px solid #1e293b;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.cs-side-arrow:hover { background: #fde047; transform: translateY(-50%) scale(1.06); }
+.cs-side-prev { left: 8px; }
+.cs-side-next { right: 8px; }
+body.dark-mode .cs-side-arrow { background: #1e293b; color: #f8fafc; border-color: #64748b; }
+
+@media print {
+  .cs-topbar, .cs-side-arrow { display: none !important; }
+}
