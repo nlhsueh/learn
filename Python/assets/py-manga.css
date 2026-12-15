@@ -1579,3 +1579,38 @@ body.dark-mode .cool-badge-card.trophy-open.unlocked .trophy-status-pill {
 
 body.dark-mode .head-media-btn.voice-page-btn { background: #102a29; color: #5eead4; border-color: #2dd4bf; }
 body.dark-mode .head-media-btn.demo-btn { background: #2b1416; color: #fca5a5; border-color: #f87171; }
+
+/* ===== Prevent Left Card / Split Panel Overflow ===== */
+.manga-split {
+  min-height: 0;
+  align-items: stretch;
+}
+.manga-split > .panel,
+.manga-split > div {
+  min-height: 0;
+}
+.manga-split > .panel {
+  overflow-y: auto;
+  padding: 12px 14px;
+  gap: 8px;
+}
+.manga-split > .panel .key-points {
+  padding: 8px 11px;
+  font-size: 0.85rem;
+  line-height: 1.48;
+}
+.manga-split > .panel .comic-bubble {
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.head-media-btn.demo-btn:not(:disabled):hover {
+  background: #dc2626;
+  color: #ffffff;
+  transform: translate(-1px, -1px);
+}
+.head-media-btn.demo-btn.done {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+}

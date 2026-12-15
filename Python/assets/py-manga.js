@@ -27,8 +27,19 @@
     const actions = document.createElement('div');
     actions.className = 'slide-head-actions';
 
-    const demoTitle = slide.getAttribute('data-demo-title');
-    if (demoTitle) {
+    const demoYtId = slide.getAttribute('data-yt-id');
+    const demoTitle = slide.getAttribute('data-demo-title') || slide.getAttribute('data-yt-title');
+    if (demoYtId) {
+      const demoBtn = document.createElement('button');
+      demoBtn.type = 'button';
+      demoBtn.className = 'head-media-btn demo-btn yt-video-trigger';
+      demoBtn.setAttribute('data-yt-id', demoYtId);
+      demoBtn.setAttribute('data-yt-title', slide.getAttribute('data-yt-title') || demoTitle || 'Demo 影片');
+      demoBtn.setAttribute('data-yt-goal', slide.getAttribute('data-yt-goal') || '80');
+      demoBtn.title = `點擊開啟滿版 Demo 影片：${demoTitle || '教學影片'}`;
+      demoBtn.textContent = '🎬 Demo（已看 0%）';
+      actions.appendChild(demoBtn);
+    } else if (demoTitle) {
       const demoBtn = document.createElement('button');
       demoBtn.type = 'button';
       demoBtn.className = 'head-media-btn demo-btn is-disabled';
@@ -1084,7 +1095,9 @@
     const base = btn.getAttribute('data-yt-title') || '教學影片';
     btn.classList.toggle('done', done);
     const subEl = btn.querySelector('.yt-card-sub');
-    if (subEl) {
+    if (btn.classList.contains('head-media-btn')) {
+      btn.textContent = done ? `✅ Demo（${pct}%）` : `🎬 Demo（${pct}%）`;
+    } else if (subEl) {
       const secInfo = dur > 0 ? `（實看 ${watchedSec}s / ${Math.round(dur)}s）` : (watchedSec > 0 ? `（實看約 ${watchedSec}s）` : '');
       subEl.textContent = done
         ? `✅ 已看 ${pct}% ${secInfo} · 🎬 專注觀影徽章已解鎖！`

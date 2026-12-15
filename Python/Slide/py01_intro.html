@@ -458,7 +458,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>初學前兩週用 Google Colab 零阻力上手完全沒問題；但進入多檔案模組與專題開發時，請務必切換到地端 VS Code + 虛擬環境！</div>
 </div>
-</section><section class="slide" data-title="線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）" data-demo-title="Google Colab 實機操作 Demo">
+</section><section class="slide" data-title="線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）" data-demo-title="3 分鐘 Google Colab 官方教學" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 3 · 線上環境 ①</span>
     <h2 class="slide-h2">線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）</h2>
@@ -474,10 +474,6 @@ str -&gt; Python 3.12
             打開 <a href="https://colab.research.google.com" target="_blank" rel="noopener" style="color:#c2410c;font-weight:800;text-decoration:underline;">colab.research.google.com ↗</a> 就能立刻寫 Python！程式碼拆成一格一格 <strong>Cell</strong>，按 <code>Shift + Enter</code> 分段執行並即時看輸出。
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <a class="colab-link-btn" href="https://colab.research.google.com" target="_blank" rel="noopener">🚀 開啟 Google Colab ↗</a>
-          <button type="button" class="yt-jump-btn" onclick="document.querySelector('.yt-slide-panel')?.closest('.slide') && window.dispatchEvent(new CustomEvent('nlh:jump-yt'))">🎬 前往下一頁看 Colab 教學影片 →</button>
-        </div>
         <div class="key-points" style="font-size:0.84rem;line-height:1.45;padding:8px 11px;"><strong>Colab 實戰三大必知技巧：</strong>
     <ul style="margin-top:4px;">
       <li><strong>免費 GPU：</strong>選單「執行階段 → 變更執行階段類型」可啟用 T4 GPU。</li>
@@ -491,10 +487,7 @@ str -&gt; Python 3.12
   <div class="py-runner-bar">
     <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>colab_quickstart.ipynb</span></div>
     <div class="py-runner-btns">
-      <button type="button" class="run-btn">▶ 執行</button>
-      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
       <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
-      <button type="button" class="reset-btn" title="重置">↺</button>
     </div>
   </div>
   <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># [Cell 1] 檢查 Python 版本與硬體環境（Colab 內可用 ! 執行系統指令）</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">import</span> sys, platform</span></div><div class="code-line"><span class="ln-num">3</span><span><span class="fn">print</span>(<span class="str">&#x27;Python:&#x27;</span>, sys.version.split()[<span class="num">0</span>], <span class="str">&#x27;| OS:&#x27;</span>, platform.system())</span></div><div class="code-line"><span class="ln-num">4</span><span></span></div><div class="code-line"><span class="ln-num">5</span><span><span class="cm"># [Cell 2] 掛載 Google Drive，避免重啟後檔案消失</span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="cm"># from google.colab import drive</span></span></div><div class="code-line"><span class="ln-num">7</span><span><span class="cm"># drive.mount(&#x27;/content/drive&#x27;)</span></span></div><div class="code-line"><span class="ln-num">8</span><span></span></div><div class="code-line"><span class="ln-num">9</span><span><span class="cm"># [Cell 3] 互動格最大優勢：分段實驗並即時檢視結果</span></span></div><div class="code-line"><span class="ln-num">10</span><span>scores = [<span class="num">88</span>, <span class="num">92</span>, <span class="num">79</span>, <span class="num">95</span>]</span></div><div class="code-line"><span class="ln-num">11</span><span>avg = <span class="fn">sum</span>(scores) / <span class="fn">len</span>(scores)</span></div><div class="code-line"><span class="ln-num">12</span><span><span class="fn">print</span>(<span class="str">f&#x27;班級平均：{avg:.1f} 分（共 {len(scores)} 筆）&#x27;</span>)</span></div></div>
@@ -508,26 +501,6 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>Colab 非常適合「探索與實驗」，但記住：交作業前一定要執行一次 Restart &amp; Run All，確認由上到下完全可重現！</div>
 </div>
-</section><section class="slide slide-video" data-title="🎬 實戰影片：3 分鐘上手 Google Colab（觀看統計）">
-  <div class="slide-head" style="justify-content:space-between;">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span class="slide-tag tag-code">STAGE 3 · 影音實戰</span>
-      <h2 class="slide-h2">🎬 3 分鐘上手 Google Colab（防快轉觀看追蹤）</h2>
-    </div>
-    <button type="button" class="tb-btn primary yt-video-trigger" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80">⛶ 滿版劇院模式</button>
-  </div>
-  <div class="slide-body yt-slide-panel" data-yt-inline="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80">
-    <div class="yt-inline-stage">
-      <div id="ytInlinePlayer_inN8seMm7UI"></div>
-    </div>
-    <div class="yt-progress-panel yt-inline-prog">
-      <div class="yt-prog-head">
-        <span class="yt-inline-text">有效觀看進度：0%（直接按播放即可開始統計，快轉不計分）</span>
-        <span class="yt-inline-status" style="color:#b91c1c;">尚未達標（目標 80% 解鎖 🎬 專注觀影徽章）</span>
-      </div>
-      <div class="yt-prog-bar"><div class="yt-prog-fill yt-inline-fill" style="width:0%;"></div></div>
-    </div>
-  </div>
 </section><section class="slide" data-title="線上環境實戰 ②：GitHub Codespaces、Kaggle 與 Replit" data-demo-title="Codespaces 雲端開發 Demo">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 3 · 線上環境 ②</span>
@@ -646,10 +619,7 @@ Installed 12 packages in 19ms
   <div class="py-runner-bar">
     <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>env_workflow.sh</span></div>
     <div class="py-runner-btns">
-      <button type="button" class="run-btn">▶ 執行</button>
-      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
       <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
-      <button type="button" class="reset-btn" title="重置">↺</button>
     </div>
   </div>
   <div class="py-code-lines" style="font-size:0.78rem;overflow-x:auto;"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 方案 A：內建標準 venv + pip</span></span></div><div class="code-line"><span class="ln-num">2</span><span>python3 -m venv .venv          <span class="cm"># 建虛擬環境</span></span></div><div class="code-line"><span class="ln-num">3</span><span>source .venv/bin/activate      <span class="cm"># 啟動環境</span></span></div><div class="code-line"><span class="ln-num">4</span><span>pip install requests pytest    <span class="cm"># 隔離安裝</span></span></div><div class="code-line"><span class="ln-num">5</span><span>pip freeze &gt; requirements.txt  <span class="cm"># 匯出清單</span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="cm"># 方案 B：現代極速工具 uv（推薦）</span></span></div><div class="code-line"><span class="ln-num">7</span><span>uv init my-app &amp;&amp; cd my-app    <span class="cm"># 初始化專案</span></span></div><div class="code-line"><span class="ln-num">8</span><span>uv add fastapi pytest          <span class="cm"># 自動建環境並鎖版</span></span></div><div class="code-line"><span class="ln-num">9</span><span>uv run python main.py          <span class="cm"># 免 activate 直接跑</span></span></div></div>
