@@ -9,7 +9,7 @@
       id: 'python',
       cat: 'cs',
       emoji: '🐍',
-      name: 'Python 技術漫畫',
+      name: 'Python 互動講義',
       accent: '#ca8a04',
       indexPath: 'Python/index.html',
       units: [
@@ -52,7 +52,7 @@
       id: 'japanese',
       cat: 'lang',
       emoji: '🇯🇵',
-      name: '漫畫學日語',
+      name: '輕鬆學日語',
       accent: '#e11d48',
       indexPath: 'Japanese/index.html',
       units: [
@@ -67,7 +67,7 @@
       id: 'korean',
       cat: 'lang',
       emoji: '🇰🇷',
-      name: '漫畫學韓語',
+      name: '輕鬆學韓語',
       accent: '#2563eb',
       indexPath: 'Korean/index.html',
       units: [
@@ -866,7 +866,7 @@
           <div style="font-size:2rem;margin-bottom:0.4rem;">🎉</div>
           <div>目前沒有「不熟書籤」項目！</div>
           <div style="font-size:0.84rem;margin-top:0.45rem;font-weight:600;">
-            在任一課程單元點擊 <strong>⭐ 不熟</strong>，或在日／韓語漫畫句型卡片旁點擊 <strong>⭐</strong>，或在小測驗答錯時加入書籤，就能在這裡無限循環練習直到你親自取消！
+            在任一課程單元點擊 <strong>⭐ 不熟</strong>，或在日／韓語互動句型卡片旁點擊 <strong>⭐</strong>，或在小測驗答錯時加入書籤，就能在這裡無限循環練習直到你親自取消！
           </div>
           <div style="margin-top:1rem;">
             <button type="button" class="st-pill-btn primary" id="stGoQuizBtn">🧠 先去做隨堂小測驗</button>
@@ -1110,47 +1110,56 @@
     });
   }
 
+  // Progress tab active course (one course per progress table)
+  let progressCourseId = 'python';
+
   function renderProgressTab(body, data) {
-    const overall = getOverallStats(data);
+    const isHub = pageCourse === 'hub';
+    const targetId = isHub ? progressCourseId : pageCourse;
+    const course = COURSES.find((c) => c.id === targetId) || COURSES[0];
+    const cs = getCourseStats(data, course.id);
+
     body.innerHTML = `
+      ${isHub ? `
+        <div class="st-quiz-filter" style="margin-bottom:0.2rem;">
+          ${COURSES.map((c) => `<button type="button" class="st-qf-btn${c.id === course.id ? ' active' : ''}" data-prog-switch="${c.id}">${c.emoji} ${c.name}</button>`).join('')}
+        </div>
+      ` : ''}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
         <div style="font-weight:800;font-size:0.98rem;">
-          總學習進度：${overall.done} / ${overall.total} 單元（${overall.pct}%）
+          ${course.emoji} ${course.name} 學習進度：${cs.done} / ${cs.total} 單元（${cs.pct}%）
         </div>
-        <div style="font-size:0.8rem;font-weight:700;color:#64748b;">勾選進度會自動保存在本機瀏覽器</div>
+        <div style="font-size:0.8rem;font-weight:700;color:#64748b;">勾選進度自動保存在本機瀏覽器</div>
       </div>
-      <div class="st-bar-track"><div class="st-bar-fill" style="width:${overall.pct}%;"></div></div>
-      ${COURSES.map((c) => {
-        const cs = getCourseStats(data, c.id);
-        return `
-          <div class="st-prog-group">
-            <div class="st-prog-head">
-              <span>${c.emoji} ${c.name}</span>
-              <span style="color:${c.accent};">${cs.done} / ${cs.total} (${cs.pct}%)</span>
-            </div>
-            <div class="st-prog-list">
-              ${c.units.map((u) => {
-                const isDone = !!data.completedUnits[u.id];
-                const isBm = !!data.bookmarkedUnits[u.id];
-                return `
-                  <div class="st-prog-row${isDone ? ' is-done' : ''}">
-                    <label class="st-prog-check">
-                      <input type="checkbox" data-prog-unit="${u.id}" ${isDone ? 'checked' : ''}>
-                      <span>${u.code} · ${escapeHtml(u.title)}</span>
-                    </label>
-                    <div style="display:flex;gap:0.35rem;flex-shrink:0;">
-                      <button type="button" class="st-icon-btn${isBm ? ' marked' : ''}" data-prog-bm="${u.id}" title="${isBm ? '取消不熟書籤' : '標記為不熟書籤'}">${isBm ? '★' : '☆'}</button>
-                      <a class="st-icon-btn" href="${pageBase}${u.path}" title="開啟此單元" style="text-decoration:none;">→</a>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }).join('')}
+      <div class="st-bar-track"><div class="st-bar-fill" style="width:${cs.pct}%;"></div></div>
+      <div class="st-prog-group">
+        <div class="st-prog-list">
+          ${course.units.map((u) => {
+            const isDone = !!data.completedUnits[u.id];
+            const isBm = !!data.bookmarkedUnits[u.id];
+            return `
+              <div class="st-prog-row${isDone ? ' is-done' : ''}">
+                <label class="st-prog-check">
+                  <input type="checkbox" data-prog-unit="${u.id}" ${isDone ? 'checked' : ''}>
+                  <span>${u.code} · ${escapeHtml(u.title)}</span>
+                </label>
+                <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+                  <button type="button" class="st-icon-btn${isBm ? ' marked' : ''}" data-prog-bm="${u.id}" title="${isBm ? '取消不熟書籤' : '標記為不熟書籤'}">${isBm ? '★' : '☆'}</button>
+                  <a class="st-icon-btn" href="${pageBase}${u.path}" title="開啟此單元" style="text-decoration:none;">→</a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
     `;
 
+    body.querySelectorAll('[data-prog-switch]').forEach((b) => {
+      b.addEventListener('click', () => {
+        progressCourseId = b.getAttribute('data-prog-switch');
+        renderModal();
+      });
+    });
     body.querySelectorAll('[data-prog-unit]').forEach((cb) => {
       cb.addEventListener('change', () => {
         toggleUnitDone(cb.getAttribute('data-prog-unit'));
@@ -1206,7 +1215,7 @@
             ⭐ 不熟反覆練習 <span class="st-nav-badge${overall.unfamiliarCount === 0 ? ' zero' : ''}">${overall.unfamiliarCount}</span>
           </button>
           <button type="button" class="st-pill-btn primary" data-open-st="quiz">🧠 隨堂小測驗</button>
-          <button type="button" class="st-pill-btn" data-open-st="progress">📋 總進度表</button>
+          <button type="button" class="st-pill-btn" data-open-st="progress">📋 ${isHub ? '各課進度表' : '本課進度表'}</button>
         </div>
       </div>
       <div class="st-bar-track"><div class="st-bar-fill" style="width:${curStats.pct}%;"></div></div>

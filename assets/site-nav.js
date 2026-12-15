@@ -10,8 +10,8 @@
         {
           id: 'python',
           emoji: '🐍',
-          title: 'Python 技術漫畫講義',
-          sub: '3 章節 · 71 頁互動漫畫 · 逐行解析 / 單步追蹤 / 閱讀證明',
+          title: 'Python 互動圖解講義',
+          sub: '3 章節 · 71 頁互動圖解 · 逐行解析 / 單步追蹤 / 閱讀證明',
           path: 'Python/index.html',
           accent: '#059669'
         },
@@ -40,16 +40,16 @@
         {
           id: 'japanese',
           emoji: '🇯🇵',
-          title: '漫畫學日語（初級會話）',
-          sub: '5 單元 · 100+ 頁有聲漫畫 · 五十音友善',
+          title: '輕鬆學日語（初級會話）',
+          sub: '5 單元 · 100+ 頁有聲互動 · 五十音友善',
           path: 'Japanese/index.html',
           accent: '#e11d48'
         },
         {
           id: 'korean',
           emoji: '🇰🇷',
-          title: '漫畫學韓語（零基礎）',
-          sub: '5 單元 · 100 頁有聲漫畫 · 積木拼字入門',
+          title: '輕鬆學韓語（零基礎）',
+          sub: '5 單元 · 100 頁有聲互動 · 積木拼字入門',
           path: 'Korean/index.html',
           accent: '#2563eb'
         }

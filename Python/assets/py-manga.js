@@ -335,6 +335,48 @@
     return { count: allYtTriggers.length, doneVideos, avgPct, totalWatchedSec, totalDurSec };
   }
 
+  function renderChapterCrest(chCode, tier) {
+    const isPerfect = tier === 'perfect';
+    const isCert = tier === 'cert';
+    const fill = isPerfect ? 'url(#crestGold)' : (isCert ? 'url(#crestTeal)' : '#e2e8f0');
+    const txtColor = isPerfect ? '#78350f' : (isCert ? '#ffffff' : '#64748b');
+    const starColor = isPerfect ? '#fef08a' : (isCert ? '#5eead4' : '#cbd5e1');
+    return `
+      <svg class="chapter-crest-svg ${isPerfect ? 'mastered' : ''}" viewBox="0 0 100 100" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+          <linearGradient id="crestTeal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0f766e"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 6 L88 20 L84 62 Q82 82 50 95 Q18 82 16 62 L12 20 Z" fill="${fill}" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M50 14 L80 25 L77 60 Q75 76 50 86 Q25 76 23 60 L20 25 Z" fill="none" stroke="${starColor}" stroke-width="2" stroke-dasharray="${isPerfect || isCert ? 'none' : '4 3'}"/>
+        <polygon points="50,20 53.5,28 62,28.5 55.5,34 57.5,42 50,37.5 42.5,42 44.5,34 38,28.5 46.5,28" fill="${starColor}" stroke="#0f172a" stroke-width="1.6"/>
+        <text x="50" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="${txtColor}">${chCode}</text>
+        <text x="50" y="75" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="900" fill="${txtColor}">${isPerfect ? 'PERFECT' : (isCert ? 'CERTIFIED' : 'IN PROG')}</text>
+      </svg>
+    `;
+  }
+
+  function renderSkillEmblem(icon, colorA, colorB, unlocked) {
+    const uid = 'bg_' + Math.random().toString(36).slice(2, 8);
+    return `
+      <svg viewBox="0 0 100 100" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${colorA}"/><stop offset="100%" stop-color="${colorB}"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#${uid})" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="50,12 82,31 82,69 50,88 18,69 18,31" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+        <text x="50" y="61" text-anchor="middle" font-size="34">${icon}</text>
+        ${unlocked ? '<circle cx="80" cy="20" r="9" fill="#fde047" stroke="#0f172a" stroke-width="2.2"/><text x="80" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">★</text>' : ''}
+      </svg>
+    `;
+  }
+
   function renderChapterStats() {
     if (!badgeSlideBody || TOTAL_INTERACTIVE <= 0) return;
     const validIds = Array.from(completedInteractions);
@@ -357,7 +399,8 @@
     const slidePct = TOTAL_SLIDES ? Math.round((doneSlides / TOTAL_SLIDES) * 100) : 100;
     badges.push({
       icon: '📖',
-      title: '漫畫探索者',
+      cA: '#2dd4bf', cB: '#0f766e',
+      title: '頁面探索者',
       unlocked: slidePct >= 90,
       pct: slidePct,
       desc: `已閱讀 ${doneSlides} / ${TOTAL_SLIDES} 頁（達 90% 解鎖）`
@@ -367,6 +410,7 @@
       const codePct = Math.round((doneCode / TOTAL_CODE_ACTS) * 100);
       badges.push({
         icon: '💻',
+        cA: '#38bdf8', cB: '#4f46e5',
         title: '程式除錯大師',
         unlocked: codePct >= 80,
         pct: codePct,
@@ -381,6 +425,7 @@
         : (ytInfo.totalWatchedSec > 0 ? `實看約 ${ytInfo.totalWatchedSec}s（${ytInfo.avgPct}%）` : '尚未開始觀看（看滿 80% 解鎖）');
       badges.push({
         icon: '🎬',
+        cA: '#fb7185', cB: '#dc2626',
         title: '專注觀影者',
         unlocked: ytUnlocked,
         pct: ytInfo.avgPct,
@@ -392,6 +437,7 @@
       const checkPct = Math.round((doneCheck / TOTAL_CHECK_ACTS) * 100);
       badges.push({
         icon: '🃏',
+        cA: '#fbbf24', cB: '#ea580c',
         title: '觀念檢核達人',
         unlocked: checkPct >= 80,
         pct: checkPct,
@@ -403,6 +449,7 @@
       const voicePct = Math.round((doneVoice / TOTAL_VOICE_ACTS) * 100);
       badges.push({
         icon: '🎙️',
+        cA: '#c084fc', cB: '#7c3aed',
         title: '聽覺專注學者',
         unlocked: voicePct >= 50,
         pct: voicePct,
@@ -413,10 +460,11 @@
     const unlockedCount = badges.filter(b => b.unlocked).length;
 
     const cast = (window.NLH_CAST && window.NLH_CAST.get) ? window.NLH_CAST.get() : { studentName: '宇軒', studentNo: '' };
-    const avatarHtml = (window.NLH_CAST && window.NLH_CAST.renderAvatar) ? window.NLH_CAST.renderAvatar('student', 62) : '';
+    const avatarHtml = (window.NLH_CAST && window.NLH_CAST.renderAvatar) ? window.NLH_CAST.renderAvatar('student', 58) : '';
     const sName = (cast.studentName || '宇軒').trim();
     const sNo = (cast.studentNo || '').trim().toUpperCase();
     const chCode = getChapterCode();
+    const crestTier = score100 >= 100 ? 'perfect' : (score100 >= 80 ? 'cert' : 'progress');
     const now = new Date();
     const stampDate = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
     const ytScan = TOTAL_YT_ACTS > 0 ? ` | YT:${ytInfo.avgPct}%(${ytInfo.totalWatchedSec}s)` : '';
@@ -430,18 +478,21 @@
 
     badgeSlideBody.innerHTML = `
       <div class="badge-hero-card">
-        <span class="cert-stamp">${score100 >= 100 ? '🏆 PERFECT 100!' : (score100 >= 80 ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖')}</span>
+        <span class="cert-stamp">${score100 >= 100 ? '🏆 CHAPTER MASTER 100!' : (score100 >= 80 ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖')}</span>
         <div class="badge-hero-top">
-          <div class="cert-student">
-            ${avatarHtml}
-            <div class="cert-id-box">
-              <div class="cert-title-tag">MANGA LEARNING RECORD // 本章徽章紀錄（可截圖繳交）</div>
-              <div class="cert-name-line">
-                <span class="cert-name">${sName}</span>
-                ${sNo
-                  ? `<span class="cert-sid">學號：${sNo}</span>`
-                  : `<span class="cert-sid missing" data-open-cast="1" title="點此補填學號">⚠️ 點此填寫學號</span>`}
-                <span style="font-size:0.76rem;font-weight:800;color:#64748b;">${chCode} · 已獲 ${unlockedCount}/${badges.length} 枚徽章</span>
+          <div class="chapter-crest-wrap">
+            ${renderChapterCrest(chCode, crestTier)}
+            <div class="cert-student">
+              ${avatarHtml}
+              <div class="cert-id-box">
+                <div class="cert-title-tag">CHAPTER BADGE &amp; LEARNING RECORD // 本章徽章紀錄</div>
+                <div class="cert-name-line">
+                  <span class="cert-name">${sName}</span>
+                  ${sNo
+                    ? `<span class="cert-sid">學號：${sNo}</span>`
+                    : `<span class="cert-sid missing" data-open-cast="1" title="點此補填學號">⚠️ 點此填寫學號</span>`}
+                  <span style="font-size:0.78rem;font-weight:800;color:#475569;">已解鎖 ${unlockedCount}/${badges.length} 枚技能徽章</span>
+                </div>
               </div>
             </div>
           </div>
@@ -461,18 +512,14 @@
         </div>
       </div>
 
-      <div class="badge-grid">
+      <div class="badge-grid cool-badges">
         ${badges.map(b => `
-          <div class="ach-badge-card ${b.unlocked ? 'unlocked' : ''}">
-            <div class="ach-badge-top">
-              <div class="ach-medal">${b.icon}</div>
-              <div>
-                <div class="ach-badge-title">${b.title}</div>
-                <span class="ach-badge-status">${b.unlocked ? '🏅 徽章已解鎖' : '⏳ 進行中 ' + b.pct + '%'}</span>
-              </div>
-            </div>
-            <div class="ach-badge-desc">${b.desc}</div>
-            <div class="ach-mini-track"><div class="ach-mini-fill" style="width:${b.pct}%;"></div></div>
+          <div class="cool-badge-card ${b.unlocked ? 'unlocked' : ''}">
+            <span class="cool-ribbon">${b.unlocked ? 'UNLOCKED ★' : b.pct + '%'}</span>
+            <div class="cool-emblem">${renderSkillEmblem(b.icon, b.cA, b.cB, b.unlocked)}</div>
+            <div class="cool-badge-name">${b.title}</div>
+            <div class="cool-badge-desc">${b.desc}</div>
+            <div class="cool-badge-bar"><div class="cool-badge-fill" style="width:${b.pct}%;"></div></div>
           </div>
         `).join('')}
       </div>
@@ -599,6 +646,7 @@
   ytModal.addEventListener('click', (e) => { if (e.target === ytModal) closeYtModal(); });
 
   function openYtModal(btn) {
+    pauseAllInlineYt();
     const ytId = btn.getAttribute('data-yt-id');
     const title = btn.getAttribute('data-yt-title') || '教學影片';
     const goal = parseInt(btn.getAttribute('data-yt-goal') || '80', 10);
@@ -663,6 +711,94 @@
       });
     });
   }
+
+  // 2.56 Inline Full-Slide YouTube Player Support
+  const inlineYtPlayers = new Map();
+  let inlineYtTimers = new Map();
+
+  function mountInlineYtOnSlide(slideEl) {
+    const panel = slideEl && slideEl.querySelector('.yt-slide-panel[data-yt-inline]');
+    if (!panel) return;
+    const ytId = panel.getAttribute('data-yt-inline');
+    const goal = parseInt(panel.getAttribute('data-yt-goal') || '80', 10);
+    const mountId = 'ytInlinePlayer_' + ytId;
+    const matchTrigger = allYtTriggers.find(b => b.getAttribute('data-yt-id') === ytId);
+    const iid = matchTrigger ? matchTrigger.dataset.iid : ('yt-inline-' + ytId);
+
+    const textEl = panel.querySelector('.yt-inline-text');
+    const statusEl = panel.querySelector('.yt-inline-status');
+    const fillEl = panel.querySelector('.yt-inline-fill');
+
+    function refreshInline(dur) {
+      if (dur > 0) {
+        try { localStorage.setItem('nlh_py_yt_dur_' + curFileForStats + '_' + ytId, String(Math.round(dur))); } catch (_) {}
+      }
+      const buckets = loadYtBuckets(ytId);
+      const totalBuckets = dur > 0 ? Math.max(1, Math.ceil(dur / 2)) : 0;
+      const pct = totalBuckets > 0 ? Math.min(100, Math.round((buckets.size / totalBuckets) * 100)) : 0;
+      const watchedSec = dur > 0 ? Math.min(Math.round(dur), buckets.size * 2) : buckets.size * 2;
+      const done = pct >= goal || completedInteractions.has(iid + '-done');
+      if (textEl) textEl.textContent = dur > 0
+        ? `有效觀看進度：${pct}%（已實看約 ${watchedSec} 秒 / 總長 ${Math.round(dur)} 秒 · 快轉不計分）`
+        : `有效觀看進度：${pct}%`;
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (statusEl) {
+        statusEl.textContent = done ? '✅ 已達標！已解鎖 🎬 專注觀影徽章' : `尚未達標（目標 ${goal}% 解鎖 🎬 專注觀影徽章）`;
+        statusEl.style.color = done ? '#15803d' : '#b91c1c';
+      }
+      if (pct >= goal) recordInteraction(iid + '-done');
+      else renderChapterStats();
+    }
+
+    if (inlineYtPlayers.has(ytId)) {
+      const p = inlineYtPlayers.get(ytId);
+      if (p && typeof p.getDuration === 'function') refreshInline(p.getDuration());
+      return;
+    }
+
+    ensureYtApi(() => {
+      if (inlineYtPlayers.has(ytId)) return;
+      const player = new window.YT.Player(mountId, {
+        videoId: ytId,
+        playerVars: { rel: 0, modestbranding: 1, origin: location.origin },
+        events: {
+          onReady: (ev) => refreshInline(ev.target.getDuration()),
+          onStateChange: (ev) => {
+            if (ev.data === window.YT.PlayerState.PLAYING) {
+              recordInteraction(iid + '-start');
+              if (!inlineYtTimers.has(ytId)) {
+                const timer = setInterval(() => {
+                  if (!player || typeof player.getCurrentTime !== 'function') return;
+                  if (player.getPlayerState() !== window.YT.PlayerState.PLAYING) return;
+                  const t = player.getCurrentTime();
+                  const d = player.getDuration();
+                  const b = loadYtBuckets(ytId);
+                  b.add(Math.floor(t / 2));
+                  saveYtBuckets(ytId, b);
+                  refreshInline(d);
+                }, 1000);
+                inlineYtTimers.set(ytId, timer);
+              }
+            } else if (ev.data === window.YT.PlayerState.ENDED) {
+              refreshInline(ev.target.getDuration());
+            }
+          }
+        }
+      });
+      inlineYtPlayers.set(ytId, player);
+    });
+  }
+
+  function pauseAllInlineYt() {
+    inlineYtPlayers.forEach((p) => {
+      try { if (p && typeof p.pauseVideo === 'function') p.pauseVideo(); } catch (_) {}
+    });
+  }
+
+  window.addEventListener('nlh:jump-yt', () => {
+    const idx = slides.findIndex(s => s.querySelector('.yt-slide-panel'));
+    if (idx >= 0) goTo(idx);
+  });
 
   // Restore saved YouTube button badges on load
   allYtTriggers.forEach(btn => {
@@ -912,9 +1048,11 @@
     if (idx < 0) idx = 0;
     if (idx >= slides.length) idx = slides.length - 1;
     stopVoice();
+    pauseAllInlineYt();
     modal.classList.remove('open');
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     current = idx;
+    mountInlineYtOnSlide(slides[current]);
     if (counterEl) counterEl.textContent = (current + 1) + ' / ' + slides.length;
     if (progressFill) progressFill.style.width = (((current + 1) / slides.length) * 100) + '%';
     if (prevBtn) prevBtn.disabled = current === 0;

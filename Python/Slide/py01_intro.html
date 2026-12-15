@@ -59,7 +59,7 @@
       <div class="panel bg-sky">
         <span class="panel-num">STAGE 2 · Python 核心定位（P.5–8）</span>
         <div style="font-weight:800;font-size:1.08rem;margin-top:6px;">語言哲學、底層特色與五大生態</div>
-        <div style="font-size:0.95rem;color:#334155;line-height:1.6;">認識 Guido van Rossum、《The Zen of Python》、CPython Bytecode、動態強型別與膠水語言定位，加上實務漫畫劇場 ①。</div>
+        <div style="font-size:0.95rem;color:#334155;line-height:1.6;">認識 Guido van Rossum、《The Zen of Python》、CPython Bytecode、動態強型別與膠水語言定位，加上實務情境劇場 ①。</div>
       </div>
       <div class="panel bg-indigo">
         <span class="panel-num">STAGE 3 · 開發環境實戰（P.9–14）</span>
@@ -69,7 +69,7 @@
       <div class="panel bg-amber">
         <span class="panel-num">STAGE 4 · AI 協作與防雷（P.15–22）</span>
         <div style="font-weight:800;font-size:1.08rem;margin-top:6px;">高效 Prompt、四大隱形地雷與檢核</div>
-        <div style="font-size:0.95rem;color:#334155;line-height:1.6;">學會把 AI 當蘇格拉底式家教與 Reviewer、識破 Slopsquatting 與 <code>eval()</code> 漏洞、完成深夜救火漫畫 ②、深度 Q&amp;A 與互動測驗。</div>
+        <div style="font-size:0.95rem;color:#334155;line-height:1.6;">學會把 AI 當蘇格拉底式家教與 Reviewer、識破 Slopsquatting 與 <code>eval()</code> 漏洞、完成深夜救火情境 ②、深度 Q&amp;A 與互動測驗。</div>
       </div>
     </div>
   </div>
@@ -335,7 +335,7 @@ str -&gt; Python 3.12
 </div>
 </section><section class="slide" data-title="實務劇本：開學第一週：「AI 都會寫 Python 了，我幹嘛還要自己學？」">
   <div class="slide-head">
-    <span class="slide-tag tag-manga">SCENE // 工程實務漫畫</span>
+    <span class="slide-tag tag-manga">SCENE // 工程實務情境</span>
     <h2 class="slide-h2">開學第一週：「AI 都會寫 Python 了，我幹嘛還要自己學？」</h2>
   </div>
   <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">
@@ -453,7 +453,7 @@ str -&gt; Python 3.12
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <a class="colab-link-btn" href="https://colab.research.google.com" target="_blank" rel="noopener">🚀 開啟 Google Colab ↗</a>
-          <button type="button" class="yt-video-trigger" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Colab 教學影片" data-yt-goal="80">🎬 3 分鐘 Colab 教學影片（滿版 · 已看 0%）</button>
+          <button type="button" class="yt-jump-btn" onclick="document.querySelector('.yt-slide-panel')?.closest('.slide') && window.dispatchEvent(new CustomEvent('nlh:jump-yt'))">🎬 前往下一頁看 Colab 教學影片 →</button>
         </div>
         <div class="key-points" style="font-size:0.84rem;line-height:1.45;padding:8px 11px;"><strong>Colab 實戰三大必知技巧：</strong>
     <ul style="margin-top:4px;">
@@ -485,6 +485,26 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>Colab 非常適合「探索與實驗」，但記住：交作業前一定要執行一次 Restart &amp; Run All，確認由上到下完全可重現！</div>
 </div>
+</section><section class="slide slide-video" data-title="🎬 實戰影片：3 分鐘上手 Google Colab（觀看統計）">
+  <div class="slide-head" style="justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="slide-tag tag-code">STAGE 3 · 影音實戰</span>
+      <h2 class="slide-h2">🎬 3 分鐘上手 Google Colab（防快轉觀看追蹤）</h2>
+    </div>
+    <button type="button" class="tb-btn primary yt-video-trigger" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80">⛶ 滿版劇院模式</button>
+  </div>
+  <div class="slide-body yt-slide-panel" data-yt-inline="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80">
+    <div class="yt-inline-stage">
+      <div id="ytInlinePlayer_inN8seMm7UI"></div>
+    </div>
+    <div class="yt-progress-panel yt-inline-prog">
+      <div class="yt-prog-head">
+        <span class="yt-inline-text">有效觀看進度：0%（直接按播放即可開始統計，快轉不計分）</span>
+        <span class="yt-inline-status" style="color:#b91c1c;">尚未達標（目標 80% 解鎖 🎬 專注觀影徽章）</span>
+      </div>
+      <div class="yt-prog-bar"><div class="yt-prog-fill yt-inline-fill" style="width:0%;"></div></div>
+    </div>
+  </div>
 </section><section class="slide" data-title="線上環境實戰 ②：GitHub Codespaces、Kaggle 與 Replit">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 3 · 線上環境 ②</span>
@@ -797,7 +817,7 @@ Installed 12 packages in 19ms
 </div>
 </section><section class="slide" data-title="實務劇本：作業救火實錄：AI 寫的成績平均程式，交出去竟然當機了！">
   <div class="slide-head">
-    <span class="slide-tag tag-manga">SCENE // 新手除錯漫畫</span>
+    <span class="slide-tag tag-manga">SCENE // 新手除錯情境</span>
     <h2 class="slide-h2">作業救火實錄：AI 寫的成績平均程式，交出去竟然當機了！</h2>
   </div>
   <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">

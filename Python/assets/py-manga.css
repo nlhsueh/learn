@@ -1096,3 +1096,160 @@ body.dark-mode .yt-video-card.done .yt-card-sub { color: #86efac; }
   height: 100% !important;
   display: block !important;
 }
+
+/* ===== Full-Slide Inline YouTube Video Stage ===== */
+.slide-video .slide-body.yt-slide-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+.yt-inline-stage {
+  flex: 1;
+  min-height: 360px;
+  width: 100%;
+  background: #0f172a;
+  border: 3px solid #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 #0f172a;
+  position: relative;
+}
+.yt-inline-stage iframe,
+.yt-inline-stage > div {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.yt-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid #dc2626;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 2px 2px 0 #0f172a;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.yt-jump-btn:hover { background: #dc2626; color: #ffffff; transform: translate(-1px, -1px); }
+
+/* ===== Upgraded Cool Trophy & Chapter Badge Showcase ===== */
+.chapter-crest-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.chapter-crest-svg {
+  flex-shrink: 0;
+  filter: drop-shadow(3px 3px 0 rgba(15, 23, 42, 0.35));
+  transition: transform 0.2s ease;
+}
+.chapter-crest-svg.mastered {
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.65)) drop-shadow(2px 3px 0 #0f172a);
+}
+.badge-grid.cool-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+}
+.cool-badge-card {
+  background: #ffffff;
+  border: 2.5px dashed #94a3b8;
+  border-radius: 16px;
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.cool-badge-card.unlocked {
+  border-style: solid;
+  border-color: #0f172a;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  box-shadow: 5px 5px 0 #0f172a;
+}
+.cool-badge-card.unlocked:hover {
+  transform: translateY(-3px);
+  box-shadow: 7px 7px 0 #f59e0b;
+}
+.cool-ribbon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+.cool-badge-card.unlocked .cool-ribbon {
+  background: #0f172a;
+  color: #fde047;
+  border: 1.5px solid #f59e0b;
+}
+.cool-emblem {
+  width: 74px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  filter: grayscale(0.85) opacity(0.65);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.cool-badge-card.unlocked .cool-emblem {
+  filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.35));
+}
+.cool-badge-card.unlocked:hover .cool-emblem {
+  transform: scale(1.06) rotate(-2deg);
+}
+.cool-badge-name {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.25;
+}
+.cool-badge-desc {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  min-height: 2.3em;
+}
+.cool-badge-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid #94a3b8;
+}
+.cool-badge-card.unlocked .cool-badge-bar {
+  border-color: #0f172a;
+}
+.cool-badge-fill {
+  height: 100%;
+  background: #64748b;
+  transition: width 0.3s ease;
+}
+.cool-badge-card.unlocked .cool-badge-fill {
+  background: linear-gradient(90deg, #10b981, #f59e0b);
+}
+
+body.dark-mode .cool-badge-card { background: #162033; border-color: #475569; }
+body.dark-mode .cool-badge-card.unlocked { background: linear-gradient(180deg, #1e293b 0%, #2d2612 100%); border-color: #fde047; }
+body.dark-mode .cool-badge-name { color: #f8fafc; }
+body.dark-mode .cool-badge-desc { color: #cbd5e1; }
