@@ -425,16 +425,16 @@
   function renderSkillEmblem(icon, colorA, colorB, unlocked) {
     const uid = 'bg_' + Math.random().toString(36).slice(2, 8);
     return `
-      <svg viewBox="0 0 100 100" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 100 100" width="92" height="92" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${colorA}"/><stop offset="100%" stop-color="${colorB}"/>
           </linearGradient>
         </defs>
-        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#${uid})" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
-        <polygon points="50,12 82,31 82,69 50,88 18,69 18,31" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
-        <text x="50" y="61" text-anchor="middle" font-size="34">${icon}</text>
-        ${unlocked ? '<circle cx="80" cy="20" r="9" fill="#fde047" stroke="#0f172a" stroke-width="2.2"/><text x="80" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">★</text>' : ''}
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#${uid})" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="50,12 82,31 82,69 50,88 18,69 18,31" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+        <text x="50" y="61" text-anchor="middle" font-size="35">${icon}</text>
+        ${unlocked ? '<circle cx="80" cy="20" r="9.5" fill="#fde047" stroke="#0f172a" stroke-width="2.2"/><text x="80" y="24" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">★</text>' : ''}
       </svg>
     `;
   }
@@ -521,7 +521,15 @@
 
     const unlockedCount = badges.filter(b => b.unlocked).length;
 
-    const cast = (window.NLH_CAST && window.NLH_CAST.get) ? window.NLH_CAST.get() : { studentName: '宇軒', studentNo: '' };
+    let cast = { studentName: '宇軒', studentNo: '' };
+    if (window.NLH_CAST && window.NLH_CAST.get) {
+      cast = window.NLH_CAST.get();
+    } else {
+      try {
+        const rawCast = JSON.parse(localStorage.getItem('nlh_py_cast_v1') || '{}');
+        if (rawCast && typeof rawCast === 'object') cast = Object.assign(cast, rawCast);
+      } catch (_) {}
+    }
     const avatarHtml = (window.NLH_CAST && window.NLH_CAST.renderAvatar) ? window.NLH_CAST.renderAvatar('student', 58) : '';
     const sName = (cast.studentName || '宇軒').trim();
     const sNo = (cast.studentNo || '').trim().toUpperCase();
@@ -586,9 +594,9 @@
 
         <div class="badge-right-grid">
           ${badges.map(b => `
-            <div class="cool-badge-card ${b.unlocked ? 'unlocked' : ''}">
-              <span class="cool-ribbon">${b.unlocked ? 'UNLOCKED ★' : b.pct + '%'}</span>
+            <div class="cool-badge-card trophy-open ${b.unlocked ? 'unlocked' : ''}">
               <div class="cool-emblem">${renderSkillEmblem(b.icon, b.cA, b.cB, b.unlocked)}</div>
+              <span class="trophy-status-pill">${b.unlocked ? '★ UNLOCKED' : '進度 ' + b.pct + '%'}</span>
               <div class="cool-badge-name">${b.title}</div>
               <div class="cool-badge-desc">${b.desc}</div>
               <div class="cool-badge-bar"><div class="cool-badge-fill" style="width:${b.pct}%;"></div></div>
@@ -625,6 +633,8 @@
   }
 
   window.addEventListener('nlh:cast-updated', () => renderChapterStats());
+  window.addEventListener('load', () => renderChapterStats());
+  setTimeout(() => renderChapterStats(), 60);
 
   // 2.55 Anti-Skip YouTube IFrame Player Modal Tracker
   let ytApiLoaded = false;
