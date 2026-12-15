@@ -284,7 +284,12 @@
   allYtTriggers.forEach((y, i) => { y.dataset.iid = 'yt-' + i; });
 
   const TOTAL_SLIDES = slides.length;
-  const TOTAL_CODE_ACTS = allRunners.length * 3; // run + step + explain
+  const TOTAL_CODE_ACTS = allRunners.reduce((sum, r) => (
+    sum
+    + (r.querySelector('.run-btn') ? 1 : 0)
+    + (r.querySelector('.step-btn') ? 1 : 0)
+    + (r.querySelector('.code-explain-btn') ? 1 : 0)
+  ), 0);
   const TOTAL_YT_ACTS = allYtTriggers.length * 2; // start + watched >= goal%
   const TOTAL_VOICE_ACTS = allVoices.length;
   const TOTAL_CHECK_ACTS = allRevealCards.length + allRevealPills.length + allQuizzes.length;
@@ -299,7 +304,9 @@
     if (!s) return { color: 'red', label: '未閱讀', done: 0, total: 0 };
     const ids = [];
     s.querySelectorAll('.py-runner[data-iid]').forEach(el => {
-      ids.push(el.dataset.iid + '-run', el.dataset.iid + '-step', el.dataset.iid + '-explain');
+      if (el.querySelector('.run-btn')) ids.push(el.dataset.iid + '-run');
+      if (el.querySelector('.step-btn')) ids.push(el.dataset.iid + '-step');
+      if (el.querySelector('.code-explain-btn')) ids.push(el.dataset.iid + '-explain');
     });
     s.querySelectorAll('.yt-video-trigger[data-iid]').forEach(el => {
       ids.push(el.dataset.iid + '-start', el.dataset.iid + '-done');
@@ -988,7 +995,6 @@
       e.stopPropagation();
       const box = opt.closest('.quiz-box');
       if (!box) return;
-      recordInteraction(box.dataset.iid);
       const ans = box.getAttribute('data-answer');
       const chosen = opt.getAttribute('data-opt');
       const explain = box.getAttribute('data-explain') || '';
@@ -996,12 +1002,11 @@
       const fb = box.querySelector('.quiz-fb');
       if (chosen === ans) {
         opt.classList.add('correct');
+        recordInteraction(box.dataset.iid);
         if (fb) { fb.className = 'quiz-fb show ok'; fb.innerHTML = '✅ <strong>答對了！</strong> ' + explain; }
       } else {
         opt.classList.add('wrong');
-        const rightBtn = box.querySelector('.quiz-opt[data-opt="' + ans + '"]');
-        if (rightBtn) rightBtn.classList.add('correct');
-        if (fb) { fb.className = 'quiz-fb show no'; fb.innerHTML = '❌ <strong>差一點！正確答案是 ' + ans + '。</strong> ' + explain; }
+        if (fb) { fb.className = 'quiz-fb show no'; fb.innerHTML = '❌ <strong>答錯了，再仔細想想看！</strong> 請重新選擇其他選項。'; }
       }
     }
   });
