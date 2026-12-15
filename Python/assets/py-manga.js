@@ -19,6 +19,36 @@
   if (!slides.length) return;
   let current = 0;
 
+  // 0a. Inject preview Voice & Demo icon buttons into every content slide's .slide-head
+  slides.forEach((slide) => {
+    if (slide.classList.contains('slide-cover') || slide.classList.contains('slide-video') || slide.classList.contains('slide-badges')) return;
+    const head = slide.querySelector('.slide-head');
+    if (!head || head.querySelector('.slide-head-actions')) return;
+    const actions = document.createElement('div');
+    actions.className = 'slide-head-actions';
+
+    const demoTitle = slide.getAttribute('data-demo-title');
+    if (demoTitle) {
+      const demoBtn = document.createElement('button');
+      demoBtn.type = 'button';
+      demoBtn.className = 'head-media-btn demo-btn is-disabled';
+      demoBtn.disabled = true;
+      demoBtn.title = `${demoTitle}（影片錄製中，即將上線）`;
+      demoBtn.innerHTML = '🎬 Demo <span class="soon-chip">待上傳</span>';
+      actions.appendChild(demoBtn);
+    }
+
+    const voiceBtn = document.createElement('button');
+    voiceBtn.type = 'button';
+    voiceBtn.className = 'head-media-btn voice-page-btn is-disabled';
+    voiceBtn.disabled = true;
+    voiceBtn.title = '本頁語音講解（錄製中，即將上線）';
+    voiceBtn.innerHTML = '🎙️ 語音講解 <span class="soon-chip">待上線</span>';
+    actions.appendChild(voiceBtn);
+
+    head.appendChild(actions);
+  });
+
   // 0. Natural Voice Explanation Player (Prof & TA MP3s)
   let currentAudio = null;
   let activeVoiceBtn = null;

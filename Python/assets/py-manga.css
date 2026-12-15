@@ -1473,3 +1473,109 @@ body.dark-mode .cool-badge-card.trophy-open.unlocked .trophy-status-pill {
   background: #fde047;
   color: #0f172a;
 }
+
+/* ===== Per-Page Voice & Demo Icon Buttons in .slide-head ===== */
+.slide-head-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.head-media-btn {
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 1.8px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 2px 2px 0 #0f172a;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.head-media-btn.demo-btn {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.head-media-btn.voice-page-btn {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+.head-media-btn:disabled,
+.head-media-btn.is-disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: grayscale(0.25);
+}
+.head-media-btn .soon-chip {
+  font-size: 0.64rem;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.12);
+  color: inherit;
+}
+
+/* Large Video Placeholder Stage (Opening & Closing Video Preview) */
+.yt-placeholder-stage {
+  flex: 1;
+  min-height: 360px;
+  width: 100%;
+  background: radial-gradient(circle at 50% 42%, #1e293b 0%, #0f172a 75%);
+  border: 3px dashed #475569;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: #f8fafc;
+  position: relative;
+}
+.yt-ph-play {
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.25);
+  border: 3px solid rgba(248, 113, 113, 0.65);
+  color: #fca5a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  padding-left: 5px;
+}
+.yt-ph-title {
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+.yt-ph-sub {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #94a3b8;
+  max-width: 560px;
+}
+.yt-ph-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.15);
+  color: #fde047;
+  border: 1.5px solid rgba(250, 204, 21, 0.5);
+}
+
+body.dark-mode .head-media-btn.voice-page-btn { background: #102a29; color: #5eead4; border-color: #2dd4bf; }
+body.dark-mode .head-media-btn.demo-btn { background: #2b1416; color: #fca5a5; border-color: #f87171; }
