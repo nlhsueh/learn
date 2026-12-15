@@ -320,6 +320,9 @@
       }
     });
   }
+  if (window.NLearnStudy) {
+    window.NLearnStudy.init({ base: '../../', course: 'korean' });
+  }
 
   // 4. Click handlers
   document.addEventListener('click', (e) => {
@@ -481,7 +484,7 @@
       else window.location.href = '../index.html';
       return;
     }
-    if (modalBackdrop.classList.contains('open') || ipaRefBackdrop.classList.contains('open') || (window.NLearnCustomizer && window.NLearnCustomizer.isOpen())) return;
+    if (modalBackdrop.classList.contains('open') || ipaRefBackdrop.classList.contains('open') || (window.NLearnCustomizer && window.NLearnCustomizer.isOpen()) || (window.NLearnStudy && window.NLearnStudy.isOpen())) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
     else if (e.key === 'Home') goTo(0);

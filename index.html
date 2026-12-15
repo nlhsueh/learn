@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>nLearn 學習中心 | 圖文音並茂互動語言教材</title>
+  <title>nLearn 學習中心 | 電腦類・語文類互動漫畫風教材</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+KR:wght@500;700;800&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -14,19 +14,23 @@
       --ink: #1e293b;
       --muted: #475569;
       --indigo: #4338ca;
-      --indigo-dark: #312e81;
       --sakura: #e11d48;
       --sakura-dark: #be123c;
       --sakura-soft: #fff1f2;
       --royal: #2563eb;
       --royal-dark: #1d4ed8;
       --royal-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #f0fdfa;
+      --quantum: #0284c7;
+      --quantum-dark: #0369a1;
+      --quantum-soft: #f0f9ff;
       --yellow: #fde047;
       --amber: #d97706;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -108,7 +112,7 @@
     .hero {
       background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%);
       color: #fff;
-      padding: 3.3rem 1.5rem 2.9rem;
+      padding: 3.2rem 1.5rem 2.8rem;
       border-bottom: 3px solid var(--ink);
       position: relative;
       overflow: hidden;
@@ -146,7 +150,7 @@
       margin-bottom: 0.7rem;
     }
     .hero p {
-      max-width: 760px;
+      max-width: 780px;
       color: #e0e7ff;
       font-size: 1.04rem;
       font-weight: 600;
@@ -173,32 +177,14 @@
       padding: 2.3rem 1.5rem 3.5rem;
     }
 
-    /* Section Header & Filter Bar */
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-    .section-head h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-    }
-    .section-head .sub {
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
+    /* Toolbar */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
       flex-wrap: wrap;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.8rem;
     }
     .filter-group {
       display: flex;
@@ -209,9 +195,9 @@
     .filter-btn {
       font-family: inherit;
       cursor: pointer;
-      padding: 0.42rem 0.92rem;
+      padding: 0.44rem 0.95rem;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 800;
       color: var(--ink);
       background: #fff;
@@ -229,8 +215,8 @@
     }
     .search-wrap {
       position: relative;
-      flex: 1 1 240px;
-      max-width: 340px;
+      flex: 1 1 250px;
+      max-width: 360px;
     }
     .search-input {
       width: 100%;
@@ -258,6 +244,52 @@
       pointer-events: none;
     }
 
+    /* Category Section */
+    .cat-section {
+      margin-bottom: 2.6rem;
+    }
+    .cat-section.hidden {
+      display: none;
+    }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2.5px dashed #cbd5e1;
+    }
+    .cat-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+    .cat-header h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+    }
+    .cat-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
     /* Course Grid */
     .course-grid {
       display: grid;
@@ -280,17 +312,11 @@
       flex-direction: column;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .course-card.theme-jp:hover {
-      transform: translate(-2px, -3px);
-      box-shadow: 9px 9px 0 var(--sakura);
-    }
-    .course-card.theme-kr:hover {
-      transform: translate(-2px, -3px);
-      box-shadow: 9px 9px 0 var(--royal);
-    }
-    .course-card.hidden {
-      display: none;
-    }
+    .course-card.theme-jp:hover { transform: translate(-2px, -3px); box-shadow: 9px 9px 0 var(--sakura); }
+    .course-card.theme-kr:hover { transform: translate(-2px, -3px); box-shadow: 9px 9px 0 var(--royal); }
+    .course-card.theme-sec:hover { transform: translate(-2px, -3px); box-shadow: 9px 9px 0 var(--teal); }
+    .course-card.theme-qc:hover { transform: translate(-2px, -3px); box-shadow: 9px 9px 0 var(--quantum); }
+    .course-card.hidden { display: none; }
 
     .course-banner {
       padding: 1.35rem 1.5rem 1.2rem;
@@ -298,12 +324,11 @@
       border-bottom: 2.5px solid var(--ink);
       position: relative;
     }
-    .theme-jp .course-banner {
-      background: linear-gradient(135deg, #be123c 0%, #e11d48 58%, #fb7185 100%);
-    }
-    .theme-kr .course-banner {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #0ea5e9 100%);
-    }
+    .theme-jp .course-banner { background: linear-gradient(135deg, #be123c 0%, #e11d48 58%, #fb7185 100%); }
+    .theme-kr .course-banner { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #0ea5e9 100%); }
+    .theme-sec .course-banner { background: linear-gradient(135deg, #042f2e 0%, #0f766e 56%, #14b8a6 100%); }
+    .theme-qc .course-banner { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 56%, #0ea5e9 100%); }
+
     .course-banner-top {
       display: flex;
       align-items: center;
@@ -332,13 +357,13 @@
       border-radius: 8px;
     }
     .course-banner h3 {
-      font-size: 1.48rem;
+      font-size: 1.42rem;
       font-weight: 800;
       line-height: 1.3;
       margin-bottom: 0.25rem;
     }
     .course-native {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       opacity: 0.92;
     }
@@ -351,7 +376,7 @@
       gap: 1.05rem;
     }
     .course-desc {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -391,9 +416,7 @@
       flex-direction: column;
       gap: 0.45rem;
     }
-    .unit-item.hidden {
-      display: none;
-    }
+    .unit-item.hidden { display: none; }
     .unit-link {
       display: flex;
       align-items: center;
@@ -409,16 +432,11 @@
       font-weight: 700;
       transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
-    .theme-jp .unit-link:hover {
-      background: var(--sakura-soft);
-      border-color: var(--sakura);
-      transform: translateX(3px);
-    }
-    .theme-kr .unit-link:hover {
-      background: var(--royal-soft);
-      border-color: var(--royal);
-      transform: translateX(3px);
-    }
+    .theme-jp .unit-link:hover { background: var(--sakura-soft); border-color: var(--sakura); transform: translateX(3px); }
+    .theme-kr .unit-link:hover { background: var(--royal-soft); border-color: var(--royal); transform: translateX(3px); }
+    .theme-sec .unit-link:hover { background: var(--teal-soft); border-color: var(--teal); transform: translateX(3px); }
+    .theme-qc .unit-link:hover { background: var(--quantum-soft); border-color: var(--quantum); transform: translateX(3px); }
+
     .unit-link-left {
       display: flex;
       align-items: center;
@@ -433,14 +451,11 @@
       border-radius: 6px;
       border: 1.5px solid currentColor;
     }
-    .theme-jp .unit-code {
-      background: #ffe4e6;
-      color: var(--sakura);
-    }
-    .theme-kr .unit-code {
-      background: #dbeafe;
-      color: var(--royal-dark);
-    }
+    .theme-jp .unit-code { background: #ffe4e6; color: var(--sakura); }
+    .theme-kr .unit-code { background: #dbeafe; color: var(--royal-dark); }
+    .theme-sec .unit-code { background: #ccfbf1; color: var(--teal-dark); }
+    .theme-qc .unit-code { background: #e0f2fe; color: var(--quantum-dark); }
+
     .unit-title-text {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -460,7 +475,7 @@
       flex-wrap: wrap;
     }
     .btn-primary {
-      flex: 1 1 180px;
+      flex: 1 1 175px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -469,28 +484,23 @@
       text-decoration: none;
       color: #fff;
       font-weight: 800;
-      font-size: 0.95rem;
-      padding: 0.72rem 1.05rem;
+      font-size: 0.94rem;
+      padding: 0.7rem 1rem;
       border-radius: 11px;
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
       transition: transform 0.12s ease, background 0.12s ease;
     }
-    .btn-primary:hover {
-      transform: translate(-1px, -1px);
-    }
-    .theme-jp .btn-primary {
-      background: var(--sakura);
-    }
-    .theme-jp .btn-primary:hover {
-      background: var(--sakura-dark);
-    }
-    .theme-kr .btn-primary {
-      background: var(--royal);
-    }
-    .theme-kr .btn-primary:hover {
-      background: var(--royal-dark);
-    }
+    .btn-primary:hover { transform: translate(-1px, -1px); }
+    .theme-jp .btn-primary { background: var(--sakura); }
+    .theme-jp .btn-primary:hover { background: var(--sakura-dark); }
+    .theme-kr .btn-primary { background: var(--royal); }
+    .theme-kr .btn-primary:hover { background: var(--royal-dark); }
+    .theme-sec .btn-primary { background: var(--teal); }
+    .theme-sec .btn-primary:hover { background: var(--teal-dark); }
+    .theme-qc .btn-primary { background: var(--quantum); }
+    .theme-qc .btn-primary:hover { background: var(--quantum-dark); }
+
     .btn-secondary {
       flex: 0 1 auto;
       display: inline-flex;
@@ -501,8 +511,8 @@
       color: var(--ink);
       background: #fff;
       font-weight: 800;
-      font-size: 0.88rem;
-      padding: 0.72rem 0.95rem;
+      font-size: 0.86rem;
+      padding: 0.7rem 0.92rem;
       border-radius: 11px;
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
@@ -524,52 +534,11 @@
       color: var(--muted);
       font-weight: 700;
     }
-    .empty-state.show {
-      display: block;
-    }
-
-    /* Features Strip */
-    .features-section {
-      margin-top: 2.8rem;
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.15rem;
-    }
-    .feature-card {
-      background: var(--surface);
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 1.15rem 1.25rem;
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-    .feature-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: #fef9c3;
-      border: 2px solid var(--ink);
-      font-size: 1.15rem;
-      margin-bottom: 0.65rem;
-    }
-    .feature-card h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 0.3rem;
-    }
-    .feature-card p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .empty-state.show { display: block; }
 
     /* Tips Box */
     .tips-box {
-      margin-top: 2.2rem;
+      margin-top: 1.2rem;
       background: #fffbeb;
       border: 2.5px solid var(--ink);
       border-radius: 14px;
@@ -615,9 +584,7 @@
       text-decoration: none;
       font-weight: 800;
     }
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -627,42 +594,32 @@
         <span class="brand-mark">📚</span>
         <span>nLearn 學習中心</span>
       </a>
-      <nav class="nav-links" aria-label="主選單">
-        <a class="nav-btn" href="./Japanese/index.html">🇯🇵 漫畫學日語</a>
-        <a class="nav-btn" href="./Korean/index.html">🇰🇷 漫畫學韓語</a>
-        <button type="button" class="nav-btn" data-open-cc="jp" style="cursor:pointer;font-family:inherit;">🎨 角色設定</button>
-        <a class="nav-btn" href="#features">✨ 學習特色</a>
-      </nav>
+      <nav class="nav-links" id="siteNav" aria-label="主選單"></nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">nlh-learn · 圖文音並茂 · 互動有聲漫畫教材</div>
-      <h1>看漫畫、點發音，輕鬆開口學外語！</h1>
-      <p>歡迎來到 nLearn 學習中心！這裡收錄專為初學者打造的彩色互動漫畫課程，每一句對話都配有即時真人發音、慢速跟讀與文法解析，讓你用最輕鬆無壓力的方式建立聽說實力。</p>
+      <div class="hero-badge">nLearn · 💻 電腦類 × 🌍 語文類 · 互動漫畫風學習中心</div>
+      <h1>系統化互動簡報 × 有聲漫畫外語，一站輕鬆學！</h1>
+      <p>收錄資訊安全、量子電腦等電腦科學深度課程，以及專為初學者打造的日語與韓語彩色有聲漫畫教材。滑鼠移到上方「💻 電腦類」或「🌍 語文類」選單，隨時快速切換所有課程！</p>
       <div class="hero-stats">
-        <div class="stat-pill">🌍 2 門精選語言課程</div>
-        <div class="stat-pill">📖 10 個循序單元 · 共 200+ 互動頁</div>
-        <div class="stat-pill">🔊 全句型真人 MP3（標準／0.7x 慢速）</div>
-        <div class="stat-pill">🎯 四格漫畫 ＋ 互動聽力測驗</div>
+        <div class="stat-pill">💻 電腦類 2 門（資安・量子）</div>
+        <div class="stat-pill">🌍 語文類 2 門（日語・韓語）</div>
+        <div class="stat-pill">📖 20 個單元 · 共 420+ 互動頁</div>
+        <div class="stat-pill">🎨 語文角色支援自訂頭像與名字</div>
       </div>
     </div>
   </section>
 
   <main class="container">
-    <div class="section-head">
-      <div>
-        <h2>課程總覽</h2>
-        <div class="sub">選擇一門語言課程開始學習，或直接點擊下方單元快速跳轉</div>
-      </div>
-    </div>
+    <div class="st-dash" data-study-dash="hub"></div>
 
     <div class="toolbar">
-      <div class="filter-group" role="group" aria-label="課程篩選">
-        <button class="filter-btn active" type="button" data-filter="all">全部課程 (2)</button>
-        <button class="filter-btn" type="button" data-filter="jp">🇯🇵 日語會話</button>
-        <button class="filter-btn" type="button" data-filter="kr">🇰🇷 韓語零基礎</button>
+      <div class="filter-group" role="group" aria-label="課程分類篩選">
+        <button class="filter-btn active" type="button" data-filter="all">全部課程 (4)</button>
+        <button class="filter-btn" type="button" data-filter="cs">💻 電腦類 (2)</button>
+        <button class="filter-btn" type="button" data-filter="lang">🌍 語文類 (2)</button>
       </div>
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">🔍</span>
@@ -670,298 +627,390 @@
           id="courseSearch"
           class="search-input"
           type="search"
-          placeholder="搜尋課程或單元（如：點餐、母音、超商…）"
+          placeholder="搜尋課程或單元（如：OWASP、Qubit、點餐、母音…）"
           aria-label="搜尋課程或單元"
         >
       </div>
     </div>
 
-    <section class="course-grid" id="courseGrid" aria-label="課程列表">
-      <!-- Japanese Course Card -->
-      <article class="course-card theme-jp" data-course="jp" data-keywords="日語 日文 japanese 五十音 會話 漫畫 翔太 美咲 もち老師 旅遊">
-        <div class="course-banner">
-          <div class="course-banner-top">
-            <span class="course-pill">初級會話 · 五十音友善</span>
-            <span class="course-count">5 單元 · 100+ 頁</span>
-          </div>
-          <h3>🇯🇵 漫畫學日語：超實用生活會話</h3>
-          <div class="course-native">あいさつ・レストラン・買い物・交通・日常会話</div>
+    <!-- Category 1: Computer Science -->
+    <section class="cat-section" id="cat-cs" data-cat="cs" aria-label="電腦類課程">
+      <div class="cat-header">
+        <div class="cat-title-group">
+          <span class="cat-badge">💻 電腦類</span>
+          <h2>系統化互動簡報與觀念檢測</h2>
         </div>
+        <div class="cat-sub">含 Q&amp;A 迷思破解、CCQ 即時測驗與填空複習</div>
+      </div>
 
-        <div class="course-body">
-          <p class="course-desc">
-            專為「剛學完五十音、想立刻開口講日文」設計的彩色漫畫教材！跟著翔太、美咲與もち老師，邊看四格漫畫邊點擊真人發音，快速掌握日本旅遊與日常對話。
-          </p>
-
-          <div class="feature-tags">
-            <span class="tag">🎬 每單元 3 篇四格漫畫</span>
-            <span class="tag">🔊 標準／0.7x 慢速</span>
-            <span class="tag">🔤 可隱藏羅馬拼音</span>
-            <span class="tag">💡 聽力測驗 &amp; Q&amp;A</span>
-          </div>
-
-          <div class="unit-list-wrap">
-            <div class="unit-list-label">
-              <span>單元快速直達</span>
-              <span>共 5 章</span>
+      <div class="course-grid">
+        <!-- InfoSec -->
+        <article class="course-card theme-sec" data-cat="cs" data-keywords="資訊安全 資安 infosec security cia stride owasp 密碼學 零信任 ai llm">
+          <div class="course-banner">
+            <div class="course-banner-top">
+              <span class="course-pill">💻 電腦類 · 互動簡報</span>
+              <span class="course-count">5 單元 · 114 頁</span>
             </div>
-            <ul class="unit-list">
-              <li class="unit-item" data-keywords="unit 01 初次見面 寒暄 自我介紹 おはよう こんにちは すみません あいさつ">
-                <a class="unit-link" href="./Japanese/Slide/jp01_greetings.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U01</span>
-                    <span class="unit-title-text">🌅 初次見面與日常寒暄</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 02 日本餐廳 點餐 美食 拉麵 咖啡廳 結帳 レストラン 注文">
-                <a class="unit-link" href="./Japanese/Slide/jp02_restaurant.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U02</span>
-                    <span class="unit-title-text">🍜 日本餐廳點餐與美食</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 03 逛街 購物 超商 結帳 免稅 刷卡 問價錢 買い物 コンビニ">
-                <a class="unit-link" href="./Japanese/Slide/jp03_shopping.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U03</span>
-                    <span class="unit-title-text">🛍️ 逛街購物與超商結帳</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 04 交通 問路 旅遊 電車 車站 ic卡 飯店 行李 交通 道案内">
-                <a class="unit-link" href="./Japanese/Slide/jp04_transport.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U04</span>
-                    <span class="unit-title-text">🚃 交通問路與旅遊移動</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 05 日常聊天 喜好 救急日語 相槌 拍照 求助 日常会話">
-                <a class="unit-link" href="./Japanese/Slide/jp05_daily_smalltalk.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U05</span>
-                    <span class="unit-title-text">💬 日常聊天、喜好與救急日語</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-            </ul>
+            <h3>🛡️ 資訊安全（Information Security）</h3>
+            <div class="course-native">CIA・STRIDE・密碼學・OWASP・Zero Trust・AI 資安</div>
           </div>
 
-          <div class="course-actions">
-            <a class="btn-primary" href="./Japanese/index.html">📖 進入日語課程總覽</a>
-            <a class="btn-secondary" href="./Japanese/Slide/jp01_greetings.html">▶ 從 Unit 01 開始</a>
-            <button type="button" class="btn-secondary" data-open-cc="jp" style="cursor:pointer;font-family:inherit;">🎨 換角色</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Korean Course Card -->
-      <article class="course-card theme-kr" data-course="kr" data-keywords="韓語 韓文 korean 零基礎 拼音 積木 漫畫 阿明 智秀 小熊老師 곰쌤 yuna 首爾">
-        <div class="course-banner">
-          <div class="course-banner-top">
-            <span class="course-pill">零基礎起點 · 積木拼字</span>
-            <span class="course-count">5 單元 · 100 頁</span>
-          </div>
-          <h3>🇰🇷 漫畫學韓語：零基礎從拼音到開口說</h3>
-          <div class="course-native">기본 모음・자음・받침・연음・인사와 여행 회화</div>
-        </div>
-
-        <div class="course-body">
-          <p class="course-desc">
-            完全沒學過韓文也能輕鬆起步！跟著阿明、智秀與小熊老師（곰쌤），從母音與子音的「積木拼字原理」手把手開始，一路學到收尾音、連音與首爾旅遊點餐實戰。
-          </p>
-
-          <div class="feature-tags">
-            <span class="tag">🧩 積木拼字零基礎</span>
-            <span class="tag">🔊 Yuna 真人 MP3</span>
-            <span class="tag">📖 每句逐詞文法解析</span>
-            <span class="tag">« » 一鍵跨章跳轉</span>
-          </div>
-
-          <div class="unit-list-wrap">
-            <div class="unit-list-label">
-              <span>單元快速直達</span>
-              <span>共 5 章</span>
+          <div class="course-body">
+            <p class="course-desc">
+              從 CIA 三要素與 STRIDE 威脅建模出發，貫通現代密碼學與後量子遷移、OWASP Web 安全、零信任雲端防禦，以及 LLM / Agentic AI 時代資安治理。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">🧩 15 題互動 CCQ</span>
+              <span class="tag">💡 常見迷思 Q&amp;A</span>
+              <span class="tag">🤖 OWASP LLM 資安</span>
             </div>
-            <ul class="unit-list">
-              <li class="unit-item" data-keywords="unit 01 基本母音 10個 拼字積木 嘴型 모음 아 어 오 우 으 이">
-                <a class="unit-link" href="./Korean/Slide/kr01_hangul_vowels.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U01</span>
-                    <span class="unit-title-text">🔤 10 個基本母音與拼字積木</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 02 基本子音 14個 組字 平音 送氣音 招牌 자음">
-                <a class="unit-link" href="./Korean/Slide/kr02_hangul_consonants.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U02</span>
-                    <span class="unit-title-text">🧩 14 個基本子音與組字實戰</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 03 收尾音 複合母音 緊音 連音 받침 된소리 연음">
-                <a class="unit-link" href="./Korean/Slide/kr03_batchim_rules.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U03</span>
-                    <span class="unit-title-text">✨ 收尾音、複合母音、緊音與連音</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 04 打招呼 感謝 道歉 自我介紹 안녕하세요 감사합니다 道別 인사">
-                <a class="unit-link" href="./Korean/Slide/kr04_greetings_intro.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U04</span>
-                    <span class="unit-title-text">👋 打招呼、感謝、道歉與自我介紹</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-              <li class="unit-item" data-keywords="unit 05 韓國旅遊 點餐 逛街 問路 救急 數字 刷卡 首爾 釜山 식당 쇼핑">
-                <a class="unit-link" href="./Korean/Slide/kr05_food_travel.html">
-                  <span class="unit-link-left">
-                    <span class="unit-code">U05</span>
-                    <span class="unit-title-text">🍲 韓國旅遊點餐、逛街、問路與救急</span>
-                  </span>
-                  <span class="unit-arrow">→</span>
-                </a>
-              </li>
-            </ul>
+
+            <div class="unit-list-wrap">
+              <div class="unit-list-label"><span>單元快速直達</span><span>共 5 章</span></div>
+              <ul class="unit-list">
+                <li class="unit-item" data-keywords="unit 01 資安基石 cia 三要素 stride 威脅建模 縱深防禦">
+                  <a class="unit-link" href="./InfoSec/Slide/html/sec01_cia_threat.html">
+                    <span class="unit-link-left"><span class="unit-code">U01</span><span class="unit-title-text">🧱 資安基石、CIA 三要素與 STRIDE 威脅建模</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 02 現代密碼學 雜湊 pki aes-gcm argon2id tls 1.3 pqc">
+                  <a class="unit-link" href="./InfoSec/Slide/html/sec02_crypto.html">
+                    <span class="unit-link-left"><span class="unit-code">U02</span><span class="unit-title-text">🔐 現代密碼學、雜湊與 PKI 信任體系</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 03 web 應用程式安全 owasp ssdlc sqli xss csrf oauth jwt">
+                  <a class="unit-link" href="./InfoSec/Slide/html/sec03_appsec.html">
+                    <span class="unit-link-left"><span class="unit-code">U03</span><span class="unit-title-text">🌐 Web 與應用程式安全（OWASP &amp; SSDLC）</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 04 網路安全 零信任 雲端防禦 waf ddos zero trust docker k8s">
+                  <a class="unit-link" href="./InfoSec/Slide/html/sec04_netsec_zerotrust.html">
+                    <span class="unit-link-left"><span class="unit-code">U04</span><span class="unit-title-text">☁️ 網路安全、零信任架構與雲端防禦</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 05 ai 時代資安 事件應變 資安治理 llm prompt injection sbom nist">
+                  <a class="unit-link" href="./InfoSec/Slide/html/sec05_ai_gov.html">
+                    <span class="unit-link-left"><span class="unit-code">U05</span><span class="unit-title-text">🤖 AI 時代資安、事件應變與資安治理</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="course-actions">
+              <a class="btn-primary" href="./InfoSec/index.html">📖 進入資安課程總覽</a>
+              <a class="btn-secondary" href="./InfoSec/Slide/html/sec01_cia_threat.html">▶ 從 Unit 01 開始</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Quantum -->
+        <article class="course-card theme-qc" data-cat="cs" data-keywords="量子電腦 量子計算 quantum computing qubit 疊加 糾纏 grover shor qiskit pqc">
+          <div class="course-banner">
+            <div class="course-banner-top">
+              <span class="course-pill">💻 電腦類 · 互動簡報</span>
+              <span class="course-count">5 單元 · 110 頁</span>
+            </div>
+            <h3>⚛️ 量子電腦（Quantum Computing）</h3>
+            <div class="course-native">Qubit・量子閘・Grover / Shor・NISQ 容錯・Qiskit &amp; PQC</div>
           </div>
 
-          <div class="course-actions">
-            <a class="btn-primary" href="./Korean/index.html">📖 進入韓語課程總覽</a>
-            <a class="btn-secondary" href="./Korean/Slide/kr01_hangul_vowels.html">▶ 從 Unit 01 開始</a>
-            <button type="button" class="btn-secondary" data-open-cc="kr" style="cursor:pointer;font-family:inherit;">🎨 換角色</button>
+          <div class="course-body">
+            <p class="course-desc">
+              從量子位元疊加與布洛赫球出發，系統化建立量子閘、貝爾糾纏、經典量子演算法、NISQ 硬體容錯、Qiskit 程式實務與 NIST 後量子密碼遷移直覺。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">🧩 15 題互動 CCQ</span>
+              <span class="tag">💡 迷思辨析 Q&amp;A</span>
+              <span class="tag">🔮 Qiskit &amp; NIST PQC</span>
+            </div>
+
+            <div class="unit-list-wrap">
+              <div class="unit-list-label"><span>單元快速直達</span><span>共 5 章</span></div>
+              <ul class="unit-list">
+                <li class="unit-item" data-keywords="unit 01 量子力學 量子位元 qubit 疊加態 布洛赫球 波干涉">
+                  <a class="unit-link" href="./Quantum/Slide/html/qc01_qubits.html">
+                    <span class="unit-link-left"><span class="unit-code">U01</span><span class="unit-title-text">🌀 量子力學直覺與量子位元</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 02 量子閘 量子電路 糾纏 hadamard cnot bell state 不可複製">
+                  <a class="unit-link" href="./Quantum/Slide/html/qc02_gates.html">
+                    <span class="unit-link-left"><span class="unit-code">U02</span><span class="unit-title-text">⚡ 量子閘、量子電路與糾纏</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 03 經典量子演算法 grover qft shor phase kickback rsa">
+                  <a class="unit-link" href="./Quantum/Slide/html/qc03_algorithms.html">
+                    <span class="unit-link-left"><span class="unit-code">U03</span><span class="unit-title-text">🚀 經典量子演算法</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 04 量子硬體 雜訊 容錯 nisq 超導 離子阱 qec surface code">
+                  <a class="unit-link" href="./Quantum/Slide/html/qc04_hardware.html">
+                    <span class="unit-link-left"><span class="unit-code">U04</span><span class="unit-title-text">❄️ 量子硬體、雜訊與容錯</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 05 量子應用 qiskit 後量子密碼 vqe qaoa nist pqc">
+                  <a class="unit-link" href="./Quantum/Slide/html/qc05_apps_pqc.html">
+                    <span class="unit-link-left"><span class="unit-code">U05</span><span class="unit-title-text">🔮 量子應用、Qiskit 實務與後量子密碼</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="course-actions">
+              <a class="btn-primary" href="./Quantum/index.html">📖 進入量子課程總覽</a>
+              <a class="btn-secondary" href="./Quantum/Slide/html/qc01_qubits.html">▶ 從 Unit 01 開始</a>
+            </div>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Category 2: Languages -->
+    <section class="cat-section" id="cat-lang" data-cat="lang" aria-label="語文類課程">
+      <div class="cat-header">
+        <div class="cat-title-group">
+          <span class="cat-badge">🌍 語文類</span>
+          <h2>圖文音並茂・互動有聲漫畫</h2>
         </div>
-      </article>
+        <div class="cat-sub">真人發音＋0.7x 慢速＋自訂老師／朋友／本人頭像與名字</div>
+      </div>
+
+      <div class="course-grid">
+        <!-- Japanese -->
+        <article class="course-card theme-jp" data-cat="lang" data-keywords="日語 日文 japanese 五十音 會話 漫畫 翔太 美咲 もち老師 旅遊">
+          <div class="course-banner">
+            <div class="course-banner-top">
+              <span class="course-pill">🌍 語文類 · 五十音友善</span>
+              <span class="course-count">5 單元 · 100+ 頁</span>
+            </div>
+            <h3>🇯🇵 漫畫學日語：超實用生活會話</h3>
+            <div class="course-native">あいさつ・レストラン・買い物・交通・日常会話</div>
+          </div>
+
+          <div class="course-body">
+            <p class="course-desc">
+              專為「剛學完五十音、想立刻開口講日文」設計的彩色漫畫教材！邊看四格漫畫邊點擊真人發音，還能自訂 5 款可愛貓咪老師與自己的頭像和名字。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">🎬 每單元 3 篇四格漫畫</span>
+              <span class="tag">🔊 標準／0.7x 慢速</span>
+              <span class="tag">🐱 5 款貓咪老師可選</span>
+            </div>
+
+            <div class="unit-list-wrap">
+              <div class="unit-list-label"><span>單元快速直達</span><span>共 5 章</span></div>
+              <ul class="unit-list">
+                <li class="unit-item" data-keywords="unit 01 初次見面 寒暄 自我介紹 おはよう こんにちは すみません あいさつ">
+                  <a class="unit-link" href="./Japanese/Slide/jp01_greetings.html">
+                    <span class="unit-link-left"><span class="unit-code">U01</span><span class="unit-title-text">🌅 初次見面與日常寒暄</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 02 日本餐廳 點餐 美食 拉麵 咖啡廳 結帳 レストラン 注文">
+                  <a class="unit-link" href="./Japanese/Slide/jp02_restaurant.html">
+                    <span class="unit-link-left"><span class="unit-code">U02</span><span class="unit-title-text">🍜 日本餐廳點餐與美食</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 03 逛街 購物 超商 結帳 免稅 刷卡 問價錢 買い物 コンビニ">
+                  <a class="unit-link" href="./Japanese/Slide/jp03_shopping.html">
+                    <span class="unit-link-left"><span class="unit-code">U03</span><span class="unit-title-text">🛍️ 逛街購物與超商結帳</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 04 交通 問路 旅遊 電車 車站 ic卡 飯店 行李 交通 道案内">
+                  <a class="unit-link" href="./Japanese/Slide/jp04_transport.html">
+                    <span class="unit-link-left"><span class="unit-code">U04</span><span class="unit-title-text">🚃 交通問路與旅遊移動</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 05 日常聊天 喜好 救急日語 相槌 拍照 求助 日常会話">
+                  <a class="unit-link" href="./Japanese/Slide/jp05_daily_smalltalk.html">
+                    <span class="unit-link-left"><span class="unit-code">U05</span><span class="unit-title-text">💬 日常聊天、喜好與救急日語</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="course-actions">
+              <a class="btn-primary" href="./Japanese/index.html">📖 進入日語課程總覽</a>
+              <a class="btn-secondary" href="./Japanese/Slide/jp01_greetings.html">▶ Unit 01</a>
+              <button type="button" class="btn-secondary" data-open-cc="jp" style="cursor:pointer;font-family:inherit;">🎨 換角色</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Korean -->
+        <article class="course-card theme-kr" data-cat="lang" data-keywords="韓語 韓文 korean 零基礎 拼音 積木 漫畫 阿明 智秀 小熊老師 곰쌤 yuna 首爾">
+          <div class="course-banner">
+            <div class="course-banner-top">
+              <span class="course-pill">🌍 語文類 · 零基礎起點</span>
+              <span class="course-count">5 單元 · 100 頁</span>
+            </div>
+            <h3>🇰🇷 漫畫學韓語：零基礎從拼音到開口說</h3>
+            <div class="course-native">기본 모음・자음・받침・연음・인사와 여행 회화</div>
+          </div>
+
+          <div class="course-body">
+            <p class="course-desc">
+              完全沒學過韓文也能輕鬆起步！從母音與子音的積木拼字原理出發，一路學到收尾音、連音與首爾旅遊點餐，並支援自訂 5 款可愛小熊老師頭像與名字。
+            </p>
+            <div class="feature-tags">
+              <span class="tag">🧩 積木拼字零基礎</span>
+              <span class="tag">🔊 Yuna 真人 MP3</span>
+              <span class="tag">🐻 5 款小熊老師可選</span>
+            </div>
+
+            <div class="unit-list-wrap">
+              <div class="unit-list-label"><span>單元快速直達</span><span>共 5 章</span></div>
+              <ul class="unit-list">
+                <li class="unit-item" data-keywords="unit 01 基本母音 10個 拼字積木 嘴型 모음 아 어 오 우 으 이">
+                  <a class="unit-link" href="./Korean/Slide/kr01_hangul_vowels.html">
+                    <span class="unit-link-left"><span class="unit-code">U01</span><span class="unit-title-text">🔤 10 個基本母音與拼字積木</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 02 基本子音 14個 組字 平音 送氣音 招牌 자음">
+                  <a class="unit-link" href="./Korean/Slide/kr02_hangul_consonants.html">
+                    <span class="unit-link-left"><span class="unit-code">U02</span><span class="unit-title-text">🧩 14 個基本子音與組字實戰</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 03 收尾音 複合母音 緊音 連音 받침 된소리 연음">
+                  <a class="unit-link" href="./Korean/Slide/kr03_batchim_rules.html">
+                    <span class="unit-link-left"><span class="unit-code">U03</span><span class="unit-title-text">✨ 收尾音、複合母音、緊音與連音</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 04 打招呼 感謝 道歉 自我介紹 안녕하세요 감사합니다 道別 인사">
+                  <a class="unit-link" href="./Korean/Slide/kr04_greetings_intro.html">
+                    <span class="unit-link-left"><span class="unit-code">U04</span><span class="unit-title-text">👋 打招呼、感謝、道歉與自我介紹</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+                <li class="unit-item" data-keywords="unit 05 韓國旅遊 點餐 逛街 問路 救急 數字 刷卡 首爾 釜山 식당 쇼핑">
+                  <a class="unit-link" href="./Korean/Slide/kr05_food_travel.html">
+                    <span class="unit-link-left"><span class="unit-code">U05</span><span class="unit-title-text">🍲 韓國旅遊點餐、逛街、問路與救急</span></span>
+                    <span class="unit-arrow">→</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="course-actions">
+              <a class="btn-primary" href="./Korean/index.html">📖 進入韓語課程總覽</a>
+              <a class="btn-secondary" href="./Korean/Slide/kr01_hangul_vowels.html">▶ Unit 01</a>
+              <button type="button" class="btn-secondary" data-open-cc="kr" style="cursor:pointer;font-family:inherit;">🎨 換角色</button>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <div class="empty-state" id="emptyState">
-      找不到符合條件的課程或單元，試試其他關鍵字（例如：點餐、母音、超商、連音）吧！
+      找不到符合條件的課程或單元，試試其他關鍵字（例如：OWASP、Qubit、點餐、母音、超商）吧！
     </div>
 
-    <section class="features-section" id="features">
-      <div class="section-head">
-        <div>
-          <h2>教材互動特色</h2>
-          <div class="sub">所有課程皆採用一致的互動操作設計，上手零門檻</div>
-        </div>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🔊</div>
-          <h3>點擊即唸 ＋ 慢速跟讀</h3>
-          <p>每張對話泡泡與單字卡皆可即時播放真人語音，支援切換 0.7x 慢速仔細聽清咬字。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎨</div>
-          <h3>彩色漫畫情境記憶</h3>
-          <p>透過生活化的四格漫畫與角色互動，把句子放進真實旅遊與日常場景，記憶更牢固。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📖</div>
-          <h3>逐詞解析與拼音切換</h3>
-          <p>隨手打開文法拆解與發音提示，熟悉字形後可一鍵隱藏羅馬拼音，訓練直覺閱讀。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">⌨️</div>
-          <h3>鍵盤快捷操作</h3>
-          <p>電腦閱讀時支援快捷鍵翻頁、整頁連續朗讀與拼音切換，像看簡報一樣順暢學習。</p>
-        </div>
-      </div>
-    </section>
-
     <div class="tips-box">
-      <h3>💡 通用快捷鍵小抄</h3>
+      <h3>💡 通用快捷鍵與貼心功能</h3>
       <p>
-        進入任一漫畫單元後，可使用鍵盤：
+        進入任一課程簡報或漫畫單元後，支援鍵盤：
         <kbd>←</kbd> <kbd>→</kbd> 切換上下頁、
-        <kbd>S</kbd> 朗讀本頁內容、
-        <kbd>R</kbd> 顯示或隱藏羅馬拼音、
-        <kbd>Esc</kbd> 返回該課程目錄。建議每天挑 1 個小節跟著唸 10 分鐘，效果最好！
+        <kbd>Esc</kbd> 返回該課程目錄；語文類漫畫額外支援
+        <kbd>S</kbd> 朗讀本頁、
+        <kbd>R</kbd> 切換羅馬拼音、
+        <kbd>D</kbd> 深淺色模式，以及右上角 <strong>🎨 角色設定</strong> 自訂專屬頭像與名字！
       </p>
     </div>
   </main>
 
   <footer>
-    nLearn (nlh-learn) 互動有聲學習中心 ·
+    nLearn 學習中心 ·
+    <a href="./InfoSec/index.html">🛡️ 資訊安全</a> ·
+    <a href="./Quantum/index.html">⚛️ 量子電腦</a> ·
     <a href="./Japanese/index.html">🇯🇵 漫畫學日語</a> ·
     <a href="./Korean/index.html">🇰🇷 漫畫學韓語</a>
   </footer>
 
+  <script src="./assets/site-nav.js"></script>
   <script src="./assets/char-customizer.js"></script>
+  <script src="./assets/study-tracker.js"></script>
   <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: './', current: 'hub', charLang: 'jp' });
     window.NLearnCustomizer && window.NLearnCustomizer.init('hub');
-  </script>
+    window.NLearnStudy && window.NLearnStudy.init({ base: './', course: 'hub' });
 
-  <script>
     (function () {
       const filterBtns = document.querySelectorAll('.filter-btn');
       const searchInput = document.getElementById('courseSearch');
-      const courseCards = document.querySelectorAll('.course-card');
+      const catSections = document.querySelectorAll('.cat-section');
       const emptyState = document.getElementById('emptyState');
 
       let activeFilter = 'all';
 
       function applyFilters() {
         const query = searchInput.value.trim().toLowerCase();
-        let visibleCourses = 0;
+        let totalVisible = 0;
 
-        courseCards.forEach((card) => {
-          const courseType = card.dataset.course;
-          const courseKeywords = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
-          const unitItems = card.querySelectorAll('.unit-item');
+        catSections.forEach((sec) => {
+          const secCat = sec.dataset.cat;
+          const cards = sec.querySelectorAll('.course-card');
 
-          const matchesType = activeFilter === 'all' || courseType === activeFilter;
-          if (!matchesType) {
-            card.classList.add('hidden');
+          if (activeFilter !== 'all' && secCat !== activeFilter) {
+            sec.classList.add('hidden');
             return;
           }
 
-          if (!query) {
-            card.classList.remove('hidden');
-            unitItems.forEach((item) => item.classList.remove('hidden'));
-            visibleCourses += 1;
-            return;
-          }
+          let secVisible = 0;
+          cards.forEach((card) => {
+            const courseKeywords = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+            const unitItems = card.querySelectorAll('.unit-item');
 
-          let matchedUnits = 0;
-          unitItems.forEach((item) => {
-            const unitText = (item.dataset.keywords + ' ' + item.textContent).toLowerCase();
-            if (unitText.includes(query)) {
-              item.classList.remove('hidden');
-              matchedUnits += 1;
+            if (!query) {
+              card.classList.remove('hidden');
+              unitItems.forEach((item) => item.classList.remove('hidden'));
+              secVisible += 1;
+              return;
+            }
+
+            let matchedUnits = 0;
+            unitItems.forEach((item) => {
+              const unitText = (item.dataset.keywords + ' ' + item.textContent).toLowerCase();
+              if (unitText.includes(query)) {
+                item.classList.remove('hidden');
+                matchedUnits += 1;
+              } else {
+                item.classList.add('hidden');
+              }
+            });
+
+            if (matchedUnits > 0) {
+              card.classList.remove('hidden');
+              secVisible += 1;
+            } else if (courseKeywords.includes(query)) {
+              card.classList.remove('hidden');
+              unitItems.forEach((item) => item.classList.remove('hidden'));
+              secVisible += 1;
             } else {
-              item.classList.add('hidden');
+              card.classList.add('hidden');
             }
           });
 
-          if (matchedUnits > 0) {
-            card.classList.remove('hidden');
-            visibleCourses += 1;
-          } else if (courseKeywords.includes(query)) {
-            card.classList.remove('hidden');
-            unitItems.forEach((item) => item.classList.remove('hidden'));
-            visibleCourses += 1;
-          } else {
-            card.classList.add('hidden');
-          }
+          sec.classList.toggle('hidden', secVisible === 0);
+          totalVisible += secVisible;
         });
 
-        emptyState.classList.toggle('show', visibleCourses === 0);
+        emptyState.classList.toggle('show', totalVisible === 0);
       }
 
       filterBtns.forEach((btn) => {

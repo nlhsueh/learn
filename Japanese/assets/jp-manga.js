@@ -372,6 +372,9 @@
       }
     });
   }
+  if (window.NLearnStudy) {
+    window.NLearnStudy.init({ base: '../../', course: 'japanese' });
+  }
 
   // Inject large side < and > arrows flanking the slide card
   const stage = document.querySelector('.deck-stage');
@@ -488,7 +491,7 @@
       }
       return;
     }
-    if (modalBackdrop.classList.contains('open') || (window.NLearnCustomizer && window.NLearnCustomizer.isOpen())) return;
+    if (modalBackdrop.classList.contains('open') || (window.NLearnCustomizer && window.NLearnCustomizer.isOpen()) || (window.NLearnStudy && window.NLearnStudy.isOpen())) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
       goTo(current + 1);

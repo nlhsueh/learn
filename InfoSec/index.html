@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資訊安全（Information Security）| nLearn 互動漫畫風學習教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-soft: #ccfbf1;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(30, 41, 59, 0.06) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 0.72rem 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.55rem;
+      font-weight: 800; font-size: 1.08rem; color: var(--brand-dark); text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.4rem 0.85rem; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
+      color: var(--ink); text-decoration: none; border: 2px solid var(--ink); background: #fff;
+      box-shadow: 2px 2px 0 var(--ink); transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .nav-btn:hover { transform: translate(-1px, -1px); background: #fef9c3; }
+    .hero {
+      background: linear-gradient(135deg, #042f2e 0%, #0f766e 52%, #14b8a6 100%);
+      color: #fff; padding: 3rem 1.5rem 2.7rem;
+      border-bottom: 3px solid var(--ink);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1.4px, transparent 1.4px);
+      background-size: 20px 20px; pointer-events: none;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px;
+      background: #fde047; color: var(--ink); border: 2px solid var(--ink);
+      font-size: 0.84rem; font-weight: 800; margin-bottom: 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .hero h1 { font-size: 2.35rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .hero p { max-width: 780px; color: #ccfbf1; font-size: 1.04rem; font-weight: 600; margin-bottom: 1.35rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .stat-pill {
+      background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.45);
+      padding: 0.42rem 0.92rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 3.5rem; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 1.3rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .section-head h2 { font-size: 1.42rem; font-weight: 800; }
+    .section-head span { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.35rem; }
+    .unit-card {
+      background: var(--surface); border: 2.5px solid var(--ink); border-radius: 16px;
+      padding: 1.35rem 1.4rem; box-shadow: 5px 5px 0 var(--ink);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .unit-card:hover { transform: translate(-2px, -3px); box-shadow: 8px 8px 0 var(--brand); }
+    .unit-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+    .unit-num {
+      display: inline-block; padding: 0.2rem 0.7rem; border-radius: 8px;
+      background: var(--brand-soft); color: var(--brand-dark); border: 2px solid var(--brand);
+      font-weight: 800; font-size: 0.82rem;
+    }
+    .unit-meta { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .unit-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .unit-sub { font-size: 0.86rem; font-weight: 800; color: var(--brand); margin-bottom: 0.45rem; }
+    .unit-desc { font-size: 0.91rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 999px;
+      background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1;
+    }
+    .unit-actions { padding-top: 0.65rem; border-top: 2px dashed #e2e8f0; }
+    .btn-primary {
+      display: block; text-align: center; text-decoration: none;
+      background: var(--brand); color: #fff; font-weight: 800; font-size: 0.94rem;
+      padding: 0.65rem 1rem; border-radius: 10px; border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary:hover { background: var(--brand-dark); transform: translate(-1px, -1px); }
+    .tips-box {
+      margin-top: 2.2rem; background: #fffbeb; border: 2.5px solid var(--ink);
+      border-radius: 14px; padding: 1.25rem 1.45rem; box-shadow: 5px 5px 0 var(--amber);
+    }
+    .tips-box h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 0.45rem; color: #b45309; }
+    .tips-box p { font-size: 0.92rem; color: #78350f; font-weight: 600; }
+    footer {
+      text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: 0.86rem;
+      border-top: 2px solid var(--ink); background: #fff; font-weight: 600;
+    }
+    footer a { color: var(--brand-dark); text-decoration: none; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">🛡️ 資訊安全（Information Security）</a>
+      <nav class="nav-links" id="siteNav"></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">nLearn · 💻 電腦類 · 互動簡報與觀念檢測</div>
+      <h1>🛡️ 資訊安全：從攻防基石到 AI 時代防禦</h1>
+      <p>從 CIA 三要素與 STRIDE 威脅建模出發，全面貫通現代密碼學與後量子遷移、OWASP Web 安全開發、零信任與雲端容器防禦，以及 AI 時代（LLM / Agentic AI）資安與事件應變治理！</p>
+      <div class="hero-stats">
+        <div class="stat-pill">📚 5 個深度單元 · 共 114 頁簡報</div>
+        <div class="stat-pill">💡 每單元含常見疑問 Q&amp;A 與迷思破解</div>
+        <div class="stat-pill">🧩 15 題互動 CCQ 觀念檢測</div>
+        <div class="stat-pill">✍️ 點擊揭曉填空複習 · Esc 返回</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="st-dash" data-study-dash="infosec"></div>
+
+    <div class="section-head">
+      <h2>課程單元總覽</h2>
+      <span>點開任一單元進入互動簡報（支援 <strong>← / →</strong> 翻頁、章節選單跳頁、<strong>CCQ</strong> 即時測驗、<strong>Esc</strong> 返回）</span>
+    </div>
+
+    <div class="unit-grid">
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 01</span>
+            <span class="unit-meta">22 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>🧱 資安基石、CIA 三要素與 STRIDE 威脅建模</h3>
+          <div class="unit-sub">Security Foundations &amp; Threat Modeling</div>
+          <p class="unit-desc">深入 CIA 取捨與 AAA/不可否認性，貫通風險處置四策略、CVE/CWE/CVSS、ATT&amp;CK、縱深防禦與 DFD 信任邊界 STRIDE 實戰。</p>
+          <div class="tag-row">
+            <span class="tag">CIA Triad</span>
+            <span class="tag">攻擊面</span>
+            <span class="tag">縱深防禦</span>
+            <span class="tag">STRIDE</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/sec01_cia_threat.html">🖥️ 開啟 Unit 01 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 02</span>
+            <span class="unit-meta">23 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>🔐 現代密碼學、雜湊與 PKI 信任體系</h3>
+          <div class="unit-sub">Cryptography, Hashing &amp; Post-Quantum Migration</div>
+          <p class="unit-desc">剖析柯克霍夫原則、AES-GCM 與 ECB 陷阱、RSA/ECC、HMAC 與 Argon2id、PKI/CT/OCSP、TLS 1.3 前向保密與 NIST 後量子密碼遷移。</p>
+          <div class="tag-row">
+            <span class="tag">AES-GCM</span>
+            <span class="tag">Argon2id</span>
+            <span class="tag">數位簽章 / PKI</span>
+            <span class="tag">TLS 1.3 &amp; PQC</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/sec02_crypto.html">🖥️ 開啟 Unit 02 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 03</span>
+            <span class="unit-meta">23 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>🌐 Web 與應用程式安全（OWASP &amp; SSDLC）</h3>
+          <div class="unit-sub">Web App Security &amp; DevSecOps</div>
+          <p class="unit-desc">拆解 OWASP Top 10、IDOR/BOLA、SQLi 參數化、XSS/CSP、CSRF/SSRF、Cookie 安全旗標、OAuth 2.0 + PKCE / JWT 與 DevSecOps 左移。</p>
+          <div class="tag-row">
+            <span class="tag">OWASP Top 10</span>
+            <span class="tag">SQLi / XSS</span>
+            <span class="tag">OAuth 2.0 / JWT</span>
+            <span class="tag">SSDLC</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/sec03_appsec.html">🖥️ 開啟 Unit 03 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 04</span>
+            <span class="unit-meta">23 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>☁️ 網路安全、零信任架構與雲端防禦</h3>
+          <div class="unit-sub">Network Defense, Zero Trust &amp; Cloud Security</div>
+          <p class="unit-desc">涵蓋 NGFW/WAF/IDS/SIEM、微分段與 DDoS/DNS 安全、NIST SP 800-207 零信任、抗釣魚 Passkey、mTLS/ZTNA 與雲端 IAM / K8s 防護。</p>
+          <div class="tag-row">
+            <span class="tag">WAF / DDoS</span>
+            <span class="tag">Zero Trust</span>
+            <span class="tag">雲端責任共擔</span>
+            <span class="tag">Docker / K8s</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/sec04_netsec_zerotrust.html">🖥️ 開啟 Unit 04 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 05</span>
+            <span class="unit-meta">23 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>🤖 AI 時代資安、事件應變與資安治理</h3>
+          <div class="unit-sub">LLM / Agentic AI Security &amp; Incident Response</div>
+          <p class="unit-desc">剖析 OWASP LLM Top 10、直接/間接提示詞注入、RAG ACL、Safetensors、MCP 工具權限、SBOM、深偽釣魚、NIST IR、3-2-1-1-0 備份與 CSF 2.0。</p>
+          <div class="tag-row">
+            <span class="tag">OWASP LLM</span>
+            <span class="tag">Prompt Injection</span>
+            <span class="tag">SBOM</span>
+            <span class="tag">NIST IR &amp; CSF</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/sec05_ai_gov.html">🖥️ 開啟 Unit 05 互動簡報</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="tips-box">
+      <h3>🛡️ 資安互動簡報高效學習法</h3>
+      <p>1️⃣ <strong>方向鍵流暢翻頁</strong>：進入簡報後按 <strong>← / →</strong> 翻頁，點右上角章節選單即可快速跳到重點頁。<br>
+      2️⃣ <strong>即測即解 CCQ 觀念題</strong>：藍色背景的觀念檢測頁可直接點選答案獲得解析，填空複習頁點擊底線立刻揭曉。<br>
+      3️⃣ <strong>隨時按 Esc 返回</strong>：想切換其他單元或課程時，按鍵盤 <strong>Esc</strong> 即可回到本課程總覽！</p>
+    </div>
+  </main>
+
+  <footer>
+    nLearn 資訊安全互動教材 · 電腦類課程 · <a href="../index.html">返回學習中心</a>
+  </footer>
+
+  <script src="../assets/site-nav.js"></script>
+  <script src="../assets/study-tracker.js"></script>
+  <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'infosec' });
+    window.NLearnStudy && window.NLearnStudy.init({ base: '../', course: 'infosec' });
+  </script>
+</body>
+</html>

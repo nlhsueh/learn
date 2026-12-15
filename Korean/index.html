@@ -119,11 +119,7 @@
   <header class="navbar">
     <div class="nav-inner">
       <a class="nav-brand" href="./index.html">🇰🇷 漫畫學韓語（零基礎從頭開始）</a>
-      <nav class="nav-links">
-        <a class="nav-btn" href="../index.html">← 學習中心 (nlh-learn)</a>
-        <a class="nav-btn" href="../Japanese/index.html">🇯🇵 漫畫日語</a>
-        <button type="button" class="nav-btn" data-open-cc="kr" style="cursor:pointer;font-family:inherit;">🎨 角色設定</button>
-      </nav>
+      <nav class="nav-links" id="siteNav"></nav>
     </div>
   </header>
 
@@ -142,6 +138,7 @@
   </section>
 
   <main class="container">
+    <div class="st-dash" data-study-dash="korean"></div>
     <div class="cc-cast-bar" data-cast-bar="kr"></div>
 
     <div class="section-head">
@@ -262,7 +259,13 @@
   <footer>
     nlh-learn 漫畫學韓語 · 零基礎圖文音並茂互動教材 · <a href="../index.html">返回學習中心</a>
   </footer>
+  <script src="../assets/site-nav.js"></script>
   <script src="../assets/char-customizer.js"></script>
-  <script>window.NLearnCustomizer && window.NLearnCustomizer.init('kr');</script>
+  <script src="../assets/study-tracker.js"></script>
+  <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'korean', charLang: 'kr' });
+    window.NLearnCustomizer && window.NLearnCustomizer.init('kr');
+    window.NLearnStudy && window.NLearnStudy.init({ base: '../', course: 'korean' });
+  </script>
 </body>
 </html>

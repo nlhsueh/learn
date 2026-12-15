@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>量子電腦（Quantum Computing）| nLearn 互動漫畫風學習教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --brand: #0284c7;
+      --brand-dark: #0369a1;
+      --brand-soft: #e0f2fe;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(30, 41, 59, 0.06) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 0.72rem 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.55rem;
+      font-weight: 800; font-size: 1.08rem; color: var(--brand-dark); text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.4rem 0.85rem; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
+      color: var(--ink); text-decoration: none; border: 2px solid var(--ink); background: #fff;
+      box-shadow: 2px 2px 0 var(--ink); transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .nav-btn:hover { transform: translate(-1px, -1px); background: #fef9c3; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #0ea5e9 100%);
+      color: #fff; padding: 3rem 1.5rem 2.7rem;
+      border-bottom: 3px solid var(--ink);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1.4px, transparent 1.4px);
+      background-size: 20px 20px; pointer-events: none;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px;
+      background: #fde047; color: var(--ink); border: 2px solid var(--ink);
+      font-size: 0.84rem; font-weight: 800; margin-bottom: 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .hero h1 { font-size: 2.35rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .hero p { max-width: 780px; color: #dbeafe; font-size: 1.04rem; font-weight: 600; margin-bottom: 1.35rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .stat-pill {
+      background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.45);
+      padding: 0.42rem 0.92rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 3.5rem; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 1.3rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .section-head h2 { font-size: 1.42rem; font-weight: 800; }
+    .section-head span { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.35rem; }
+    .unit-card {
+      background: var(--surface); border: 2.5px solid var(--ink); border-radius: 16px;
+      padding: 1.35rem 1.4rem; box-shadow: 5px 5px 0 var(--ink);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .unit-card:hover { transform: translate(-2px, -3px); box-shadow: 8px 8px 0 var(--brand); }
+    .unit-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+    .unit-num {
+      display: inline-block; padding: 0.2rem 0.7rem; border-radius: 8px;
+      background: var(--brand-soft); color: var(--brand-dark); border: 2px solid var(--brand);
+      font-weight: 800; font-size: 0.82rem;
+    }
+    .unit-meta { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .unit-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .unit-sub { font-size: 0.86rem; font-weight: 800; color: var(--brand); margin-bottom: 0.45rem; }
+    .unit-desc { font-size: 0.91rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 999px;
+      background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1;
+    }
+    .unit-actions { padding-top: 0.65rem; border-top: 2px dashed #e2e8f0; }
+    .btn-primary {
+      display: block; text-align: center; text-decoration: none;
+      background: var(--brand); color: #fff; font-weight: 800; font-size: 0.94rem;
+      padding: 0.65rem 1rem; border-radius: 10px; border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary:hover { background: var(--brand-dark); transform: translate(-1px, -1px); }
+    .tips-box {
+      margin-top: 2.2rem; background: #fffbeb; border: 2.5px solid var(--ink);
+      border-radius: 14px; padding: 1.25rem 1.45rem; box-shadow: 5px 5px 0 var(--amber);
+    }
+    .tips-box h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 0.45rem; color: #b45309; }
+    .tips-box p { font-size: 0.92rem; color: #78350f; font-weight: 600; }
+    footer {
+      text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: 0.86rem;
+      border-top: 2px solid var(--ink); background: #fff; font-weight: 600;
+    }
+    footer a { color: var(--brand-dark); text-decoration: none; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">⚛️ 量子電腦（Quantum Computing）</a>
+      <nav class="nav-links" id="siteNav"></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">nLearn · 💻 電腦類 · 互動簡報與觀念檢測</div>
+      <h1>⚛️ 量子電腦：從 Qubit 直覺到後量子時代</h1>
+      <p>從量子位元疊加與布洛赫球出發，系統化建立量子閘、貝爾糾纏、Grover／Shor 演算法、NISQ 硬體容錯、Qiskit 程式實務與 NIST 後量子密碼（PQC）遷移的完整工程直覺！</p>
+      <div class="hero-stats">
+        <div class="stat-pill">📚 5 個單元 · 共 110 頁深度簡報</div>
+        <div class="stat-pill">💡 每單元專屬 Q&amp;A 與易混淆觀念辨析</div>
+        <div class="stat-pill">🧩 15 題互動 CCQ 觀念檢測</div>
+        <div class="stat-pill">✍️ 點擊揭曉填空複習 · Esc 返回</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="st-dash" data-study-dash="quantum"></div>
+
+    <div class="section-head">
+      <h2>課程單元總覽</h2>
+      <span>點開任一單元進入互動簡報（支援 <strong>← / →</strong> 翻頁、章節選單跳頁、<strong>CCQ</strong> 即時測驗、<strong>Esc</strong> 返回）</span>
+    </div>
+
+    <div class="unit-grid">
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 01</span>
+            <span class="unit-meta">22 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>🌀 量子力學直覺與量子位元</h3>
+          <div class="unit-sub">Quantum Intuition, Qubits &amp; Bloch Sphere</div>
+          <p class="unit-desc">涵蓋狄拉克符號、複數機率幅歸一化演練、全域與相對相位、張量積 2<sup>n</sup> 擴張、布洛赫球與 Z/X 基底測量，附 3 頁常見疑問與迷思破解。</p>
+          <div class="tag-row">
+            <span class="tag">Qubit</span>
+            <span class="tag">疊加態</span>
+            <span class="tag">布洛赫球</span>
+            <span class="tag">波干涉</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/qc01_qubits.html">🖥️ 開啟 Unit 01 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 02</span>
+            <span class="unit-meta">22 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>⚡ 量子閘、量子電路與糾纏</h3>
+          <div class="unit-sub">Unitary Gates, Circuits &amp; Entanglement</div>
+          <p class="unit-desc">涵蓋么正可逆手算檢驗、Pauli / H / S / T 與受控閘家族、矩陣乘法順序、四大貝爾態推導、超密編碼、隱形傳態與不可複製定理，附 3 頁 Q&amp;A。</p>
+          <div class="tag-row">
+            <span class="tag">Unitary Gates</span>
+            <span class="tag">Hadamard</span>
+            <span class="tag">CNOT / Bell State</span>
+            <span class="tag">不可複製定理</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/qc02_gates.html">🖥️ 開啟 Unit 02 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 03</span>
+            <span class="unit-meta">22 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>🚀 經典量子演算法</h3>
+          <div class="unit-sub">Grover, QFT &amp; Shor's Algorithm</div>
+          <p class="unit-desc">從 P/NP/BQP 複雜度版圖與相位回踢出發，深入 Deutsch-Jozsa、Bernstein-Vazirani、Grover 旋轉幾何與過度旋轉陷阱、QFT/QPE 與 Shor 破 RSA 範例，附 3 頁 Q&amp;A。</p>
+          <div class="tag-row">
+            <span class="tag">Phase Kickback</span>
+            <span class="tag">Grover 搜尋</span>
+            <span class="tag">QFT</span>
+            <span class="tag">Shor 演算法</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/qc03_algorithms.html">🖥️ 開啟 Unit 03 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 04</span>
+            <span class="unit-meta">22 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>❄️ 量子硬體、雜訊與容錯</h3>
+          <div class="unit-sub">NISQ Hardware, Decoherence &amp; QEC</div>
+          <p class="unit-desc">剖析 DiVincenzo 準則、T1/T2 退相干與五大物理平台、稀釋製冷機堆疊、3-Qubit 症候群查錯、Shor 9-Qubit 碼、表面碼與容錯門檻路線圖，附 3 頁 Q&amp;A。</p>
+          <div class="tag-row">
+            <span class="tag">NISQ</span>
+            <span class="tag">超導 / 離子阱</span>
+            <span class="tag">QEC 錯誤更正</span>
+            <span class="tag">Surface Code</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/qc04_hardware.html">🖥️ 開啟 Unit 04 互動簡報</a>
+        </div>
+      </article>
+
+      <article class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-num">Unit 05</span>
+            <span class="unit-meta">22 頁 · 3 CCQ · 含 Q&amp;A</span>
+          </div>
+          <h3>🔮 量子應用、Qiskit 實務與後量子密碼</h3>
+          <div class="unit-sub">VQE / QAOA, Qiskit 2.x &amp; NIST PQC</div>
+          <p class="unit-desc">涵蓋 VQE/QAOA、QML 貧瘠高原、Transpiler 與 Qiskit 2.x Primitives、QEM vs. QEC、量子不穩定測試、Mosca 不等式、晶格密碼與 NIST FIPS 203/204/205，附 3 頁 Q&amp;A。</p>
+          <div class="tag-row">
+            <span class="tag">VQE / QAOA</span>
+            <span class="tag">Qiskit</span>
+            <span class="tag">Quantum SE</span>
+            <span class="tag">NIST PQC</span>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <a class="btn-primary" href="./Slide/html/qc05_apps_pqc.html">🖥️ 開啟 Unit 05 互動簡報</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="tips-box">
+      <h3>⚛️ 量子互動簡報高效學習法</h3>
+      <p>1️⃣ <strong>方向鍵流暢翻頁</strong>：進入簡報後按 <strong>← / →</strong> 翻頁，點右上角章節選單即可快速跳到指定概念。<br>
+      2️⃣ <strong>即測即解 CCQ 觀念題</strong>：藍色背景的觀念檢測頁可直接點選答案獲得解析，填空複習頁點擊底線立刻揭曉。<br>
+      3️⃣ <strong>隨時按 Esc 返回</strong>：按鍵盤 <strong>Esc</strong> 即可回到本課程總覽，輕鬆銜接下一單元！</p>
+    </div>
+  </main>
+
+  <footer>
+    nLearn 量子電腦互動教材 · 電腦類課程 · <a href="../index.html">返回學習中心</a>
+  </footer>
+
+  <script src="../assets/site-nav.js"></script>
+  <script src="../assets/study-tracker.js"></script>
+  <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'quantum' });
+    window.NLearnStudy && window.NLearnStudy.init({ base: '../', course: 'quantum' });
+  </script>
+</body>
+</html>
