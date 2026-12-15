@@ -1253,3 +1253,144 @@ body.dark-mode .cool-badge-card { background: #162033; border-color: #475569; }
 body.dark-mode .cool-badge-card.unlocked { background: linear-gradient(180deg, #1e293b 0%, #2d2612 100%); border-color: #fde047; }
 body.dark-mode .cool-badge-name { color: #f8fafc; }
 body.dark-mode .cool-badge-desc { color: #cbd5e1; }
+
+/* ===== Full-Bleed 2-Column Final Badge Slide ===== */
+.slide-badges .slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.badge-split-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.92fr) minmax(360px, 1.28fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.badge-left-panel {
+  background: linear-gradient(155deg, #f0fdfa 0%, #eef2ff 55%, #fef9c3 100%);
+  border: 2.5px solid #0f172a;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 5px 5px 0 #0f172a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.badge-left-crest-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.badge-left-student {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid #0f172a;
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.badge-left-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 4px 4px 0 #f59e0b;
+}
+.badge-right-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 14px;
+  align-content: stretch;
+}
+.badge-right-grid .cool-badge-card {
+  justify-content: center;
+  padding: 16px 14px;
+}
+@media (max-width: 860px) {
+  .badge-split-layout { grid-template-columns: 1fr; }
+}
+
+body.dark-mode .badge-left-panel {
+  background: linear-gradient(155deg, #0f2928 0%, #1e1b4b 65%, #3b2f0b 100%);
+  border-color: #2dd4bf;
+}
+body.dark-mode .badge-left-student {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: #475569;
+}
+
+/* ===== Per-Page Traffic-Light Progress Status (Green / Yellow / Red) ===== */
+.page-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 2px solid #0f172a;
+  box-shadow: 2px 2px 0 #0f172a;
+  white-space: nowrap;
+}
+.page-status-pill.status-green { background: #dcfce7; color: #166534; border-color: #16a34a; }
+.page-status-pill.status-yellow { background: #fef9c3; color: #854d0e; border-color: #ca8a04; }
+.page-status-pill.status-red { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(15, 23, 42, 0.45);
+}
+.status-dot.status-green { background: #22c55e; }
+.status-dot.status-yellow { background: #facc15; }
+.status-dot.status-red { background: #ef4444; }
+
+.jump-item .status-dot { margin-left: auto; }
+
+.page-dots-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  max-width: 560px;
+  overflow-x: auto;
+  padding: 2px 4px;
+}
+.page-dot-btn {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 1.8px solid #0f172a;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.page-dot-btn:hover { transform: scale(1.25); }
+.page-dot-btn.current {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 2px #0f172a;
+}
+.page-dot-btn.status-green { background: #22c55e; }
+.page-dot-btn.status-yellow { background: #facc15; }
+.page-dot-btn.status-red { background: #ef4444; }
+body.dark-mode .page-dot-btn { border-color: #94a3b8; }
+body.dark-mode .page-dot-btn.current { box-shadow: 0 0 0 2px #fde047; }

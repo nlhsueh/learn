@@ -294,6 +294,60 @@
     try { localStorage.setItem(STATS_KEY, JSON.stringify(Array.from(completedInteractions))); } catch (_) {}
   }
 
+  function getSlideStatus(idx) {
+    const s = slides[idx];
+    if (!s) return { color: 'red', label: '未閱讀', done: 0, total: 0 };
+    const ids = [];
+    s.querySelectorAll('.py-runner[data-iid]').forEach(el => {
+      ids.push(el.dataset.iid + '-run', el.dataset.iid + '-step', el.dataset.iid + '-explain');
+    });
+    s.querySelectorAll('.yt-video-trigger[data-iid]').forEach(el => {
+      ids.push(el.dataset.iid + '-start', el.dataset.iid + '-done');
+    });
+    s.querySelectorAll('.reveal-card[data-iid], .reveal-pill[data-iid], .quiz-box[data-iid], .voice-btn[data-iid]').forEach(el => {
+      ids.push(el.dataset.iid);
+    });
+    const visited = completedInteractions.has('slide-' + idx);
+    if (ids.length === 0) {
+      return visited
+        ? { color: 'green', label: '本頁已完成', done: 1, total: 1 }
+        : { color: 'red', label: '本頁未讀', done: 0, total: 1 };
+    }
+    const done = ids.filter(id => completedInteractions.has(id)).length;
+    if (done >= ids.length) return { color: 'green', label: `本頁完成 ${done}/${ids.length}`, done, total: ids.length };
+    if (done > 0) return { color: 'yellow', label: `進行中 ${done}/${ids.length}`, done, total: ids.length };
+    return { color: 'red', label: `待互動 0/${ids.length}`, done: 0, total: ids.length };
+  }
+
+  let pageStatusPill = null;
+  let pageDotBtns = [];
+
+  function refreshPageStatusIndicators() {
+    const curSt = getSlideStatus(current);
+    if (pageStatusPill) {
+      pageStatusPill.className = 'page-status-pill status-' + curSt.color;
+      pageStatusPill.innerHTML = `<span class="status-dot status-${curSt.color}"></span><span>${curSt.label}</span>`;
+    }
+    if (jumpMenu) {
+      jumpMenu.querySelectorAll('.jump-item').forEach((btn, i) => {
+        const st = getSlideStatus(i);
+        let dot = btn.querySelector('.status-dot');
+        if (!dot) {
+          dot = document.createElement('span');
+          btn.appendChild(dot);
+        }
+        dot.className = 'status-dot status-' + st.color;
+        dot.title = st.label;
+      });
+    }
+    pageDotBtns.forEach((btn, i) => {
+      const st = getSlideStatus(i);
+      btn.className = 'page-dot-btn status-' + st.color + (i === current ? ' current' : '');
+      const title = slides[i]?.getAttribute('data-title') || ('第 ' + (i + 1) + ' 頁');
+      btn.title = `P.${i + 1} ${title} — ${st.label}`;
+    });
+  }
+
   function recordInteraction(id) {
     if (!id) return;
     if (!completedInteractions.has(id)) {
@@ -301,6 +355,7 @@
       saveStats();
     }
     renderChapterStats();
+    refreshPageStatusIndicators();
   }
 
   // Dedicated Final Badge Slide Mount
@@ -477,62 +532,65 @@
     const nextInfo = CHAPTER_NEXT[curFileForStats];
 
     badgeSlideBody.innerHTML = `
-      <div class="badge-hero-card">
-        <span class="cert-stamp">${score100 >= 100 ? '🏆 CHAPTER MASTER 100!' : (score100 >= 80 ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖')}</span>
-        <div class="badge-hero-top">
-          <div class="chapter-crest-wrap">
+      <div class="badge-split-layout">
+        <div class="badge-left-panel">
+          <span class="cert-stamp">${score100 >= 100 ? '🏆 CHAPTER MASTER 100!' : (score100 >= 80 ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖')}</span>
+          <div class="badge-left-crest-row">
             ${renderChapterCrest(chCode, crestTier)}
-            <div class="cert-student">
-              ${avatarHtml}
-              <div class="cert-id-box">
-                <div class="cert-title-tag">CHAPTER BADGE &amp; LEARNING RECORD // 本章徽章紀錄</div>
-                <div class="cert-name-line">
-                  <span class="cert-name">${sName}</span>
-                  ${sNo
-                    ? `<span class="cert-sid">學號：${sNo}</span>`
-                    : `<span class="cert-sid missing" data-open-cast="1" title="點此補填學號">⚠️ 點此填寫學號</span>`}
-                  <span style="font-size:0.78rem;font-weight:800;color:#475569;">已解鎖 ${unlockedCount}/${badges.length} 枚技能徽章</span>
-                </div>
+            <div style="text-align:left;">
+              <div class="cert-title-tag">CHAPTER BADGE // 章節總徽章</div>
+              <div style="font-size:1.18rem;font-weight:900;color:#0f172a;margin-top:2px;">${chCode} 通關認證</div>
+              <div style="font-size:0.8rem;font-weight:800;color:#475569;margin-top:2px;">已解鎖 ${unlockedCount} / ${badges.length} 枚技能徽章</div>
+            </div>
+          </div>
+          <div class="badge-left-student">
+            ${avatarHtml}
+            <div class="cert-id-box">
+              <div class="cert-name-line">
+                <span class="cert-name">${sName}</span>
+                ${sNo
+                  ? `<span class="cert-sid">學號：${sNo}</span>`
+                  : `<span class="cert-sid missing" data-open-cast="1" title="點此補填學號">⚠️ 點此填寫學號</span>`}
               </div>
+              <div style="font-size:0.74rem;font-weight:700;color:#64748b;margin-top:2px;">${stampDate}</div>
             </div>
           </div>
-          <div class="badge-score-box">
-            <div class="badge-score-big">${score100}</div>
-            <div class="badge-score-meta">
-              <strong>學習總分 / 100</strong>
-              <span>實際互動率 ${rawPctInt}%（達 90% 即滿分）</span>
+          <div class="badge-left-score">
+            <div class="badge-score-big">${score100} <span style="font-size:0.95rem;color:#cbd5e1;">/ 100</span></div>
+            <div class="badge-score-meta" style="text-align:right;">
+              <strong>本章學習總分</strong>
+              <span>實際互動率 ${rawPctInt}%（90% 即滿分）</span>
             </div>
           </div>
-        </div>
-        <div style="margin-top:8px;">
-          <div class="badge-bar-wrap">
-            <div class="badge-bar-fill" style="width:${rawPctInt}%;"></div>
-            <div class="badge-bar-marker" title="互動達 90% 即得 100 分"></div>
+          <div style="margin-top:6px;">
+            <div class="badge-bar-wrap">
+              <div class="badge-bar-fill" style="width:${rawPctInt}%;"></div>
+              <div class="badge-bar-marker" title="互動達 90% 即得 100 分"></div>
+            </div>
+          </div>
+          <div class="cert-scan-row">
+            <span class="cert-scan-code" style="font-size:0.68rem;">${scanStr}</span>
+          </div>
+          <div class="cert-actions" style="justify-content:center;">
+            <button type="button" class="cs-reset-btn" data-open-cast="1">✏️ 改學號／頭像</button>
+            <button type="button" class="cs-reset-btn" id="csResetBtn">↺ 重置統計</button>
           </div>
         </div>
-      </div>
 
-      <div class="badge-grid cool-badges">
-        ${badges.map(b => `
-          <div class="cool-badge-card ${b.unlocked ? 'unlocked' : ''}">
-            <span class="cool-ribbon">${b.unlocked ? 'UNLOCKED ★' : b.pct + '%'}</span>
-            <div class="cool-emblem">${renderSkillEmblem(b.icon, b.cA, b.cB, b.unlocked)}</div>
-            <div class="cool-badge-name">${b.title}</div>
-            <div class="cool-badge-desc">${b.desc}</div>
-            <div class="cool-badge-bar"><div class="cool-badge-fill" style="width:${b.pct}%;"></div></div>
-          </div>
-        `).join('')}
-      </div>
-
-      <div class="cert-scan-row">
-        <span class="cert-scan-code">${scanStr}</span>
-        <div class="cert-actions">
-          <button type="button" class="cs-reset-btn" data-open-cast="1">✏️ 改學號／頭像</button>
-          <button type="button" class="cs-reset-btn" id="csResetBtn">↺ 重置統計</button>
+        <div class="badge-right-grid">
+          ${badges.map(b => `
+            <div class="cool-badge-card ${b.unlocked ? 'unlocked' : ''}">
+              <span class="cool-ribbon">${b.unlocked ? 'UNLOCKED ★' : b.pct + '%'}</span>
+              <div class="cool-emblem">${renderSkillEmblem(b.icon, b.cA, b.cB, b.unlocked)}</div>
+              <div class="cool-badge-name">${b.title}</div>
+              <div class="cool-badge-desc">${b.desc}</div>
+              <div class="cool-badge-bar"><div class="cool-badge-fill" style="width:${b.pct}%;"></div></div>
+            </div>
+          `).join('')}
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
         <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
         ${nextInfo ? `<a class="tb-btn primary" href="${nextInfo.href}">${nextInfo.label}</a>` : `<a class="tb-btn primary" href="../index.html">🎉 完成全部章節！回課程首頁</a>`}
       </div>
@@ -554,6 +612,7 @@
         completedInteractions.add('slide-' + current);
         saveStats();
         renderChapterStats();
+        refreshPageStatusIndicators();
       });
     }
   }
@@ -979,6 +1038,11 @@
     }
   }
   if (topbarRight) {
+    pageStatusPill = document.createElement('span');
+    pageStatusPill.className = 'page-status-pill status-red';
+    pageStatusPill.title = '本頁互動完成狀態（🟢已完成 / 🟡進行中 / 🔴待互動）';
+    topbarRight.insertBefore(pageStatusPill, counterEl || null);
+
     themeBtn = document.createElement('button');
     themeBtn.type = 'button';
     themeBtn.className = 'tb-btn';
@@ -996,6 +1060,19 @@
 
   const progressFill = document.getElementById('progressFill');
   const progressTrack = document.getElementById('progressTrack');
+  if (progressTrack) {
+    const strip = document.createElement('div');
+    strip.className = 'page-dots-strip';
+    slides.forEach((s, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'page-dot-btn status-red';
+      dot.addEventListener('click', () => goTo(i));
+      strip.appendChild(dot);
+      pageDotBtns.push(dot);
+    });
+    progressTrack.parentNode.replaceChild(strip, progressTrack);
+  }
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const jumpBtn = document.getElementById('jumpBtn');
@@ -1061,6 +1138,7 @@
     if (sideNextBtn) sideNextBtn.disabled = current === slides.length - 1;
     if (jumpMenu) jumpMenu.querySelectorAll('.jump-item').forEach((it, i) => it.classList.toggle('current', i === current));
     recordInteraction('slide-' + current);
+    refreshPageStatusIndicators();
     history.replaceState(null, '', '#' + (current + 1));
   }
 
