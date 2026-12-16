@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 07：大型系統拆解實戰 — 迷你咖啡廳點餐、庫存與會員系統 — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py07_system_decomposition.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py07_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 07 閱讀版講義</div>
+      <h1>📄 Ch 07：大型系統拆解實戰 — 迷你咖啡廳點餐、庫存與會員系統</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 22 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 需求規格 ①：我們要打造什麼樣的咖啡廳系統？</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> 需求規格 ②：6 大商業規則與動腦思考</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 架構設計 ①：把一個大系統拆成「主控 → 4 子系統 → 9 葉子函式」</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 架構設計 ②：資料怎麼在四大子系統之間流動？</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 架構設計 ③：模組分檔藍圖與「由下而上」實作策略</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> 子系統 A 設計：訂單解析與庫存防呆（合併重複品項！）</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 子系統 A 實作：validator.py（解析＋合併＋庫存守門）</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> 子系統 B 設計：三段式優惠計價引擎（純函式管線）</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 子系統 B 實作：pricing.py（三層純函式計價引擎）</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 子系統 C 設計：集中異動狀態與交易一致性（Atomicity）</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 子系統 C 實作：store_ops.py（庫存與點數集中核銷）</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 子系統 D 實作：reporter.py（收據排版與店長補貨日報）</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 系統總裝：Level 0 主流程 run_checkout() 端對端運行！</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 結帳當機慘案：客人的點數被扣掉了，司康卻顯示缺貨沒買成！</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 測試安全網：針對葉子函式撰寫邊界 assert 單元測試</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 架構反思：函式拆解很棒，但系統再長大會遇到什麼痛點？</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 功能分解常見困惑：函式要拆多細？參數太多怎麼辦？</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> 系統規則追蹤 ①：折扣順序與 50% 點數上限</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> 架構設計判斷 ②：為什麼必須先合併重複品項再查庫存？</a></li><li><a href="#sec-23"><span class="toc-p">P.23</span> 點擊底線檢核六大系統拆解核心心法</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 22 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：這一章只做「同一套系統」，讓你完整體驗真實工程專案從需求文件 → 功能分解 → 分層實作 → 自動驗收的全過程！</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 需求規格 ①：我們要打造什麼樣的咖啡廳系統？</h2><div class="h-keypoints"><strong>系統四大核心能力：</strong>
+          <ul>
+            <li><strong>① 訂單解析與驗證</strong>：把 <code>"拿鐵x2, 司康x1"</code> 轉成清單，檢查品項存在且庫存足夠。</li>
+            <li><strong>② 多層優惠計價</strong>：依序計算原價 → 折價券 → 會員點數折抵（含上限保護）。</li>
+            <li><strong>③ 庫存與會員核銷</strong>：確認交易合法後，同步扣庫存、扣舊點數並贈送新點數。</li>
+            <li><strong>④ 收據與店長日報</strong>：印出整齊收據，並彙總今日營業額、熱銷排行與補貨警示。</li>
+          </ul>
+        </div>
+<div class="h-tip">💡 薛教授 實戰筆記：看到這麼多規則別急著寫程式！下一頁我們先把「最容易出包的 6 個商業規則與邊界條件」逐條釘死。</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> 需求規格 ②：6 大商業規則與動腦思考</h2><div class="h-table-wrap"><table class="py-table" style="font-size:0.84rem;">
+          <thead><tr><th style="width:28%;">規則項目</th><th style="width:72%;">精確規格（不能靠猜！）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 折扣順序</strong></td><td>先算「原價小計」→ 再套「折價券」→ 最後才折「會員點數」。</td></tr>
+            <tr><td><strong>2. 優惠券規則</strong></td><td><code>SAVE40</code> 滿 300 折 40；<code>VIP15</code> 打 85 折（四捨五入）；無效碼折 0 元不當機。</td></tr>
+            <tr><td><strong>3. 點數折抵</strong></td><td>1 點 = 1 元，最多折抵「券後金額的 50%」，且不可超過會員現有點數。</td></tr>
+            <tr><td><strong>4. 集點規則</strong></td><td>依「最終實付金額」每滿 50 元贈 1 點（<code>final_total // 50</code>）。</td></tr>
+            <tr><td><strong>5. 交易原子性</strong></td><td>同一單點 2 種商品，只要其中 1 種庫存不足，<strong>整筆訂單取消、零扣庫存</strong>！</td></tr>
+            <tr><td><strong>6. 補貨警示</strong></td><td>結帳後庫存 <code>&lt; 3</code> 的商品，自動列入店長日報表的補貨清單。</td></tr>
+          </tbody>
+        </table></div>
+<ol class="h-checklist"><li><strong>🧠 畫架構圖前，先想想這 3 個關鍵設計問題：
+        
+          💭 問題 1：為什麼「檢查庫存」跟「扣減庫存」必須拆成兩個不同函式？</strong><br><span class="h-ans">👉 如果邊檢查邊扣庫存，第 1 項扣完、第 2 項卻缺貨時，第 1 項庫存已經被扣壞了！必須全部檢查通過才統一扣減。</span></li><li><strong>💭 問題 2：客人點單寫成 &quot;拿鐵x2, 拿鐵x1&quot;（同一品項出現兩次），庫存檢查會有什麼陷阱？</strong><br><span class="h-ans">👉 如果只逐筆比對，拿鐵剩 2 杯時兩筆各自都 &lt;= 2 會誤判通過！所以解析時應該先合併同品項總數量（拿鐵共 3 杯）再查庫存！</span></li><li><strong>💭 問題 3：計價函式該直接修改會員點數，還是只回傳「算出來的金額與點數」？</strong><br><span class="h-ans">👉 計價應保持為純函式（只回傳計算結果不改資料），方便預覽價格與寫測試；真正確認交易時再交給核銷函式修改狀態！</span></li></ol>
+<div class="h-tip">💡 薛教授 實戰筆記：恭喜你！剛才這三個問題其實就是專業軟體架構師最重視的「原子性」、「資料正規化」與「純函式分離」！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 架構設計 ①：把一個大系統拆成「主控 → 4 子系統 → 9 葉子函式」</h2><div class="h-tip">💡 薛教授 實戰筆記：這張「三層功能分解樹」就是整章的地圖！接下來我們會從葉子函式一路組裝回頂端主流程。</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 架構設計 ②：資料怎麼在四大子系統之間流動？</h2><div class="h-tip">💡 薛教授 實戰筆記：先講好「每個函式吃什麼形狀的字典、吐什麼形狀的字典」（資料契約），四個子系統就能各自獨立開發、最後一接就通！</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 架構設計 ③：模組分檔藍圖與「由下而上」實作策略</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>分層實作的三大好處：</strong>
+<ul>
+  <li><strong>思考降載</strong>：寫 <code>apply_coupon()</code> 時完全不用管庫存或收據長怎樣。</li>
+  <li><strong>好測好抓蟲</strong>：哪個數字怪怪的，直接測對應的那顆葉子函式就好。</li>
+  <li><strong>團隊可分工</strong>：四個人可以同時各自寫 A、B、C、D 四個檔案！</li>
+</ul></div>
+<div class="h-tip">💡 薛教授 實戰筆記：接下來 P.8～P.15 我們就依序實作 A、B、C、D 四大子系統，最後在 P.15 一鍵總裝跑起來！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> 子系統 A 設計：訂單解析與庫存防呆（合併重複品項！）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>入口守門員要擋掉哪四種異常？</strong>
+<ul>
+  <li><strong>格式錯誤</strong>：沒寫 <code>x</code> 或數量不是正整數（如 <code>拿鐵x零</code>、<code>拿鐵x0</code>）。</li>
+  <li><strong>查無此品項</strong>：客人點了菜單上沒有的商品（如 <code>珍珠奶茶</code>）。</li>
+  <li><strong>庫存不足</strong>：合併後總杯數大於現有庫存，直接回報缺貨原因並中止！</li>
+</ul></div>
+<div class="h-tip">💡 薛教授 實戰筆記：先合併同品項再查庫存，是這一段最容易被忽略的實務細節！下一頁馬上來看實作。</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 子系統 A 實作：validator.py（解析＋合併＋庫存守門）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>程式碼拆解亮點：</strong>
+<ul>
+  <li><strong><code>split('x', 1)</code></strong>：只切第一個 <code>x</code>，防呆品名有英文。</li>
+  <li><strong>自動合併同品項</strong>：<code>items[name] = items.get(name, 0) + qty</code>。</li>
+  <li><strong>零副作用</strong>：這支檔案完全只讀不改 <code>inventory</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 validator.py</div><pre><code>def parse_order_lines(raw_text: str) -&gt; dict[str, int]:
+&quot;&quot;&quot;解析 &#x27;拿鐵x2, 司康x1&#x27; 並合併重複品項數量。&quot;&quot;&quot;
+items: dict[str, int] = {}
+for part in raw_text.split(&#x27;,&#x27;):
+part = part.strip()
+if not part:
+continue
+if &#x27;x&#x27; not in part:
+raise ValueError(f&#x27;點單格式錯誤：{part}&#x27;)
+name, qty_str = part.split(&#x27;x&#x27;, 1)
+name, qty = name.strip(), int(qty_str.strip())
+if qty &lt;= 0:
+raise ValueError(f&#x27;數量須大於 0：{name}&#x27;)
+items[name] = items.get(name, 0) + qty
+return items
+
+def check_menu_and_stock(items: dict[str, int], menu: dict, inventory: dict):
+for name, qty in items.items():
+if name not in menu:
+raise ValueError(f&#x27;菜單無此商品：{name}&#x27;)
+if inventory.get(name, 0) &lt; qty:
+raise ValueError(f&#x27;庫存不足：{name}（需 {qty}，剩 {inventory.get(name, 0)}）&#x27;)
+
+def validate_order(raw_text: str, menu: dict, inventory: dict) -&gt; dict[str, int]:
+items = parse_order_lines(raw_text)
+check_menu_and_stock(items, menu, inventory)
+return items
+
+menu = {&#x27;拿鐵&#x27;: 120, &#x27;司康&#x27;: 75}
+inv  = {&#x27;拿鐵&#x27;: 5, &#x27;司康&#x27;: 3}
+print(&#x27;驗證通過：&#x27;, validate_order(&#x27;拿鐵x2, 司康x1, 拿鐵x1&#x27;, menu, inv))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：把解析與檢查拆成兩顆葉子函式後，就算未來點單來源改成網頁 JSON 而不是逗號文字，只要換掉 parse_order_lines 就好！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> 子系統 B 設計：三段式優惠計價引擎（純函式管線）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>三個葉子函式的數學契約：</strong>
+<ul>
+  <li><strong><code>calc_subtotal(items, menu)</code></strong>：回傳原始總額（整數）。</li>
+  <li><strong><code>apply_coupon(subtotal, code)</code></strong>：回傳 <code>(券折金額, 券後金額)</code>。</li>
+  <li><strong><code>redeem_points(after_coupon, owned_pts, want_pts)</code></strong>：取 <code>min(want, owned, after_coupon // 2)</code>！</li>
+</ul></div>
+<div class="h-tip">💡 薛教授 實戰筆記：看 min(want_pts, owned_pts, after_coupon // 2) 這一行——把三個上限規則收斂成一個 min()，又乾淨又絕不超折！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 子系統 B 實作：pricing.py（三層純函式計價引擎）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>純函式計價的三大優勢：</strong>
+<ul>
+  <li><strong>負數防呆</strong>：<code>max(0, min(...))</code> 擋掉有人亂傳 <code>want_pts = -10</code>。</li>
+  <li><strong>規則獨立</strong>：日後新增「週五買一送一」只需改 <code>apply_coupon()</code>。</li>
+  <li><strong>支援預覽</strong>：不扣庫存、不改點數就能先算給客人看！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 pricing.py</div><pre><code>def calc_subtotal(items: dict[str, int], menu: dict[str, int]) -&gt; int:
+return sum(menu[name] * qty for name, qty in items.items())
+
+def apply_coupon(subtotal: int, coupon: str) -&gt; tuple[int, int]:
+if coupon == &#x27;SAVE40&#x27; and subtotal &gt;= 300:
+disc = 40
+elif coupon == &#x27;VIP15&#x27;:
+disc = round(subtotal * 0.15)
+else:
+disc = 0
+return disc, subtotal - disc
+
+def redeem_points(after_coupon: int, owned_pts: int, want_pts: int) -&gt; tuple[int, int]:
+usable = max(0, min(want_pts, owned_pts, after_coupon // 2))
+return usable, after_coupon - usable
+
+def calculate_pricing(items: dict, menu: dict, coupon: str, owned_pts: int, want_pts: int) -&gt; dict:
+sub = calc_subtotal(items, menu)
+c_disc, after_c = apply_coupon(sub, coupon)
+p_used, final_total = redeem_points(after_c, owned_pts, want_pts)
+return {
+&#x27;subtotal&#x27;: sub, &#x27;coupon_disc&#x27;: c_disc,
+&#x27;points_used&#x27;: p_used, &#x27;final_total&#x27;: final_total,
+&#x27;earned_points&#x27;: final_total // 50,
+}
+
+menu = {&#x27;拿鐵&#x27;: 120, &#x27;司康&#x27;: 75}
+res = calculate_pricing({&#x27;拿鐵&#x27;: 2, &#x27;司康&#x27;: 2}, menu, &#x27;SAVE40&#x27;, owned_pts=80, want_pts=50)
+print(&#x27;計價明細：&#x27;, res)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：整個計價引擎全部採用整數新台幣運算，完全避開 Ch 02 提過的浮點數 0.00000000000000004 陷阱！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 子系統 C 設計：集中異動狀態與交易一致性（Atomicity）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>集中狀態異動的兩大好處：</strong>
+<ul>
+  <li><strong>零半套資料</strong>：驗證階段失敗時，庫存與點數完全沒被碰過，不必手忙腳亂復原。</li>
+  <li><strong>抓蟲超快</strong>：只要發現庫存或點數數字怪怪的，全系統只有 <code>store_ops.py</code> 會改它！</li>
+  <li><strong>點數更新公式</strong>：<code>新點數 = 舊點數 - points_used + earned_points</code>。</li>
+</ul></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這就是資料庫與電商系統常說的「交易提交（Commit）」思維——驗證與計算全部成功，才真正寫入狀態！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 子系統 C 實作：store_ops.py（庫存與點數集中核銷）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>設計重點提醒：</strong>
+<ul>
+  <li><strong>明確標註副作用</strong>：回傳 <code>None</code> 表示原地修改字典。</li>
+  <li><strong>不重複寫計算規則</strong>：要扣幾點、贈幾點全部直接拿子系統 B 算好的 <code>pricing</code>。</li>
+  <li><strong>易於除錯</strong>：全系統只有這兩顆函式會修改庫存與點數。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 store_ops.py</div><pre><code>def deduct_inventory(items: dict[str, int], inventory: dict[str, int]) -&gt; None:
+for name, qty in items.items():
+inventory[name] -= qty
+
+def update_member_points(member: dict, used_pts: int, earned_pts: int) -&gt; int:
+member[&#x27;points&#x27;] = member[&#x27;points&#x27;] - used_pts + earned_pts
+return member[&#x27;points&#x27;]
+
+def commit_transaction(items: dict, pricing: dict, inventory: dict, member: dict) -&gt; int:
+deduct_inventory(items, inventory)
+return update_member_points(member, pricing[&#x27;points_used&#x27;], pricing[&#x27;earned_points&#x27;])
+
+inv = {&#x27;拿鐵&#x27;: 5, &#x27;司康&#x27;: 3}
+member = {&#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;points&#x27;: 80}
+pricing = {&#x27;points_used&#x27;: 50, &#x27;earned_points&#x27;: 6}
+
+new_pts = commit_transaction({&#x27;拿鐵&#x27;: 2, &#x27;司康&#x27;: 2}, pricing, inv, member)
+print(&#x27;更新後庫存：&#x27;, inv)
+print(&#x27;更新後點數：&#x27;, new_pts, &#x27;| 會員資料：&#x27;, member)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果還想做「訪客結帳（非會員）」，只要在 commit_transaction 裡加一行 if member is not None: 就能輕鬆相容！</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 子系統 D 實作：reporter.py（收據排版與店長補貨日報）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>報表設計三大技巧：</strong>
+<ul>
+  <li><strong><code>Counter.update()</code></strong>：跨多筆訂單自動累計熱銷排行榜。</li>
+  <li><strong>低庫存門檻參數化</strong>：<code>low_limit=3</code> 方便店長隨時調整警示線。</li>
+  <li><strong>千分位排版</strong>：<code>{total_rev:,}</code> 讓金額一目了然。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 reporter.py</div><pre><code>from collections import Counter
+
+def format_receipt(member_name: str, items: dict, menu: dict, pricing: dict, new_pts: int) -&gt; str:
+lines = [f&#x27;=== 收據（會員：{member_name}）===&#x27;]
+for name, qty in items.items():
+lines.append(f&#x27;  {name} x{qty} = {menu[name] * qty:,} 元&#x27;)
+lines.append(f&quot;  小計 {pricing[&#x27;subtotal&#x27;]} - 券折 {pricing[&#x27;coupon_disc&#x27;]} - 點折 {pricing[&#x27;points_used&#x27;]}&quot;)
+lines.append(f&quot;  ▶ 實付：{pricing[&#x27;final_total&#x27;]:,} 元（最新點數：{new_pts}）&quot;)
+return &#x27;\n&#x27;.join(lines)
+
+def build_daily_summary(orders: list[dict], inventory: dict, low_limit: int = 3) -&gt; str:
+total_rev = sum(o[&#x27;pricing&#x27;][&#x27;final_total&#x27;] for o in orders)
+sold = Counter()
+for o in orders:
+sold.update(o[&#x27;items&#x27;])
+low_stock = [k for k, v in inventory.items() if v &lt; low_limit]
+return (
+f&#x27;📊 今日完成 {len(orders)} 筆｜總營收 {total_rev:,} 元\n&#x27;
+f&#x27;🏆 熱銷排行：{sold.most_common(2)}\n&#x27;
+f&#x27;⚠️ 低庫存補貨警示：{low_stock or &quot;目前充足&quot;}&#x27;
+)
+
+menu = {&#x27;拿鐵&#x27;: 120, &#x27;司康&#x27;: 75}
+p = {&#x27;subtotal&#x27;: 390, &#x27;coupon_disc&#x27;: 40, &#x27;points_used&#x27;: 50, &#x27;final_total&#x27;: 300}
+print(format_receipt(&#x27;宇軒&#x27;, {&#x27;拿鐵&#x27;: 2, &#x27;司康&#x27;: 2}, menu, p, 36))
+print(build_daily_summary([{&#x27;items&#x27;: {&#x27;拿鐵&#x27;: 2, &#x27;司康&#x27;: 2}, &#x27;pricing&#x27;: p}], {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：到這裡，9 顆葉子函式全部完工！下一頁我們要把它們組裝成 Level 0 主控流程 run_checkout() 實際跑起來！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 系統總裝：Level 0 主流程 run_checkout() 端對端運行！</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>端對端驗證了什麼？</strong>
+<ul>
+  <li><strong>主流程超精簡</strong>：頂層只留 7 行高階步驟，細節全藏在下層函式。</li>
+  <li><strong>錯誤不污染資料</strong>：第 2 單失敗後，<code>inv</code> 完美維持 <code>{'拿鐵': 3, '司康': 1}</code>。</li>
+  <li><strong>結構對齊分解樹</strong>：程式碼跟 P.5 的功能分解樹 100% 一致！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 main_system.py</div><pre><code>from collections import Counter
+
+def parse_order_lines(raw_text):
+items = {}
+for p in raw_text.split(&#x27;,&#x27;):
+if p.strip():
+n, q = p.split(&#x27;x&#x27;, 1)
+n, q = n.strip(), int(q.strip())
+if q &lt;= 0: raise ValueError(&#x27;數量須大於 0&#x27;)
+items[n] = items.get(n, 0) + q
+return items
+
+def validate_order(raw_text, menu, inv):
+items = parse_order_lines(raw_text)
+for n, q in items.items():
+if n not in menu: raise ValueError(f&#x27;無此商品：{n}&#x27;)
+if inv.get(n, 0) &lt; q: raise ValueError(f&#x27;庫存不足：{n}&#x27;)
+return items
+
+def calculate_pricing(items, menu, coupon, owned_pts, want_pts):
+sub = sum(menu[n] * q for n, q in items.items())
+c_disc = 40 if (coupon == &#x27;SAVE40&#x27; and sub &gt;= 300) else (round(sub * 0.15) if coupon == &#x27;VIP15&#x27; else 0)
+after_c = sub - c_disc
+p_used = max(0, min(want_pts, owned_pts, after_c // 2))
+final_total = after_c - p_used
+return {&#x27;subtotal&#x27;: sub, &#x27;coupon_disc&#x27;: c_disc, &#x27;points_used&#x27;: p_used, &#x27;final_total&#x27;: final_total, &#x27;earned_points&#x27;: final_total // 50}
+
+def commit_transaction(items, pricing, inv, member):
+for n, q in items.items(): inv[n] -= q
+member[&#x27;points&#x27;] = member[&#x27;points&#x27;] - pricing[&#x27;points_used&#x27;] + pricing[&#x27;earned_points&#x27;]
+return member[&#x27;points&#x27;]
+
+# === LEVEL 0 主控流程：短短 10 行優雅串起四大子系統！ ===
+def run_checkout(req, menu, inv, members, log):
+member = members[req[&#x27;member_id&#x27;]]
+items = validate_order(req[&#x27;text&#x27;], menu, inv)            # A. 驗證
+pricing = calculate_pricing(items, menu, req[&#x27;coupon&#x27;], member[&#x27;points&#x27;], req[&#x27;use_points&#x27;])  # B. 計價
+new_pts = commit_transaction(items, pricing, inv, member) # C. 核銷
+log.append({&#x27;items&#x27;: items, &#x27;pricing&#x27;: pricing})          # D. 紀錄
+return f&quot;✅ {member[&#x27;name&#x27;]} 實付 {pricing[&#x27;final_total&#x27;]} 元（點數剩 {new_pts}）&quot;
+
+menu = {&#x27;拿鐵&#x27;: 120, &#x27;司康&#x27;: 75}
+inv  = {&#x27;拿鐵&#x27;: 5, &#x27;司康&#x27;: 3}
+members = {&#x27;M01&#x27;: {&#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;points&#x27;: 80}}
+orders_log = []
+
+for req in [
+{&#x27;member_id&#x27;: &#x27;M01&#x27;, &#x27;text&#x27;: &#x27;拿鐵x2, 司康x2&#x27;, &#x27;coupon&#x27;: &#x27;SAVE40&#x27;, &#x27;use_points&#x27;: 50},
+{&#x27;member_id&#x27;: &#x27;M01&#x27;, &#x27;text&#x27;: &#x27;拿鐵x1, 司康x2&#x27;, &#x27;coupon&#x27;: &#x27;&#x27;,       &#x27;use_points&#x27;: 0},
+]:
+try:
+print(run_checkout(req, menu, inv, members, orders_log))
+except ValueError as e:
+print(&#x27;❌ 訂單攔截：&#x27;, e)
+
+print(&#x27;最終庫存（第 2 單未誤扣！）：&#x27;, inv)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：在真實專案裡，第 3–31 行的函式會分別放在 validator.py、pricing.py、store_ops.py，main.py 只需要 import 它們進來！</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 結帳當機慘案：客人的點數被扣掉了，司康卻顯示缺貨沒買成！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：只要看到同一個函式裡「一下檢查錯誤、一下偷改外部字典」，就是該拆開成「驗證」與「核銷」的訊號！</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 測試安全網：針對葉子函式撰寫邊界 assert 單元測試</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>這 6 條測試幫我們鎖住了什麼？</strong>
+<ul>
+  <li><strong>門檻邊界</strong>：<code>299</code> vs <code>300</code> 確認 <code>&gt;=</code> 沒寫錯。</li>
+  <li><strong>比例上限</strong>：500 點買 200 元商品，最多只能折 100 元。</li>
+  <li><strong>異常輸入</strong>：無效優惠碼與負數點數都能安全回傳 0 折抵。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 test_cafe.py</div><pre><code>def apply_coupon(sub, code):
+if code == &#x27;SAVE40&#x27; and sub &gt;= 300: return 40, sub - 40
+if code == &#x27;VIP15&#x27;: d = round(sub * 0.15); return d, sub - d
+return 0, sub
+
+def redeem_points(after_c, owned, want):
+used = max(0, min(want, owned, after_c // 2))
+return used, after_c - used
+
+# === 單元測試：針對每顆葉子函式測正常與邊界 ===
+assert apply_coupon(300, &#x27;SAVE40&#x27;) == (40, 260)   # 剛好滿 300 邊界
+assert apply_coupon(299, &#x27;SAVE40&#x27;) == (0, 299)    # 差 1 元未滿 300！
+assert apply_coupon(500, &#x27;BAD_CODE&#x27;) == (0, 500)  # 無效優惠碼不當機
+
+assert redeem_points(200, owned=500, want=500) == (100, 100)  # 觸發 50% 上限！
+assert redeem_points(200, owned=30,  want=80)  == (30, 170)   # 不可超出現有點數
+assert redeem_points(200, owned=50,  want=-10) == (0, 200)    # 負數防呆
+
+print(&#x27;✅ 全部 6 項葉子函式自動驗證全數通過！&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：養成「每修一個 Bug，就補一條 assert 永遠鎖住它」的習慣，你的系統會越來越穩固！</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 架構反思：函式拆解很棒，但系統再長大會遇到什麼痛點？</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>記住這三個真實痛點：</strong>
+<ul>
+  <li><strong>參數串太長</strong>：函式動不動要吃 4～5 個字典參數。</li>
+  <li><strong>資料沒保護傘</strong>：任何人都能直接改 <code>inv['拿鐵'] = -99</code>。</li>
+  <li><strong>擴充成本變高</strong>：若商品要加「冰塊甜度、成本價」，字典結構會越來越難管。</li>
+</ul></div>
+<div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:26%;">Ch 07 函式拆解的痛點</th>
+          <th style="width:37%;">剛才你親眼看到的現象</th>
+          <th style="width:37%;">Ch 08 / Ch 09 物件導向（OOP）解法</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 字典到處傳來傳去</strong></td>
+          <td><code>run_checkout(req, menu, inv, members, log)</code> 一次傳 5 個參數！</td>
+          <td>把狀態收進 <strong><code>CafeStore</code> 物件</strong>裡，方法直接操作自己的屬性！</td>
+        </tr>
+        <tr>
+          <td><strong>2. 資料與行為分家</strong></td>
+          <td>會員點數放在 <code>member['points']</code>，改點數的函式卻散落在別處。</td>
+          <td>設計 <strong><code>Member</code> 類別</strong>，由 <code>member.redeem()</code> 自己保護點數規則！</td>
+        </tr>
+        <tr>
+          <td><strong>3. 字典鍵名易拼錯</strong></td>
+          <td>把 <code>'points'</code> 不小心打成 <code>'point'</code>，執行到一半才炸 <code>KeyError</code>。</td>
+          <td>用 <strong>類別屬性 / <code>dataclass</code></strong> 明確定義欄位，IDE 自動補全零拼錯！</td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 實戰筆記：功能分解（Ch 07）跟物件導向（Ch 08–09）不是誰取代誰，而是相輔相成——物件裡的方法一樣需要好的功能拆解！</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 功能分解常見困惑：函式要拆多細？參數太多怎麼辦？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>把一個系統拆成 9 個小函式，會不會拆得太碎、反而要一直跳來跳去看？</span></div><div class="qa-a">好的拆解是<strong>「每層只看一個抽象高度」</strong>！讀 <code>run_checkout()</code> 時你只需要看懂 A → B → C → D 四行，根本不用跳進細節；只有想改折價券規則時，才直接打開 <code>apply_coupon()</code>。這反而大幅降低了大腦負擔！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>怎麼判斷一個子問題還需不需要「再往下拆成更細的子函式」？</span></div><div class="qa-a">問自己兩個問題：① 這個函式裡是不是同時混著「兩個不同階段」（例如既要切字串又要查庫存）？② 裡面有沒有一段核心規則（例如 50% 點數上限）值得單獨寫 <code>assert</code> 測試？只要任一題答「是」，就值得再往下拆一層！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>純函式（Pure Function）跟會改外部資料的函式，為什麼建議分開寫？</span></div><div class="qa-a">純函式「相同輸入永遠給相同輸出、不改外部狀態」，超級容易閱讀、預覽與寫單元測試；把會修改狀態的動作集中收在最後一個小模組（如 <code>store_ops.py</code>），能讓資料流向乾淨透明、除錯速度倍增。</div>
+<div class="h-tip">💡 薛教授 實戰筆記：記住這句建築師名言：「好的系統不是一次寫出來的，是先畫清楚分工邊界，再一塊一塊穩穩蓋出來的！」</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> 系統規則追蹤 ①：折扣順序與 50% 點數上限</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>sub = 360
+# 規則：先套 SAVE40（滿 300 折 40），再折點數（上限為券後金額 50%）
+after_c = sub - (40 if sub &gt;= 300 else 0)
+owned, want = 200, 200
+used = max(0, min(want, owned, after_c // 2))
+final_total = after_c - used
+earned = final_total // 50
+print(used, final_total, earned)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：先算券後金額、再套 50% 上限、最後用實付金額算贈點，一步步跟著規格走就零失誤！</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> 架構設計判斷 ②：為什麼必須先合併重複品項再查庫存？</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>inv = {&#x27;拿鐵&#x27;: 2}
+raw = &#x27;拿鐵x2, 拿鐵x1&#x27;
+# 寫法甲：邊拆邊查（不合併）
+# 寫法乙：先合併成 {&#x27;拿鐵&#x27;: 3} 再一次查庫存
+items = {}
+for p in raw.split(&#x27;,&#x27;):
+n, q = p.split(&#x27;x&#x27;)
+items[n.strip()] = items.get(n.strip(), 0) + int(q)
+ok = all(inv.get(n, 0) &gt;= q for n, q in items.items())
+print(items, ok)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這就是系統設計階段「先正規化資料，再做業務驗證」的重要原因！</div></section><section class="h-sec" id="sec-23"><h2><span class="h-num">P.23</span> 點擊底線檢核六大系統拆解核心心法</h2><ol class="h-checklist"><li><strong>1. 面對大型系統時，設計與實作的方向口訣分別是什麼？</strong><br><span class="h-ans">👉 設計「由上而下（Top-Down）」拆出功能樹；實作「由下而上（Bottom-Up）」先寫並測試葉子函式</span></li><li><strong>2. 為什麼「驗證庫存」跟「扣減庫存」一定要拆成兩個函式？</strong><br><span class="h-ans">👉 確保交易原子性（Atomicity）：全部商品都檢查通過才扣減，絕不扣出半套髒資料</span></li><li><strong>3. 解析 &#x27;拿鐵x2, 拿鐵x1&#x27; 時，查庫存前必須先做哪一步？</strong><br><span class="h-ans">👉 先用字典合併同一品項總數量（拿鐵共 3 杯），避免超賣漏洞</span></li><li><strong>4. 把計價引擎寫成「純函式（Pure Function）」有哪兩大好處？</strong><br><span class="h-ans">👉 不改動外部資料，方便結帳前試算預覽，且能用一行 assert 輕鬆做單元測試</span></li><li><strong>5. 測試「滿 300 折 40」這類門檻規則時，最該測哪兩個邊界金額？</strong><br><span class="h-ans">👉 同時測 299（未達門檻）與 300（剛好達標），抓出 &gt; 與 &gt;= 寫錯的 Bug</span></li><li><strong>6. Ch 07 純函式＋字典寫法出現哪個痛點，將引出 Ch 08–09 物件導向？</strong><br><span class="h-ans">👉 多個大字典在函式間傳來傳去、資料與行為分離、字典鍵名易拼錯且缺乏保護</span></li></ol></section>
+  </main>
+</body>
+</html>

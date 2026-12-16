@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 03：Python 流程控制與底層慣用法 — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py03_control_flow.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py03_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 03 閱讀版講義</div>
+      <h1>📄 Ch 03：Python 流程控制與底層慣用法</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四階段（共 25 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 圖解：if / elif / else 互斥分流管線</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> 縮排即語法區塊：if / elif / else 互斥分流</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 圖解：短路求值（Short-Circuit）如何幫你防當機</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> Truthy / Falsy 真值判定與短路求值（Short-Circuit）</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 鏈式比較（Chained Comparisons）與三元條件表達式</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> Code Review 現場：用 Guard Clause 消滅四層巢狀箭頭碼</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> for 與 range() 的秘密：O(1) 惰性序列，不是清單！</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> 多序列同步走訪：enumerate()、zip(strict=True) 與 .items()</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> while 迴圈與海象運算子（Walrus Operator :=, Py 3.8+）</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 圖解：Python 獨門語法 for ... else 的真實流向</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> Python 獨門語法：for ... else（沒被 break 才執行！）</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 巢狀迴圈時間複雜度：把 O(n²) 降維成 O(n)</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 效能調校實戰：藏在 if x in list 裡的隱形雙層迴圈</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 推導式（Comprehensions）：宣告式建立 List / Dict / Set</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 生成器表達式（Generator）搭配 any() / all()：零記憶體浪費</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 結構化模式比對 match ... case ①：不只是 switch！</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> match ... case ②：守衛條件（Guard）與星號收集</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> for 迴圈的真相：Iterator Protocol（iter / next / StopIteration）</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> 深夜 Debug 實錄：為什麼在 for 迴圈裡 remove() 會漏刪元素？</a></li><li><a href="#sec-22"><span class="toc-p">P.22</span> 面試必考大坑：迴圈中的閉包延遲綁定（Late-Binding Closure）</a></li><li><a href="#sec-23"><span class="toc-p">P.23</span> 大學資工常混淆觀念 ①：身分比對、for...else 與真值</a></li><li><a href="#sec-24"><span class="toc-p">P.24</span> 大學資工常混淆觀念 ②：Comprehension、Generator 與 match/case</a></li><li><a href="#sec-25"><span class="toc-p">P.25</span> 進階追蹤 ①：for ... else 執行路徑</a></li><li><a href="#sec-26"><span class="toc-p">P.26</span> 進階追蹤 ②：短路求值的實際回傳值</a></li><li><a href="#sec-27"><span class="toc-p">P.27</span> 進階追蹤 ③：迴圈內原地刪除元素陷阱</a></li><li><a href="#sec-29"><span class="toc-p">P.29</span> 點擊底線檢核六大進階概念</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四階段（共 25 頁）</h2><div class="h-tip">💡 薛教授 工程筆記：建議先點每頁右側的「👣 逐步追蹤」觀察變數狀態變化，再切到「🌙 深色模式」（D 鍵）舒適閱讀。</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 圖解：if / elif / else 互斥分流管線</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側程式碼，點擊右側不同分數（95 / 78 / 52）觀察訊號流進哪一條管線！</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> 縮排即語法區塊：if / elif / else 互斥分流</h2><div class="h-note">薛教授🔊 聽老師講解
+            Python 在詞法分析（Lexer）階段就會產生 INDENT 與 DEDENT Token，以 4 格空白取代 C/Java 的 { }。if / elif / else 則是嚴格互斥的單一分支。</div>
+<div class="h-keypoints"><strong>對比獨立 if：</strong>若把 <code>elif</code> 全改成獨立 <code>if</code>，每個條件都會被重複評估，且可能互相覆寫結果。</div>
+<div class="h-code-box"><div class="h-code-head">💻 grade_tier.py</div><pre><code>score = 84
+if score &gt;= 90:
+tier = &#x27;A&#x27;
+elif score &gt;= 80:
+tier = &#x27;B&#x27;
+elif score &gt;= 60:
+tier = &#x27;C&#x27;
+else:
+tier = &#x27;F&#x27;
+print(f&#x27;score={score} -&gt; tier={tier}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：PEP 8 規範一律使用 4 格空白（Space），切勿與 Tab 混用，否則 Python 3 會直接拋出 TabError。</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 圖解：短路求值（Short-Circuit）如何幫你防當機</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側第 5 行，切換右側 user = None 與會員物件看看短路閘門怎麼運作！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> Truthy / Falsy 真值判定與短路求值（Short-Circuit）</h2><div class="h-note">陳助教🔊 聽助教補充
+            寫 Python 不要寫 if len(items) == 0:！在 Python 裡，任何物件都有真值：空容器（[] {} &#x27;&#x27; set()）、0、0.0、None 全是 Falsy，其餘皆為 Truthy！</div>
+<div class="h-keypoints"><strong>Falsy 全集：</strong><code>False</code>、<code>None</code>、<code>0</code>、<code>0.0</code>、<code>''</code>、<code>[]</code>、<code>()</code>、<code>{}</code>、<code>set()</code>。</div>
+<div class="h-code-box"><div class="h-code-head">💻 short_circuit.py</div><pre><code>user = {&#x27;name&#x27;: &#x27;YuXuan&#x27;, &#x27;role&#x27;: &#x27;&#x27;}
+# and / or 回傳「決定結果的那個運算元」，不一定是 bool！
+role = user.get(&#x27;role&#x27;) or &#x27;guest&#x27;
+items = []
+if not items:
+print(f&#x27;role={role}, 購物車為空&#x27;)
+# 短路防禦：前項為 False 時，後項根本不會執行（防除以零）
+n = 0
+ok = (n != 0) and (100 / n &gt; 10)
+print(&#x27;safe_check =&#x27;, ok)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：注意陷阱：若合法值包含 0（如 count = 0），用 count or 10 會誤把 0 當成 Falsy 換成 10！此時應改寫 10 if count is None else count。</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 鏈式比較（Chained Comparisons）與三元條件表達式</h2><div class="h-note">宇軒</div>
+<div class="h-code-box"><div class="h-code-head">💻 chained_ternary.py</div><pre><code>def fetch_temp():
+print(&#x27;讀取感測器...&#x27;)
+return 24
+
+# 鏈式比較：fetch_temp() 只會被呼叫一次！
+is_comfort = 18 &lt;= fetch_temp() &lt;= 26
+# 三元條件表達式：value_if_true if cond else value_if_false
+mode = &#x27;節能待機&#x27; if is_comfort else &#x27;啟動冷氣&#x27;
+print(f&#x27;comfort={is_comfort}, mode={mode}&#x27;)</code></pre></div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> Code Review 現場：用 Guard Clause 消滅四層巢狀箭頭碼</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教🔊 聽助教補充
+      這種向右凸出的結構叫「箭頭反模式（Arrow Anti-Pattern）」，閱讀者的大腦堆疊必須同時記住三層前提才能看懂核心邏輯。</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 工程筆記：在撰寫函式內的條件檢查時，優先處理錯誤／邊界情況並提早 return 或 raise，讓正常業務邏輯保持在 1 層縮排。</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> for 與 range() 的秘密：O(1) 惰性序列，不是清單！</h2><div class="h-note">薛教授🔊 聽老師講解
+            很多初學者以為 range(10**9) 會先在記憶體建出 10 億個整數清單。其實 Python 3 的 range 是惰性不可變序列物件，只存 start, stop, step 三個數字！</div>
+<div class="h-code-box"><div class="h-code-head">💻 range_memory.py</div><pre><code>import sys
+r_small = range(10)
+r_huge  = range(10**9)  # 十億個數字的範圍
+print(&#x27;range(10)   bytes:&#x27;, sys.getsizeof(r_small))
+print(&#x27;range(10^9) bytes:&#x27;, sys.getsizeof(r_huge))
+# 而且 range 支援 O(1) 隨機索引與 O(1) 成員檢查 in！
+print(&#x27;999_999_999 in r_huge:&#x27;, 999_999_999 in r_huge)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在需要大範圍計數或抽樣時，永遠保持 range 物件形態，絕不無故包一層 list()。</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> 多序列同步走訪：enumerate()、zip(strict=True) 與 .items()</h2><div class="h-note">陳助教🔊 聽助教補充
+            看到 for i in range(len(names)): 通常代表還沒切換成 Python 思維！搭配 enumerate 與 zip 可以直接解包（Unpacking），可讀性大勝索引存取。</div>
+<div class="h-code-box"><div class="h-code-head">💻 zip_enum.py</div><pre><code>students = [&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Carol&#x27;]
+scores   = [92, 78, 88]
+# zip 同步走訪多個序列；Python 3.10+ 建議加 strict=True 防長度不一致！
+for rank, (name, sc) in enumerate(zip(students, scores, strict=True), 1):
+print(f&#x27;#{rank} {name}: {sc}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：善用 Tuple Unpacking（例如 for k, (x, y) in ...），能讓迴圈本體完全消滅魔術索引 [0]、[1]。</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> while 迴圈與海象運算子（Walrus Operator :=, Py 3.8+）</h2><div class="h-note">薛教授🔊 聽老師講解
+            讀取串流或分批讀檔時，傳統 while 常被迫寫兩次讀取函式，或寫成 while True: ... if not chunk: break。海象運算子 := 讓「賦值同時判斷」一氣呵成！</div>
+<div class="h-code-box"><div class="h-code-head">💻 walrus_while.py</div><pre><code>chunks = [&#x27;data-1&#x27;, &#x27;data-2&#x27;, &#x27;data-3&#x27;, &#x27;&#x27;]
+it = iter(chunks)
+# 在條件內把 next(it) 存進 chunk，同時檢查是否為空字串
+while (chunk := next(it)) != &#x27;&#x27;:
+print(&#x27;處理封包 -&gt;&#x27;, chunk)
+print(&#x27;串流結束&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在讀檔迴圈 while (line := f.readline()): 或正則比對 if (m := re.search(...)): 中，海象運算子特別好用。</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 圖解：Python 獨門語法 for ... else 的真實流向</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側 break 與 else:，切換右側兩種情境就再也不會搞混！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> Python 獨門語法：for ... else（沒被 break 才執行！）</h2><div class="h-note">宇軒</div>
+<div class="h-keypoints"><strong>對比記憶：</strong>觸發 <code>break</code> ➔ 跳過 <code>else</code>；正常跑完（無 <code>break</code>）➔ 執行 <code>else</code>。</div>
+<div class="h-code-box"><div class="h-code-head">💻 for_else_prime.py</div><pre><code>n = 29
+for d in range(2, int(n ** 0.5) + 1):
+if n % d == 0:
+print(f&#x27;{n} 不是質數（可被 {d} 整除）&#x27;)
+break
+else:
+# 只有整個迴圈「完全沒觸發 break」才執行！
+print(f&#x27;{n} 是質數！✅&#x27;)</code></pre></div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 巢狀迴圈時間複雜度：把 O(n²) 降維成 O(n)</h2><div class="h-note">陳助教🔊 聽助教補充
+            雙層迴圈很直覺，但當資料量到 10 萬筆時，O(n2) 要跑 100 億次會直接卡死！善用雜湊集合 set 的 O(1) 查找，立刻降成單層 O(n)。</div>
+<div class="h-code-box"><div class="h-code-head">💻 two_sum_fast.py</div><pre><code>nums = [2, 11, 7, 15]
+target = 9
+seen = set()  # 雜湊集合查找只需 O(1)
+for x in nums:
+need = target - x
+if need in seen:
+print(f&#x27;找到配對：({need}, {x})&#x27;)
+break
+seen.add(x)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在迴圈內寫 if x in my_list: 其實隱含了一層 O(n) 線性搜尋！若會反覆查詢成員，請先轉成 set()。</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 效能調校實戰：藏在 if x in list 裡的隱形雙層迴圈</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教🔊 聽助教補充
+      你看第 4 行：if uid in blacklist:——你的 blacklist 是 list，每次 in 都要從頭掃描 5 萬次，合起來就是 O(n × m)！</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-tip">💡 薛教授 工程筆記：永遠留意迴圈內部的每個操作複雜度：list 的 in / remove 都是 O(n)，set / dict 的 in 才是平均 O(1)。</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 推導式（Comprehensions）：宣告式建立 List / Dict / Set</h2><div class="h-note">薛教授🔊 聽老師講解
+            Python 推導式結合了迴圈與條件過濾，在 CPython 底層使用專用的 LIST_APPEND 指令，通常比手動 for + append() 更快且更精煉。</div>
+<div class="h-code-box"><div class="h-code-head">💻 comprehensions.py</div><pre><code>raw = [&#x27; alice &#x27;, &#x27;&#x27;, &#x27;BOB&#x27;, &#x27;  carol&#x27;]
+# 1. List Comprehension（轉換 + 過濾空字串）
+clean = [s.strip().title() for s in raw if s.strip()]
+# 2. Dict Comprehension（建立字長對照表）
+lengths = {name: len(name) for name in clean}
+# 3. 條件轉換（if-else 要寫在 for 前面！）
+labels = [&#x27;長&#x27; if len(n) &gt;= 5 else &#x27;短&#x27; for n in clean]
+print(clean)
+print(lengths)
+print(labels)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：推導式不應用來產生副作用（例如 [print(x) for x in arr] 會白白建立一個全是 None 的垃圾清單！）。</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 生成器表達式（Generator）搭配 any() / all()：零記憶體浪費</h2><div class="h-note">陳助教🔊 聽助教補充
+            只要把推導式的中括號 [...] 換成小括號 (...)，就變成生成器表達式——每次只算一筆，搭配 any() / all() 還能觸發短路提前結束！</div>
+<div class="h-code-box"><div class="h-code-head">💻 gen_any_all.py</div><pre><code>nums = [2, 4, 6, 7, 8, 10]
+def is_odd(x):
+print(f&#x27;檢查 {x}...&#x27;)
+return x % 2 == 1
+
+# 生成器 + any()：一找到 7 是奇數就立刻短路停止！8 和 10 不會被檢查！
+has_odd = any(is_odd(x) for x in nums)
+print(&#x27;包含奇數嗎？&#x27;, has_odd)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：處理大型日誌檔或資料庫游標時，sum(len(line) for line in file) 只需 O(1) 記憶體，完全不怕檔案超過 RAM。</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 結構化模式比對 match ... case ①：不只是 switch！</h2><div class="h-note">薛教授🔊 聽老師講解
+            Python 3.10 引入的 match / case 不是傳統 C 的 switch，而是源自函數式語言的結構化模式比對（Structural Pattern Matching）：能同時比對形狀、型別並解構變數！</div>
+<div class="h-code-box"><div class="h-code-head">💻 match_basic.py</div><pre><code>def handle_event(event):
+match event:
+case (&#x27;click&#x27;, x, y):
+return f&#x27;點擊座標 ({x}, {y})&#x27;
+case (&#x27;key&#x27;, &#x27;Escape&#x27; | &#x27;q&#x27;):
+return &#x27;退出程式&#x27;
+case {&#x27;type&#x27;: &#x27;http&#x27;, &#x27;status&#x27;: 200, &#x27;data&#x27;: payload}:
+return f&#x27;收到資料：{payload}&#x27;
+case _:
+return &#x27;未知事件&#x27;
+print(handle_event((&#x27;click&#x27;, 120, 45)))
+print(handle_event({&#x27;type&#x27;: &#x27;http&#x27;, &#x27;status&#x27;: 200, &#x27;data&#x27;: &#x27;OK&#x27;}))</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在解析 JSON API 回應、編譯器 AST 節點、或實作有限狀態機（FSM）時，match/case 比一連串 if/isinstance 清晰數倍。</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> match ... case ②：守衛條件（Guard）與星號收集</h2><div class="h-note">陳助教🔊 聽助教補充
+            在 case 後面可以再接 if 守衛條件，並支援用 *rest 收集不定長度的剩餘參數，寫 CLI 指令解析器超優雅！</div>
+<div class="h-code-box"><div class="h-code-head">💻 match_guard.py</div><pre><code>def run_cmd(cmd):
+match cmd.split():
+case [&#x27;deploy&#x27;, env] if env in (&#x27;staging&#x27;, &#x27;prod&#x27;):
+print(f&#x27;🚀 部署至 {env} 環境&#x27;)
+case [&#x27;delete&#x27;, *files] if files:
+print(f&#x27;🗑️ 準備刪除 {len(files)} 個檔案：{files}&#x27;)
+case _:
+print(&#x27;❌ 無效指令或參數不足&#x27;)
+run_cmd(&#x27;deploy prod&#x27;)
+run_cmd(&#x27;delete a.log b.log&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：星號解包同樣適用一般賦值：first, *middle, last = [10, 20, 30, 40]，middle 會拿到 [20, 30]。</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> for 迴圈的真相：Iterator Protocol（iter / next / StopIteration）</h2><div class="h-note">薛教授🔊 聽老師講解
+            為什麼 Python 的 for 可以走訪 list、dict、file、range、甚至你自己寫的類別？因為底層其實完全依賴迭代器協定（Iterator Protocol）！</div>
+<div class="h-code-box"><div class="h-code-head">💻 iterator_hood.py</div><pre><code>nums = [10, 20]
+# for x in nums: 在 Python 底層其實等價於以下這段！
+it = iter(nums)       # 1. 呼叫 nums.__iter__() 取得迭代器
+while True:
+try:
+x = next(it)  # 2. 呼叫 it.__next__() 取下一個元素
+print(&#x27;取得：&#x27;, x)
+except StopIteration:
+print(&#x27;收到 StopIteration，安全結束迴圈！&#x27;)
+break</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：這解釋了為什麼同一個 Generator 跑完第二次 for 迴圈時什麼都印不出來——因為它的迭代器已經耗盡了！</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> 深夜 Debug 實錄：為什麼在 for 迴圈裡 remove() 會漏刪元素？</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教🔊 聽助教補充
+      畫出記憶體索引你就懂了！索引 0 刪掉 2 後，後面的 4 立刻往前補位到索引 0；但迭代器下一步卻往索引 1 走，直接跳過了 4！</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 工程筆記：同樣的規則也適用於字典：在 for k in d: 途中刪除鍵值會直接拋出 RuntimeError: dictionary changed size during iteration！</div></section><section class="h-sec" id="sec-22"><h2><span class="h-num">P.22</span> 面試必考大坑：迴圈中的閉包延遲綁定（Late-Binding Closure）</h2><div class="h-note">薛教授🔊 聽老師講解
+            在迴圈裡建立多個 callback 或 lambda 時，新手最容易中招：函式內部記住的是「變數 i 本身的參考」，而不是當下的值！等迴圈跑完才呼叫，全部都會拿到最後的 i = 2！</div>
+<div class="h-code-box"><div class="h-code-head">💻 late_binding.py</div><pre><code># ❌ 錯誤示範：三個函式共享同一個變數 i（迴圈結束時 i=2）
+bad  = [lambda: i for i in range(3)]
+# ✅ 正確解法：用預設參數 i=i 在「定義當下」就把值鎖住！
+good = [lambda i=i: i for i in range(3)]
+print(&#x27;bad :&#x27;, [f() for f in bad])
+print(&#x27;good:&#x27;, [f() for f in good])</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在寫 GUI 按鈕事件（Tkinter/PyQt）或非同步迴圈註冊 callback 時，這個坑極為常見！</div></section><section class="h-sec" id="sec-23"><h2><span class="h-num">P.23</span> 大學資工常混淆觀念 ①：身分比對、for...else 與真值</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span><code>is</code> 和 <code>==</code> 到底差在哪？為什麼 PEP 8 規定檢查 <code>None</code> 要寫 <code>x is None</code>？</span></div><div class="qa-a"><code>==</code> 呼叫 <code>__eq__()</code> 比較「<strong>值是否相等</strong>」；<code>is</code> 比較 <code>id()</code>（<strong>是否指向記憶體同一個物件</strong>）。因為 <code>None</code> 在整個 Python 直譯器是唯一單例物件，<code>is None</code> 不僅更快，也不會被自訂類別覆寫 <code>__eq__</code> 而誤判！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>為什麼 <code>a = 256; b = 256; a is b</code> 是 True，但 <code>257</code> 在互動模式可能是 False？</span></div><div class="qa-a">這是 CPython 的 <strong>Small Integer Caching</strong> 最佳化（預先快取 -5 到 256 的整數物件）。<strong>切記：比較數字與字串內容永遠只能用 <code>==</code>，絕不可依賴 <code>is</code>！</strong></div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span><code>for ... else</code> 既然容易讓沒學過 Python 的隊友誤解，實務上到底該不該用？</span></div><div class="qa-a">若迴圈短小（如 5–8 行搜尋未命中處理）且團隊熟悉 Python，<code>for...else</code> 非常精煉；若迴圈很長，抽成獨立函式並用 <code>return</code> 早退通常比 <code>for...else</code> 更易讀！</div></section><section class="h-sec" id="sec-24"><h2><span class="h-num">P.24</span> 大學資工常混淆觀念 ②：Comprehension、Generator 與 match/case</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span><code>match / case</code> 跟 C/Java 的 <code>switch</code> 有什麼本質差異？</span></div><div class="qa-a">C 的 <code>switch</code> 只能比對整數／列舉常數（編譯成 jump table）且需手動 <code>break</code>；Python 的 <code>match / case</code> 是<strong>由上而下的結構解構比對</strong>，可匹配巢狀 dict/list/dataclass 並綁定變數，且不需 <code>break</code>。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>既然 List Comprehension 比 <code>for</code> 迴圈快，那是不是所有迴圈都該硬改成 Comprehension？</span></div><div class="qa-a"><strong>絕對不是！</strong>Comprehension 適合「純資料轉換與過濾（1 層為主）」。只要邏輯包含多重副作用（寫檔、發請求）、<code>try/except</code> 例外處理、或需要 <code>break</code> 中斷，就該老老實實寫 <code>for</code> 迴圈。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>如何避免不小心把同一個 Generator 消耗兩次？</span></div><div class="qa-a">記住：<code>range</code>、<code>list</code>、<code>tuple</code> 是可重複走訪的 <strong>Iterable</strong>；而 <code>(x for x in ...)</code>、<code>zip()</code>、<code>map()</code>、<code>filter()</code> 都是<strong>一次性 Iterator</strong>，若需重複使用（或算兩次 <code>len</code>/<code>sum</code>），請先物化成 <code>list</code> 或 <code>tuple</code>。</div></section><section class="h-sec" id="sec-25"><h2><span class="h-num">P.25</span> 進階追蹤 ①：for ... else 執行路徑</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>nums = [3, 6, 9]
+for x in nums:
+if x % 4 == 0:
+print(&#x27;A&#x27;)
+break
+else:
+print(&#x27;B&#x27;)
+print(&#x27;C&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：面試與期中考最常考的正是這類「反直覺的邊界行為」，務必親手追蹤一次執行軌跡！</div></section><section class="h-sec" id="sec-26"><h2><span class="h-num">P.26</span> 進階追蹤 ②：短路求值的實際回傳值</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>a = &#x27;&#x27; or 0 or &#x27;Python&#x27; or &#x27;Rust&#x27;
+b = &#x27;OK&#x27; and [] and &#x27;Done&#x27;
+print(repr(a), repr(b))</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：面試與期中考最常考的正是這類「反直覺的邊界行為」，務必親手追蹤一次執行軌跡！</div></section><section class="h-sec" id="sec-27"><h2><span class="h-num">P.27</span> 進階追蹤 ③：迴圈內原地刪除元素陷阱</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>data = [1, 2, 2, 3]
+for x in data:
+if x == 2:
+data.remove(x)
+print(data)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：面試與期中考最常考的正是這類「反直覺的邊界行為」，務必親手追蹤一次執行軌跡！</div></section><section class="h-sec" id="sec-29"><h2><span class="h-num">P.29</span> 點擊底線檢核六大進階概念</h2><ol class="h-checklist"><li><strong>1. 消滅多層巢狀 if 的重構模式稱為？</strong><br><span class="h-ans">👉 Guard Clause（早退防禦模式）</span></li><li><strong>2. for ... else 的 else 何時執行？</strong><br><span class="h-ans">👉 整個迴圈完全未觸發 break 而正常結束時</span></li><li><strong>3. range(10**9) 的空間複雜度是？</strong><br><span class="h-ans">👉 O(1)（僅存 start/stop/step 的惰性序列）</span></li><li><strong>4. for 底層依賴哪兩個函式與哪個例外結束？</strong><br><span class="h-ans">👉 iter()、next() 與 StopIteration</span></li><li><strong>5. 如何修復迴圈 [lambda: i for i in range(3)]？</strong><br><span class="h-ans">👉 預設參數綁定：lambda i=i: i</span></li><li><strong>6. None 比對為何一律用 is None？</strong><br><span class="h-ans">👉 比對物件身分 id()，快速且不受 __eq__ 覆寫干擾</span></li></ol></section>
+  </main>
+</body>
+</html>

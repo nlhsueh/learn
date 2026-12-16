@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 09：物件導向系統重構 — 用 OOP 重新打造咖啡廳系統 — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py09_oop_cafe_redesign.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py09_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 09 閱讀版講義</div>
+      <h1>📄 Ch 09：物件導向系統重構 — 用 OOP 重新打造咖啡廳系統</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 21 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> Ch 07（功能分解＋字典）vs Ch 09（物件導向設計）全面對比</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> 架構設計 ①：從需求找出 5 個核心物件與它們的關係</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 架構設計 ②：呼叫 store.checkout() 時，各物件如何分工合作？</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 類別 ①：Product 與 Inventory（自己擋掉超賣與負庫存！）</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 類別 ②：Member 會員物件（點數規則與唯讀 @property）</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> 類別 ③：Coupon 多型家族（一招消滅所有 if / elif！）</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 類別 ④：Order 與 OrderItem（讓訂單自己會算金額、會印收據！）</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> OOP 版咖啡廳系統完整實跑：store.checkout() 與日報表！</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 前後大比拚：看看呼叫端與擴充新活動的差異有多大！</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 老闆臨時加碼「週年慶全館滿 500 打 8 折」：30 秒無痛上線！</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> OOP 測試實戰：替每個類別建立獨立的自動測試安全網</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 過度設計警報：寫一支 15 行小工具，需要硬拆成 5 個 Class 嗎？</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 深度觀念辨析 ①：Ch 07（函式）與 Ch 09（OOP）實務上怎麼選、怎麼混搭？</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 深度觀念辨析 ②：拿到一個全新需求，怎麼決定該設計哪些 Class？</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> OOP 系統追蹤測驗 ①：空物件模式與多型折抵</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> OOP 設計判斷測驗 ②：開放封閉原則（OCP）實戰</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> OOP 職責歸屬測驗 ③：方法應該放在哪一個類別？</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> 🎉 恭喜完成 Python 零基礎到系統架構全九章旅程！</a></li><li><a href="#sec-22"><span class="toc-p">P.22</span> 點擊底線檢核六大 OOP 系統重構心法</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 21 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：把同一個系統用「函式分解」與「物件導向」各做一次，是建立軟體架構直覺最快、最深刻的方法！</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> Ch 07（功能分解＋字典）vs Ch 09（物件導向設計）全面對比</h2><div class="h-table-wrap"><table class="py-table" style="font-size:0.88rem;">
+      <thead>
+        <tr>
+          <th style="width:20%;">比較面向</th>
+          <th style="width:40%;">Ch 07：函式分解 ＋ 字典</th>
+          <th style="width:40%;">Ch 09：物件導向（OOP）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>資料存放方式</strong></td>
+          <td>三個裸字典 <code>menu</code>、<code>inv</code>、<code>members</code></td>
+          <td>封裝在 <code>Inventory</code>、<code>Member</code>、<code>CafeStore</code> 物件內部</td>
+        </tr>
+        <tr>
+          <td><strong>結帳呼叫介面</strong></td>
+          <td><code>run_checkout(req, menu, inv, members, log)</code>（傳 5 參數！）</td>
+          <td><code>store.checkout('M01', '拿鐵x2, 司康x2', coupon, 50)</code></td>
+        </tr>
+        <tr>
+          <td><strong>防呆保護力</strong></td>
+          <td>任何外部檔案都能直接改 <code>inv['拿鐵'] = -5</code></td>
+          <td>透過 <code>_stock</code> / <code>_points</code> 與方法把關，絕不產生負庫存！</td>
+        </tr>
+        <tr>
+          <td><strong>新增一種優惠券</strong></td>
+          <td>必須打開核心 <code>apply_coupon()</code> 加新 <code>elif</code></td>
+          <td>新增 4 行 <code>Coupon</code> 子類別，<strong>核心程式零修改（OCP）</strong>！</td>
+        </tr>
+        <tr>
+          <td><strong>收據與報表歸屬</strong></td>
+          <td>獨立函式需傳入 5 個參數拼收據</td>
+          <td><code>order.format_receipt()</code>、<code>store.daily_summary()</code> 直接問物件！</td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 實戰筆記：先看完這張對比表，接下來我們就親手畫出 Ch 09 的物件類別圖並一步步實作出來！</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> 架構設計 ①：從需求找出 5 個核心物件與它們的關係</h2><div class="h-tip">💡 薛教授 實戰筆記：比較一下 Ch 07 的「功能分解樹」與這張「類別關係圖」：前者以「動作步驟」為中心，後者以「有責任意識的物件」為中心！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 架構設計 ②：呼叫 store.checkout() 時，各物件如何分工合作？</h2><div class="h-tip">💡 薛教授 實戰筆記：物件導向有個優美的說法叫做「Tell, Don&#x27;t Ask」——叫物件自己做它分內的事，而不是把它的資料挖出來自己算！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 類別 ①：Product 與 Inventory（自己擋掉超賣與負庫存！）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>Inventory 物件的四大職責：</strong>
+<ul>
+  <li><strong><code>register(product, qty)</code></strong>：上架商品並驗證初始庫存非負。</li>
+  <li><strong><code>check_all(items)</code></strong>：一次檢查全部品項存在且數量足夠。</li>
+  <li><strong><code>deduct_all(items)</code> / <code>low_stock_items()</code></strong>：安全扣庫存與補貨警示。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 inventory_oop.py</div><pre><code>from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Product:
+name: str
+price: int
+
+class Inventory:
+&quot;&quot;&quot;封裝商品目錄與庫存：外部無法把庫存改為負數！&quot;&quot;&quot;
+def __init__(self):
+self._products: dict[str, Product] = {}
+self._stock: dict[str, int] = {}
+
+def register(self, product: Product, qty: int) -&gt; None:
+if qty &lt; 0:
+raise ValueError(&#x27;初始庫存不可為負數&#x27;)
+self._products[product.name] = product
+self._stock[product.name] = qty
+
+def get_product(self, name: str) -&gt; Product:
+if name not in self._products:
+raise ValueError(f&#x27;菜單無此商品：{name}&#x27;)
+return self._products[name]
+
+def check_all(self, items: dict[str, int]) -&gt; None:
+for name, qty in items.items():
+self.get_product(name)
+if self._stock.get(name, 0) &lt; qty:
+raise ValueError(f&#x27;庫存不足：{name}（需 {qty}，剩 {self._stock.get(name, 0)}）&#x27;)
+
+def deduct_all(self, items: dict[str, int]) -&gt; None:
+self.check_all(items)           # 扣前再把關一次，保證絕不出現負庫存！
+for name, qty in items.items():
+self._stock[name] -= qty
+
+def low_stock_items(self, limit: int = 3) -&gt; list[str]:
+return [n for n, q in self._stock.items() if q &lt; limit]
+
+inv = Inventory()
+inv.register(Product(&#x27;拿鐵&#x27;, 120), 5)
+inv.register(Product(&#x27;司康&#x27;, 75), 3)
+inv.deduct_all({&#x27;拿鐵&#x27;: 2, &#x27;司康&#x27;: 2})
+print(&#x27;低庫存警示：&#x27;, inv.low_stock_items())</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：現在不管系統多龐大，全專案只有 Inventory 內部能碰到 _stock，徹底告別負庫存幽靈 Bug！</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 類別 ②：Member 會員物件（點數規則與唯讀 @property）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>Member 的設計亮點：</strong>
+<ul>
+  <li><strong>唯讀點數屬性</strong>：<code>u.points</code> 可讀不可亂賦值。</li>
+  <li><strong>試算與提交分離</strong>：<code>calc_redeem()</code> 零副作用，方便結帳前預覽。</li>
+  <li><strong>規則內聚</strong>：50% 上限與滿 50 贈 1 點全收在 <code>Member</code> 自己家裡！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 member_oop.py</div><pre><code>class Member:
+&quot;&quot;&quot;封裝會員點數：自己守護 50% 折抵上限與每滿 50 元贈 1 點規則。&quot;&quot;&quot;
+def __init__(self, member_id: str, name: str, points: int = 0):
+self.member_id = member_id
+self.name = name
+self._points = max(0, points)
+
+@property
+def points(self) -&gt; int:
+return self._points
+
+def calc_redeem(self, payable_amount: int, want_pts: int) -&gt; int:
+&quot;&quot;&quot;純試算：回傳本次實際可折抵點數（不改動餘額）。&quot;&quot;&quot;
+return max(0, min(want_pts, self._points, payable_amount // 2))
+
+def apply_points(self, used_pts: int, final_paid: int) -&gt; int:
+&quot;&quot;&quot;正式提交：扣掉已折抵點數並加上新贈點數。&quot;&quot;&quot;
+if used_pts &lt; 0 or used_pts &gt; self._points:
+raise ValueError(&#x27;點數異動不合法&#x27;)
+earned = final_paid // 50
+self._points = self._points - used_pts + earned
+return earned
+
+u = Member(&#x27;M01&#x27;, &#x27;宇軒&#x27;, points=80)
+usable = u.calc_redeem(payable_amount=350, want_pts=50)
+earned = u.apply_points(used_pts=usable, final_paid=350 - usable)
+print(f&#x27;{u.name} 折 {usable} 點、贈 {earned} 點 → 最新點數：{u.points}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果未來想支援「VIP 會員點數折抵上限提高到 70%」，物件導向只要寫一個 VipMember(Member) 就能無痛擴充！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> 類別 ③：Coupon 多型家族（一招消滅所有 if / elif！）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>這頁藏了兩個高級實務技巧：</strong>
+<ul>
+  <li><strong>多型介面</strong>：所有券都實作 <code>.discount(subtotal)</code>。</li>
+  <li><strong>空物件模式</strong>：找不到券就給 <code>Coupon()</code>（折 0 元），消除 <code>if None</code>。</li>
+  <li><strong>參數化重用</strong>：<code>ThresholdCoupon</code> 一套類別就能建出任意滿額折活動！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 coupons_oop.py</div><pre><code>class Coupon:
+&quot;&quot;&quot;無優惠（空物件預設）與所有優惠券的共同介面。&quot;&quot;&quot;
+code = &#x27;NONE&#x27;
+def discount(self, subtotal: int) -&gt; int:
+return 0
+
+class ThresholdCoupon(Coupon):
+def __init__(self, code: str, min_spend: int, off: int):
+self.code = code
+self.min_spend = min_spend
+self.off = off
+
+def discount(self, subtotal: int) -&gt; int:
+return self.off if subtotal &gt;= self.min_spend else 0
+
+class PercentCoupon(Coupon):
+def __init__(self, code: str, rate: float):
+self.code = code
+self.rate = rate
+
+def discount(self, subtotal: int) -&gt; int:
+return round(subtotal * self.rate)
+
+# 優惠券註冊表：用代碼直接取出對應的優惠券物件！
+COUPON_BOOK: dict[str, Coupon] = {
+&#x27;SAVE40&#x27;: ThresholdCoupon(&#x27;SAVE40&#x27;, min_spend=300, off=40),
+&#x27;VIP15&#x27;:  PercentCoupon(&#x27;VIP15&#x27;, rate=0.15),
+&#x27;BIG100&#x27;: ThresholdCoupon(&#x27;BIG100&#x27;, min_spend=500, off=100),  # 隨加即用！
+}
+
+for code in [&#x27;SAVE40&#x27;, &#x27;VIP15&#x27;, &#x27;UNKNOWN&#x27;]:
+c = COUPON_BOOK.get(code, Coupon())
+print(f&#x27;優惠碼 {code:&lt;7} -&gt; 390 元折抵 {c.discount(390)} 元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這就是開放封閉原則（OCP）最漂亮的生活示範：新增活動只需往 COUPON_BOOK 註冊一個新物件！</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 類別 ④：Order 與 OrderItem（讓訂單自己會算金額、會印收據！）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>Order 類別三大巧思：</strong>
+<ul>
+  <li><strong>成交價快照</strong>：<code>OrderItem</code> 記下當下單價，日後調價不影響歷史帳。</li>
+  <li><strong><code>@property</code> 動態計算</strong>：<code>subtotal</code> 與 <code>final_total</code> 永遠保持一致。</li>
+  <li><strong>零參數印收據</strong>：<code>order.format_receipt()</code> 簡潔好讀。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 order_oop.py</div><pre><code>from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class OrderItem:
+name: str
+unit_price: int
+qty: int
+
+@property
+def line_total(self) -&gt; int:
+return self.unit_price * self.qty
+
+@dataclass
+class Order:
+member_name: str
+items: list[OrderItem]
+coupon_disc: int
+points_used: int
+earned_points: int
+member_points_after: int
+
+@property
+def subtotal(self) -&gt; int:
+return sum(it.line_total for it in self.items)
+
+@property
+def final_total(self) -&gt; int:
+return self.subtotal - self.coupon_disc - self.points_used
+
+def format_receipt(self) -&gt; str:
+lines = [f&#x27;=== 收據（會員：{self.member_name}）===&#x27;]
+for it in self.items:
+lines.append(f&#x27;  {it.name} x{it.qty} = {it.line_total:,} 元&#x27;)
+lines.append(f&#x27;  小計 {self.subtotal} - 券折 {self.coupon_disc} - 點折 {self.points_used}&#x27;)
+lines.append(f&#x27;  ▶ 實付：{self.final_total:,} 元（最新點數：{self.member_points_after}）&#x27;)
+return &#x27;\n&#x27;.join(lines)
+
+o = Order(&#x27;宇軒&#x27;, [OrderItem(&#x27;拿鐵&#x27;, 120, 2), OrderItem(&#x27;司康&#x27;, 75, 2)], 40, 50, 6, 36)
+print(o.format_receipt())</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：把「相關的資料」和「處理這份資料的函式」放進同一個類別，這就是 OOP 最迷人的高內聚力！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> OOP 版咖啡廳系統完整實跑：store.checkout() 與日報表！</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>OOP 重構後的三大爽感：</strong>
+<ul>
+  <li><strong>呼叫極簡</strong>：不用再傳 5 個字典，直接對 <code>store</code> 下指令。</li>
+  <li><strong>狀態受保護</strong>：<code>_stock</code> 與 <code>_points</code> 都被封裝守護。</li>
+  <li><strong>多型免改核心</strong>：傳進任何 <code>Coupon</code> 子類別都能直接算折！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 cafe_store_oop.py</div><pre><code>from collections import Counter
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Product:
+name: str
+price: int
+
+class Inventory:
+def __init__(self):
+self._products, self._stock = {}, {}
+def register(self, p: Product, qty: int):
+self._products[p.name], self._stock[p.name] = p, qty
+def get_product(self, name: str) -&gt; Product:
+if name not in self._products: raise ValueError(f&#x27;無此商品：{name}&#x27;)
+return self._products[name]
+def check_all(self, items: dict[str, int]):
+for n, q in items.items():
+self.get_product(n)
+if self._stock.get(n, 0) &lt; q: raise ValueError(f&#x27;庫存不足：{n}&#x27;)
+def deduct_all(self, items: dict[str, int]):
+self.check_all(items)
+for n, q in items.items(): self._stock[n] -= q
+def low_stock(self, limit: int = 3) -&gt; list[str]:
+return [n for n, q in self._stock.items() if q &lt; limit]
+
+class Member:
+def __init__(self, mid: str, name: str, points: int = 0):
+self.mid, self.name, self._points = mid, name, max(0, points)
+@property
+def points(self) -&gt; int: return self._points
+def calc_redeem(self, amt: int, want: int) -&gt; int:
+return max(0, min(want, self._points, amt // 2))
+def apply_points(self, used: int, paid: int) -&gt; int:
+earned = paid // 50
+self._points = self._points - used + earned
+return earned
+
+class Coupon:
+def discount(self, sub: int) -&gt; int: return 0
+
+class Save40(Coupon):
+def discount(self, sub: int) -&gt; int: return 40 if sub &gt;= 300 else 0
+
+@dataclass
+class Order:
+member_name: str
+items: dict[str, int]
+final_total: int
+points_after: int
+
+class CafeStore:
+&quot;&quot;&quot;商店總管：組合 Inventory、Members 與 Orders，對外只提供乾淨介面！&quot;&quot;&quot;
+def __init__(self):
+self.inventory = Inventory()
+self.members: dict[str, Member] = {}
+self.orders: list[Order] = []
+
+def add_member(self, m: Member): self.members[m.mid] = m
+
+def parse_text(self, raw: str) -&gt; dict[str, int]:
+res = {}
+for part in raw.split(&#x27;,&#x27;):
+if part.strip():
+n, q = part.split(&#x27;x&#x27;, 1)
+n, q = n.strip(), int(q.strip())
+if q &lt;= 0: raise ValueError(&#x27;數量須 &gt; 0&#x27;)
+res[n] = res.get(n, 0) + q
+return res
+
+def checkout(self, mid: str, raw_text: str, coupon: Coupon | None = None, want_pts: int = 0) -&gt; Order:
+member = self.members[mid]
+items = self.parse_text(raw_text)
+self.inventory.check_all(items)                       # ① 原子驗庫存
+sub = sum(self.inventory.get_product(n).price * q for n, q in items.items())
+c_disc = (coupon or Coupon()).discount(sub)           # ② 多型算折價券
+p_used = member.calc_redeem(sub - c_disc, want_pts)   # ③ 會員試算折點
+final_total = sub - c_disc - p_used
+self.inventory.deduct_all(items)                      # ④ 正式扣庫存
+member.apply_points(p_used, final_total)              # ⑤ 正式更新點數
+order = Order(member.name, items, final_total, member.points)
+self.orders.append(order)
+return order
+
+def daily_summary(self) -&gt; str:
+rev = sum(o.final_total for o in self.orders)
+sold = Counter()
+for o in self.orders: sold.update(o.items)
+return f&#x27;📊 今日 {len(self.orders)} 筆｜營收 {rev} 元｜熱銷 {sold.most_common(2)}｜補貨 {self.inventory.low_stock()}&#x27;
+
+store = CafeStore()
+store.inventory.register(Product(&#x27;拿鐵&#x27;, 120), 5)
+store.inventory.register(Product(&#x27;司康&#x27;, 75), 3)
+store.add_member(Member(&#x27;M01&#x27;, &#x27;宇軒&#x27;, points=80))
+
+o1 = store.checkout(&#x27;M01&#x27;, &#x27;拿鐵x2, 司康x2&#x27;, coupon=Save40(), want_pts=50)
+print(f&#x27;✅ 訂單 1：{o1.member_name} 實付 {o1.final_total} 元（點數剩 {o1.points_after}）&#x27;)
+try:
+store.checkout(&#x27;M01&#x27;, &#x27;拿鐵x1, 司康x2&#x27;)
+except ValueError as e:
+print(&#x27;❌ 訂單 2 攔截：&#x27;, e)
+print(store.daily_summary())</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：按「▶ 執行」驗證輸出跟 Ch 07 完全一致，而且第 2 筆缺貨單一樣零誤扣庫存！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 前後大比拚：看看呼叫端與擴充新活動的差異有多大！</h2><div class="h-tip">💡 薛教授 實戰筆記：把這兩格並排一看，物件導向「封裝保護、組合降雜亂、多型易擴充」三大價值瞬間無比清晰！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 老闆臨時加碼「週年慶全館滿 500 打 8 折」：30 秒無痛上線！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：衡量一個系統設計得好不好，最好的標準就是：「當需求增加一項新規則時，你需要修改幾個舊檔案？」越少越好！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> OOP 測試實戰：替每個類別建立獨立的自動測試安全網</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>OOP 測試三大優勢：</strong>
+<ul>
+  <li><strong>極度隔離</strong>：測 <code>Member</code> 不必準備菜單或庫存。</li>
+  <li><strong>驗證狀態封裝</strong>：確認 <code>m.points</code> 每次異動都精準無誤。</li>
+  <li><strong>重構底氣</strong>：有這組測試在，將來優化內部演算法完全不怕改壞！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 test_oop_cafe.py</div><pre><code>class Coupon:
+def discount(self, sub: int) -&gt; int: return 0
+
+class ThresholdCoupon(Coupon):
+def __init__(self, min_spend: int, off: int):
+self.min_spend, self.off = min_spend, off
+def discount(self, sub: int) -&gt; int:
+return self.off if sub &gt;= self.min_spend else 0
+
+class Member:
+def __init__(self, name: str, points: int = 0):
+self.name, self._points = name, max(0, points)
+@property
+def points(self) -&gt; int: return self._points
+def calc_redeem(self, amt: int, want: int) -&gt; int:
+return max(0, min(want, self._points, amt // 2))
+def apply_points(self, used: int, paid: int) -&gt; int:
+earned = paid // 50
+self._points = self._points - used + earned
+return earned
+
+# === 針對每個物件類別寫獨立單元測試 ===
+def test_threshold_coupon():
+c = ThresholdCoupon(min_spend=300, off=40)
+assert c.discount(300) == 40          # 剛好達標
+assert c.discount(299) == 0           # 差 1 元未達標
+
+def test_member_cap_and_earn():
+m = Member(&#x27;宇軒&#x27;, points=500)
+used = m.calc_redeem(200, want=500)   # 觸發 50% 上限 → 最多折 100
+assert used == 100
+earned = m.apply_points(used, paid=100)
+assert earned == 2 and m.points == 402
+
+for fn in [test_threshold_coupon, test_member_cap_and_earn]:
+fn()
+print(f&#x27;✅ PASS: {fn.__name__}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：你可以發現：Ch 07 跟 Ch 09 的測試思路完全相通——先測最小單元、再測端對端整合！</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 過度設計警報：寫一支 15 行小工具，需要硬拆成 5 個 Class 嗎？</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：還記得 Ch 01 的《The Zen of Python》嗎？「Simple is better than complex」——簡單夠用永遠勝過為了炫技而複雜！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 深度觀念辨析 ①：Ch 07（函式）與 Ch 09（OOP）實務上怎麼選、怎麼混搭？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>現實中的大型 Python 專案，是不是 100% 全部都寫成 Class？</span></div><div class="qa-a"><strong>不是喔！</strong>最常見也最舒服的寫法是「<strong>OOP 管有狀態的領域模型 ＋ 純函式管工具計算</strong>」。例如我們在 Ch 09 裡，<code>Member</code>、<code>Inventory</code>、<code>CafeStore</code> 用類別保護狀態，而像解析點單文字、格式化報表文字依然可以寫成清爽的獨立函式！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>如果我一開始用 Ch 07 的函式寫法寫了一個小系統，後來系統變大時可以再改寫成 OOP 嗎？</span></div><div class="qa-a"><strong>當然可以，而且這正是業界最常做的「漸進式重構」！</strong>當你發現某幾個字典開始在 5 個函式之間傳來傳去（像 Ch 07 的 <code>inv</code> 與 <code>member</code>），再把它們收攏成類別就剛剛好，完全不必第一天就猜未來！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>重構（Refactoring）時怎麼確保自己沒有把原本正確的功能改壞？</span></div><div class="qa-a">靠你在 Ch 06、07、08 學的<strong>自動化測試</strong>！只要重構前後跑過同一批測試案例全部綠燈通過，就能百分百確定行為沒跑掉！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：能同時駕馭「功能分解（Ch 07）」與「物件導向（Ch 08–09）」，你就擁有了設計各種規模 Python 程式的完整工具箱！</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 深度觀念辨析 ②：拿到一個全新需求，怎麼決定該設計哪些 Class？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>面對空白紙，怎麼知道系統應該拆出哪幾個類別？</span></div><div class="qa-a">試試超好用的<strong>「名詞與動詞拆解法」</strong>：把需求說明念一遍，圈出重複出現且有自己資料的<strong>名詞</strong>（商品、庫存、會員、優惠券、訂單、商店）→ 候選類別；再把每個動作<strong>動詞</strong>（扣庫存、算折扣、集點、印收據）歸給擁有那份資料的類別！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>如果某個類別寫完發現裡面「只有一個方法、沒有任何資料」，這樣合理嗎？</span></div><div class="qa-a">如果它是為了<strong>多型互換</strong>（例如 <code>Save40(Coupon)</code>），非常合理！如果不是為了多型，那它其實只需要寫成一個普通函式（<code>def</code>）就好，不必硬包成類別！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>一個物件應該把所有功能都包在自己身上（超級大物件）嗎？</span></div><div class="qa-a">千萬別寫出「什麼都做的上帝物件（God Object）」！像 <code>CafeStore</code> 只負責協調流程，把庫存細節交給 <code>Inventory</code>、把點數規則交給 <code>Member</code>、把折價算式交給 <code>Coupon</code>，每個類別維持在 20～60 行最好讀！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：名詞找物件、動詞找方法、單一職責不貪心——這三句話能幫你設計出 90% 的日常專案架構！</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> OOP 系統追蹤測驗 ①：空物件模式與多型折抵</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>class Coupon:
+def discount(self, sub): return 0
+
+class Save40(Coupon):
+def discount(self, sub): return 40 if sub &gt;= 300 else 0
+
+book = {&#x27;SAVE40&#x27;: Save40()}
+c1 = book.get(&#x27;SAVE40&#x27;, Coupon())
+c2 = book.get(&#x27;EXPIRED&#x27;, Coupon())
+print(c1.discount(350), c2.discount(350))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：空物件模式讓外部完全不必寫 if coupon is None，程式碼乾淨又防呆！</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> OOP 設計判斷測驗 ②：開放封閉原則（OCP）實戰</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code># 系統已上線，現在老闆想新增「買 1000 折 150」活動：
+# 做法 A：修改 CafeStore.checkout()，在裡面加 elif code == &#x27;VIP150&#x27;:
+# 做法 B：新增 ThresholdCoupon(&#x27;VIP150&#x27;, 1000, 150) 註冊進 COUPON_BOOK
+print(&#x27;哪一種做法最符合開放封閉原則（OCP）？&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：每次新增規則時都問自己：「我能用『加一個新物件』取代『改舊的 if/elif』嗎？」</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> OOP 職責歸屬測驗 ③：方法應該放在哪一個類別？</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code># 在咖啡廳 OOP 系統中，我們有以下類別：
+# Product, Inventory, Member, Coupon, Order, CafeStore
+# 問題：「檢查某商品目前庫存是否 &lt; 3（需要補貨）」
+# 這個方法 low_stock_items() 最適合放在哪個類別？
+print(&#x27;Think: 誰擁有 _stock 字典？&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：口訣：「誰保管這份資料，就由誰提供操作這份資料的方法！」</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> 🎉 恭喜完成 Python 零基礎到系統架構全九章旅程！</h2><div class="h-tip">💡 薛教授 實戰筆記：寫程式最好的學習方式永遠是「做一個解決自己真實問題的小專案」——祝你在 Python 的世界玩得開心！</div></section><section class="h-sec" id="sec-22"><h2><span class="h-num">P.22</span> 點擊底線檢核六大 OOP 系統重構心法</h2><ol class="h-checklist"><li><strong>1. 從需求文字出發，快速找出候選類別與方法的口訣是？</strong><br><span class="h-ans">👉 名詞找類別（商品、會員、庫存、訂單），動詞找方法（扣庫存、算折、印收據）</span></li><li><strong>2. 把 Inventory 的 _stock 封裝並由 deduct_all() 內部呼叫 check_all() 的好處？</strong><br><span class="h-ans">👉 保證交易原子性與防超賣，任何外部程式都無法把庫存改為負數</span></li><li><strong>3. 為什麼 OrderItem 要記錄交易當下的 unit_price 而非直接讀最新菜單？</strong><br><span class="h-ans">👉 保留歷史成交快照，日後商品漲價不會改壞過去的收據與營收報表</span></li><li><strong>4. 沒填優惠碼時回傳預設折 0 元的 Coupon()，這招設計技巧叫什麼？</strong><br><span class="h-ans">👉 空物件模式（Null Object Pattern），省去到處判斷 if coupon is None</span></li><li><strong>5. 同樣一套咖啡廳系統，Ch 07 與 Ch 09 各自最擅長什麼場景？</strong><br><span class="h-ans">👉 Ch 07 適合輕量腳本與快速原型；Ch 09（OOP）適合有狀態保護與持續擴充的長期系統</span></li><li><strong>6. 重構系統架構時，最可靠確保「沒把原本對的功能改壞」的武器是？</strong><br><span class="h-ans">👉 自動化單元測試與整合測試（3A 模式 + assert / pytest）</span></li></ol></section>
+  </main>
+</body>
+</html>

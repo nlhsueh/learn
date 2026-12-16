@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 08：物件導向設計（OOP） — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py08_oop_basics.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py08_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 08 閱讀版講義</div>
+      <h1>📄 Ch 08：物件導向設計（OOP）</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 22 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 圖解：從「散落的字典」進化到「自帶技能的物件」</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> class、__init__ 與 self：餅乾模具與每塊餅乾的專屬資料</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 方法（Method）與狀態守護：讓物件自己把關規則</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 封裝（Encapsulation）與 @property：替重要屬性裝上安全門</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 魔術方法：__str__、__repr__ 與 __eq__ 讓物件融入 Python</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> 現代 Python 神器：@dataclass 五行搞定資料類別</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 圖解：組合（Has-A「擁有」）vs 繼承（Is-A「是一種」）</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> 物件組合（Composition）：把小物件拼裝成大系統</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 繼承（Inheritance）與 super()：共享骨架、特化規則</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 多型（Polymorphism）的威力：徹底消滅滿滿的 if / elif！</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 類別屬性 vs 實例屬性：別讓所有物件共用同一個清單！</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 會員點數怎麼變成 -500 了？沒有封裝的資料裸奔現場！</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 行銷部每週出新活動，結帳核心程式碼改到快崩潰！</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 單元測試實戰：如何替一個 Class 寫完整的測試案例？</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 深度觀念辨析 ①：什麼時候該寫 class，什麼時候用 dict / 函式就好？</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 深度觀念辨析 ②：為什麼常說「優先用組合，謹慎用繼承」？</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> OOP 追蹤測驗 ①：類別屬性共享 vs 實例屬性獨立</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> OOP 追蹤測驗 ②：多型 discount() 與 @property</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> OOP 武器庫集齊！下一章我們要親手重構 Ch 07 咖啡廳系統</a></li><li><a href="#sec-23"><span class="toc-p">P.23</span> 點擊底線檢核六大物件導向核心觀念</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 22 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：學物件導向最重要的不是背術語，而是培養「讓每個物件管好自己分內的事」的直覺！</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 圖解：從「散落的字典」進化到「自帶技能的物件」</h2><div class="h-tip">💡 薛教授 實戰筆記：其實你早就用過物件了！字串的 s.lower()、清單的 cart.append()，全都是物件呼叫自己的方法；這一章只是教你「自己設計物件」！</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> class、__init__ 與 self：餅乾模具與每塊餅乾的專屬資料</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>寫第一個 Class 的三個基本規則：</strong>
+<ul>
+  <li><strong>命名慣例</strong>：類別名用大駝峰 <code>PascalCase</code>（如 <code>Member</code>、<code>OrderItem</code>）。</li>
+  <li><strong><code>__init__(self, ...)</code></strong>：建立物件時自動執行，把屬性綁在 <code>self.xxx</code>。</li>
+  <li><strong>呼叫時不用傳 <code>self</code></strong>：寫 <code>m1.greet()</code>，Python 會自動幫你把 <code>m1</code> 塞給 <code>self</code>！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 cookie_class.py</div><pre><code>class Member:
+&quot;&quot;&quot;咖啡廳會員藍圖（餅乾模具）。&quot;&quot;&quot;
+def __init__(self, member_id: str, name: str, points: int = 0):
+# self 代表「正在被建立的這一個會員物件本身」
+self.member_id = member_id
+self.name = name
+self.points = points
+
+def greet(self) -&gt; str:
+return f&#x27;歡迎回來，{self.name}！目前有 {self.points} 點&#x27;
+
+# 用同一個模具，做出兩個彼此獨立的會員物件（實例 Instance）
+m1 = Member(&#x27;M01&#x27;, &#x27;宇軒&#x27;, 80)
+m2 = Member(&#x27;M02&#x27;, &#x27;小美&#x27;)
+
+print(m1.greet())
+print(m2.greet())
+print(&#x27;是同一個物件嗎？&#x27;, m1 is m2)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：千萬別忘了在每個方法的第一個參數寫 self，漏寫的話呼叫時會噴 TypeError: takes 0 positional arguments but 1 was given！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 方法（Method）與狀態守護：讓物件自己把關規則</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>好方法設計的三個心法：</strong>
+<ul>
+  <li><strong>動詞命名</strong>：<code>earn()</code>、<code>redeem()</code>、<code>deduct()</code> 一看就懂動作。</li>
+  <li><strong>入口驗證</strong>：在修改 <code>self.points</code> 前先擋掉負數與超額扣點。</li>
+  <li><strong>高內聚</strong>：所有關於「點數怎麼算」的規則全部集中在 <code>Member</code> 裡！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 member_methods.py</div><pre><code>class Member:
+def __init__(self, name: str, points: int = 0):
+self.name = name
+self.points = points
+
+def earn(self, amount_paid: int) -&gt; int:
+gained = amount_paid // 50
+self.points += gained
+return gained
+
+def redeem(self, want_pts: int) -&gt; int:
+if want_pts &lt; 0:
+raise ValueError(&#x27;折抵點數不可為負數&#x27;)
+if want_pts &gt; self.points:
+raise ValueError(f&#x27;點數不足（目前僅剩 {self.points} 點）&#x27;)
+self.points -= want_pts
+return want_pts
+
+m = Member(&#x27;宇軒&#x27;, points=80)
+used = m.redeem(50)
+gained = m.earn(300)
+print(f&#x27;{m.name} 折抵 {used} 點、新贈 {gained} 點 → 剩餘 {m.points} 點&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：但如果有人還是直接寫 m.points = -500 繞過方法硬改怎麼辦？下一頁我們就用「封裝與 @property」裝上安全門！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 封裝（Encapsulation）與 @property：替重要屬性裝上安全門</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>封裝三寶一次上手：</strong>
+<ul>
+  <li><strong><code>self._price</code></strong>：單底線標示內部保護資料。</li>
+  <li><strong><code>@property</code></strong>：讓外部能用 <code>p.price</code> 優雅讀取（不加括號）。</li>
+  <li><strong><code>@price.setter</code></strong>：賦值時自動驗證合法性，拒絕髒資料入侵！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 property_guard.py</div><pre><code>class Product:
+def __init__(self, name: str, price: int):
+self.name = name
+self._price = 0
+self.price = price          # 故意走下面的 setter 驗證！
+
+@property
+def price(self) -&gt; int:
+&quot;&quot;&quot;外部讀取 p.price 時自動呼叫。&quot;&quot;&quot;
+return self._price
+
+@price.setter
+def price(self, value: int) -&gt; None:
+&quot;&quot;&quot;外部設定 p.price = ... 時自動把關！&quot;&quot;&quot;
+if value &lt; 0:
+raise ValueError(f&#x27;價格不可為負數：{value}&#x27;)
+self._price = value
+
+latte = Product(&#x27;拿鐵&#x27;, 120)
+latte.price = 130                   # 合法調價
+print(f&#x27;{latte.name} 目前售價：{latte.price} 元&#x27;)
+try:
+latte.price = -50               # 觸發安全門攔截！
+except ValueError as e:
+print(&#x27;🛡️ 安全門攔截：&#x27;, e)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：@property 也能拿來做「即時計算屬性」（例如 @property def is_low_stock(self): return self._stock ），完全不會出現資料不同步！</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 魔術方法：__str__、__repr__ 與 __eq__ 讓物件融入 Python</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>三大最常用魔術方法：</strong>
+<ul>
+  <li><strong><code>__str__</code></strong>：給使用者看的漂亮文字（<code>print()</code>、<code>f'{d}'</code>）。</li>
+  <li><strong><code>__repr__</code></strong>：給開發者除錯看的完整資訊（清單內、追蹤面板）。</li>
+  <li><strong><code>__eq__</code></strong>：自訂 <code>==</code> 比對規則（比內容而不是比位址）。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 dunder_methods.py</div><pre><code>class Drink:
+def __init__(self, name: str, price: int):
+self.name = name
+self.price = price
+
+def __str__(self) -&gt; str:
+# 給使用者看的友善文字（print 時自動呼叫）
+return f&#x27;☕ {self.name}（NT$ {self.price}）&#x27;
+
+def __repr__(self) -&gt; str:
+# 給開發者除錯看的精確表示（清單印出時自動呼叫）
+return f&#x27;Drink(name={self.name!r}, price={self.price})&#x27;
+
+def __eq__(self, other) -&gt; bool:
+# 定義 == 何時算「內容相同」
+return isinstance(other, Drink) and (self.name, self.price) == (other.name, other.price)
+
+d1 = Drink(&#x27;拿鐵&#x27;, 120)
+d2 = Drink(&#x27;拿鐵&#x27;, 120)
+print(&#x27;print(d1)：&#x27;, d1)
+print(&#x27;清單內顯示：&#x27;, [d1])
+print(&#x27;內容相等嗎 (==)：&#x27;, d1 == d2)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果覺得每個類別都要手寫 __init__、__repr__、__eq__ 太重複，下一頁的 @dataclass 會讓你愛不釋手！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> 現代 Python 神器：@dataclass 五行搞定資料類別</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>使用 @dataclass 的三大重點：</strong>
+<ul>
+  <li><strong>自動生成三寶</strong>：<code>__init__</code>、<code>__repr__</code>、<code>__eq__</code> 免手寫。</li>
+  <li><strong>清單預設值用 <code>field(default_factory=list)</code></strong>：徹底杜絕可變預設參數地雷。</li>
+  <li><strong>依然可加方法</strong>：搭配 <code>@property</code> 算小計、算總價超優雅！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 dataclass_demo.py</div><pre><code>from dataclasses import dataclass, field
+
+@dataclass
+class OrderItem:
+name: str
+unit_price: int
+qty: int = 1
+
+@property
+def subtotal(self) -&gt; int:
+return self.unit_price * self.qty
+
+@dataclass
+class Order:
+member_name: str
+# 可變預設清單在 dataclass 要用 field(default_factory=list) 防共享！
+items: list[OrderItem] = field(default_factory=list)
+
+a = OrderItem(&#x27;拿鐵&#x27;, 120, 2)
+b = OrderItem(&#x27;拿鐵&#x27;, 120, 2)
+print(&#x27;自動產生的 repr：&#x27;, a)
+print(&#x27;小計：&#x27;, a.subtotal, &#x27;| 自動支援 ==：&#x27;, a == b)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：在 Ch 09 重構咖啡廳系統時，我們就會用 @dataclass 來打造清爽的 Product 與 OrderItem！</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 圖解：組合（Has-A「擁有」）vs 繼承（Is-A「是一種」）</h2><div class="h-tip">💡 薛教授 實戰筆記：記住業界流傳數十年的設計名言：「Favor composition over inheritance（優先使用組合，謹慎使用繼承）」！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> 物件組合（Composition）：把小物件拼裝成大系統</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>組合設計三大優點：</strong>
+<ul>
+  <li><strong>職責清楚</strong>：<code>Product</code> 管單價，<code>Cart</code> 管集合與加總。</li>
+  <li><strong>低耦合</strong>：換掉內部小零件不會牽連整台機器。</li>
+  <li><strong>最符合真實世界</strong>：訂單擁有品項、商店擁有庫存與會員！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 composition_cart.py</div><pre><code>from dataclasses import dataclass
+
+@dataclass
+class Product:
+name: str
+price: int
+
+class Cart:
+&quot;&quot;&quot;購物車透過「組合」管理多個 (Product, qty) 項目。&quot;&quot;&quot;
+def __init__(self):
+self.items: list[tuple[Product, int]] = []
+
+def add(self, product: Product, qty: int = 1) -&gt; None:
+if qty &lt;= 0:
+raise ValueError(&#x27;數量須大於 0&#x27;)
+self.items.append((product, qty))
+
+def total(self) -&gt; int:
+return sum(p.price * qty for p, qty in self.items)
+
+latte = Product(&#x27;拿鐵&#x27;, 120)
+scone = Product(&#x27;司康&#x27;, 75)
+
+cart = Cart()
+cart.add(latte, 2)
+cart.add(scone, 2)
+print(&#x27;購物車品項數：&#x27;, len(cart.items), &#x27;| 總金額：&#x27;, cart.total(), &#x27;元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：當你不確定兩個類別該用組合還是繼承時，90% 的情況選「組合」都會更乾淨好維護！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 繼承（Inheritance）與 super()：共享骨架、特化規則</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>繼承三大關鍵字：</strong>
+<ul>
+  <li><strong><code>class Child(Parent):</code></strong>：宣告子類別繼承父類別。</li>
+  <li><strong><code>super().__init__(...)</code></strong>：呼叫父類別建構子避免重複碼。</li>
+  <li><strong>方法覆寫（Override）</strong>：子類別重新定義同名方法提供專屬行為。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 inheritance_coupon.py</div><pre><code>class Coupon:
+&quot;&quot;&quot;所有優惠券的共同父類別。&quot;&quot;&quot;
+def __init__(self, code: str):
+self.code = code
+
+def discount(self, subtotal: int) -&gt; int:
+return 0  # 預設不折抵
+
+class ThresholdCoupon(Coupon):
+&quot;&quot;&quot;滿額折現券（繼承 Coupon）。&quot;&quot;&quot;
+def __init__(self, code: str, min_spend: int, off: int):
+super().__init__(code)     # 呼叫父類別設定 self.code
+self.min_spend = min_spend
+self.off = off
+
+def discount(self, subtotal: int) -&gt; int:
+return self.off if subtotal &gt;= self.min_spend else 0
+
+class PercentCoupon(Coupon):
+&quot;&quot;&quot;打折券（繼承 Coupon）。&quot;&quot;&quot;
+def __init__(self, code: str, rate: float):
+super().__init__(code)
+self.rate = rate
+
+def discount(self, subtotal: int) -&gt; int:
+return round(subtotal * self.rate)
+
+c1 = ThresholdCoupon(&#x27;SAVE40&#x27;, min_spend=300, off=40)
+c2 = PercentCoupon(&#x27;VIP15&#x27;, rate=0.15)
+print(c1.code, &#x27;折抵：&#x27;, c1.discount(390), &#x27;元&#x27;)
+print(c2.code, &#x27;折抵：&#x27;, c2.discount(390), &#x27;元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：繼承層數建議保持在 2～3 層以內就好——太深的繼承樹會讓人找不到方法到底定義在哪一層！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 多型（Polymorphism）的威力：徹底消滅滿滿的 if / elif！</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>多型帶來的三大超能力：</strong>
+<ul>
+  <li><strong>統一呼叫介面</strong>：不同類別提供同名方法 <code>.discount(subtotal)</code>。</li>
+  <li><strong>零修改擴充（OCP）</strong>：新增活動只需加一個新類別，絕不改壞舊活動！</li>
+  <li><strong>空物件技巧</strong>：不折抵就傳一個 <code>Coupon()</code>（回傳 0），連 <code>if coupon is None:</code> 都省了！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 polymorphism_magic.py</div><pre><code>class Coupon:
+def discount(self, subtotal: int) -&gt; int: return 0
+
+class Save40(Coupon):
+def discount(self, subtotal: int) -&gt; int:
+return 40 if subtotal &gt;= 300 else 0
+
+class Vip15(Coupon):
+def discount(self, subtotal: int) -&gt; int:
+return round(subtotal * 0.15)
+
+# 新增「週年慶半價上限 100 元」——完全不用改下面的 checkout_price()！
+class AnniversaryCap(Coupon):
+def discount(self, subtotal: int) -&gt; int:
+return min(100, subtotal // 2)
+
+# ⭐ 多型威力：結帳函式完全沒有任何 if coupon == ...！
+def checkout_price(subtotal: int, coupon: Coupon) -&gt; int:
+return subtotal - coupon.discount(subtotal)
+
+for c in [Coupon(), Save40(), Vip15(), AnniversaryCap()]:
+print(f&#x27;{type(c).__name__:&lt;15} -&gt; 實付 {checkout_price(390, c)} 元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這招我們馬上會在 Ch 09 的咖啡廳系統重構中派上大用場！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 類別屬性 vs 實例屬性：別讓所有物件共用同一個清單！</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>分辨兩者的黃金法則：</strong>
+<ul>
+  <li><strong>類別屬性</strong>：全體共享的設定常數（如 <code>TAX_RATE = 0.05</code>）或實例總數。</li>
+  <li><strong>實例屬性（<code>self.xxx</code>）</strong>：每個物件獨立的姓名、點數、清單。</li>
+  <li><strong>防踩雷</strong>：絕不把 <code>[]</code> 或 <code>{}</code> 當成會被修改的類別屬性！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 class_vs_instance.py</div><pre><code>class CafeMember:
+# 類別屬性：全體會員共享的固定規則（不可變常數最安全！）
+POINTS_PER_DOLLAR_STEP = 50
+total_members = 0
+
+def __init__(self, name: str):
+# 實例屬性：每位會員各自獨立擁有
+self.name = name
+self.orders: list[str] = []     # ✅ 寫在 __init__ 裡，每人各自獨立！
+CafeMember.total_members += 1
+
+a = CafeMember(&#x27;宇軒&#x27;)
+b = CafeMember(&#x27;小美&#x27;)
+a.orders.append(&#x27;拿鐵&#x27;)
+
+print(&#x27;宇軒訂單：&#x27;, a.orders, &#x27;| 小美訂單：&#x27;, b.orders)
+print(&#x27;目前總會員數：&#x27;, CafeMember.total_members)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：改用 @dataclass 配 field(default_factory=list) 也能從根源自動杜絕這個地雷！</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 會員點數怎麼變成 -500 了？沒有封裝的資料裸奔現場！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：把商業規則守在物件自己的方法裡，比在 10 個外部檔案到處複製貼上 if points &lt; 0: 安全一百倍！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 行銷部每週出新活動，結帳核心程式碼改到快崩潰！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：只要看到一段 if kind == &#x27;A&#x27;: ... elif kind == &#x27;B&#x27;: ... elif kind == &#x27;C&#x27;: ... 一直越長越長，就是該請出多型的最佳時機！</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 單元測試實戰：如何替一個 Class 寫完整的測試案例？</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>測試類別的兩個檢查重點：</strong>
+<ul>
+  <li><strong>測狀態變化</strong>：呼叫 <code>m.redeem(50)</code> 後確認 <code>m.points == 30</code>。</li>
+  <li><strong>測異常不變性</strong>：超額扣點報錯後，<code>m.points</code> 必須保持原值 20！</li>
+  <li><strong>每個測試各自建新物件</strong>：避免測試 A 改壞測試 B 的資料。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 test_oop_units.py</div><pre><code>class Member:
+def __init__(self, name: str, points: int = 0):
+self.name = name
+self._points = points
+
+@property
+def points(self) -&gt; int:
+return self._points
+
+def redeem(self, pts: int) -&gt; int:
+if pts &lt; 0 or pts &gt; self._points:
+raise ValueError(&#x27;折抵點數不合法&#x27;)
+self._points -= pts
+return pts
+
+# === 針對類別的每一個行為寫單元測試（3A 模式）===
+def test_member_redeem_ok():
+m = Member(&#x27;宇軒&#x27;, points=80)         # Arrange
+used = m.redeem(50)                  # Act
+assert used == 50 and m.points == 30 # Assert
+
+def test_member_redeem_rejects_overdraft():
+m = Member(&#x27;小美&#x27;, points=20)
+try:
+m.redeem(50)                     # 超過現有點數，必須拋出 ValueError！
+assert False, &#x27;應該要報錯卻沒報錯！&#x27;
+except ValueError:
+assert m.points == 20            # 驗證失敗後原點數毫髮無傷！
+
+for fn in [test_member_redeem_ok, test_member_redeem_rejects_overdraft]:
+fn()
+print(f&#x27;✅ PASS: {fn.__name__}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：有了這套測試觀念，下一章 Ch 09 我們重構整套咖啡廳系統時，每寫完一個 Class 都能立刻自動驗收！</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 深度觀念辨析 ①：什麼時候該寫 class，什麼時候用 dict / 函式就好？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>學了物件導向之後，是不是以後每一支 Python 程式都要寫 <code>class</code>？</span></div><div class="qa-a"><strong>千萬不要！</strong>如果只是一支 20 行的一次性資料清洗腳本、或純數學轉換（輸入 → 輸出），用函式搭配 <code>dict</code> / <code>list</code> 最快最直覺！當資料有「長期演進的狀態、保護規則、或多種可互換策略（如優惠券）」時，才最適合請出 <code>class</code>！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>為什麼每個方法都要寫 <code>self</code>，不能像某些語言那樣省略嗎？</span></div><div class="qa-a">這是 Python《The Zen of Python》的「Explicit is better than implicit（明示勝於暗示）」哲學！看到 <code>self.points</code> 就一眼知道這是物件的屬性，看到 <code>points</code> 就知道是區域變數，完全不會搞混！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span><code>@dataclass</code> 跟一般 <code>class</code> 可以混用嗎？</span></div><div class="qa-a">完全可以！<code>@dataclass</code> 本質上就是幫你自動產生 <code>__init__</code>、<code>__repr__</code>、<code>__eq__</code> 的普通 <code>class</code>，裡面一樣可以寫方法、<code>@property</code>、甚至繼承其他類別！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：好工程師不會硬套 OOP，而是看問題規模挑選最舒服的工具：小腳本用函式、複雜有狀態的系統用物件！</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 深度觀念辨析 ②：為什麼常說「優先用組合，謹慎用繼承」？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>繼承可以省下重複程式碼，為什麼反而要謹慎使用？</span></div><div class="qa-a">因為繼承會把父類別跟子類別「緊密綁死」！一旦父類別改了一個內部細節，底下 5 個子類別可能全部跟著出錯；而<strong>組合</strong>只依賴公開方法，抽換零件超級自由！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>那什麼情況下用繼承最漂亮？</span></div><div class="qa-a">滿足兩個條件時：① 語意上真的是「<strong>是一種（Is-A）</strong>」（如 <code>PercentCoupon</code> 是一種 <code>Coupon</code>）；② 你需要用<strong>多型</strong>讓外層用同一段程式碼統一呼叫所有子類別（如 <code>coupon.discount(sub)</code>）。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>如果只是想讓不同物件擁有相同的「某個能力」（例如都能 <code>.discount()</code>），Python 一定要繼承同一個父類別嗎？</span></div><div class="qa-a">其實 Python 支援著名的「<strong>鴨子型別（Duck Typing）</strong>」——只要它走起來像鴨子、叫起來像鴨子（有提供 <code>.discount()</code> 方法），不用繼承也能多型呼叫！不過加上共同父類別（或 <code>Protocol</code>）能讓團隊與 IDE 型別提示更清楚。</div>
+<div class="h-tip">💡 薛教授 實戰筆記：記住口訣：拼裝零件用「組合（Has-A）」，同家族多型互換用「繼承（Is-A）」！</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> OOP 追蹤測驗 ①：類別屬性共享 vs 實例屬性獨立</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>class Box:
+shared = []
+def __init__(self, tag):
+self.tag = tag
+self.own = []
+
+a = Box(&#x27;A&#x27;)
+b = Box(&#x27;B&#x27;)
+a.shared.append(1)
+a.own.append(1)
+print(b.shared, b.own)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：永遠把每個物件獨立的清單／字典建在 __init__（或 @dataclass 的 default_factory）裡！</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> OOP 追蹤測驗 ②：多型 discount() 與 @property</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>class Coupon:
+def discount(self, x): return 0
+
+class HalfCap(Coupon):
+def discount(self, x): return min(80, x // 2)
+
+coupons = [Coupon(), HalfCap()]
+res = [200 - c.discount(200) for c in coupons]
+print(res)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：不用任何 if/elif，同一行 200 - c.discount(200) 自動套用各自規則，這就是多型！</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> OOP 武器庫集齊！下一章我們要親手重構 Ch 07 咖啡廳系統</h2><div class="h-tip">💡 薛教授 實戰筆記：先完成下一頁的 Ch 08 核心檢核表，就立刻前往 Ch 09 見證同一套系統的華麗蛻變！</div></section><section class="h-sec" id="sec-23"><h2><span class="h-num">P.23</span> 點擊底線檢核六大物件導向核心觀念</h2><ol class="h-checklist"><li><strong>1. class 與實例（Instance）的關係，以及 self 代表什麼？</strong><br><span class="h-ans">👉 class 是藍圖模具、實例是做出來的獨立物件；self 代表該物件自己</span></li><li><strong>2. 想讓外部寫 p.price = -5 時自動觸發驗證防呆，應使用哪個裝飾器？</strong><br><span class="h-ans">👉 @property 搭配 @price.setter（內部資料存 self._price）</span></li><li><strong>3. @dataclass 可以自動幫我們生成哪三個常用魔術方法？</strong><br><span class="h-ans">👉 __init__、__repr__ 與 __eq__（清單預設值用 field(default_factory=list)）</span></li><li><strong>4. 「購物車擁有商品」與「滿額折是一種優惠券」分別適用組合還是繼承？</strong><br><span class="h-ans">👉 前者用組合（Has-A），後者用繼承（Is-A）</span></li><li><strong>5. 多型（Polymorphism）如何幫助我們遵守開放封閉原則（OCP）？</strong><br><span class="h-ans">👉 統一呼叫 .discount() 介面，新增優惠券只需加子類別、不用改結帳核心 if/elif</span></li><li><strong>6. 為什麼不可把每個物件各自要修改的清單 [] 寫成類別屬性？</strong><br><span class="h-ans">👉 會導致所有實例共用同一個清單互相污染；應寫在 __init__ 的 self.xxx 裡</span></li></ol></section>
+  </main>
+</body>
+</html>

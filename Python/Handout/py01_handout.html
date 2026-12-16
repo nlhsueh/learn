@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 01：導論、AI 時代的程式思維與 Python 開發環境 — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py01_intro.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py01_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 01 閱讀版講義</div>
+      <h1>📄 Ch 01：導論、AI 時代的程式思維與 Python 開發環境</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-03"><span class="toc-p">P.03</span> 本章由觀念到實戰四大階段（共 22 頁）</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> 為什麼在 AI 時代，程式語言反而更重要？①</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 自然語言充滿歧義：程式碼才是可驗證的精確契約</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> Python 的由來與哲學：《The Zen of Python》</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> Python 四大核心語言特色：直譯、動態強型別與膠水語言</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> Python 五大應用領域與代表工具全景表</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 開學第一週：「AI 都會寫 Python 了，我幹嘛還要自己學？」</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> Python 開發環境全景：雲端零安裝 vs. 地端工程化</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 線上環境實戰 ②：GitHub Codespaces、Kaggle 與 Replit</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 地端專業配置 ①：VS Code 必裝外掛與中斷點除錯器</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 地端專業配置 ②：虛擬環境（venv / uv）終結依賴地獄</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 執行 Python 的三種方式：REPL、腳本與 Notebook 對照</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 在 AI 時代如何善用 AI 學 Python ①：正確協作姿勢</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 善用 AI 學 Python ②：模糊提問 vs. 精準規格 Prompt 實戰</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 盲貼 AI 程式碼必踩的四大隱形地雷</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 作業救火實錄：AI 寫的成績平均程式，交出去竟然當機了！</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> 深度觀念辨析 ①：Python 這麼慢，為什麼 AI 框架全用 Python？</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> 深度觀念辨析 ②：Colab 跟 VS Code 怎麼選？該學 pip 還是 uv？</a></li><li><a href="#sec-22"><span class="toc-p">P.22</span> AI 產出程式碼安全與品質審查實戰</a></li><li><a href="#sec-24"><span class="toc-p">P.24</span> 點擊底線檢核本章六大關鍵觀念</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 本章由觀念到實戰四大階段（共 22 頁）</h2><div class="h-tip">💡 薛教授 工程筆記：建議先點選上方「🎭 自訂角色」換上自己的名字，並善用每頁程式碼卡的「▶ 執行」與「👣 逐步追蹤」，建立動手驗證的工程習慣。</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> 為什麼在 AI 時代，程式語言反而更重要？①</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>核心典範轉移（你要升級的三種能力）：</strong>
+    <ul>
+      <li><strong>從「背語法」轉向「讀懂與驗證」：</strong>AI 產出速度越快，你閱讀程式碼與抓出邏輯盲點的速度就越關鍵。</li>
+      <li><strong>從「單行實作」轉向「系統規格」：</strong>不懂資料結構、例外與邊界條件，就寫不出能讓 AI 一次做對的精準需求。</li>
+      <li><strong>最後責任歸屬（Accountability）：</strong>AI 不能幫你的系統上線背書，看得懂程式碼才能掌控風險。</li>
+    </ul></div>
+<div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:20%;">演進階段</th>
+          <th style="width:36%;">開發者主要工作</th>
+          <th style="width:44%;">核心競爭力（瓶頸所在）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SE 1.0</strong><br><span style="font-size:0.84rem;color:#64748b;">純手寫時代</span></td>
+          <td>查文件、逐行手打語法、手動除錯</td>
+          <td>語法記憶量、手寫速度、基礎除錯經驗</td>
+        </tr>
+        <tr>
+          <td><strong>SE 2.0</strong><br><span style="font-size:0.84rem;color:#64748b;">框架與搜尋時代</span></td>
+          <td>整合開源套件、Google / StackOverflow 查解法</td>
+          <td>框架熟練度、問題拆解與網路檢索能力</td>
+        </tr>
+        <tr>
+          <td><strong>SE 3.0</strong><br><span style="font-size:0.84rem;color:#0f766e;">AI 協作時代</span></td>
+          <td>撰寫精確規格、引導 AI 生成、Code Review 與自動化測試</td>
+          <td><strong>架構思維、邊界驗證、除錯洞察與安全審查</strong></td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 工程筆記：不會寫程式的人用 AI，只要程式報錯超過三行就會陷入無止盡的盲目複製貼上；懂程式的人用 AI，生產力則是十倍放大。</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 自然語言充滿歧義：程式碼才是可驗證的精確契約</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>自然語言 vs. 程式碼契約：</strong>
+    <ul>
+      <li><strong>邊界模糊：</strong>「滿千」是 <code>&gt;= 1000</code> 還是 <code>&gt; 1000</code>？負數或 0 元要報錯嗎？</li>
+      <li><strong>型別與捨入陷阱：</strong>Python 內建 <code>round()</code> 採銀行家捨入（偶數優先），跟商業四捨五入不同！</li>
+      <li><strong>可執行驗證：</strong>程式碼搭配 <code>assert</code> 測試就是機器可直接檢驗的零歧義規格。</li>
+    </ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 discount_contract.py</div><pre><code>def calc_total(amount: int) -&gt; int:
+&quot;&quot;&quot;精確契約：滿 1000（含）打九折，採標準四捨五入，禁止負數&quot;&quot;&quot;
+if amount &lt; 0:
+raise ValueError(&#x27;金額不可為負數&#x27;)
+if amount &gt;= 1000:
+return int(amount * 0.9 + 0.5)  # 明確定義半數進位
+return amount
+
+assert calc_total(999) == 999
+assert calc_total(1000) == 900
+assert calc_total(1005) == 905  # 904.5 -&gt; 905
+print(&#x27;所有邊界契約驗證通過！✅&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：程式語言不是為了「討好電腦」，而是人類歷經七十年演化出「最精準、無歧義且可自動驗證」的邏輯表達工具。</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> Python 的由來與哲學：《The Zen of Python》</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>影響全球工程文化的設計哲學：</strong>
+    <ul>
+      <li><strong>可讀性至上：</strong>程式碼「被閱讀的次數」遠大於「被撰寫的次數」，所以 Python 強制縮排與清晰語意。</li>
+      <li><strong>PEP 演進與開源治理：</strong>語言規格透過 PEP（Python Enhancement Proposals）公開討論，由社群選出的 Steering Council 治理。</li>
+      <li><strong>彩蛋彩排：</strong>在任何 Python 環境輸入 <code>import this</code>，就會印出 Tim Peters 撰寫的 19 條設計箴言！</li>
+    </ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 zen_demo.py</div><pre><code>import this  # 印出《The Zen of Python》完整 19 條哲學
+
+# 體驗 Python 哲學核心三句：
+zen_core = [
+&#x27;1. Beautiful is better than ugly.&#x27;,
+&#x27;2. Explicit is better than implicit.&#x27;,
+&#x27;3. Flat is better than nested.&#x27;,
+&#x27;4. Readability counts.&#x27;,
+]
+for line in zen_core:
+print(line)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：這門課我們不只教你「讓程式能動」，更教你寫出符合《The Zen of Python》與 PEP 8 的高品質 Pythonic 程式碼。</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> Python 四大核心語言特色：直譯、動態強型別與膠水語言</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>四大核心定位：</strong>
+    <ul style="gap:3px;">
+      <li><strong>動態強型別：</strong>不需預告型別，但拒絕亂轉型（<code>'10' + 5</code> 直接報錯）。</li>
+      <li><strong>內建電池：</strong>內建 <code>json / pathlib / sqlite3 / unittest</code> 開箱即用。</li>
+      <li><strong>膠水語言：</strong>透過 C API 呼叫 C/C++/Rust/CUDA，兼顧好寫與高效。</li>
+    </ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 python_traits.py</div><pre><code># 1. 動態型別：變數名稱只是「標籤」，可指向不同型別物件
+x = 42
+print(type(x).__name__, &#x27;-&gt;&#x27;, x)
+x = &#x27;Python 3.12&#x27;
+print(type(x).__name__, &#x27;-&gt;&#x27;, x)
+
+# 2. 強型別：拒絕模糊的隱性轉型（不像 JS 會把 &#x27;10&#x27;+5 變成 &#x27;105&#x27;）
+try:
+result = &#x27;10&#x27; + 5
+except TypeError as e:
+print(&#x27;強型別攔截錯誤：&#x27;, e)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：記住這個面試高頻題：Python 是「動態強型別」語言，而不是「弱型別」語言！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> Python 五大應用領域與代表工具全景表</h2><div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">應用領域</th>
+          <th style="width:30%;">代表套件 / 框架</th>
+          <th style="width:32%;">典型實務任務</th>
+          <th style="width:20%;">關鍵優勢</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. AI 與 LLM 開發</strong></td>
+          <td><code>PyTorch</code>、<code>Transformers</code>、<code>LangChain</code>、<code>vLLM</code></td>
+          <td>深度學習訓練、RAG 知識庫、AI Agent 串接</td>
+          <td>全球 AI 論文與模型首發唯一指定語言</td>
+        </tr>
+        <tr>
+          <td><strong>2. 資料科學與視覺化</strong></td>
+          <td><code>NumPy</code>、<code>Pandas</code>、<code>Polars</code>、<code>Matplotlib</code></td>
+          <td>資料清洗、統計建模、金融量化與互動圖表</td>
+          <td>底層 C/Rust 向量化運算 + Notebook 探索</td>
+        </tr>
+        <tr>
+          <td><strong>3. 後端 Web API</strong></td>
+          <td><code>FastAPI</code>、<code>Django</code>、<code>Pydantic</code></td>
+          <td>高併發 REST/AI API、電商與管理後台系統</td>
+          <td>自動產生 OpenAPI 文件、開發週期極短</td>
+        </tr>
+        <tr>
+          <td><strong>4. 自動化與軟體測試</strong></td>
+          <td><code>pytest</code>、<code>Playwright</code>、<code>BeautifulSoup</code></td>
+          <td>CI/CD 自動化驗證、端對端瀏覽器測試、RPA 腳本</td>
+          <td>標準庫豐富、跨平台腳本維護成本極低</td>
+        </tr>
+        <tr>
+          <td><strong>5. 科研運算與資安</strong></td>
+          <td><code>SciPy</code>、<code>SymPy</code>、<code>Scapy</code>、<code>pwntools</code></td>
+          <td>物理/生醫數值模擬、網路封包分析、滲透測試</td>
+          <td>數學表達直覺、快速打造原型與驗證工具</td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 工程筆記：TIOBE 與 GitHub Octoverse 連續多年將 Python 列為全球最受歡迎語言，核心原因不在語法多酷，而在「幾乎每個跨領域問題都有成熟套件可銜接」。</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 開學第一週：「AI 都會寫 Python 了，我幹嘛還要自己學？」</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 工程筆記：「能用 AI 產出程式碼」已經是免費能力；「能判斷 AI 產出的程式碼對不對、安不安全、好不好維護」才是大學資工要培養的稀缺能力。</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> Python 開發環境全景：雲端零安裝 vs. 地端工程化</h2><div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">環境方案</th>
+          <th style="width:14%;">定位</th>
+          <th style="width:24%;">核心優勢</th>
+          <th style="width:22%;">主要限制</th>
+          <th style="width:22%;">最佳使用時機</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Google Colab</strong></td>
+          <td>雲端 Notebook</td>
+          <td>免安裝、免費 GPU/TPU、與 Google Drive 整合</td>
+          <td>閒置會斷線回收、不適合大型多檔專案</td>
+          <td>課堂練習、資料分析、AI 模型實驗</td>
+        </tr>
+        <tr>
+          <td><strong>GitHub Codespaces</strong></td>
+          <td>雲端完整 IDE</td>
+          <td>瀏覽器跑完整 VS Code + Linux 容器、團隊環境一致</td>
+          <td>免費額度有限（每月時數上限）、需連網</td>
+          <td>跨電腦開發、團隊協作、快速體驗開源專案</td>
+        </tr>
+        <tr>
+          <td><strong>Kaggle / Replit</strong></td>
+          <td>競賽 / 即時部署</td>
+          <td>Kaggle 內建大量資料集與 GPU；Replit 支援一鍵網頁部署</td>
+          <td>專案客製化與進階除錯彈性較低</td>
+          <td>資料科學競賽、快速 Demo 原型分享</td>
+        </tr>
+        <tr>
+          <td><strong>VS Code + venv / uv</strong></td>
+          <td>地端專業 IDE</td>
+          <td>完全離線、最強 Debugger、Git 與多檔重構、零時數限制</td>
+          <td>首次需設定直譯器、外掛與虛擬環境</td>
+          <td><strong>正式軟體專案、學期專題、後端與自動化開發</strong></td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 工程筆記：初學前兩週用 Google Colab 零阻力上手完全沒問題；但進入多檔案模組與專題開發時，請務必切換到地端 VS Code + 虛擬環境！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>Colab 實戰三大必知技巧：</strong>
+    <ul style="margin-top:4px;">
+      <li><strong>免費 GPU：</strong>選單「執行階段 → 變更執行階段類型」可啟用 T4 GPU。</li>
+      <li><strong>終端指令：</strong>在 Cell 輸入 <code>!pip install ...</code> 或 <code>!nvidia-smi</code> 操作 Linux。</li>
+      <li><strong>保存檔案：</strong>閒置會清空，重要資料務必掛載 Google Drive 保存！</li>
+    </ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 colab_quickstart.ipynb</div><pre><code># [Cell 1] 檢查 Python 版本與硬體環境（Colab 內可用 ! 執行系統指令）
+import sys, platform
+print(&#x27;Python:&#x27;, sys.version.split()[0], &#x27;| OS:&#x27;, platform.system())
+
+# [Cell 2] 掛載 Google Drive，避免重啟後檔案消失
+# from google.colab import drive
+# drive.mount(&#x27;/content/drive&#x27;)
+
+# [Cell 3] 互動格最大優勢：分段實驗並即時檢視結果
+scores = [88, 92, 79, 95]
+avg = sum(scores) / len(scores)
+print(f&#x27;班級平均：{avg:.1f} 分（共 {len(scores)} 筆）&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：Colab 非常適合「探索與實驗」，但記住：交作業前一定要執行一次 Restart &amp; Run All，確認由上到下完全可重現！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 線上環境實戰 ②：GitHub Codespaces、Kaggle 與 Replit</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>為什麼資工系特別推 Codespaces？</strong>
+    <ul>
+      <li><strong>原汁原味 VS Code：</strong>直接在瀏覽器開啟雲端 Docker 容器，操作與地端 VS Code 幾乎 100% 相同。</li>
+      <li><strong>Dev Container 環境一致：</strong>專案內放一份 <code>devcontainer.json</code>，全組隊友打開都有完全相同的 Python 與套件版本。</li>
+      <li><strong>GitHub Student Pack：</strong>大學生用學校信箱申請教育方案，每月享有更充裕的免費雲端核時！</li>
+    </ul></div>
+<div class="h-tip">💡 薛教授 工程筆記：雲端工具不是只能選一個：資料分析用 Colab / Kaggle，跨機工程協作用 Codespaces，正式專案主力則回到地端 VS Code。</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 地端專業配置 ①：VS Code 必裝外掛與中斷點除錯器</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>地端 VS Code 四大必備外掛：</strong>
+    <ul>
+      <li><strong>Python + Pylance（Microsoft）：</strong>提供智慧補全、型別檢查、跳轉定義與即時紅線除錯。</li>
+      <li><strong>Jupyter：</strong>讓你直接在 VS Code 裡開啟並執行 <code>.ipynb</code>，不用切來切去。</li>
+      <li><strong>Ruff：</strong>極速格式化與程式碼風格檢查工具，一鍵存檔自動符合 PEP 8 規範！</li>
+    </ul></div>
+<div class="h-tip">💡 薛教授 工程筆記：熟練 VS Code 的 Select Interpreter、整合終端機與中斷點除錯，是你從「寫作業新手」邁向「專業工程師」的分水嶺。</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 地端專業配置 ②：虛擬環境（venv / uv）終結依賴地獄</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>專案隔離黃金法則：</strong>
+    <ul style="gap:3px;">
+      <li><strong>一專案一環境：</strong>每個資料夾獨立建 <code>.venv</code>，套件互不干擾。</li>
+      <li><strong>標準方案：</strong>內建 <code>python3 -m venv .venv</code> + <code>pip</code>。</li>
+      <li><strong>現代首選（<code>uv</code>）：</strong>Rust 打造，安裝快 10–100 倍並自動鎖定版本！</li>
+    </ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 env_workflow.sh</div><pre><code># 方案 A：內建標準 venv + pip
+python3 -m venv .venv          # 建虛擬環境
+source .venv/bin/activate      # 啟動環境
+pip install requests pytest    # 隔離安裝
+pip freeze &gt; requirements.txt  # 匯出清單
+# 方案 B：現代極速工具 uv（推薦）
+uv init my-app &amp;&amp; cd my-app    # 初始化專案
+uv add fastapi pytest          # 自動建環境並鎖版
+uv run python main.py          # 免 activate 直接跑</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：工程鐵律：養成「開新資料夾 → 建虛擬環境 → 再裝套件」的肌肉記憶，未來十年都能遠離『在我電腦上可以跑啊』的慘劇！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 執行 Python 的三種方式：REPL、腳本與 Notebook 對照</h2><div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:19%;">執行模式</th>
+          <th style="width:21%;">啟動方式</th>
+          <th style="width:26%;">運作特性</th>
+          <th style="width:34%;">最佳使用時機與注意事項</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 互動式 REPL</strong><br><span style="font-size:0.83rem;color:#64748b;">Read-Eval-Print Loop</span></td>
+          <td>終端機輸入 <code>python3</code><br>（出現 <code>&gt;&gt;&gt;</code> 提示符）</td>
+          <td>打一行、立刻算一行、即時顯示結果；關閉即清空</td>
+          <td>當超級計算機、快速測試某個內建函式或套件語法（例如驗證 <code>round(2.5)</code>）</td>
+        </tr>
+        <tr>
+          <td><strong>2. 腳本模式</strong><br><span style="font-size:0.83rem;color:#64748b;">Script / Module</span></td>
+          <td><code>python3 app.py</code><br>或 <code>uv run app.py</code></td>
+          <td>由上而下完整執行、易於模組化、版控與自動化測試</td>
+          <td><strong>正式系統開發首選</strong>：後端服務、自動化腳本、CLI 工具、大型多人協作專案</td>
+        </tr>
+        <tr>
+          <td><strong>3. Jupyter Notebook</strong><br><span style="font-size:0.83rem;color:#64748b;">.ipynb 互動筆記本</span></td>
+          <td>Google Colab 或<br>VS Code Jupyter 外掛</td>
+          <td>支援 Markdown 文件＋分段程式碼＋內嵌圖表輸出</td>
+          <td>資料探索（EDA）、機器學習實驗、教學報告；切記<strong>勿把整個正式後端寫在 Notebook 裡</strong></td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 工程筆記：記住口訣：試語法用 REPL、做實驗用 Notebook、要上線與協作一律寫成乾淨的 .py 腳本模組。</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 在 AI 時代如何善用 AI 學 Python ①：正確協作姿勢</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>AI 輔助學習四步黃金法則：</strong>
+    <ul>
+      <li><strong>先拆解再問：</strong>先自己畫出輸入、輸出與步驟流程，卡關時只針對「特定觀念」提問。</li>
+      <li><strong>要求逐行解釋：</strong>永遠不要貼上自己看不懂的程式碼；要求 AI 解釋每行意圖與時間複雜度。</li>
+      <li><strong>請 AI 做 Code Review：</strong>自己寫完第一版後，請 AI 指出邊界漏洞、安全風險與更 Pythonic 的寫法。</li>
+    </ul></div>
+<div class="h-tip">💡 薛教授 工程筆記：檢驗你是否真的學會的唯一標準：關掉 AI，你能不能向同學口頭解釋這段程式碼的每一行邏輯，並徒手修改一個新需求？</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 善用 AI 學 Python ②：模糊提問 vs. 精準規格 Prompt 實戰</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>精準工程 Prompt 黃金四要素：</strong>
+    <ul>
+      <li><strong>1. 角色與版本：</strong>指定「Python 3.12+、遵守 PEP 8 與 Type Hints」。</li>
+      <li><strong>2. 明確介面契約：</strong>寫清楚輸入輸出型別（例如 <code>list[float] -&gt; float</code>）。</li>
+      <li><strong>3. 邊界與例外規格：</strong>空清單、負數、<code>None</code> 或極端值該回傳什麼或拋什麼例外。</li>
+      <li><strong>4. 驗證測試：</strong>要求同步附上涵蓋正常與極端情況的 <code>assert</code> 測試。</li>
+    </ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 prompt_spec_result.py</div><pre><code># 精準 Prompt 產出範例：含 Type Hints、Guard Clause 與邊界驗證
+def safe_average(scores: list[float]) -&gt; float:
+&quot;&quot;&quot;計算有效分數平均（0~100）；空清單或超界值主動拋出 ValueError&quot;&quot;&quot;
+if not scores:
+raise ValueError(&#x27;分數清單不可為空&#x27;)
+if any(not (0 &lt;= s &lt;= 100) for s in scores):
+raise ValueError(&#x27;分數必須介於 0 到 100 之間&#x27;)
+return round(sum(scores) / len(scores), 2)
+
+assert safe_average([80, 90, 95]) == 88.33
+try:
+safe_average([])  # 測試空清單邊界
+except ValueError as err:
+print(&#x27;邊界防護成功攔截：&#x27;, err)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：你對 Python 的規格與邊界知識越深，你寫出的 Prompt 就越精準，AI 回饋給你的程式碼品質就會呈指數級提升。</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 盲貼 AI 程式碼必踩的四大隱形地雷</h2><div class="h-tip">💡 薛教授 工程筆記：記住這四個關鍵字：套件幻覺、過時 API、效能陷阱、安全漏洞——每當你要把 AI 程式碼貼進專案前，請逐一掃描一次！</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 作業救火實錄：AI 寫的成績平均程式，交出去竟然當機了！</h2><div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 工程筆記：新手審查口訣：① 先讀懂每行在做什麼 → ② 用空值／極端值自己測一次 → ③ 補上明確規格修正並驗證，馬上就能避免 90% 的 AI 翻車！</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> 深度觀念辨析 ①：Python 這麼慢，為什麼 AI 框架全用 Python？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>Python 執行速度比 C++ 慢幾十倍，為什麼 PyTorch、TensorFlow、NumPy 等高效能 AI 框架卻全用 Python？</span></div><div class="qa-a">因為 Python 在這裡扮演的是「<strong>高階指揮官（膠水語言）</strong>」！當你寫 <code>torch.matmul(A, B)</code> 或 <code>np.dot(x, y)</code> 時，Python 只負責傳遞指令，真正燒算力的矩陣乘法全由底層編譯好的 <strong>C / C++ / CUDA（GPU）</strong> 高速執行。人類享受 Python 的極致開發效率，機器跑 C++/GPU 的極致效能，兩全其美！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>既然底層是 C/C++，那我在 Python 裡寫很長的 <code>for</code> 迴圈跑數值運算會變慢嗎？</span></div><div class="qa-a"><strong>會！</strong>只要迴圈停留在純 Python 層級，每次迭代都有直譯器與動態物件開銷。實務解法是把純 Python 迴圈改寫為 NumPy / PyTorch 的<strong>向量化運算（Vectorization）</strong>，把迴圈推進 C 底層一次算完，速度常直接快 50 到 200 倍！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>Python 既然是直譯語言，為什麼資料夾裡常會冒出 <code>__pycache__</code> 與 <code>.pyc</code> 檔？</span></div><div class="qa-a">CPython 執行前會先將 <code>.py</code> 編譯成中介的<strong>位元組碼（Bytecode）</strong>存成 <code>.pyc</code>，下次原檔沒修改就能跳過語法解析直接載入虛擬機加速啟動。記得把 <code>__pycache__/</code> 加入 <code>.gitignore</code>，不要推上 Git。</div>
+<div class="h-tip">💡 薛教授 工程筆記：懂了「Python 指揮層 + C/CUDA 運算層」的雙層架構，你就真正看懂現代 AI 工程生態為何離不開 Python。</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> 深度觀念辨析 ②：Colab 跟 VS Code 怎麼選？該學 pip 還是 uv？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>我是大一新生，應該先用 Google Colab 還是立刻裝 VS Code？</span></div><div class="qa-a"><strong>分階段雙軌並進最順手：</strong>第 1–3 週練習基礎語法、或日後跑資料視覺化與免費 GPU 實驗時，用 <strong>Colab</strong> 最省心；一旦開始寫多檔案程式、專題、串接 API 或學 Git 版控，請立刻切到地端 <strong>VS Code + 虛擬環境</strong>，這是業界標準工作環境。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>網路教學都在教 <code>pip</code>，為什麼課堂上還要介紹最新的 <code>uv</code>？我該學哪一個？</span></div><div class="qa-a"><strong>概念互通，兩個都認識最好！</strong><code>pip + venv</code> 是 Python 官方內建標準，讀舊教學與面試必懂；而 <code>uv</code>（由 Astral 團隊以 Rust 開發）相容 <code>pip</code> 指令又快數十倍，已迅速成為現代 Python 專案新主流。你可以先懂 <code>venv</code> 的隔離原理，實務上放心用 <code>uv</code> 享受極速體驗！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>那常聽到的 <code>Anaconda / Conda</code> 還需要裝嗎？</span></div><div class="qa-a">除非你的實驗室明確要求特定非 Python 系統函式庫（如特定生醫/地科 C++ 套件），否則現代開發建議直接用輕量級的 <strong>官方 Python + VS Code + <code>venv</code> 或 <code>uv</code></strong>，體積小、啟動快、也更貼近雲端部署標準。</div>
+<div class="h-tip">💡 薛教授 工程筆記：工具會演進（從 pipenv、poetry 到 uv），但核心工程原則永遠不變：『環境隔離』與『依賴版本可重現』。</div></section><section class="h-sec" id="sec-22"><h2><span class="h-num">P.22</span> AI 產出程式碼安全與品質審查實戰</h2><div class="h-code-box"><div class="h-code-head">💻 ai_review_quiz.py</div><pre><code># 某位同學請 AI 幫忙寫的「簡易成績公式計算器」
+def eval_formula(user_expr: str) -&gt; float:
+# AI 註解：直接用 eval 算最快最方便！
+return float(eval(user_expr))
+
+print(eval_formula(&#x27;80 * 0.4 + 90 * 0.6&#x27;))</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：「測試範例能跑過」絕不等於「程式碼安全可上線」——這正是 AI 時代最需要人類工程師把關的地方！</div></section><section class="h-sec" id="sec-24"><h2><span class="h-num">P.24</span> 點擊底線檢核本章六大關鍵觀念</h2><ol class="h-checklist"><li><strong>1. 在 SE 3.0 時代，工程師最核心的三大價值轉向為？</strong><br><span class="h-ans">👉 精確規格定義、程式碼審查（Code Review）與邊界驗證除錯</span></li><li><strong>2. Python 的型別系統屬於哪一種？為何 &#x27;10&#x27; + 5 會報錯？</strong><br><span class="h-ans">👉 動態強型別（Dynamic &amp; Strong Typing），拒絕模糊的隱性轉型</span></li><li><strong>3. Python 跑得比 C++ 慢，為何 PyTorch/NumPy 卻極快？</strong><br><span class="h-ans">👉 膠水語言架構：Python 當高階指揮層，繁重矩陣運算交給底層 C/C++/CUDA</span></li><li><strong>4. 為何每個專案都要建 .venv（或用 uv）？</strong><br><span class="h-ans">👉 隔離不同專案的套件版本，避免全域污染與依賴地獄（Dependency Hell）</span></li><li><strong>5. 駭客搶註 AI 幻覺捏造的套件名進行投毒，稱為什麼攻擊？</strong><br><span class="h-ans">👉 Slopsquatting（套件幻覺搶註攻擊）</span></li><li><strong>6. 貼上 AI 產出的程式碼前，務必執行的三步驟審查法是？</strong><br><span class="h-ans">👉 ① 掃危險 API 與漏洞 → ② 驗套件來源版本 → ③ 跑邊界與異常測試</span></li></ol></section>
+  </main>
+</body>
+</html>

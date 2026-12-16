@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 05：函式與模組化設計 — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py05_functions_modules.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py05_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 05 閱讀版講義</div>
+      <h1>📄 Ch 05：函式與模組化設計</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 21 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 為什麼要寫函式？DRY 原則與「自動販賣機」思維</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> def 與 return：print() 跟 return 的天壤之別</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 參數設計四重奏：位置、關鍵字、預設值與防呆星號 *</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 圖解：為什麼 bag=[] 會串味？bag=None 怎麼隔離？</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 新手頭號大坑：永遠不要用可變物件當預設參數！</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> 不定長度參數：*args 與 **kwargs 實戰</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 圖解：Python 找變數的 LEGB 四層同心圓順序</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> 變數住在哪裡？LEGB 作用域與「純函式」好習慣</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 函式也能當資料傳：lambda 匿名函式與高階函式</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 團購系統大烏龍：昨天客人的便當竟然跑進今天客人的購物車！</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 圖解：遞迴「俄羅斯娃娃」往下展開與往上加總</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 遞迴（Recursion）的直覺：打開一層層俄羅斯娃娃</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 防禦性設計：raise 主動把關與 try / except 優雅容錯</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 模組（Module）基礎：import 寫法與內建標準函式庫寶庫</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 打造自己的模組架構：拆檔案與 __main__ 守門員</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 神秘的 AttributeError：我只是把練習檔取名叫 random.py！</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 深度觀念辨析 ①：在函式裡改了外面的清單，為什麼外面真的變了？</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> 深度觀念辨析 ②：函式要拆多細才剛好？命名與單一職責心法</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> 預測輸出測驗 ①：可變預設參數連續呼叫追蹤</a></li><li><a href="#sec-22"><span class="toc-p">P.22</span> 預測輸出測驗 ②：LEGB 作用域與 print vs return</a></li><li><a href="#sec-23"><span class="toc-p">P.23</span> 預測輸出測驗 ③：*args 與 lambda 排序</a></li><li><a href="#sec-25"><span class="toc-p">P.25</span> 點擊底線檢核六大函式與模組化核心心法</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 21 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：好的函式就像好用的家電：你只需要知道「插進什麼輸入、拿到什麼輸出」，內部細節整齊收在盒子裡！</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 為什麼要寫函式？DRY 原則與「自動販賣機」思維</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>函式積木的四大部位：</strong>
+<ul>
+  <li><strong>名稱</strong>：用動詞開頭的 <code>snake_case</code>（如 <code>calc_final</code>、<code>clean_text</code>）。</li>
+  <li><strong>參數（Input）</strong>：從外部送進機器的材料。</li>
+  <li><strong>回傳值（Output）</strong>：用 <code>return</code> 把成品交回給呼叫端。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 dry_discount.py</div><pre><code>def calc_final(price: int, rate: float = 0.9) -&gt; int:
+&quot;&quot;&quot;套用折扣並四捨五入回傳整數售價。&quot;&quot;&quot;
+return round(price * rate)
+
+# 不同商品直接重複呼叫，不用複製貼上公式！
+print(&#x27;咖啡九折：&#x27;, calc_final(120))
+print(&#x27;蛋糕八折：&#x27;, calc_final(250, rate=0.8))
+print(&#x27;禮盒八五折：&#x27;, calc_final(600, rate=0.85))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：幫函式取好名字非常重要！看到 calc_shipping_fee() 就懂它在做什麼，根本不需要額外寫註解解釋。</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> def 與 return：print() 跟 return 的天壤之別</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>掌握 return 的兩個重點：</strong>
+<ul>
+  <li><strong>沒有 <code>return</code> 就是回傳 <code>None</code></strong>：導致外面拿去加減乘除直接報 <code>TypeError</code>。</li>
+  <li><strong>一次回傳多個值</strong>：<code>return total, avg</code> 會自動打包成元組，外面直接 <code>t, m = ...</code> 接住。</li>
+  <li><strong>職責分離</strong>：算資料的函式負責 <code>return</code>，印畫面的工作交給外層。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 print_vs_return.py</div><pre><code>def bad_add(a, b):
+print(a + b)       # 只印在螢幕，沒有 return！
+
+def good_stats(nums):
+total = sum(nums)
+avg = total / len(nums)
+return total, avg  # 一次回傳多個值（自動打包成 tuple）
+
+x = bad_add(3, 5)
+print(&#x27;bad_add 拿到的值是：&#x27;, x)
+
+t, m = good_stats([80, 90, 100])
+print(f&#x27;總分 {t}，平均 {m:.1f}，加權後 {m * 1.1:.1f}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果函式需要回傳超過 3 個欄位，建議改成回傳一個有欄位名的 dict，呼叫端才不會搞混順序！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 參數設計四重奏：位置、關鍵字、預設值與防呆星號 *</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>設計好用參數的三大習慣：</strong>
+<ul>
+  <li><strong>必填放前面、預設放後面</strong>：讓常用情境只需傳 1～2 個參數就能跑。</li>
+  <li><strong>關鍵字呼叫</strong>：呼叫時寫出 <code>express=True</code>，順序對調也不怕傳錯。</li>
+  <li><strong>用 <code>*</code> 強制命名</strong>：在布林選項前放一個 <code>*</code>，強迫呼叫端寫出參數名防呆。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 shipping_params.py</div><pre><code>def calc_shipping(weight, *, express=False, member=False):
+&quot;&quot;&quot;計算運費（* 後方的參數強制用關鍵字指定，防呆超清楚）。&quot;&quot;&quot;
+fee = 60 if weight &lt;= 2 else 100
+if express:
+fee += 50
+if member:
+fee = max(0, fee - 30)
+return fee
+
+print(&#x27;一般件 1.5kg：&#x27;, calc_shipping(1.5))
+print(&#x27;急件會員 3kg：&#x27;, calc_shipping(3.0, express=True, member=True))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這也是為什麼 Python 內建的 sorted(items, key=..., reverse=True) 都把選項設計成強制關鍵字參數！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 圖解：為什麼 bag=[] 會串味？bag=None 怎麼隔離？</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側 bad_add 與 good_add，切換右側兩種模式看清楚記憶體流向！</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 新手頭號大坑：永遠不要用可變物件當預設參數！</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>一眼識破與標準解法：</strong>
+<ul>
+  <li><strong>看到 <code>=[]</code> 或 <code>={}</code> 立刻拉警報</strong>：這會導致前一次呼叫的資料殘留到下一次。</li>
+  <li><strong>標準黃金寫法</strong>：預設改寫成 <code>bag=None</code>，函式第一行寫 <code>if bag is None: bag = []</code>。</li>
+  <li><strong>不可變預設值則完全安全</strong>：<code>rate=0.9</code>、<code>title=''</code>、<code>flag=False</code> 都很 OK。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 mutable_default.py</div><pre><code># ❌ 地雷寫法：預設清單只會在 def 那刻建立一次，全體共用！
+def bad_cart(item, bag=[]):
+bag.append(item)
+return bag
+
+print(&#x27;客人 A (地雷)：&#x27;, bad_cart(&#x27;拿鐵&#x27;))
+print(&#x27;客人 B (地雷)：&#x27;, bad_cart(&#x27;紅茶&#x27;))   # 竟然出現拿鐵！
+
+# ✅ 正解寫法：預設用 None，進函式再建新清單！
+def good_cart(item, bag=None):
+if bag is None:
+bag = []
+bag.append(item)
+return bag
+
+print(&#x27;客人 A (正解)：&#x27;, good_cart(&#x27;拿鐵&#x27;))
+print(&#x27;客人 B (正解)：&#x27;, good_cart(&#x27;紅茶&#x27;))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：VS Code 搭配 Ruff 或 Pylint 外掛時，只要你一寫 bag=[] 就會立刻跳出黃色波浪線提醒你！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> 不定長度參數：*args 與 **kwargs 實戰</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>一顆星 vs 兩顆星：</strong>
+<ul>
+  <li><strong><code>*args</code>（收集成 tuple）</strong>：不知道會傳幾個值時使用（如算平均、求最大）。</li>
+  <li><strong><code>**kwargs</code>（收集成 dict）</strong>：不知道會傳哪些設定選項時使用（如自訂標籤、設定檔）。</li>
+  <li><strong>呼叫端也能拆包</strong>：<code>fn(*my_list)</code> 與 <code>fn(**my_dict)</code> 把容器拆開傳入。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 args_kwargs.py</div><pre><code>def calc_average(*scores):
+&quot;&quot;&quot;接受任意數量的成績（打包成 tuple）。&quot;&quot;&quot;
+return round(sum(scores) / len(scores), 1) if scores else 0.0
+
+def make_profile(name, **extra):
+&quot;&quot;&quot;接受任意數量的關鍵字設定（打包成 dict）。&quot;&quot;&quot;
+return {&#x27;name&#x27;: name} | extra
+
+print(&#x27;3 科平均：&#x27;, calc_average(80, 90, 95))
+print(&#x27;5 科平均：&#x27;, calc_average(70, 75, 80, 85, 90))
+print(&#x27;個人卡：&#x27;, make_profile(&#x27;宇軒&#x27;, city=&#x27;台中&#x27;, hobby=&#x27;攝影&#x27;))
+
+# 呼叫端反向拆包：把清單拆成獨立參數送進去！
+my_scores = [88, 92, 96]
+print(&#x27;拆包計算：&#x27;, calc_average(*my_scores))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果函式參數數量其實是固定的（例如固定要 3 個欄位），就直接明確列出名字，不要濫用 **kwargs，否則 IDE 沒辦法幫你自動提示參數名稱喔！</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 圖解：Python 找變數的 LEGB 四層同心圓順序</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側的 tax、TAX_RATE、round，點右側按鈕看雷達停在哪一層！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> 變數住在哪裡？LEGB 作用域與「純函式」好習慣</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>寫出好除錯函式的關鍵：</strong>
+<ul>
+  <li><strong>LEGB 查找順序</strong>：先找自己函式（L）→ 外層函式（E）→ 全域（G）→ 內建（B）。</li>
+  <li><strong>擁抱「純函式」思維</strong>：相同輸入永遠給相同輸出，不偷改外面狀態，超好測試。</li>
+  <li><strong>別遮蔽內建名</strong>：避免取名 <code>list</code>、<code>dict</code>、<code>str</code>、<code>sum</code>、<code>id</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 scope_legb.py</div><pre><code>TAX_RATE = 0.05   # Global（全域常數，全檔皆可讀取）
+
+def calc_tax(amount):
+# Local（區域變數，只活在這函式執行期間）
+tax = round(amount * TAX_RATE)
+return tax
+
+# 推薦寫法：不靠 global 偷改外面變數，改用「參數進、return 出」
+balance = 1000
+def spend(current_balance, cost):
+return current_balance - cost
+
+balance = spend(balance, 250)
+print(&#x27;稅額：&#x27;, calc_tax(500), &#x27;| 剩餘餘額：&#x27;, balance)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果在函式內想「直接改寫」外面的同名變數卻沒宣告 global，Python 會拋出 UnboundLocalError——這正好提醒你改用參數與 return！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 函式也能當資料傳：lambda 匿名函式與高階函式</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>Lambda 使用黃金守則：</strong>
+<ul>
+  <li><strong>語法結構</strong>：<code>lambda 參數: 回傳運算式</code>（只能寫單一運算式，自動回傳）。</li>
+  <li><strong>最佳舞台</strong>：<code>sorted(..., key=lambda x: ...)</code>、<code>max()</code>、<code>min()</code>。</li>
+  <li><strong>別寫太長</strong>：需要多步驟或想重用時，寫 <code>def</code> 永遠更清楚！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 lambda_hof.py</div><pre><code>products = [
+{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8},
+{&#x27;name&#x27;: &#x27;滑鼠墊&#x27;,   &#x27;price&#x27;: 290,  &#x27;rating&#x27;: 4.5},
+{&#x27;name&#x27;: &#x27;機械鍵盤&#x27;, &#x27;price&#x27;: 2490, &#x27;rating&#x27;: 4.9},
+]
+
+# 1. lambda 臨時小函式：依評分由高到低排序
+by_rating = sorted(products, key=lambda p: p[&#x27;rating&#x27;], reverse=True)
+print(&#x27;最高評價：&#x27;, by_rating[0][&#x27;name&#x27;])
+
+# 2. 篩選千元以上商品（推導式通常比 filter 更直覺！）
+premium = [p[&#x27;name&#x27;] for p in products if p[&#x27;price&#x27;] &gt;= 1000]
+print(&#x27;千元以上：&#x27;, premium)
+
+# 3. 函式本身也能存進字典，變成指令分派表！
+ops = {&#x27;double&#x27;: lambda x: x * 2, &#x27;square&#x27;: lambda x: x ** 2}
+print(&#x27;套用 square(5)：&#x27;, ops[&#x27;square&#x27;](5))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：用「字典存函式」（分派表）常常能取代一長串重複的 if/elif/elif，程式碼會瞬間俐落很多！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 團購系統大烏龍：昨天客人的便當竟然跑進今天客人的購物車！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：測試任何函式時，務必「連續呼叫兩次」以上，才能立刻抓出狀態殘留或預設參數污染！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 圖解：遞迴「俄羅斯娃娃」往下展開與往上加總</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側 4 行函式，切換右側「1. 往下展開」與「2. 往上回傳」就能看透遞迴！</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 遞迴（Recursion）的直覺：打開一層層俄羅斯娃娃</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>寫對遞迴的兩個保命符：</strong>
+<ul>
+  <li><strong>先寫停止條件（Base Case）</strong>：沒寫煞車就會無限呼叫直到噴 <code>RecursionError</code>。</li>
+  <li><strong>每次呼叫都要縮小規模</strong>：確保一定會走到停止條件。</li>
+  <li><strong>簡單計數仍用迴圈</strong>：Python 預設遞迴深度上限約 1000 層，線性任務用 <code>for</code> 更穩。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 recursion_demo.py</div><pre><code># 情境：計算「巢狀資料夾」裡所有檔案的總大小 (MB)
+folder = {
+&#x27;report.pdf&#x27;: 4,
+&#x27;photos&#x27;: {&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5},
+&#x27;backup&#x27;: {&#x27;old&#x27;: {&#x27;data.csv&#x27;: 10}},
+}
+
+def total_size(node):
+if isinstance(node, int):           # 1. 基底條件：遇到單一檔案，直接回傳大小
+return node
+# 2. 遞迴步驟：遇到資料夾，把裡頭每一項交給自己加總！
+return sum(total_size(child) for child in node.values())
+
+print(&#x27;資料夾總大小：&#x27;, total_size(folder), &#x27;MB&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：想驗證遞迴對不對，先用最簡單的小例子（只有 1 個檔案、只有 1 層空資料夾）手工跑一遍！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 防禦性設計：raise 主動把關與 try / except 優雅容錯</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>例外處理三大好習慣：</strong>
+<ul>
+  <li><strong>精準捕捉型別</strong>：寫 <code>except ValueError as e:</code>，不要什麼錯都一網打盡。</li>
+  <li><strong>只包最小範圍</strong>：<code>try</code> 裡面只放真的可能出錯的那一兩行。</li>
+  <li><strong>錯誤訊息要能救命</strong>：<code>raise ValueError</code> 時把收到的異常值一起印出來。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 safe_parse.py</div><pre><code>def calc_unit_price(total: float, qty: int) -&gt; float:
+if qty &lt;= 0:
+raise ValueError(f&#x27;數量必須大於 0，收到：{qty}&#x27;)
+return round(total / qty, 2)
+
+# 外層用 try / except 優雅接住錯誤，不讓整個程式崩潰！
+samples = [(300, 4), (500, 0), (180, 3)]
+for total, qty in samples:
+try:
+unit = calc_unit_price(total, qty)
+print(f&#x27;{total} / {qty} -&gt; 單價 {unit} 元&#x27;)
+except ValueError as err:
+print(f&#x27;[略過異常資料] {err}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：try / except 還可以搭配 else（完全沒出錯才跑）與 finally（不管有沒有出錯最後都一定會跑，例如清理資源）。</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 模組（Module）基礎：import 寫法與內建標準函式庫寶庫</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>四大必認識內建神器：</strong>
+<ul>
+  <li><strong><code>math</code> / <code>statistics</code></strong>：進位、開根號、平均數、中位數。</li>
+  <li><strong><code>random</code></strong>：抽獎 <code>sample()</code>、洗牌 <code>shuffle()</code>、亂數。</li>
+  <li><strong><code>datetime</code> / <code>pathlib</code> / <code>json</code> / <code>csv</code></strong>：日期、跨平台路徑與檔案格式。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 stdlib_showcase.py</div><pre><code>import math
+import random
+from datetime import date, timedelta
+
+# 1. math：無條件進位算需要幾個包裝箱
+items = 25
+boxes = math.ceil(items / 6)
+print(f&#x27;{items} 件商品（每箱 6 件）需要 {boxes} 箱&#x27;)
+
+# 2. random：固定隨機種子，從名單公平抽獎
+random.seed(42)
+members = [&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;]
+winners = random.sample(members, k=2)
+print(&#x27;抽獎得主：&#x27;, winners)
+
+# 3. datetime：計算 14 天後的截止日
+start = date(2026, 12, 16)
+deadline = start + timedelta(days=14)
+print(&#x27;繳交截止日：&#x27;, deadline.isoformat())</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：千萬別用 from xxx import *！它會把整個模組上百個名字全倒進來，很容易不知不覺蓋掉你自己的變數或函式。</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 打造自己的模組架構：拆檔案與 __main__ 守門員</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>拆分模組的三個黃金原則：</strong>
+<ul>
+  <li><strong>邏輯與介面分離</strong>：算錢的歸 <code>pricing.py</code>，印畫面的歸 <code>formatter.py</code>。</li>
+  <li><strong>加上 <code>if __name__ == '__main__':</code></strong>：保護測試碼不在被 <code>import</code> 時亂跑。</li>
+  <li><strong>保持單向匯入</strong>：主程式匯入工具模組，避免 A 匯入 B、B 又匯入 A。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 modular_preview.py</div><pre><code># 模擬 main.py 串接「計算模組」與「輸出模組」的清爽寫法
+def calc_total(price, qty, discount=0.9):
+return round(price * qty * discount)
+
+def format_receipt(item, total):
+return f&#x27;【收據】{item} 實付 NT$ {total:,}&#x27;
+
+if __name__ == &#x27;__main__&#x27;:
+amt = calc_total(350, 3)
+print(format_receipt(&#x27;手沖咖啡豆&#x27;, amt))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：小提醒：當多個模組放在同一個資料夾裡被當成「套件（Package）」匯入時，可以在資料夾裡放一個空的 __init__.py 讓結構更明確！</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 神秘的 AttributeError：我只是把練習檔取名叫 random.py！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：檔案命名避雷清單：絕對不要把自己的 .py 檔命名成 random.py、math.py、json.py、csv.py、test.py！</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 深度觀念辨析 ①：在函式裡改了外面的清單，為什麼外面真的變了？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>呼叫函式把一個 <code>list</code> 傳進去，在裡面做 <code>data.append(99)</code>，為什麼函式結束後外面的清單也多出 <code>99</code>？</span></div><div class="qa-a">因為 Python 傳參數是「傳物件參考（Pass by Object Reference）」——函式裡拿到的參數跟外面變數貼在<strong>同一個清單物件</strong>上！做「原地修改（<code>.append()</code>、<code>.sort()</code>）」就會改到同一個物件；但如果做「重新綁定（<code>data = [1, 2]</code>）」就只會影響函式內部。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>如果我希望函式「不要不小心改壞呼叫端的原始清單」，該怎麼寫？</span></div><div class="qa-a">最乾淨的做法是在函式內建立新清單（例如用 <code>sorted(data)</code>、推導式 <code>[...]</code>，或先寫 <code>result = data.copy()</code> 再改 <code>result</code>），最後把新清單 <code>return</code> 出去！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>那傳入整數或字串（如 <code>def inc(n): n += 1</code>）為什麼不會改到外面的 <code>n</code>？</span></div><div class="qa-a">因為整數 <code>int</code> 和字串 <code>str</code> 是不可變物件！<code>n += 1</code> 其實是建立新數字並把區域標籤 <code>n</code> 改貼過去，外面的標籤完全沒動。</div>
+<div class="h-tip">💡 薛教授 實戰筆記：一個好習慣：如果函式會「原地修改」傳入的清單，請在函式名字或 Docstring 寫清楚；否則預設都應該「不改原資料、回傳新結果」。</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> 深度觀念辨析 ②：函式要拆多細才剛好？命名與單一職責心法</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>一支程式裡，什麼時候代表一個函式「寫太長了，該拆開」？</span></div><div class="qa-a">三個明顯訊號：① 超過約 25～30 行，一個螢幕塞不下；② 你很難用「一個簡短動詞短語」形容它做什麼（得說「讀取並清洗並計算並寄信」）；③ 裡面縮排超過 3 層！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>函式命名有什麼實用的好技巧？</span></div><div class="qa-a">一律用<strong>動詞開頭</strong>表達動作：計算用 <code>calc_...</code>、檢查真假用 <code>is_...</code> 或 <code>has_...</code>（如 <code>is_valid_email</code>）、轉換資料用 <code>parse_...</code> 或 <code>format_...</code>、讀取用 <code>load_...</code>。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>拆成很多小函式會不會讓程式變慢？</span></div><div class="qa-a">對 99% 的日常工具、資料分析與網站應用來說，呼叫函式的時間成本微乎其微（奈秒等級），但換來的「易讀、好除錯、可重用」價值卻是百倍以上！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：記住單一職責原則（SRP）：讓每個小函式只專心把一件事做到滿分，再由主流程把它們串成一條流暢的管線！</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> 預測輸出測驗 ①：可變預設參數連續呼叫追蹤</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>def collect(x, box=[]):
+box.append(x)
+return box
+
+a = collect(1)
+b = collect(2)
+c = collect(3, [])
+print(a, b, c)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：再強調一次：實務上永遠寫 box=None 並在函式裡建新清單！</div></section><section class="h-sec" id="sec-22"><h2><span class="h-num">P.22</span> 預測輸出測驗 ②：LEGB 作用域與 print vs return</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>rate = 10
+
+def compute(x):
+rate = 2
+return x * rate
+
+def show(x):
+print(x * rate)
+
+r1 = compute(5)
+r2 = show(5)
+print(r1, r2, rate)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：分清楚「函式裡 print 出的字」跟「函式真正 return 回來的值」，就不會再被 None 嚇到了！</div></section><section class="h-sec" id="sec-23"><h2><span class="h-num">P.23</span> 預測輸出測驗 ③：*args 與 lambda 排序</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>def pick_longest(*words):
+return max(words, key=lambda w: len(w))
+
+ans = pick_longest(&#x27;tea&#x27;, &#x27;latte&#x27;, &#x27;mocha&#x27;, &#x27;americano&#x27;)
+print(ans, len(ans))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：其實這裡直接寫 key=len 更精簡喔——因為 len 本身就是一個函式！</div></section><section class="h-sec" id="sec-25"><h2><span class="h-num">P.25</span> 點擊底線檢核六大函式與模組化核心心法</h2><ol class="h-checklist"><li><strong>1. 函式裡只寫了 print(x) 沒有寫 return，呼叫端會拿到什麼？</strong><br><span class="h-ans">👉 None</span></li><li><strong>2. 避免「可變預設參數」讓多次呼叫互相污染的標準寫法是？</strong><br><span class="h-ans">👉 def f(item, bag=None): if bag is None: bag = []</span></li><li><strong>3. *args 與 **kwargs 分別會把多餘參數收集成哪兩種容器？</strong><br><span class="h-ans">👉 *args 收集成 tuple；**kwargs 收集成 dict</span></li><li><strong>4. Python 查找變數名稱的 LEGB 順序分別代表什麼？</strong><br><span class="h-ans">👉 Local（區域）→ Enclosing（外層函式）→ Global（全域）→ Built-in（內建）</span></li><li><strong>5. 在函式參數列放一個單獨的 *（如 def f(a, *, flag=False):）有何作用？</strong><br><span class="h-ans">👉 強制 * 後方的參數在呼叫時必須寫出關鍵字名稱</span></li><li><strong>6. 為什麼不可以把自己的練習檔取名叫 random.py 或 json.py？</strong><br><span class="h-ans">👉 會發生模組遮蔽（Shadowing），import 時匯入到自己而非標準庫</span></li></ol></section>
+  </main>
+</body>
+</html>

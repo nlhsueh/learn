@@ -138,7 +138,10 @@
     });
   }
 
+  let autoQueueVoice = false;
+
   function stopVoice() {
+    autoQueueVoice = false;
     if (currentAudio) {
       try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
       currentAudio = null;
@@ -150,7 +153,7 @@
     }
   }
 
-  function toggleVoice(btn) {
+  function toggleVoice(btn, enableQueue) {
     const id = btn.getAttribute('data-audio-id');
     if (!id) return;
 
@@ -176,6 +179,7 @@
     }
 
     stopVoice();
+    autoQueueVoice = Boolean(enableQueue);
     const map = window.PY_AUDIO_MAP || {};
     let fname = map[id];
     if (!fname) {
@@ -213,10 +217,19 @@
     audio.addEventListener('timeupdate', updateProgress);
     audio.onended = () => {
       if (currentAudio === audio) {
+        const shouldContinue = autoQueueVoice;
+        const finishedBtn = btn;
         if (btn.dataset.iid && !completedInteractions.has(btn.dataset.iid)) {
           recordInteraction(btn.dataset.iid);
         }
         stopVoice();
+        if (shouldContinue && slides[current]) {
+          const curVoices = Array.from(slides[current].querySelectorAll('.voice-btn[data-audio-id]:not(:disabled)'));
+          const nextIdx = curVoices.indexOf(finishedBtn) + 1;
+          if (nextIdx > 0 && nextIdx < curVoices.length) {
+            setTimeout(() => toggleVoice(curVoices[nextIdx], true), 260);
+          }
+        }
       }
     };
     audio.onerror = () => {
@@ -827,7 +840,7 @@
     const curSt = getSlideStatus(current);
     if (pageStatusPill) {
       pageStatusPill.className = 'page-status-pill status-' + curSt.color;
-      pageStatusPill.innerHTML = `<span class="status-dot status-${curSt.color}"></span><span>${curSt.label}</span>`;
+      pageStatusPill.innerHTML = `<span class="status-dot status-${curSt.color}"></span><span>${curSt.label}</span><button type="button" class="status-info-btn" aria-label="學習紀錄說明" title="點擊查看學習進度與儲存說明">i</button>`;
     }
     if (jumpMenu) {
       jumpMenu.querySelectorAll('.jump-item').forEach((btn, i) => {
@@ -1862,17 +1875,63 @@
       const chosen = opt.getAttribute('data-opt');
       const explain = box.getAttribute('data-explain') || '';
       box.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
-      const fb = box.querySelector('.quiz-fb');
       if (chosen === ans) {
         opt.classList.add('correct');
         recordInteraction(box.dataset.iid);
-        if (fb) { fb.className = 'quiz-fb show ok'; fb.innerHTML = '✅ <strong>答對了！</strong> ' + explain; }
+        showQuizToast('ok', '✅ <strong>答對了！</strong> ' + explain);
       } else {
         opt.classList.add('wrong');
-        if (fb) { fb.className = 'quiz-fb show no'; fb.innerHTML = '❌ <strong>答錯了，再仔細想想看！</strong> 請重新選擇其他選項。'; }
+        showQuizToast('no', '❌ <strong>答錯了，再仔細想想看！</strong> 請重新選擇其他選項。');
       }
     }
   });
+
+  // 3.5 Non-Jumping Floating Quiz Toast
+  const quizToast = document.createElement('div');
+  quizToast.id = 'pyQuizToast';
+  quizToast.className = 'py-quiz-toast';
+  quizToast.setAttribute('role', 'status');
+  quizToast.innerHTML = '<div id="pyQuizToastText"></div><button type="button" class="py-quiz-toast-close" aria-label="關閉">✕</button>';
+  document.body.appendChild(quizToast);
+  const quizToastText = quizToast.querySelector('#pyQuizToastText');
+  quizToast.querySelector('.py-quiz-toast-close').addEventListener('click', () => hideQuizToast());
+
+  function showQuizToast(kind, htmlMsg) {
+    if (quizToastText) quizToastText.innerHTML = htmlMsg;
+    quizToast.className = 'py-quiz-toast show ' + kind;
+  }
+  function hideQuizToast() {
+    quizToast.classList.remove('show');
+  }
+
+  // 3.6 Learning Progress Info Modal (triggered by (i) on status pill)
+  const infoModal = document.createElement('div');
+  infoModal.className = 'py-modal-backdrop';
+  infoModal.innerHTML = `
+    <div class="py-modal-card" style="max-width:560px;" role="dialog" aria-modal="true" aria-label="學習紀錄與進度說明">
+      <div class="py-modal-head">
+        <h3>ℹ️ 學習進度與紀錄儲存說明</h3>
+        <button type="button" class="py-modal-close" aria-label="關閉">✕</button>
+      </div>
+      <div class="py-modal-body">
+        <div class="py-info-list">
+          <div><strong>🚦 燈號意義（每頁即時更新）：</strong></div>
+          <div>🟢 <strong>綠燈（已完成）</strong>：本頁所有互動（程式執行／單步追蹤／解析／測驗／語音／影片）皆已完成，純閱讀頁造訪後即變綠燈。</div>
+          <div>🟡 <strong>黃燈（進行中）</strong>：本頁已完成部分互動，仍有互動項目可體驗。</div>
+          <div>🔴 <strong>紅燈（待互動）</strong>：本頁尚有未體驗的互動元件，點底部圓點可隨時跳回補做。</div>
+          <div>🏆 <strong>90% 滿分機制</strong>：不強迫 100% 全數點擊，本章整體互動完成率達 <strong>90%</strong> 以上，最後一頁總分即為 <strong>100 分</strong>！</div>
+          <div>⌨️ <strong>快捷鍵提示</strong>：按 <code>P</code> 播放／暫停本頁語音（多段語音會依序自動接續播放）；按 <code>← / →</code> 翻頁；按 <code>D</code> 切換深淺色模式。</div>
+          <div class="py-info-warn">
+            💾 <strong>重要提醒：學習進度儲存在「您的瀏覽器」，不是伺服器！</strong><br>
+            所有進度、徽章、學號與自訂頭像皆存放在目前電腦的瀏覽器本機（<code>localStorage</code>），無須登入也不會上傳個資。若更換電腦、更換瀏覽器、使用無痕視窗或清除瀏覽器資料，紀錄將不會自動保留；建議完成本章後，在最後一頁點擊 <strong>📥 下載證書 PNG</strong> 留存！
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(infoModal);
+  infoModal.querySelector('.py-modal-close').addEventListener('click', () => infoModal.classList.remove('open'));
+  infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); });
 
   // 4. Side < > arrows + Dark mode toggle + Jump menu
   const stage = document.querySelector('.deck-stage');
@@ -1908,8 +1967,35 @@
   if (topbarRight) {
     pageStatusPill = document.createElement('span');
     pageStatusPill.className = 'page-status-pill status-red';
-    pageStatusPill.title = '本頁互動完成狀態（🟢已完成 / 🟡進行中 / 🔴待互動）';
+    pageStatusPill.title = '點擊查看學習進度與瀏覽器儲存說明';
+    pageStatusPill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      infoModal.classList.add('open');
+    });
     topbarRight.insertBefore(pageStatusPill, counterEl || null);
+
+    // Quick Handout & Code links for current chapter in topbar-left
+    const topbarLeft = document.querySelector('.topbar-left');
+    const chMatch = (location.pathname.split('/').pop() || '').match(/^(py\d+)_/i);
+    if (topbarLeft && chMatch) {
+      const cid = chMatch[1].toLowerCase();
+      const titlePill = topbarLeft.querySelector('.deck-title-pill');
+      const handoutLink = document.createElement('a');
+      handoutLink.className = 'tb-btn';
+      handoutLink.href = `../Handout/${cid}_handout.html`;
+      handoutLink.target = '_blank';
+      handoutLink.rel = 'noopener';
+      handoutLink.textContent = '📄 講義';
+      handoutLink.title = '開啟本章可列印閱讀版講義';
+      const codeLink = document.createElement('a');
+      codeLink.className = 'tb-btn';
+      codeLink.href = `../Code/${cid}_examples.py`;
+      codeLink.setAttribute('download', '');
+      codeLink.textContent = '💻 程式碼';
+      codeLink.title = '下載本章完整 Python 程式碼範例 (.py)';
+      topbarLeft.insertBefore(handoutLink, titlePill || null);
+      topbarLeft.insertBefore(codeLink, titlePill || null);
+    }
 
     themeBtn = document.createElement('button');
     themeBtn.type = 'button';
@@ -1964,27 +2050,19 @@
   const curFile = (location.pathname.split('/').pop() || '').trim();
   const chIdx = CHAPTERS.findIndex(c => c.file === curFile);
   if (prevBtn && nextBtn && chIdx !== -1) {
-    const lg = document.createElement('div');
-    lg.className = 'bottom-nav-group';
     const prevCh = document.createElement('a');
     prevCh.className = 'tb-btn ch-btn' + (chIdx === 0 ? ' disabled' : '');
     prevCh.textContent = '« 上一章';
     prevCh.href = chIdx > 0 ? CHAPTERS[chIdx - 1].file : '#';
     prevCh.title = chIdx > 0 ? ('前往 ' + CHAPTERS[chIdx - 1].label) : '已經是第一章';
-    prevBtn.parentNode.insertBefore(lg, prevBtn);
-    lg.appendChild(prevCh);
-    lg.appendChild(prevBtn);
+    prevBtn.parentNode.replaceChild(prevCh, prevBtn);
 
-    const rg = document.createElement('div');
-    rg.className = 'bottom-nav-group';
     const nextCh = document.createElement('a');
     nextCh.className = 'tb-btn ch-btn' + (chIdx === CHAPTERS.length - 1 ? ' disabled' : '');
     nextCh.textContent = '下一章 »';
     nextCh.href = chIdx < CHAPTERS.length - 1 ? CHAPTERS[chIdx + 1].file : '#';
     nextCh.title = chIdx < CHAPTERS.length - 1 ? ('前往 ' + CHAPTERS[chIdx + 1].label) : '已經是最後一章';
-    nextBtn.parentNode.insertBefore(rg, nextBtn);
-    rg.appendChild(nextBtn);
-    rg.appendChild(nextCh);
+    nextBtn.parentNode.replaceChild(nextCh, nextBtn);
   }
 
   if (jumpMenu) {
@@ -2044,9 +2122,11 @@
     if (idx < 0) idx = 0;
     if (idx >= slides.length) idx = slides.length - 1;
     stopVoice();
+    hideQuizToast();
     closeFloatDock();
     pauseAllInlineYt();
     modal.classList.remove('open');
+    infoModal.classList.remove('open');
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     current = idx;
     requestAnimationFrame(() => autoCompactBubblesOnSlide(slides[current]));
@@ -2079,16 +2159,28 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'Escape') {
-      if (ytModal.classList.contains('open')) closeYtModal();
+      if (infoModal.classList.contains('open')) infoModal.classList.remove('open');
+      else if (ytModal.classList.contains('open')) closeYtModal();
       else if (modal.classList.contains('open')) modal.classList.remove('open');
       else if (floatDock && floatDock.classList.contains('open')) closeFloatDock();
       else window.location.href = '../index.html';
       return;
     }
-    if (modal.classList.contains('open') || ytModal.classList.contains('open')) return;
+    if (modal.classList.contains('open') || ytModal.classList.contains('open') || infoModal.classList.contains('open')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
     else if (e.key === 'd' || e.key === 'D') { if (themeBtn) themeBtn.click(); }
+    else if (e.key === 'p' || e.key === 'P') {
+      e.preventDefault();
+      const curSlide = slides[current];
+      if (!curSlide) return;
+      if (activeVoiceBtn && curSlide.contains(activeVoiceBtn)) {
+        toggleVoice(activeVoiceBtn, autoQueueVoice);
+      } else {
+        const curVoices = Array.from(curSlide.querySelectorAll('.voice-btn[data-audio-id]:not(:disabled)'));
+        if (curVoices.length > 0) toggleVoice(curVoices[0], true);
+      }
+    }
   });
 
   const hashNum = parseInt((location.hash || '').replace('#', ''), 10);

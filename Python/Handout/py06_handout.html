@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 06：綜合實戰 — 用 Python 拆解並解決複雜問題 — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py06_problem_solving.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py06_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 06 閱讀版講義</div>
+      <h1>📄 Ch 06：綜合實戰 — 用 Python 拆解並解決複雜問題</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 26 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 面對複雜問題不慌張：五步拆題法（IPO + 分而治之）</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> 題目 01 需求：凌亂報名表單清洗與部門統計</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 題目 01 設計思考：資料清洗管線與異常隔離架構</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 題目 01 實作：報名表單清洗與統計（點逐步追蹤觀察分流）</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 題目 02 需求：顧客評論關鍵字與負評自動快篩</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> 題目 02 設計思考：資料驅動（Data-Driven）規則引擎設計</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 題目 02 實作：顧客評論情緒快篩與負評預警</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> 題目 03 需求：多人旅遊／聚餐智慧分帳（最少轉帳筆數）</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 題目 03 設計思考：淨額分組與雙指標貪婪配對</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 題目 03 實作：旅遊智慧分帳演算法（雙指標實戰）</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 題目 04 需求：會議室撞期偵測與團隊共同空檔</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 題目 04 設計思考：兩階段拆解：區間合併 ➔ 游標反推空檔</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 題目 04 實作：會議撞期合併與共同空檔搜尋</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 題目 05 需求：迷你電影／商品推薦引擎與自動測試</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 題目 05 設計思考：協同過濾（Jaccard 相似度）與測試安全網</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 題目 05 實作：迷你品味推薦引擎與 assert 自動測試</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 單元測試（Unit Testing）：替每一個函式裝上自動安檢門</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> 實戰演練：替 Ch 06 五大函式設計不漏網的測試案例</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> 單元測試實作：針對每一個函式撰寫 test_xxx() 自動驗收</a></li><li><a href="#sec-22"><span class="toc-p">P.22</span> 程式跑出來完全沒報錯，但報表總金額竟然少了一大截！</a></li><li><a href="#sec-23"><span class="toc-p">P.23</span> 寫不出複雜題目怎麼辦？與五大必測「邊界測資」</a></li><li><a href="#sec-24"><span class="toc-p">P.24</span> 實戰追蹤測驗 ①：資料清洗順序與區間接軌邊界</a></li><li><a href="#sec-25"><span class="toc-p">P.25</span> 實戰追蹤測驗 ②：Jaccard 相似度與推薦差集</a></li><li><a href="#sec-27"><span class="toc-p">P.27</span> 全六章綜合實戰心法大檢核</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 26 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：建議閱讀每一題時，在「需求頁」真的先停 30 秒想想自己的做法，再翻到「流程圖設計頁」對照，最後才看「程式碼頁」與單元測試！</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 面對複雜問題不慌張：五步拆題法（IPO + 分而治之）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>動手寫第一行程式前，先做這三件事：</strong>
+<ul>
+  <li><strong>寫下迷你範例</strong>：用 3 筆假資料手算一次答案，確認自己完全懂規則。</li>
+  <li><strong>畫出資料管線</strong>：原始輸入 ➔ 清洗／轉換 ➔ 核心演算法 ➔ 最終輸出。</li>
+  <li><strong>先求動、再求準、最後求快</strong>：別一開始就追求一行神寫法！</li>
+</ul></div>
+<div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">步驟</th>
+          <th style="width:34%;">先問自己什麼問題？</th>
+          <th style="width:48%;">對應前面學過的 Python 武器</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 釐清 IPO</strong></td>
+          <td>輸入長怎樣？期望輸出是什麼？</td>
+          <td>先拿 3 筆迷你範例手算一遍預期結果</td>
+        </tr>
+        <tr>
+          <td><strong>2. 選對容器</strong></td>
+          <td>要順序、要查表、還是要去重？</td>
+          <td><code>list</code> / <code>tuple</code> / <code>dict</code> / <code>set</code>（Ch 04）</td>
+        </tr>
+        <tr>
+          <td><strong>3. 畫流程圖</strong></td>
+          <td>資料經過哪些關卡與分流？</td>
+          <td>拆出 2～3 個單一職責小函式（Ch 05）</td>
+        </tr>
+        <tr>
+          <td><strong>4. 補上邊界</strong></td>
+          <td>空資料、重複值、格式錯誤怎麼辦？</td>
+          <td>Guard Clause、<code>.get()</code>、<code>try/except</code>（Ch 03, 05）</td>
+        </tr>
+        <tr>
+          <td><strong>5. 驗證重構</strong></td>
+          <td>換兩組測資結果對嗎？好讀嗎？</td>
+          <td>用 <code>assert</code> 鎖定正確行為與除錯（Ch 05）</td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這套五步框架在搭配 AI 協作時也超強——你能把需求與流程講清楚，AI 產出的程式碼品質會立刻翻倍！</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> 題目 01 需求：凌亂報名表單清洗與部門統計</h2><div class="h-keypoints"><strong>⚠️ 必須考慮的現實陷阱：</strong><ul><li><code>alice@mail.com</code> 與 <code>ALICE@MAIL.COM</code> 其實是同一人重複報名。</li><li>第 4 筆缺姓名，<strong>不能讓整支程式當機</strong>，要記下行號交給承辦人補救。</li><li>姓名大小寫凌亂（<code>BOB</code>、<code>alice</code>），輸出時希望整齊顯示。</li></ul></div>
+<ol class="h-checklist"><li><strong>🧠 寫程式前，先停下來想這 3 個問題（點開對照想法）：
+        
+          💭 思考 1：應該「先轉小寫去空白再去重」，還是「先去重再轉小寫」？</strong><br><span class="h-ans">👉 一定要先 strip() 去空白並 lower() 統一小寫，再檢查有沒有重複！否則大小寫不同會被誤當成兩個人。</span></li><li><strong>💭 思考 2：要檢查信箱有沒有重複，該用 list 還是 set 記錄已出現的信箱？</strong><br><span class="h-ans">👉 用 seen_emails = set()！就算報名表有十萬筆，檢查 email in seen_emails 也是瞬間完成。</span></li><li><strong>💭 思考 3：遇到格式異常的那一列，應該直接報錯停掉，還是怎麼處理？</strong><br><span class="h-ans">👉 異常隔離（Dead-Letter）：把 (行號, 原因) 存進 errors 清單並 continue 跳過，讓正常資料順利跑完！</span></li></ol>
+<div class="h-tip">💡 薛教授 實戰筆記：想清楚這三個問題後，翻到下一頁看看我們怎麼把它畫成一條清爽的資料清洗流程圖！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 題目 01 設計思考：資料清洗管線與異常隔離架構</h2><div class="h-tip">💡 薛教授 實戰筆記：看懂這張流程圖後，下一頁的 18 行程式碼幾乎就是照著這五個方塊一格一格翻譯出來的！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 題目 01 實作：報名表單清洗與統計（點逐步追蹤觀察分流）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>實作亮點檢核：</strong>
+<ul>
+  <li><strong>行號追蹤</strong>：<code>enumerate(rows, start=1)</code> 讓錯誤訊息直接對應表單列號。</li>
+  <li><strong>不中斷批次</strong>：異常資料進 <code>errors</code>，好資料照常產出統計。</li>
+  <li><strong>職責拆開</strong>：清洗函式只管回傳資料，統計與印出留在外層。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 clean_signups.py</div><pre><code>from collections import Counter
+
+raw_rows = [
+&#x27;  Alice , alice@mail.com , 行銷部 &#x27;,
+&#x27;BOB, bob@mail.com, 設計部&#x27;,
+&#x27;alice, ALICE@MAIL.COM, 行銷部&#x27;,
+&#x27;  , missing@mail.com, 財務部&#x27;,
+]
+
+def clean_signups(rows):
+seen_emails = set()
+valid, errors = [], []
+for idx, line in enumerate(rows, start=1):
+name, email, dept = [p.strip() for p in line.split(&#x27;,&#x27;)]
+email = email.lower()
+if not name or &#x27;@&#x27; not in email:
+errors.append((idx, &#x27;欄位缺漏或 Email 格式錯誤&#x27;))
+continue
+if email in seen_emails:
+continue
+seen_emails.add(email)
+valid.append({&#x27;name&#x27;: name.title(), &#x27;email&#x27;: email, &#x27;dept&#x27;: dept})
+return valid, errors
+
+ok_list, bad_list = clean_signups(raw_rows)
+dept_stats = dict(Counter(u[&#x27;dept&#x27;] for u in ok_list))
+print(&#x27;有效人數：&#x27;, len(ok_list), &#x27;| 異常：&#x27;, len(bad_list))
+print(&#x27;異常明細：&#x27;, bad_list)
+print(&#x27;部門統計：&#x27;, dept_stats)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：實際專案裡只要把 raw_rows 換成 with open(&#x27;signups.csv&#x27;, encoding=&#x27;utf-8&#x27;) as f:，同一支函式立刻就能處理上萬筆真實表單！</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 題目 02 需求：顧客評論關鍵字與負評自動快篩</h2><div class="h-keypoints"><strong>⚠️ 必須考慮的現實陷阱：</strong><ul><li>嚴重問題（如「破損」）應該比一般抱怨扣更重，讓緊急客訴浮到最上面。</li><li>未來客服團隊會常新增關鍵字（例如「漏寄」），<strong>不能每次都改寫一堆 if/elif</strong>！</li><li>留言如果完全沒命中任何關鍵字，應安全歸類為「中性回饋（0 分）」。</li></ul></div>
+<ol class="h-checklist"><li><strong>🧠 寫程式前，先停下來想這 3 個問題（點開對照想法）：
+        
+          💭 思考 1：要把「關鍵詞」對應到「正負權重分數」，最適合用哪一種資料容器？</strong><br><span class="h-ans">👉 用 dict（例如 {&#x27;好用&#x27;: 2, &#x27;破損&#x27;: -3}）！新增或調整詞彙只需改字典資料，核心程式碼一行都不用動。</span></li><li><strong>💭 思考 2：怎麼根據總分把評論分成「正面好評 / 中性回饋 / 優先負評」三類？</strong><br><span class="h-ans">👉 設定門檻（例如 &gt;= 2 為好評、&lt;= -2 為優先負評、其餘為中性），用簡潔的 Guard Clause 早返回。</span></li><li><strong>💭 思考 3：如果要同時做英文文章的關鍵字詞頻統計，為什麼要先準備一個停用詞 set？</strong><br><span class="h-ans">👉 濾除 the / and / is 這類超高頻虛詞，且用 set 查詢詞彙是否在停用詞表裡速度最快。</span></li></ol>
+<div class="h-tip">💡 薛教授 實戰筆記：記住這個超實用的軟體設計思維：「把容易變動的規則放進字典資料裡，不要寫死在滿滿的 if/elif 裡！」</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> 題目 02 設計思考：資料驅動（Data-Driven）規則引擎設計</h2><div class="h-tip">💡 薛教授 實戰筆記：接下來看這張流程圖如何變成清爽易讀的 Python 程式碼！</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 題目 02 實作：顧客評論情緒快篩與負評預警</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>這題帶走的實務技巧：</strong>
+<ul>
+  <li><strong>規則與邏輯分離</strong>：關鍵字全部集中在 <code>WEIGHTS</code> 字典裡。</li>
+  <li><strong>多回傳值解包</strong>：<code>sc, label = score_review(...)</code> 一次拿到分數與分類。</li>
+  <li><strong>自動預警分流</strong>：把嚴重負評獨立收集進 <code>urgent</code> 清單。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 review_triage.py</div><pre><code>WEIGHTS = {&#x27;好用&#x27;: 2, &#x27;快速&#x27;: 1, &#x27;推薦&#x27;: 2, &#x27;卡頓&#x27;: -2, &#x27;太慢&#x27;: -2, &#x27;破損&#x27;: -3}
+
+reviews = [
+&#x27;出貨快速，商品很好用，大推薦！&#x27;,
+&#x27;寄來時外盒破損，客服回覆又太慢&#x27;,
+&#x27;包裝普通，目前使用還算順手&#x27;,
+]
+
+def score_review(text: str, weights: dict[str, int]) -&gt; tuple[int, str]:
+score = sum(w for kw, w in weights.items() if kw in text)
+if score &gt;= 2:
+return score, &#x27;正面好評&#x27;
+if score &lt;= -2:
+return score, &#x27;⚠️ 優先負評&#x27;
+return score, &#x27;中性回饋&#x27;
+
+urgent = []
+for r in reviews:
+sc, label = score_review(r, WEIGHTS)
+print(f&#x27;[{label} | {sc:+d}分] {r}&#x27;)
+if sc &lt;= -2:
+urgent.append(r)
+
+print(&#x27;需客服優先處理筆數：&#x27;, len(urgent))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果還想搭配英文詞頻分析，只要在前面加上去標點＋STOPWORDS 過濾＋Counter.most_common(5) 就能無縫組合！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> 題目 03 需求：多人旅遊／聚餐智慧分帳（最少轉帳筆數）</h2><div class="h-keypoints"><strong>⚠️ 必須考慮的現實陷阱：</strong><ul><li>如果所有人剛好付一樣多，應該回傳空清單（0 筆轉帳）。</li><li>如果總金額<strong>除不盡人數</strong>（例如 1000 元分 3 人），不能用浮點數導致少 1 塊錢！</li><li>必須保證「應收總額 == 應付總額」（總帳守恆，絕不漏錢）。</li></ul></div>
+<ol class="h-checklist"><li><strong>🧠 寫程式前，先停下來想這 3 個問題（點開對照想法）：
+        
+          💭 思考 1：第一步應該先算出每個人的什麼數字，才能知道誰要收錢、誰要付錢？</strong><br><span class="h-ans">👉 先算每人平均應攤額 avg，再算「淨額 = 實付 - avg」：正數代表多付（要收錢），負數代表少付（要付錢）！</span></li><li><strong>💭 思考 2：把大家分成「收錢組」跟「付錢組」後，怎麼配對才能讓轉帳次數最少？</strong><br><span class="h-ans">👉 雙指標貪婪配對：拿付錢組第 i 人去付給收錢組第 j 人，金額取兩邊餘額的 min()，誰歸零就往前推一格！</span></li><li><strong>💭 思考 3：如果 1000 元分 3 人除不盡，怎麼用整數分配才不會少 1 塊錢？</strong><br><span class="h-ans">👉 用 divmod(1000, 3) 得到基本額 333 與餘數 1，把多出來的 1 元分給前 rem 個人，並用 assert sum(net)==0 驗帳！</span></li></ol>
+<div class="h-tip">💡 薛教授 實戰筆記：這就是熱門分帳 App（Splitwise）背後的核心演算法思想！先想懂「收錢組 vs 付錢組」再看下一頁流程圖。</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 題目 03 設計思考：淨額分組與雙指標貪婪配對</h2><div class="h-tip">💡 薛教授 實戰筆記：雙指標（Two Pointers）i 和 j 搭配 while 迴圈，是解決配對問題最乾淨利落的模式！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 題目 03 實作：旅遊智慧分帳演算法（雙指標實戰）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>演算法精髓回顧：</strong>
+<ul>
+  <li><strong>空資料防呆</strong>：<code>if n == 0: return []</code> 避免除以零。</li>
+  <li><strong>零頭處理</strong>：<code>divmod()</code> 妥善分配除不盡的餘數。</li>
+  <li><strong>高效配對</strong>：雙指標線性掃描一次，絕不互相重複轉帳。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 split_bills.py</div><pre><code>paid = {&#x27;小美&#x27;: 1200, &#x27;阿明&#x27;: 400, &#x27;宇軒&#x27;: 0, &#x27;雅婷&#x27;: 800}
+
+def settle_debts(paid_map: dict[str, int]):
+n = len(paid_map)
+if n == 0:
+return []
+base, rem = divmod(sum(paid_map.values()), n)
+creditors, debtors = [], []
+for idx, (user, amt) in enumerate(paid_map.items()):
+share = base + (1 if idx &lt; rem else 0)
+diff = amt - share
+if diff &gt; 0:
+creditors.append([user, diff])
+elif diff &lt; 0:
+debtors.append([user, -diff])
+
+transfers = []
+i = j = 0
+while i &lt; len(debtors) and j &lt; len(creditors):
+give = min(debtors[i][1], creditors[j][1])
+transfers.append((debtors[i][0], creditors[j][0], give))
+debtors[i][1] -= give
+creditors[j][1] -= give
+if debtors[i][1] == 0:
+i += 1
+if creditors[j][1] == 0:
+j += 1
+return transfers
+
+for payer, receiver, money in settle_debts(paid):
+print(f&#x27;{payer} 轉給 {receiver} -&gt; {money} 元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：你可以試著在自己電腦上把 paid 改成 {&#x27;小美&#x27;: 1000, &#x27;阿明&#x27;: 0, &#x27;宇軒&#x27;: 0} 跑跑看，驗證它連 1 塊錢餘數都能精準處理！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 題目 04 需求：會議室撞期偵測與團隊共同空檔</h2><div class="h-keypoints"><strong>⚠️ 必須考慮的現實陷阱：</strong><ul><li><code>(9, 11)</code> 接 <code>(11, 13)</code> 頭尾剛好相接——這算無縫接軌，<strong>不算撞期</strong>！</li><li>可能出現長會議完全包住短會議，例如 <code>(9, 15)</code> 與 <code>(10, 12)</code>，合併結束時間不能縮水成 12！</li><li>如果整天都沒會議（空清單），應該回傳整天 <code>9:00-18:00</code> 都是空檔。</li></ul></div>
+<ol class="h-checklist"><li><strong>🧠 寫程式前，先停下來想這 3 個問題（點開對照想法）：
+        
+          💭 思考 1：面對順序凌亂的時段，最關鍵的「第一步預處理」是什麼？</strong><br><span class="h-ans">👉 先用 sorted(meetings) 依開始時間由早到晚排好！排好後每場會議只需要跟「前一場」比對即可。</span></li><li><strong>💭 思考 2：兩場會議已按開始時間排好，什麼條件代表撞期？合併後的結束時間怎麼算？</strong><br><span class="h-ans">👉 當 start &lt; prev_end 就是撞期！新結束時間要用 max(prev_end, end)，避免長會議被短會議蓋掉。</span></li><li><strong>💭 思考 3：拿到合併後的忙碌時段後，怎麼反推出 9:00~18:00 的空檔？</strong><br><span class="h-ans">👉 放一個時間游標 cursor = 9 往後掃：只要下一場開始 start &gt; cursor，中間 (cursor, start) 就是空檔！最後別忘記檢查尾段 cursor &lt; 18。</span></li></ol>
+<div class="h-tip">💡 薛教授 實戰筆記：「先排序，複雜問題瞬間變簡單」是解題界最有用的套路之一！翻到下一頁看兩階段流程圖。</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 題目 04 設計思考：兩階段拆解：區間合併 ➔ 游標反推空檔</h2><div class="h-tip">💡 薛教授 實戰筆記：這套「區間合併」模式也能直接拿來算影片不重複觀看秒數、訂房連住天數等超多真實場景！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 題目 04 實作：會議撞期合併與共同空檔搜尋</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>這題必記的兩個細節：</strong>
+<ul>
+  <li><strong>先排序再掃描</strong>：把複雜比對降成單純的「跟上一場比」。</li>
+  <li><strong>防縮水 <code>max(pe, end)</code></strong>：處理長會議包住短會議的邊界。</li>
+  <li><strong>檢查頭尾空檔</strong>：開場前與最後一場結束後都不遺漏。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 schedule_helper.py</div><pre><code>meetings = [(14, 16), (9, 11), (10, 12), (15, 17)]
+
+def merge_busy(slots):
+if not slots:
+return [], []
+ordered = sorted(slots)
+merged, conflicts = [ordered[0]], []
+for start, end in ordered[1:]:
+ps, pe = merged[-1]
+if start &lt; pe:
+conflicts.append(((ps, pe), (start, end)))
+merged[-1] = (ps, max(pe, end))
+else:
+merged.append((start, end))
+return merged, conflicts
+
+def find_free(busy, day_start=9, day_end=18):
+free, cursor = [], day_start
+for start, end in busy:
+if start &gt; cursor:
+free.append((cursor, start))
+cursor = max(cursor, end)
+if cursor &lt; day_end:
+free.append((cursor, day_end))
+return free
+
+busy, clashes = merge_busy(meetings)
+free = find_free(busy, 9, 18)
+print(&#x27;撞期組數：&#x27;, len(clashes), clashes)
+print(&#x27;合併忙碌：&#x27;, busy)
+print(&#x27;今日空檔：&#x27;, [f&#x27;{s}:00-{e}:00&#x27; for s, e in free])</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果還想篩掉「不到 1 小時的零碎空檔」，只要在 find_free() 裡多加一個 if start - cursor &gt;= 1: 就搞定了！</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 題目 05 需求：迷你電影／商品推薦引擎與自動測試</h2><div class="h-keypoints"><strong>⚠️ 必須考慮的現實陷阱：</strong><ul><li>絕對不能把「使用者自己」當成最相似的夥伴（否則永遠 100% 像自己，推薦 0 部片！）。</li><li>如果兩個人片單都是空的，計算 <code>交集 / 聯集</code> 會除以 0，必須回傳 <code>0.0</code>。</li><li>推薦出來的片單要排除「使用者已經看過的作品」。</li></ul></div>
+<ol class="h-checklist"><li><strong>🧠 寫程式前，先停下來想這 3 個問題（點開對照想法）：
+        
+          💭 思考 1：每位使用者的片單應該存成 list 還是 set？為什麼？</strong><br><span class="h-ans">👉 存成 set！因為算相似度要「交集 &amp;」跟「聯集 |」，挑出沒看過的作品要「差集 -」，set 一行就寫完！</span></li><li><strong>💭 思考 2：怎麼把「兩個人的口味像不像」量化成 0.0 ~ 1.0 的分數？</strong><br><span class="h-ans">👉 Jaccard 相似度 = len(a &amp; b) / len(a | b)（共同喜歡的部數 ÷ 兩人看過的總聯集部數）。</span></li><li><strong>💭 思考 3：寫完推薦引擎後，怎麼保證以後改程式不會不小心改壞空集合等邊界？</strong><br><span class="h-ans">👉 寫 3~4 行 assert 自動測試（涵蓋全同、全異、部分重疊、空集合），每次改完一秒驗證！</span></li></ol>
+<div class="h-tip">💡 薛教授 實戰筆記：Netflix、Spotify、蝦皮推薦系統的起點（協同過濾），背後最直覺的版本就是我們這題的集合交聯差集！</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 題目 05 設計思考：協同過濾（Jaccard 相似度）與測試安全網</h2><div class="h-tip">💡 薛教授 實戰筆記：最後一頁程式碼裡我們把推薦函式與 assert 自動測試一起放進來，點執行體驗秒速驗收！</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 題目 05 實作：迷你品味推薦引擎與 assert 自動測試</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>整合全課技能的結晶：</strong>
+<ul>
+  <li><strong>空集合防呆</strong>：<code>if union else 0.0</code> 擋住除以零。</li>
+  <li><strong>集合差集推薦</strong>：<code>data[best_user] - my_set</code> 精準濾掉已看片單。</li>
+  <li><strong>自動測試安全網</strong>：3 條 <code>assert</code> 永遠守護你的核心公式。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 recommender.py</div><pre><code>likes = {
+&#x27;宇軒&#x27;: {&#x27;沙丘&#x27;, &#x27;星際效應&#x27;, &#x27;全面啟動&#x27;},
+&#x27;小美&#x27;: {&#x27;沙丘&#x27;, &#x27;星際效應&#x27;, &#x27;天能&#x27;, &#x27;奧本海默&#x27;},
+&#x27;阿明&#x27;: {&#x27;灌籃高手&#x27;, &#x27;排球少年&#x27;},
+}
+
+def jaccard(a: set, b: set) -&gt; float:
+union = a | b
+return len(a &amp; b) / len(union) if union else 0.0
+
+def recommend(target: str, data: dict[str, set[str]]):
+my_set = data[target]
+best_user, best_sim = None, -1.0
+for user, other_set in data.items():
+if user == target:
+continue
+sim = jaccard(my_set, other_set)
+if sim &gt; best_sim:
+best_user, best_sim = user, sim
+picks = sorted(data[best_user] - my_set)
+return best_user, round(best_sim, 2), picks
+
+assert jaccard({&#x27;A&#x27;, &#x27;B&#x27;}, {&#x27;A&#x27;, &#x27;B&#x27;}) == 1.0
+assert jaccard({&#x27;A&#x27;}, {&#x27;B&#x27;}) == 0.0
+assert jaccard(set(), set()) == 0.0
+
+partner, score, recs = recommend(&#x27;宇軒&#x27;, likes)
+print(f&#x27;最像宇軒的影迷：{partner}（相似度 {score}）&#x27;)
+print(&#x27;推薦你接下來看：&#x27;, recs)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：把這五題的純函式分別收進自己的工具模組（如 cleaners.py、scheduler.py），以後遇到類似問題直接 import 就能上場！</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 單元測試（Unit Testing）：替每一個函式裝上自動安檢門</h2><div class="h-tip">💡 薛教授 實戰筆記：記住：寫程式「能跑」只是完成一半，替每個核心函式補上 3～4 個好測試案例，才是真正能安心交出去的作品！</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> 實戰演練：替 Ch 06 五大函式設計不漏網的測試案例</h2><div class="h-table-wrap"><table class="py-table" style="font-size:0.85rem;">
+      <thead>
+        <tr>
+          <th style="width:18%;">被測函式</th>
+          <th style="width:27%;">✅ 正常案例（Happy Path）</th>
+          <th style="width:28%;">⚖️ 邊界案例（Boundary）</th>
+          <th style="width:27%;">🛡️ 空資料／異常案例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>clean_signups()</code></td>
+          <td>一般 2 筆有效報名正常保留</td>
+          <td>大小寫＋空白不同的重複信箱只留 1 筆</td>
+          <td>空清單 <code>[]</code>；缺姓名列收進 <code>errors</code></td>
+        </tr>
+        <tr>
+          <td><code>score_review()</code></td>
+          <td>命中多個正評詞回傳「正面好評」</td>
+          <td>總分剛好 <code>+2</code> 或 <code>-2</code>（門檻邊界）</td>
+          <td>空字串 <code>""</code> 安全回傳 <code>(0, '中性回饋')</code></td>
+        </tr>
+        <tr>
+          <td><code>settle_debts()</code></td>
+          <td>4 人墊付不同金額算出最少轉帳</td>
+          <td>3 人分 1000 元（除不盡餘數 1 元）</td>
+          <td>全員付一樣多 → 回傳 <code>[]</code>；空字典回 <code>[]</code></td>
+        </tr>
+        <tr>
+          <td><code>merge_busy()</code></td>
+          <td>亂序重疊會議正確合併與抓撞期</td>
+          <td><code>(9,11)</code> 接 <code>(11,13)</code> 不撞期；長會包短會</td>
+          <td>空行程 <code>[]</code> 安全回傳 <code>([], [])</code></td>
+        </tr>
+        <tr>
+          <td><code>jaccard()</code></td>
+          <td>兩集合部分重疊回傳正確比例</td>
+          <td>完全相同回 <code>1.0</code>；毫無交集回 <code>0.0</code></td>
+          <td>兩邊皆空集合 <code>set()</code> 回 <code>0.0</code> 不除零！</td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 實戰筆記：寫測試最怕「只測順風局」！只要養成填完這張「正常／邊界／異常」三欄表的習慣，幾乎 90% 的隱藏 Bug 在上線前就會被抓出來！</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> 單元測試實作：針對每一個函式撰寫 test_xxx() 自動驗收</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>專業測試的三個黃金慣例：</strong>
+<ul>
+  <li><strong>統一命名 <code>test_函式名()</code></strong>：與業界 <code>pytest</code> 框架 100% 相容。</li>
+  <li><strong>測試彼此獨立</strong>：每個測試自己準備假資料，互不干擾。</li>
+  <li><strong>改完程式必跑一次</strong>：這叫做「回歸測試（Regression Test）」，防範修 A 壞 B！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 test_ch06_units.py</div><pre><code>def score_review(text: str, weights: dict) -&gt; tuple[int, str]:
+sc = sum(w for kw, w in weights.items() if kw in text)
+if sc &gt;= 2: return sc, &#x27;好評&#x27;
+if sc &lt;= -2: return sc, &#x27;負評&#x27;
+return sc, &#x27;中性&#x27;
+
+def merge_busy(slots):
+if not slots: return []
+ordered = sorted(slots)
+merged = [ordered[0]]
+for s, e in ordered[1:]:
+ps, pe = merged[-1]
+if s &lt; pe: merged[-1] = (ps, max(pe, e))
+else: merged.append((s, e))
+return merged
+
+# === 針對每一個函式撰寫獨立的 test_xxx() 單元測試（3A 模式）===
+def test_score_review():
+w = {&#x27;好用&#x27;: 2, &#x27;破損&#x27;: -3}
+assert score_review(&#x27;很好用&#x27;, w) == (2, &#x27;好評&#x27;)     # 門檻邊界 +2
+assert score_review(&#x27;外盒破損&#x27;, w) == (-3, &#x27;負評&#x27;)   # 負評案例
+assert score_review(&#x27;&#x27;, w) == (0, &#x27;中性&#x27;)           # 空字串邊界
+
+def test_merge_busy():
+assert merge_busy([(10, 12), (9, 11)]) == [(9, 12)]           # 亂序重疊
+assert merge_busy([(9, 11), (11, 13)]) == [(9, 11), (11, 13)] # 剛好接軌
+assert merge_busy([(9, 15), (10, 12)]) == [(9, 15)]           # 長包短！
+assert merge_busy([]) == []                                   # 空清單
+
+# 依序執行所有單元測試函式（實務上可用 pytest 一鍵自動掃描所有 test_*！）
+for fn in [test_score_review, test_merge_busy]:
+fn()
+print(f&#x27;✅ PASS: {fn.__name__}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：把這份測試精神帶進 Ch 07～Ch 09 的大型系統，你會發現有測試護航寫程式有多安心！</div></section><section class="h-sec" id="sec-22"><h2><span class="h-num">P.22</span> 程式跑出來完全沒報錯，但報表總金額竟然少了一大截！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：語法錯誤 Python 會幫你指路，邏輯錯誤要靠「縮小測資＋單步追蹤變數」自己當偵探！</div></section><section class="h-sec" id="sec-23"><h2><span class="h-num">P.23</span> 寫不出複雜題目怎麼辦？與五大必測「邊界測資」</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>看到一個多步驟複雜問題，腦中一時想不出完美寫法怎麼辦？</span></div><div class="qa-a"><strong>先求動 → 再求準 → 最後求快！</strong>允許自己第一版寫得直白一點，先拿 3 筆假資料手算並畫出流程圖，跑出正確答案後再換更適合的容器（如 <code>list</code> 改 <code>set</code>）或抽成小函式。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>為什麼程式在範例測資跑對了，換一份正式資料就出包？</span></div><div class="qa-a">因為範例通常是理想資料！正式資料一定會出現<strong>五大邊界</strong>：① 空資料（<code>[]</code> / <code>''</code>）、② 只有 1 筆資料、③ 全部重複或相同、④ 數值為 0 或除不盡、⑤ 前後多空白或大小寫混雜。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>學完這六章後，怎麼讓 Python 真正變成自己一輩子的工具？</span></div><div class="qa-a">立刻挑一個你生活或工作上覺得煩的小事來寫——整理記帳表、自動重命名照片、統計社團報名表！做完第一個幫到自己的小工具，你就正式跨入實戰大門了！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：寫完任何函式後，花 30 秒問自己：「如果我丟一個空清單 [] 進去，它會不會爆？」這一個習慣能幫你擋掉一半的實務地雷。</div></section><section class="h-sec" id="sec-24"><h2><span class="h-num">P.24</span> 實戰追蹤測驗 ①：資料清洗順序與區間接軌邊界</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>raw = [&#x27; Apple&#x27;, &#x27;apple &#x27;, &#x27;APPLE&#x27;]
+a = {x.strip().lower() for x in raw}
+slots = [(9, 11), (11, 13), (12, 15)]
+merged = [slots[0]]
+for s, e in slots[1:]:
+ps, pe = merged[-1]
+if s &lt; pe:
+merged[-1] = (ps, max(pe, e))
+else:
+merged.append((s, e))
+print(len(a), merged)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：清洗順序與區間 &lt; / &lt;= 邊界，都是真實專案裡最常出現的細節！</div></section><section class="h-sec" id="sec-25"><h2><span class="h-num">P.25</span> 實戰追蹤測驗 ②：Jaccard 相似度與推薦差集</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>me = {&#x27;茶&#x27;, &#x27;咖啡&#x27;, &#x27;蛋糕&#x27;}
+friend = {&#x27;咖啡&#x27;, &#x27;蛋糕&#x27;, &#x27;餅乾&#x27;, &#x27;布丁&#x27;}
+sim = len(me &amp; friend) / len(me | friend)
+recs = sorted(friend - me)
+print(round(sim, 2), recs)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：集合運算讓推薦系統的邏輯讀起來跟數學公式一樣直白！</div></section><section class="h-sec" id="sec-27"><h2><span class="h-num">P.27</span> 全六章綜合實戰心法大檢核</h2><ol class="h-checklist"><li><strong>1. 面對複雜任務動手寫程式前，最穩的三步節奏是什麼？</strong><br><span class="h-ans">👉 先看懂需求與邊界思考 → 畫出流程圖與容器設計 → 再分函式實作與測試</span></li><li><strong>2. 批次處理外部表單時，避免單筆髒資料弄垮整批程式的策略是？</strong><br><span class="h-ans">👉 異常隔離：把異常列與行號存進 errors 並 continue，讓正常資料順利完成</span></li><li><strong>3. 為什麼要把情緒關鍵字權重放進 dict 而不是寫滿 if/elif？</strong><br><span class="h-ans">👉 資料驅動設計：擴充詞庫只需改字典資料，核心程式碼完全不用動</span></li><li><strong>4. 多人分帳遇到除不盡（如 1000 ÷ 3）時，用哪個內建函式避免少 1 元？</strong><br><span class="h-ans">👉 divmod(total, n) 一次取得商與餘數，並搭配雙指標最少轉帳</span></li><li><strong>5. 偵測行程撞期或合併忙碌區間，最關鍵的第一步預處理是什麼？</strong><br><span class="h-ans">👉 先依開始時間排序 sorted(slots)，再掃描比對 start &lt; prev_end</span></li><li><strong>6. 程式沒報錯但算出來數字不對（邏輯 Bug），最有效的除錯三部曲？</strong><br><span class="h-ans">👉 縮小測資至 2～3 筆 → 單步追蹤觀察變數中繼值 → 補上 assert 鎖住 Bug</span></li></ol></section>
+  </main>
+</body>
+</html>

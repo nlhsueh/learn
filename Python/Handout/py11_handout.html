@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 11：科學運算與資料視覺化（NumPy / Pandas / Matplotlib） — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py11_data_science.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py11_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 11 閱讀版講義</div>
+      <h1>📄 Ch 11：科學運算與資料視覺化（NumPy / Pandas / Matplotlib）</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 18 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 圖解：為什麼 NumPy 陣列比 Python list 迴圈快 50 倍？</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> NumPy 入門：ndarray、shape 與一行向量化運算</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> NumPy 神技：布林遮罩（Boolean Mask）一秒濾掉雜訊數據</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 圖解：再也不搞混！axis=0（往下跨列）vs axis=1（往右跨欄）</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> Pandas DataFrame 入門：用程式碼駕馭十萬列超級試算表</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> Pandas 資料清洗：秒速抓缺值 fillna() 與多條件篩選</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> Pandas 殺手級招式：groupby() 五行做出樞紐分析報表</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> Matplotlib 視覺化 ①：畫出實驗報告等級的高解析度趨勢圖</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> Matplotlib 視覺化 ②：選對圖表類型與 subplots 並排儀表板</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 實驗報告明天要交，畫出來的圖中文標題全變豆腐塊 □□□！</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 用 for 迴圈跑 50 萬筆感測器 DataFrame，電腦風扇狂轉了 15 秒！</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 深度觀念辨析 ①：何時用原生 list/dict，何時該請出 NumPy / Pandas？</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 深度觀念辨析 ②：Pandas 的 df.loc[] 跟 df.iloc[] 到底差在哪？</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 概念追蹤測驗 ①：NumPy 向量化與 axis=0 vs axis=1</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 概念追蹤測驗 ②：Pandas 多條件布林遮罩寫法</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 點擊底線檢核六大科學運算與視覺化核心心法</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 18 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：這三套套件在 Google Colab 已經全部預裝好，打開瀏覽器免安裝就能立刻動手玩！本機則用 pip install numpy pandas matplotlib。</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 圖解：為什麼 NumPy 陣列比 Python list 迴圈快 50 倍？</h2><div class="h-tip">💡 薛教授 實戰筆記：記住 NumPy 核心哲學：「只要能對整條陣列做運算，就絕對不要自己手寫 for 迴圈！」</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> NumPy 入門：ndarray、shape 與一行向量化運算</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>NumPy 必學四大屬性與方法：</strong>
+<ul>
+  <li><strong><code>arr.shape</code> / <code>arr.dtype</code></strong>：查看維度形狀與數值型態。</li>
+  <li><strong>四則向量化</strong>：<code>a + b</code>、<code>a * 2</code>、<code>np.sqrt(a)</code> 全部整排套用。</li>
+  <li><strong>統計摘要</strong>：<code>.mean()</code>、<code>.std()</code>、<code>.min()</code>、<code>.max()</code>、<code>.argmax()</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 numpy_basics.py</div><pre><code>import numpy as np
+
+# 1. 建立感測器溫度陣列（攝氏）
+celsius = np.array([22.0, 25.5, 28.0, 31.5, 24.0])
+print(&#x27;形狀與型態：&#x27;, celsius.shape, celsius.dtype)
+
+# 2. 向量化運算：免寫 for 迴圈，整排一次轉成華氏！
+fahrenheit = celsius * 1.8 + 32
+print(&#x27;華氏溫度：&#x27;, np.round(fahrenheit, 1))
+
+# 3. 常用統計函數一行搞定
+print(f&#x27;平均 {celsius.mean():.1f}°C | 最大 {celsius.max()}°C | 標準差 {celsius.std():.2f}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：對普通 Python list 寫 [1, 2] * 2 會變成重複 [1, 2, 1, 2]；對 NumPy np.array([1, 2]) * 2 才是真正的數學乘法 [2, 4]！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> NumPy 神技：布林遮罩（Boolean Mask）一秒濾掉雜訊數據</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>布林遮罩兩大注意事項：</strong>
+<ul>
+  <li><strong>用位元符號組合條件</strong>：且用 <code>&amp;</code>、或用 <code>|</code>、反轉用 <code>~</code>。</li>
+  <li><strong>每個條件都要加括號</strong>：<code>(a &gt;= 3) &amp; (a &lt;= 4)</code>。</li>
+  <li><strong><code>(~is_ok).sum()</code></strong>：因為 <code>True == 1</code>，直接 <code>.sum()</code> 就能數有幾筆異常！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 numpy_mask.py</div><pre><code>import numpy as np
+
+voltages = np.array([3.28, 3.31, 4.85, 3.29, 0.12, 3.30])
+
+# 1. 布林遮罩（Boolean Mask）：找出正常範圍 3.0V ~ 3.6V 的讀數！
+# 注意：NumPy 多條件必須用 &amp;（且）與 |（或），並加括號！
+is_ok = (voltages &gt;= 3.0) &amp; (voltages &lt;= 3.6)
+clean_v = voltages[is_ok]
+print(&#x27;遮罩：&#x27;, is_ok)
+print(&#x27;乾淨讀數：&#x27;, clean_v, &#x27;| 異常筆數：&#x27;, (~is_ok).sum())
+
+# 2. 二維矩陣與 axis 統計（2 天 x 2 品項銷量）
+sales = np.array([[80, 90], [70, 100]])
+print(&#x27;各品項平均 (axis=0)：&#x27;, sales.mean(axis=0))
+print(&#x27;每日平均   (axis=1)：&#x27;, sales.mean(axis=1))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：下一頁我們用一張專頁圖解徹底記牢 axis=0 和 axis=1，從此再也不會搞反！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 圖解：再也不搞混！axis=0（往下跨列）vs axis=1（往右跨欄）</h2><div class="h-tip">💡 薛教授 實戰筆記：這個 axis=0 / axis=1 規則在 NumPy、Pandas、PyTorch 裡全部通用，看懂這張圖就一輩子受用！</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> Pandas DataFrame 入門：用程式碼駕馭十萬列超級試算表</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>Pandas 兩大核心物件：</strong>
+<ul>
+  <li><strong><code>Series</code></strong>：單一欄位（例如 <code>df['price']</code>），底層就是 NumPy 陣列。</li>
+  <li><strong><code>DataFrame</code></strong>：整張二維資料表，由多個 <code>Series</code> 組成。</li>
+  <li><strong>整欄衍生計算</strong>：<code>df['revenue'] = df['price'] * df['qty']</code> 一行完成！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 pandas_basics.py</div><pre><code>import pandas as pd
+
+# 建立（或用 pd.read_csv(&#x27;orders.csv&#x27;) 讀入）咖啡廳銷售表 DataFrame
+df = pd.DataFrame({
+&#x27;day&#x27;:   [&#x27;週一&#x27;, &#x27;週一&#x27;, &#x27;週二&#x27;, &#x27;週二&#x27;, &#x27;週三&#x27;],
+&#x27;item&#x27;:  [&#x27;拿鐵&#x27;, &#x27;司康&#x27;, &#x27;拿鐵&#x27;, &#x27;美式&#x27;, &#x27;司康&#x27;],
+&#x27;price&#x27;: [120,   75,    120,   90,    75],
+&#x27;qty&#x27;:   [4,     6,     5,     3,     4],
+})
+
+# 新增計算欄位：一行整欄自動相乘！
+df[&#x27;revenue&#x27;] = df[&#x27;price&#x27;] * df[&#x27;qty&#x27;]
+print(df)
+print(&#x27;\n總營收：&#x27;, df[&#x27;revenue&#x27;].sum(), &#x27;元 | 平均單筆：&#x27;, df[&#x27;revenue&#x27;].mean(), &#x27;元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：Excel 超過十萬列就會卡到當機，但 Pandas 處理一百萬列資料篩選與統計只要不到一秒鐘！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> Pandas 資料清洗：秒速抓缺值 fillna() 與多條件篩選</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>資料清洗四劍客：</strong>
+<ul>
+  <li><strong>抓缺值</strong>：<code>df.isna().sum()</code> 一眼看穿哪欄漏最多。</li>
+  <li><strong>補／刪缺值</strong>：<code>fillna(中位數)</code> 或 <code>dropna()</code>。</li>
+  <li><strong>去重複列</strong>：<code>df.drop_duplicates(subset=['email'])</code> 一行搞定！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 pandas_clean.py</div><pre><code>import pandas as pd
+
+df = pd.DataFrame({
+&#x27;sensor&#x27;: [&#x27;S1&#x27;, &#x27;S2&#x27;, &#x27;S3&#x27;, &#x27;S4&#x27;],
+&#x27;temp&#x27;:   [25.0, None, 33.5, 27.0],
+&#x27;zone&#x27;:   [&#x27;北區&#x27;, &#x27;南區&#x27;, &#x27;北區&#x27;, &#x27;南區&#x27;],
+})
+
+# 1. 檢查缺值並用該欄中位數安全補齊（不改壞原表）
+print(&#x27;各欄缺值數：&#x27;, df.isna().sum().to_dict())
+df[&#x27;temp&#x27;] = df[&#x27;temp&#x27;].fillna(df[&#x27;temp&#x27;].median())
+
+# 2. 條件篩選：找出「北區 且 溫度 &gt;= 26」的異常感測器
+hot_north = df[(df[&#x27;zone&#x27;] == &#x27;北區&#x27;) &amp; (df[&#x27;temp&#x27;] &gt;= 26)]
+print(&#x27;\n篩選結果：&#x27;)
+print(hot_north)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：篩選條件很長時也可以用 df.query(&quot;zone == &#x27;北區&#x27; and temp &gt;= 26&quot;)，寫起來更像自然英文喔！</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> Pandas 殺手級招式：groupby() 五行做出樞紐分析報表</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>Split-Apply-Combine 三步直覺：</strong>
+<ul>
+  <li><strong>Split（分組）</strong>：<code>df.groupby('item')</code> 把同品項聚在一起。</li>
+  <li><strong>Apply（計算）</strong>：<code>.agg(total_rev=('revenue', 'sum'))</code> 算彙總。</li>
+  <li><strong>Combine（排序輸出）</strong>：<code>.sort_values(..., ascending=False)</code> 出排行榜！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 pandas_groupby.py</div><pre><code>import pandas as pd
+
+df = pd.DataFrame({
+&#x27;item&#x27;:    [&#x27;拿鐵&#x27;, &#x27;司康&#x27;, &#x27;拿鐵&#x27;, &#x27;美式&#x27;, &#x27;司康&#x27;],
+&#x27;qty&#x27;:     [4,     6,     5,     3,     4],
+&#x27;revenue&#x27;: [480,   450,   600,   270,   300],
+})
+
+# ⭐ 殺手級招式：groupby() 分組聚合 ＋ 依營收由高到低排行！
+summary = (
+df.groupby(&#x27;item&#x27;, as_index=False)
+.agg(total_qty=(&#x27;qty&#x27;, &#x27;sum&#x27;), total_rev=(&#x27;revenue&#x27;, &#x27;sum&#x27;))
+.sort_values(&#x27;total_rev&#x27;, ascending=False)
+)
+print(summary.to_string(index=False))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：小括號把多行鏈式呼叫包起來（Method Chaining），讀起來由上往下像讀英文句子一樣順暢！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> Matplotlib 視覺化 ①：畫出實驗報告等級的高解析度趨勢圖</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>畫圖必備黃金範本：</strong>
+<ul>
+  <li><strong>繁中防亂碼兩行</strong>：設定 <code>font.sans-serif</code> 與 <code>axes.unicode_minus = False</code>。</li>
+  <li><strong>折線用 <code>ax.plot()</code></strong>、<strong>長條用 <code>ax.bar()</code></strong>。</li>
+  <li><strong>高畫質匯出</strong>：<code>fig.tight_layout()</code> 防切字 ＋ <code>fig.savefig(..., dpi=300)</code>！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 plot_revenue.py</div><pre><code>import matplotlib.pyplot as plt
+
+# 設定繁體中文字型（macOS: PingFang TC / Windows: Microsoft JhengHei）
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;PingFang TC&#x27;, &#x27;Microsoft JhengHei&#x27;, &#x27;DejaVu Sans&#x27;]
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False   # 讓負號正常顯示！
+
+days = [&#x27;週一&#x27;, &#x27;週二&#x27;, &#x27;週三&#x27;, &#x27;週四&#x27;, &#x27;週五&#x27;]
+rev  = [930, 870, 1120, 1050, 1480]
+
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.plot(days, rev, marker=&#x27;o&#x27;, linewidth=2.5, color=&#x27;#0f766e&#x27;, label=&#x27;每日營收&#x27;)
+ax.set_title(&#x27;本週咖啡廳每日營收趨勢&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+ax.set_xlabel(&#x27;星期&#x27;)
+ax.set_ylabel(&#x27;營收（新台幣）&#x27;)
+ax.grid(True, linestyle=&#x27;--&#x27;, alpha=0.4)
+ax.legend()
+fig.tight_layout()
+fig.savefig(&#x27;weekly_revenue.png&#x27;, dpi=300)   # 300 DPI 高解析度直接放報告！
+print(&#x27;✅ 已輸出高解析度圖表：weekly_revenue.png (300 DPI)&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果還想讓圖表更美觀，加上 seaborn 套件一行 sns.set_theme(style=&#x27;whitegrid&#x27;) 就能瞬間套用現代配色！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> Matplotlib 視覺化 ②：選對圖表類型與 subplots 並排儀表板</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>四大圖表一眼選對：</strong>
+<ul>
+  <li><strong>折線圖 <code>plot</code></strong>：時間序列、訊號波形、成長趨勢。</li>
+  <li><strong>長條圖 <code>bar</code></strong>：不同商品、部門、組別的數值高低比較。</li>
+  <li><strong>散佈圖 <code>scatter</code> / 直方圖 <code>hist</code></strong>：相關性觀察與分布型態。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 plot_subplots.py</div><pre><code>import matplotlib.pyplot as plt
+
+items = [&#x27;拿鐵&#x27;, &#x27;司康&#x27;, &#x27;美式&#x27;]
+revs  = [1080, 750, 270]
+temps = [22, 25, 28, 31, 34]
+iced_cups = [18, 26, 35, 48, 55]
+
+# 一次建立 1 列 2 欄並排子圖（左：長條圖，右：散佈圖）
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+
+ax1.bar(items, revs, color=[&#x27;#0f766e&#x27;, &#x27;#4f46e5&#x27;, &#x27;#d97706&#x27;])
+ax1.set_title(&#x27;各商品營收排行（長條圖）&#x27;)
+ax1.set_ylabel(&#x27;新台幣&#x27;)
+
+ax2.scatter(temps, iced_cups, s=80, color=&#x27;#dc2626&#x27;)
+ax2.set_title(&#x27;氣溫 vs 冰飲銷量（散佈圖）&#x27;)
+ax2.set_xlabel(&#x27;氣溫 (°C)&#x27;)
+ax2.set_ylabel(&#x27;冰飲杯數&#x27;)
+
+fig.tight_layout()
+fig.savefig(&#x27;cafe_dashboard.png&#x27;, dpi=300)
+print(&#x27;✅ 已輸出雙圖並排儀表板：cafe_dashboard.png&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：記得最後一定要呼叫 fig.tight_layout()，Matplotlib 會自動調整子圖間距避免兩張圖的標題跟標籤撞在一起！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 實驗報告明天要交，畫出來的圖中文標題全變豆腐塊 □□□！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：把那兩行 plt.rcParams 存進你的筆記片段，以後畫中文圖表永遠一次成功！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 用 for 迴圈跑 50 萬筆感測器 DataFrame，電腦風扇狂轉了 15 秒！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：如果邏輯有 if/else 分支，也可以用 np.where(df[&#x27;temp&#x27;] &gt;= 30, &#x27;高溫&#x27;, &#x27;正常&#x27;) 一樣享受整欄向量化極速！</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 深度觀念辨析 ①：何時用原生 list/dict，何時該請出 NumPy / Pandas？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>學會 Pandas 之後，是不是連 10 筆小資料都要 <code>import pandas</code>？</span></div><div class="qa-a"><strong>不需要！</strong><code>import pandas</code> 光是載入套件就要花 ~0.3 秒與數十 MB 記憶體。如果只是幾十筆設定、商業物件（像 Ch 09 咖啡廳系統）或純文字小工具，用 Python 原生 <code>list / dict / class</code> 最輕巧迅速！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>那什麼場景請出 <code>NumPy</code> 最對味？</span></div><div class="qa-a">大量<strong>同型態純數值運算</strong>：訊號濾波、矩陣線性代數、影像像素陣列、物理／電路模擬、機器學習特徵向量。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>什麼場景請出 <code>Pandas</code> 最對味？</span></div><div class="qa-a">讀取 <strong>CSV / Excel 表格</strong>、處理含缺值的問卷或實驗紀錄、依分類做 <code>groupby</code> 樞紐統計與時間序列分析！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：原生容器輕巧靈活、NumPy 專攻純數值矩陣、Pandas 專攻表格資料分析——三者各司其職！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 深度觀念辨析 ②：Pandas 的 df.loc[] 跟 df.iloc[] 到底差在哪？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>這兩個長得超像，怎麼一句話永久記住它們的差別？</span></div><div class="qa-a">看開頭字母！<strong><code>iloc</code> = integer location（整數位置）</strong>，跟 Python 清單一樣從 0 開始數位置（<code>df.iloc[0:3, 0:2]</code> 含頭不含尾）；<strong><code>loc</code> = label location（名稱標籤）</strong>，用列標籤跟欄位名稱取值（<code>df.loc[0:2, 'item':'qty']</code>）！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>實務上改寫表格裡某幾列的值，為什麼建議用 <code>df.loc[條件, '欄位'] = 新值</code>？</span></div><div class="qa-a">因為如果寫成 <code>df[條件]['欄位'] = 新值</code>，很容易觸發著名的 <code>SettingWithCopyWarning</code>（可能改到暫存複本、原表根本沒改到！）；一律用 <strong><code>df.loc[條件, '欄位'] = 新值</code></strong> 最安全乾淨！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>想快速取單一欄位，寫 <code>df['price']</code> 跟 <code>df.price</code> 哪個比較好？</span></div><div class="qa-a">永遠推薦 <strong><code>df['price']</code></strong>！如果欄位名有空白或跟方法撞名（例如欄位叫 <code>count</code> 或 <code>mean</code>），點號寫法會直接出包！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：口訣：iloc 靠數字位置、loc 靠名字標籤；條件改值一律用 df.loc[條件, 欄名] = 值！</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 概念追蹤測驗 ①：NumPy 向量化與 axis=0 vs axis=1</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>import numpy as np
+a = np.array([[10, 20],
+[30, 40]])
+print(a.sum(axis=0), a.sum(axis=1))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：只要腦中浮現 P.6 那張往下／往右的箭頭圖，axis=0/1 永遠不會答錯！</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 概念追蹤測驗 ②：Pandas 多條件布林遮罩寫法</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code># 目標：從 DataFrame df 篩選出「price &gt;= 100 且 qty &gt;= 2」的列
+# 哪一行才是 Pandas 正確的向量化篩選寫法？
+print(&#x27;選出不會噴 ValueError 的正確寫法！&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：忘記加小括號是 Pandas 新手最常遇到的 Syntax/TypeError 之一，記住「條件必括號、連接用 &amp; / |」！</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 點擊底線檢核六大科學運算與視覺化核心心法</h2><ol class="h-checklist"><li><strong>1. 為什麼 NumPy 陣列向量化運算比原生 list + for 快上數十倍？</strong><br><span class="h-ans">👉 同型態數字緊密連續排列在記憶體，底層整排平行計算免逐個檢查型態</span></li><li><strong>2. 在 NumPy / Pandas 中同時篩選兩個條件，應該用什麼運算子與括號？</strong><br><span class="h-ans">👉 用 &amp;（且）、|（或）、~（非），且每個比較條件都必須加小括號</span></li><li><strong>3. 二維表格中 axis=0 與 axis=1 分別代表哪個方向？</strong><br><span class="h-ans">👉 axis=0 往下跨列算各欄統計；axis=1 往右跨欄算每列統計</span></li><li><strong>4. Pandas 用哪一行就能做出像 Excel 樞紐分析表一樣的分組加總？</strong><br><span class="h-ans">👉 df.groupby(&#x27;欄位&#x27;).agg(...)</span></li><li><strong>5. Matplotlib 畫圖避免中文標題變豆腐塊與負號異常，開頭必設哪兩個參數？</strong><br><span class="h-ans">👉 plt.rcParams[&#x27;font.sans-serif&#x27;] 與 plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False</span></li><li><strong>6. 匯出高解析度實驗報告圖表、同時避免標題被切邊的標準兩行？</strong><br><span class="h-ans">👉 fig.tight_layout() 與 fig.savefig(&#x27;out.png&#x27;, dpi=300)</span></li></ol></section>
+  </main>
+</body>
+</html>

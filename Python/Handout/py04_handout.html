@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 04：資料容器 — List、Tuple、Dict 與 Set — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py04_containers.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py04_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 04 閱讀版講義</div>
+      <h1>📄 Ch 04：資料容器 — List、Tuple、Dict 與 Set</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 21 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 為什麼需要資料容器？四大家族全景比較</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> 圖解：List 清單與 Index（正負索引）的對應關係</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> list 清單基礎：索引、負索引、切片與動態增刪</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> list 排序與進階技巧：sort() vs sorted() 與 key 規則</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 圖解：為什麼淺拷貝改內層會連動？deepcopy 怎麼解？</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> list 拷貝大坑：參照別名、淺拷貝（Shallow）與深拷貝（Deep）</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> tuple 不可變元組與超優雅的解包（Unpacking）</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> dict 字典：鍵值對（Key-Value）與防當機查詢</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 字典實戰統計術：Counter 排行榜與 defaultdict 分組</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 圖解：Set 集合交聯差集（互動文氏圖）</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> set 集合：自動去重、交聯差集與極速查詢</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 咖啡店點餐系統驚魂記：改了 A 桌訂單，B 桌竟然跟著換成去冰！</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 巢狀資料實戰：List of Dicts（最常見的表格與 JSON 格式）</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 圖解：為什麼 set / dict 查找比 list 快上千倍？</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 容器選型決策樹：什麼情境該用哪一種容器？</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 推導式進階：一行打造乾淨的 List / Dict / Set</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 活動報到系統大卡頓：十萬筆名單比對竟然跑了半分鐘！</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> 深度觀念辨析 ①：為什麼 list 不能當字典的鍵？空集合為什麼不能寫 {}？</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> 深度觀念辨析 ②：append vs extend、in 查字典到底在查什麼？</a></li><li><a href="#sec-22"><span class="toc-p">P.22</span> 預測輸出測驗 ①：清單參照與淺拷貝追蹤</a></li><li><a href="#sec-23"><span class="toc-p">P.23</span> 預測輸出測驗 ②：字典 .get() 與集合差集</a></li><li><a href="#sec-24"><span class="toc-p">P.24</span> 預測輸出測驗 ③：sort() 回傳值與單元素 Tuple</a></li><li><a href="#sec-26"><span class="toc-p">P.26</span> 點擊底線檢核六大資料容器核心心法</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 21 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：學資料容器最大的秘訣不是死背方法名稱，而是記住每種容器的「個性」：有序嗎？能修改嗎？能重複嗎？查找快不快？</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 為什麼需要資料容器？四大家族全景比較</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>選擇容器的三個關鍵問題：</strong>
+<ul>
+  <li><strong>需要順序嗎？</strong><code>list</code> 與 <code>tuple</code> 都有編號索引（0, 1, 2…）。</li>
+  <li><strong>需要防呆鎖死嗎？</strong>資料不該被意外改動時，選不可變的 <code>tuple</code>。</li>
+  <li><strong>需要快速查詢或去重嗎？</strong>找 <code>dict</code>（鍵查值）或 <code>set</code>（判斷在不在）效率最高。</li>
+</ul></div>
+<div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">容器</th>
+          <th style="width:20%;">生活比喻</th>
+          <th style="width:14%;">可修改</th>
+          <th style="width:14%;">可重複</th>
+          <th style="width:34%;">最擅長的任務</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><code>list</code></strong><br><code>[1, 2]</code></td>
+          <td>有編號的置物櫃</td>
+          <td>✅ 可以</td>
+          <td>✅ 可以</td>
+          <td>依順序存放會增刪的資料（購物車、待辦清單）</td>
+        </tr>
+        <tr>
+          <td><strong><code>tuple</code></strong><br><code>(1, 2)</code></td>
+          <td>封口透明夾鏈袋</td>
+          <td>❌ 不可</td>
+          <td>✅ 可以</td>
+          <td>固定不變的組合（座標、日期、RGB 顏色）</td>
+        </tr>
+        <tr>
+          <td><strong><code>dict</code></strong><br><code>{"a": 1}</code></td>
+          <td>電話簿／標籤櫃</td>
+          <td>✅ 可以</td>
+          <td>鍵不可重複</td>
+          <td>用名稱（鍵）秒速查對應資料（價目表、設定檔）</td>
+        </tr>
+        <tr>
+          <td><strong><code>set</code></strong><br><code>{1, 2}</code></td>
+          <td>不重複簽到表</td>
+          <td>✅ 可以</td>
+          <td>❌ 自動去重</td>
+          <td>去除重複、比對共同名單、超快檢查是否存在</td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 實戰筆記：從 Python 3.7 起，dict 也會保留你新增鍵值的順序，但查資料時依然是用「鍵（key）」而不是位置編號！</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> 圖解：List 清單與 Index（正負索引）的對應關係</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側四行操作，點擊右側按鈕觀察清單格子與正負索引怎麼即時對應！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> list 清單基礎：索引、負索引、切片與動態增刪</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>日常最常用的五大 List 操作：</strong>
+<ul>
+  <li><strong>尾端加入</strong>：<code>cart.append(x)</code>，最常用也最省力。</li>
+  <li><strong>指定插隊</strong>：<code>cart.insert(idx, x)</code>，把項目插在指定位置。</li>
+  <li><strong>拿走項目</strong>：<code>cart.pop()</code> 依位置拿出；<code>cart.remove(x)</code> 依名字刪掉。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 shopping_list.py</div><pre><code>cart = [&#x27;鮮奶&#x27;, &#x27;雞蛋&#x27;, &#x27;吐司&#x27;]
+cart.append(&#x27;優格&#x27;)         # 加在最後面
+cart.insert(1, &#x27;蘋果&#x27;)      # 插在第 1 格（從 0 開始算）
+print(&#x27;目前清單：&#x27;, cart)
+print(&#x27;最後一項：&#x27;, cart[-1], &#x27;| 前兩項：&#x27;, cart[:2])
+taken = cart.pop()          # 拿走並回傳最後一項
+cart.remove(&#x27;雞蛋&#x27;)         # 依名稱刪除第一個符合項
+print(&#x27;拿走了：&#x27;, taken, &#x27;| 剩下：&#x27;, cart)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：切片 cart[:2] 永遠會產生一份「新清單」，不會改動原本的 cart；這點跟字串切片完全一致！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> list 排序與進階技巧：sort() vs sorted() 與 key 規則</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>排序兩大心法：</strong>
+<ul>
+  <li><strong><code>sorted(data)</code></strong>：回傳「排好的新清單」，原清單不受影響，最安全。</li>
+  <li><strong><code>data.sort()</code></strong>：原地把 <code>data</code> 排好，回傳值是 <code>None</code>（千萬別賦值！）。</li>
+  <li><strong><code>key=</code> 客製化排序</strong>：加上 <code>reverse=True</code> 由大到小，配 <code>key=</code> 可依任意欄位排序。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 sort_products.py</div><pre><code>prices = [120, 45, 300, 80]
+# 1. sorted() 回傳新清單，原清單不動！
+cheap_first = sorted(prices)
+print(&#x27;原清單：&#x27;, prices)
+print(&#x27;由小到大：&#x27;, cheap_first)
+
+# 2. 進階：依自訂規則（key）排序商品
+items = [(&#x27;珍珠奶茶&#x27;, 65), (&#x27;美式咖啡&#x27;, 50), (&#x27;抹茶拿鐵&#x27;, 85)]
+by_price = sorted(items, key=lambda x: x[1], reverse=True)
+print(&#x27;由貴到便宜：&#x27;, by_price)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：Python 內建的排序演算法（Timsort）是「穩定排序」，意思是當兩個商品價格相同時，它們原本的先後順序會被完整保留。</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 圖解：為什麼淺拷貝改內層會連動？deepcopy 怎麼解？</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側第 4、5、8 行，切換右側「淺拷貝」與「深拷貝」一眼看穿連動秘密！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> list 拷貝大坑：參照別名、淺拷貝（Shallow）與深拷貝（Deep）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>三種複製層級一次看懂：</strong>
+<ul>
+  <li><strong>直接賦值 <code>b = a</code></strong>：同一物件，改外層、改內層都會互相影響。</li>
+  <li><strong>淺拷貝 <code>a.copy()</code></strong>：外層獨立，但內層的小清單／字典依然共享。</li>
+  <li><strong>深拷貝 <code>copy.deepcopy(a)</code></strong>：裡外徹底複製，互不干擾。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 copy_trap.py</div><pre><code>import copy
+
+team_a = [&#x27;小美&#x27;, [&#x27;咖啡&#x27;, &#x27;蛋糕&#x27;]]
+alias = team_a                  # 1. 別名：同一張清單！
+shallow = team_a.copy()         # 2. 淺拷貝：外層分開，內層共用！
+deep = copy.deepcopy(team_a)    # 3. 深拷貝：裡外完全獨立！
+
+team_a[0] = &#x27;阿明&#x27;              # 改外層元素
+team_a[1].append(&#x27;餅乾&#x27;)        # 改內層小清單！
+
+print(&#x27;alias  :&#x27;, alias)
+print(&#x27;shallow:&#x27;, shallow)
+print(&#x27;deep   :&#x27;, deep)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：也千萬別用 grid = [[0] * 3] * 3 來建二維表格！這會讓三列指向同一個小清單，改第一格整欄全變；請改用 [[0] * 3 for _ in range(3)]。</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> tuple 不可變元組與超優雅的解包（Unpacking）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>Tuple 三大超實用場合：</strong>
+<ul>
+  <li><strong>防呆固定資料</strong>：經緯度、RGB 色碼 <code>(255, 128, 0)</code>、資料庫一筆唯讀紀錄。</li>
+  <li><strong>優雅解包</strong>：<code>first, *rest = data</code> 一行拆開資料，不必寫一堆 <code>[0]</code>、<code>[1]</code>。</li>
+  <li><strong>單元素逗號陷阱</strong>：只有一項時一定要寫 <code>(42,)</code>，漏掉逗號會變成普通數字！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 tuple_unpack.py</div><pre><code># 1. 不可變元組：適合放不該被誤改的固定組合
+taipei = (25.0330, 121.5654)
+lat, lng = taipei                 # 解包（Unpacking）超直覺！
+print(f&#x27;緯度 {lat}, 經度 {lng}&#x27;)
+
+# 2. 星號解包：輕鬆切出頭、中間、尾
+scores = (98, 88, 85, 79, 62)
+highest, *middle, lowest = scores
+print(&#x27;最高:&#x27;, highest, &#x27;| 中間:&#x27;, middle, &#x27;| 最低:&#x27;, lowest)
+
+# 3. 單元素 tuple 的小細節：一定要加逗號！
+not_tuple = (42)
+real_tuple = (42,)
+print(type(not_tuple).__name__, &#x27;vs&#x27;, type(real_tuple).__name__)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：在 Python 裡，函式一次回傳多個值（例如 return total, count）其實就是偷偷幫你打包成一個 tuple！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> dict 字典：鍵值對（Key-Value）與防當機查詢</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>字典防雷與常用三寶：</strong>
+<ul>
+  <li><strong>安全查詢 <code>.get(k, 預設值)</code></strong>：鍵不存在時回傳預設值，不會拋出 <code>KeyError</code> 當機。</li>
+  <li><strong>完整走訪 <code>.items()</code></strong>：同時拿到鍵與值，搭配 <code>for k, v in d.items():</code> 最清爽。</li>
+  <li><strong>現代合併 <code>d1 | d2</code></strong>：Python 3.9+ 支援用 <code>|</code> 合併成新字典，重複鍵以後者為準。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 menu_dict.py</div><pre><code>menu = {&#x27;美式&#x27;: 55, &#x27;拿鐵&#x27;: 75, &#x27;紅茶&#x27;: 40}
+menu[&#x27;烏龍&#x27;] = 45                 # 新增品項
+menu[&#x27;拿鐵&#x27;] = 80                 # 修改價格
+
+# 用 .get() 安全查價，找不到不會當機！
+print(&#x27;拿鐵價格：&#x27;, menu.get(&#x27;拿鐵&#x27;, 0))
+print(&#x27;抹茶價格：&#x27;, menu.get(&#x27;抹茶&#x27;, &#x27;尚未販售&#x27;))
+
+# 走訪所有鍵與值（最推薦用 .items()）
+for drink, price in menu.items():
+print(f&#x27;  {drink} -&gt; {price} 元&#x27;)
+
+# Python 3.9+ 用 | 輕鬆合併兩份菜單
+seasonal = {&#x27;草莓牛奶&#x27;: 95}
+full_menu = menu | seasonal
+print(&#x27;合併後品項數：&#x27;, len(full_menu))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：字典的「鍵（Key）」必須是不可變型態（例如字串、數字、元組）；而「值（Value）」沒有限制，可以是清單、甚至另一個字典！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 字典實戰統計術：Counter 排行榜與 defaultdict 分組</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>兩大資料整理神技：</strong>
+<ul>
+  <li><strong>計數排行榜</strong>：<code>Counter(data).most_common(3)</code> 一行算出前三名。</li>
+  <li><strong>自動歸檔分組</strong>：<code>defaultdict(list)</code> 遇到沒看過的新分類會自動開空清單。</li>
+  <li><strong>原生替代技</strong>：普通字典也能用 <code>d[k] = d.get(k, 0) + 1</code> 累加次數。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 vote_stats.py</div><pre><code>from collections import Counter, defaultdict
+
+votes = [&#x27;拉麵&#x27;, &#x27;咖哩&#x27;, &#x27;拉麵&#x27;, &#x27;壽司&#x27;, &#x27;拉麵&#x27;, &#x27;咖哩&#x27;]
+
+# 方法 1：Counter 一行完成計數與排行榜！
+tally = Counter(votes)
+print(&#x27;票數統計：&#x27;, dict(tally))
+print(&#x27;前兩名：&#x27;, tally.most_common(2))
+
+# 方法 2：defaultdict(list) 輕鬆依分類分組
+expenses = [(&#x27;餐飲&#x27;, 120), (&#x27;交通&#x27;, 35), (&#x27;餐飲&#x27;, 85), (&#x27;書本&#x27;, 320)]
+by_cat = defaultdict(list)
+for cat, cost in expenses:
+by_cat[cat].append(cost)
+print(&#x27;分類明細：&#x27;, dict(by_cat))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：Counter 甚至支援加減運算！例如 Counter(這週銷售) + Counter(上週銷售) 會自動把同商品數量加總起來。</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 圖解：Set 集合交聯差集（互動文氏圖）</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側 4 個運算子，點點看右側按鈕觀察文氏圖哪一塊亮起來！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> set 集合：自動去重、交聯差集與極速查詢</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>Set 四大超能力：</strong>
+<ul>
+  <li><strong>一秒去重</strong>：<code>set(raw_list)</code> 直接濾掉重複資料。</li>
+  <li><strong>集合運算</strong>：<code>&</code> 交集（都有）、<code>|</code> 聯集（全部）、<code>-</code> 差集（左有右無）、<code>^</code> 對稱差（只來一場）。</li>
+  <li><strong>極速 <code>in</code> 查找</strong>：檢查黑名單、敏感詞、已處理 ID 時，務必用 <code>set</code> 取代 <code>list</code>！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 event_set.py</div><pre><code>day1_raw = [&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;小美&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;]
+day1 = set(day1_raw)               # 自動去除重複！
+day2 = {&#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;, &#x27;佩珊&#x27;}
+
+print(&#x27;第一天不重複人數：&#x27;, len(day1))
+print(&#x27;兩天都有來（交集 &amp;）：&#x27;, sorted(day1 &amp; day2))
+print(&#x27;只來第一天（差集 -）：&#x27;, sorted(day1 - day2))
+print(&#x27;兩天總名單（聯集 |）：&#x27;, sorted(day1 | day2))
+print(&#x27;阿明有參加嗎？&#x27;, &#x27;阿明&#x27; in day1)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：因為 set 沒有固定順序，如果你需要「去重又保留原本出現順序」，可以用 list(dict.fromkeys(raw_list)) 這招小密技！</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 咖啡店點餐系統驚魂記：改了 A 桌訂單，B 桌竟然跟著換成去冰！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：只要看到「修改一筆資料，其他筆莫名其妙跟著變」，99% 都是共享參照（Aliasing）或淺拷貝惹的禍！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 巢狀資料實戰：List of Dicts（最常見的表格與 JSON 格式）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>操作表格資料的三個黃金招式：</strong>
+<ul>
+  <li><strong>彙總計算</strong>：<code>sum(row['qty'] * row['price'] for row in orders)</code>。</li>
+  <li><strong>條件篩選</strong>：<code>[row for row in orders if row['price'] >= 60]</code>。</li>
+  <li><strong>極值與排行</strong>：<code>max(orders, key=lambda r: r['price'])</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 orders_table.py</div><pre><code>orders = [
+{&#x27;id&#x27;: 101, &#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;qty&#x27;: 2, &#x27;price&#x27;: 75},
+{&#x27;id&#x27;: 102, &#x27;item&#x27;: &#x27;司康&#x27;, &#x27;qty&#x27;: 3, &#x27;price&#x27;: 55},
+{&#x27;id&#x27;: 103, &#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;qty&#x27;: 1, &#x27;price&#x27;: 75},
+]
+
+# 1. 計算總營業額（每筆 數量 * 單價 再加總）
+revenue = sum(o[&#x27;qty&#x27;] * o[&#x27;price&#x27;] for o in orders)
+print(&#x27;總營業額：&#x27;, revenue, &#x27;元&#x27;)
+
+# 2. 篩選出「拿鐵」的訂單編號
+latte_ids = [o[&#x27;id&#x27;] for o in orders if o[&#x27;item&#x27;] == &#x27;拿鐵&#x27;]
+print(&#x27;拿鐵訂單編號：&#x27;, latte_ids)
+
+# 3. 找出金額最高的那一筆訂單
+top_order = max(orders, key=lambda o: o[&#x27;qty&#x27;] * o[&#x27;price&#x27;])
+print(&#x27;最高金額訂單：&#x27;, top_order[&#x27;id&#x27;], top_order[&#x27;item&#x27;])</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：後面讀 CSV 檔用 csv.DictReader 或讀 JSON 檔用 json.load() 時，拿到的資料結構就是這種 list[dict]！</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 圖解：為什麼 set / dict 查找比 list 快上千倍？</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側兩段寫法，切換右側按鈕感受「1 步直達」跟「逐格掃描」的差距！</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 容器選型決策樹：什麼情境該用哪一種容器？</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>寫程式前的三秒健檢：</strong>
+<ul>
+  <li><strong>會一直問「這東西在不在裡面」嗎？</strong>→ 立刻把清單轉成 <code>set</code>。</li>
+  <li><strong>需要「用名稱查對應數值」嗎？</strong>→ 用 <code>dict</code>，別建兩條平行 <code>list</code>！</li>
+  <li><strong>這組資料不該被中途修改嗎？</strong>→ 裝進 <code>tuple</code> 鎖起來。</li>
+</ul></div>
+<div class="h-table-wrap"><table class="py-table">
+      <thead>
+        <tr>
+          <th style="width:36%;">你遇到的實務需求</th>
+          <th style="width:20%;">最佳容器</th>
+          <th style="width:44%;">為什麼選它？</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>紀錄有先後順序、會增減的待辦事項</td>
+          <td><strong><code>list</code></strong></td>
+          <td>支援索引切片、排序與彈性增刪</td>
+        </tr>
+        <tr>
+          <td>回傳座標、日期或當字典的複合鍵</td>
+          <td><strong><code>tuple</code></strong></td>
+          <td>不可變能防呆，且可雜湊（Hashable）</td>
+        </tr>
+        <tr>
+          <td>依商品編號查庫存、依帳號查設定</td>
+          <td><strong><code>dict</code></strong></td>
+          <td>鍵查值瞬間完成，語意一目了然</td>
+        </tr>
+        <tr>
+          <td>過濾重複 Email、快速檢查是否在白名單</td>
+          <td><strong><code>set</code></strong></td>
+          <td>自動去重、交聯差集與極速 <code>in</code> 查找</td>
+        </tr>
+        <tr>
+          <td>統計詞頻、投票排行榜</td>
+          <td><strong><code>Counter</code></strong></td>
+          <td>專為計數設計，內建 <code>most_common()</code></td>
+        </tr>
+      </tbody>
+    </table></div>
+<div class="h-tip">💡 薛教授 實戰筆記：避免維護兩條「平行清單」（例如 names = [...] 配 scores = [...]），只要少刪一格就會整個錯位；請用 dict 或 list[dict] 把相關欄位綁在一起！</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 推導式進階：一行打造乾淨的 List / Dict / Set</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>推導式三大高頻用途：</strong>
+<ul>
+  <li><strong>集合清洗去重</strong>：<code>{s.strip().lower() for s in raw}</code>。</li>
+  <li><strong>字典篩選轉換</strong>：<code>{k: v * 0.9 for k, v in menu.items() if v >= 50}</code>。</li>
+  <li><strong>建立反查字典</strong>：<code>{v: k for k, v in mapping.items()}</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 comprehensions.py</div><pre><code>raw_tags = [&#x27;  Python &#x27;, &#x27;AI&#x27;, &#x27;python&#x27;, &#x27; Data &#x27;, &#x27;ai&#x27;]
+
+# 1. Set 推導式：清洗空白、轉小寫、同時去重！
+clean_tags = {t.strip().lower() for t in raw_tags}
+print(&#x27;乾淨標籤集合：&#x27;, sorted(clean_tags))
+
+# 2. Dict 推導式：建立「商品 -&gt; 九折價」新價目表
+menu = {&#x27;拿鐵&#x27;: 80, &#x27;紅茶&#x27;: 40, &#x27;司康&#x27;: 60}
+sale = {k: int(v * 0.9) for k, v in menu.items() if v &gt;= 50}
+print(&#x27;滿 50 九折表：&#x27;, sale)
+
+# 3. Dict 鍵值反轉（如 代碼 -&gt; 名稱 轉成 名稱 -&gt; 代碼）
+code_to_city = {&#x27;TPE&#x27;: &#x27;台北&#x27;, &#x27;TXG&#x27;: &#x27;台中&#x27;, &#x27;KHH&#x27;: &#x27;高雄&#x27;}
+city_to_code = {v: k for k, v in code_to_city.items()}
+print(&#x27;反查表：&#x27;, city_to_code)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：記得：推導式是用來「建立新容器」的！千萬不要為了執行 print() 等副作用而寫推導式。</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 活動報到系統大卡頓：十萬筆名單比對竟然跑了半分鐘！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：只要看到「迴圈裡面寫 if x in big_list:」，腦中就要亮起黃燈：立刻思考能不能先把 big_list 轉成 set！</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> 深度觀念辨析 ①：為什麼 list 不能當字典的鍵？空集合為什麼不能寫 {}？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>把 <code>list</code> 當成 <code>dict</code> 的鍵（或塞進 <code>set</code>）時，為什麼會跳出 <code>TypeError: unhashable type: 'list'</code>？</span></div><div class="qa-a">因為 <code>dict</code> 和 <code>set</code> 靠「雜湊值（Hash，就像固定不變的指紋）」決定資料要放進哪一格！如果鍵是可變的 <code>list</code>，放進去後內容改了、指紋就對不上，系統會再也找不到它。解法：改用不可變的 <strong><code>tuple</code></strong>（例如用 <code>(25.0, 121.5)</code> 當座標鍵）！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>我想建立一個空集合，寫 <code>s = {}</code> 為什麼跑 <code>s.add(1)</code> 會報錯？</span></div><div class="qa-a">因為 Python 歷史上把空大括號 <code>{}</code> 保留給了更常用的<strong>空字典 <code>dict</code></strong>！所以建立空集合一定要寫 <strong><code>s = set()</code></strong>，有初始元素時才可以用 <code>{1, 2, 3}</code>。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>那 <code>tuple</code> 裡面如果包了一個 <code>list</code>，例如 <code>([1, 2], 3)</code>，它能當字典的鍵嗎？</span></div><div class="qa-a">不行喔！一個元組必須「裡面每一層元素都不可變」，才能擁有穩定的雜湊指紋。只要裡面混進可變的 <code>list</code>，一樣會報 <code>unhashable type</code>。</div>
+<div class="h-tip">💡 薛教授 實戰筆記：簡單記法：不可變（int、str、tuple）就能當鍵、能進集合；可變（list、dict、set）就不行！</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> 深度觀念辨析 ②：append vs extend、in 查字典到底在查什麼？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>對清單做 <code>a.append([3, 4])</code> 跟 <code>a.extend([3, 4])</code> 差在哪？</span></div><div class="qa-a">假設 <code>a = [1, 2]</code>：<code>a.append([3, 4])</code> 會把整個小清單當成一格塞進去，變成 <code>[1, 2, [3, 4]]</code>（長度變 3）；而 <code>a.extend([3, 4])</code> 是把裡面的元素逐一接在後面，變成 <code>[1, 2, 3, 4]</code>（長度變 4）！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>對字典寫 <code>'台北' in code_to_city</code> 時，Python 是在查鍵（Key）還是查值（Value）？</span></div><div class="qa-a">永遠是查<strong>鍵（Key）</strong>！如果你真的要檢查某個值存不存在，要明確寫 <code>'台北' in code_to_city.values()</code>（注意查值會逐一掃描，速度比查鍵慢）。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>刪除字典裡的某個鍵，用 <code>del d[k]</code> 跟 <code>d.pop(k, None)</code> 哪個比較安全？</span></div><div class="qa-a"><code>del d[k]</code> 如果鍵不存在會直接噴 <code>KeyError</code> 當機；<code>d.pop(k, None)</code> 不但能順便拿回被刪掉的值，鍵不存在時也只會安靜回傳 <code>None</code>，在實務上安全得多！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：不確定某個容器方法會「改動原物件」還是「回傳新物件」時，直接在 Colab 或終端機印出來測兩行，是最快的確認方式。</div></section><section class="h-sec" id="sec-22"><h2><span class="h-num">P.22</span> 預測輸出測驗 ①：清單參照與淺拷貝追蹤</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>a = [1, [2, 3]]
+b = a.copy()
+a[0] = 99
+a[1].append(4)
+print(b)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：先在腦中畫出外層箱子與內層小盒子的箭頭，淺拷貝陷阱再也騙不到你！</div></section><section class="h-sec" id="sec-23"><h2><span class="h-num">P.23</span> 預測輸出測驗 ②：字典 .get() 與集合差集</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>stock = {&#x27;蘋果&#x27;: 5, &#x27;香蕉&#x27;: 0}
+x = stock.get(&#x27;香蕉&#x27;, 10)
+y = stock.get(&#x27;芒果&#x27;, 10)
+s = {1, 2, 3} - {2, 3, 4}
+print(x, y, s)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：記住：.get() 只在「鍵完全不存在」時才會啟用預設值，值為 0 或空字串時都不會被蓋掉！</div></section><section class="h-sec" id="sec-24"><h2><span class="h-num">P.24</span> 預測輸出測驗 ③：sort() 回傳值與單元素 Tuple</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>nums = [3, 1, 2]
+res = nums.sort()
+t = (5)
+print(res, nums, type(t).__name__)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這兩題都是真實專案裡最常讓人抓頭的小細節，測完就牢牢記住了！</div></section><section class="h-sec" id="sec-26"><h2><span class="h-num">P.26</span> 點擊底線檢核六大資料容器核心心法</h2><ol class="h-checklist"><li><strong>1. 想保留原清單不動、取得排好序的新清單，要用 sort() 還是 sorted()？</strong><br><span class="h-ans">👉 sorted(data)（.sort() 會原地修改並回傳 None）</span></li><li><strong>2. 複製「清單包清單」或「清單包字典」避免內層連動，應該用？</strong><br><span class="h-ans">👉 copy.deepcopy(data)</span></li><li><strong>3. 建立只有一個元素的 tuple 與建立空 set，正確寫法分別是？</strong><br><span class="h-ans">👉 (42,) 與 set()（注意 {} 是空字典）</span></li><li><strong>4. 查詢字典鍵值時，避免鍵不存在噴出 KeyError 的安全寫法？</strong><br><span class="h-ans">👉 d.get(key, 預設值)</span></li><li><strong>5. 在十萬筆名單裡反覆檢查 if x in data:，應該先轉成哪種容器提速？</strong><br><span class="h-ans">👉 set（雜湊查找平均 O(1)，比 list 快數千倍）</span></li><li><strong>6. 一句話快速統計清單中每個項目出現次數並取前三名？</strong><br><span class="h-ans">👉 Counter(data).most_common(3)</span></li></ol></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 10：資料持久化與網路 API 串接 — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py10_data_api.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py10_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 10 閱讀版講義</div>
+      <h1>📄 Ch 10：資料持久化與網路 API 串接</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四大階段（共 18 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 圖解：記憶體物件 ↔ 硬碟檔案（序列化與反序列化）</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> JSON 序列化與反序列化：跨語言最通用的資料交換格式</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> CSV 表格處理：csv.DictReader 告別脆弱的 split(&#x27;,&#x27;)</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 升級 Ch 09 咖啡廳：幫物件加上 to_dict() 與 from_dict() 存檔！</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 圖解：你的 Python 程式怎麼透過 REST API 向全世界拿資料？</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> 呼叫真實 REST API：requests.get() ＋ params ＋ resp.json()</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 網路不穩怎麼辦？timeout ＋ 指數退避重試（Exponential Backoff）</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> 安全解析真實巢狀 JSON：防禦性 .get() 與資料攤平</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 感測器收集程式半夜卡死 8 小時不動？原來忘了寫 timeout！</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 把報表 CSV 寄給指導教授，Excel 一雙擊全部變成火星文！</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 測試技巧：把「連網抓取」與「JSON 解析」拆開，離線秒測！</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 深度觀念辨析 ①：CSV、JSON 跟資料庫（SQLite）到底該選哪一個？</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 深度觀念辨析 ②：HTTP 常見狀態碼（200 / 401 / 404 / 429 / 500）怎麼快速判讀？</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 追蹤測驗 ①：JSON 還原與防禦性 .get()</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 觀念測驗 ②：網路程式與 CSV 編碼避雷</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 點擊底線檢核六大資料持久化與 API 核心心法</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四大階段（共 18 頁）</h2><div class="h-tip">💡 薛教授 實戰筆記：學會「讀寫標準檔案」加上「呼叫外部 API」，你的 Python 程式就正式從單機練習進化成能串接全世界的實用系統！</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 圖解：記憶體物件 ↔ 硬碟檔案（序列化與反序列化）</h2><div class="h-tip">💡 薛教授 實戰筆記：「序列化（Serialization）」聽起來很學術，其實就是把記憶體裡的物件「壓成可存檔的文字」；「反序列化」就是「讀回來變回 Python 物件」！</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> JSON 序列化與反序列化：跨語言最通用的資料交換格式</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>JSON 四大常用函式：</strong>
+<ul>
+  <li><strong><code>json.dumps(obj)</code> / <code>json.loads(s)</code></strong>：在物件與字串之間轉換。</li>
+  <li><strong><code>json.dump(obj, f)</code> / <code>json.load(f)</code></strong>：直接寫入或讀取檔案。</li>
+  <li><strong>必備參數</strong>：<code>ensure_ascii=False, indent=2</code> 讓中文排版超美！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 json_demo.py</div><pre><code>import json
+
+state = {
+&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;,
+&#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1},
+&#x27;is_open&#x27;: True,
+}
+
+# 1. 轉成易讀的 JSON 字串（ensure_ascii=False 讓中文不變 \uXXXX！）
+text = json.dumps(state, ensure_ascii=False, indent=2)
+print(&#x27;=== JSON 字串 ===&#x27;)
+print(text)
+
+# 2. 從 JSON 字串還原回 Python 字典
+restored = json.loads(text)
+print(&#x27;還原後司康庫存：&#x27;, restored[&#x27;inventory&#x27;][&#x27;司康&#x27;], &#x27;| 型態：&#x27;, type(restored).__name__)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：搭配 Ch 02 學過的 Path(&#x27;state.json&#x27;).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding=&#x27;utf-8&#x27;) 一行就能安全存檔！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> CSV 表格處理：csv.DictReader 告別脆弱的 split(&#x27;,&#x27;)</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>CSV 處理三大避雷點：</strong>
+<ul>
+  <li><strong>讀出來全是字串</strong>：數字欄位記得轉 <code>int()</code> 或 <code>float()</code>。</li>
+  <li><strong>防 Excel 亂碼</strong>：寫檔用 <code>encoding='utf-8-sig'</code>（帶 BOM 標記）。</li>
+  <li><strong>防多餘空行</strong>：Windows 寫 CSV 時 <code>open()</code> 記得加 <code>newline=''</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 csv_dict_demo.py</div><pre><code>import csv
+import io
+
+csv_text = &quot;&quot;&quot;item,price,qty
+拿鐵,120,2
+司康,75,3
+美式,90,1&quot;&quot;&quot;
+
+# 用 csv.DictReader 讀取：每一列自動變成有欄位名的字典！
+reader = csv.DictReader(io.StringIO(csv_text))
+rows = list(reader)
+total = sum(int(r[&#x27;price&#x27;]) * int(r[&#x27;qty&#x27;]) for r in rows)
+
+print(&#x27;讀入筆數：&#x27;, len(rows), &#x27;| 第 1 筆：&#x27;, rows[0])
+print(&#x27;總銷售額：&#x27;, total, &#x27;元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這裡為了讓網頁可直接實跑用 io.StringIO 模擬檔案；實際開硬碟檔案只要換成 with open(&#x27;sales.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;) as f: 即可！</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 升級 Ch 09 咖啡廳：幫物件加上 to_dict() 與 from_dict() 存檔！</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>物件持久化的黃金雙方法：</strong>
+<ul>
+  <li><strong><code>obj.to_dict()</code></strong>：把物件轉成純字典，輕鬆存進 JSON 檔。</li>
+  <li><strong><code>Class.from_dict(d)</code></strong>：把讀回來的字典還原成有完整方法的物件。</li>
+  <li><strong>跨重啟保留狀態</strong>：打烊存檔、隔天開店讀回，營業紀錄零遺失！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 member_persist.py</div><pre><code>import json
+
+class Member:
+def __init__(self, mid: str, name: str, points: int = 0):
+self.mid, self.name, self.points = mid, name, points
+
+def to_dict(self) -&gt; dict:
+&quot;&quot;&quot;把物件轉成可存進 JSON 的純字典。&quot;&quot;&quot;
+return {&#x27;mid&#x27;: self.mid, &#x27;name&#x27;: self.name, &#x27;points&#x27;: self.points}
+
+@classmethod
+def from_dict(cls, data: dict) -&gt; &#x27;Member&#x27;:
+&quot;&quot;&quot;從 JSON 字典還原成真正的 Member 物件！&quot;&quot;&quot;
+return cls(data[&#x27;mid&#x27;], data[&#x27;name&#x27;], data[&#x27;points&#x27;])
+
+# 1. 打烊存檔：物件清單 -&gt; JSON 字串
+members = [Member(&#x27;M01&#x27;, &#x27;宇軒&#x27;, 36), Member(&#x27;M02&#x27;, &#x27;小美&#x27;, 120)]
+saved_json = json.dumps([m.to_dict() for m in members], ensure_ascii=False)
+print(&#x27;存檔內容：&#x27;, saved_json)
+
+# 2. 隔天開店讀檔：JSON 字串 -&gt; 還原回 Member 物件清單！
+loaded = [Member.from_dict(d) for d in json.loads(saved_json)]
+print(&#x27;隔天讀回：&#x27;, loaded[0].name, &#x27;點數：&#x27;, loaded[0].points)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：現代大型專案也常使用 Pydantic 套件，一行就能自動完成物件與 JSON 之間的雙向驗證與轉換！</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 圖解：你的 Python 程式怎麼透過 REST API 向全世界拿資料？</h2><div class="h-tip">💡 薛教授 實戰筆記：記住狀態碼口訣：2 字頭＝開心成功、4 字頭＝檢查看看自己這邊是不是打錯網址／金鑰／太快、5 字頭＝對方伺服器出狀況！</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> 呼叫真實 REST API：requests.get() ＋ params ＋ resp.json()</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>呼叫 API 四步安全守則：</strong>
+<ul>
+  <li><strong>用 <code>params=</code> 帶條件</strong>：乾淨安全、自動處理編碼。</li>
+  <li><strong>必寫 <code>timeout=5</code></strong>：絕不讓斷網卡死整支程式。</li>
+  <li><strong>先跑 <code>raise_for_status()</code></strong>：確認 200 OK 再解析 JSON。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 fetch_weather.py</div><pre><code>import requests
+
+url = &#x27;https://api.open-meteo.com/v1/forecast&#x27;
+params = {
+&#x27;latitude&#x27;: 24.18,         # 台中逢甲緯度
+&#x27;longitude&#x27;: 120.65,       # 經度
+&#x27;current_weather&#x27;: True,
+}
+
+# 1. 發送 GET 請求（務必加 timeout 防卡死！）
+resp = requests.get(url, params=params, timeout=5)
+# 2. 若狀態碼是 4xx / 5xx，立刻拋出例外不繼續亂解析
+resp.raise_for_status()
+# 3. 直接把回傳的 JSON 解析成 Python 字典！
+data = resp.json()
+cw = data[&#x27;current_weather&#x27;]
+print(f&quot;目前氣溫：{cw[&#x27;temperature&#x27;]}°C｜風速：{cw[&#x27;windspeed&#x27;]} km/h&quot;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這段 open-meteo.com 是免費免金鑰的真實氣象 API，你可以直接貼到 VS Code 或 Colab 跑出此刻的真實天氣！</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 網路不穩怎麼辦？timeout ＋ 指數退避重試（Exponential Backoff）</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>穩健網路程式三大原則：</strong>
+<ul>
+  <li><strong>設重試上限</strong>：通常 <code>max_retries = 3</code>，絕不無限卡死。</li>
+  <li><strong>指數退避等待</strong>：<code>wait = 2 ** (attempt - 1)</code>，對對方主機友善。</li>
+  <li><strong>區分可重試錯誤</strong>：逾時與 5xx/429 重試；404/401 直接報錯修正！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 api_retry.py</div><pre><code># 模擬不穩定的網路 API：前 2 次失敗（503），第 3 次成功！
+attempts_log = []
+
+def fake_fetch(call_no: int) -&gt; dict:
+if call_no &lt; 3:
+raise ConnectionError(f&#x27;第 {call_no} 次呼叫：伺服器暫時忙碌 (503)&#x27;)
+return {&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}
+
+def fetch_with_retry(max_retries: int = 3) -&gt; dict:
+for attempt in range(1, max_retries + 1):
+try:
+return fake_fetch(attempt)
+except ConnectionError as err:
+wait_sec = 2 ** (attempt - 1)   # 指數退避：1s -&gt; 2s -&gt; 4s
+attempts_log.append(f&#x27;{err}（模擬等待 {wait_sec}s 重試）&#x27;)
+if attempt == max_retries:
+raise
+return {}
+
+result = fetch_with_retry(max_retries=3)
+for msg in attempts_log:
+print(&#x27;⚠️&#x27;, msg)
+print(&#x27;✅ 最終成功取得資料：&#x27;, result)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：實際專案裡在 except 裡加上 time.sleep(wait_sec) 就能真的暫停等待！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> 安全解析真實巢狀 JSON：防禦性 .get() 與資料攤平</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>解析外部 JSON 三招防身術：</strong>
+<ul>
+  <li><strong>絕不直接鏈式硬取</strong>：少寫 <code>d['a']['b']['c']</code>，改用 <code>.get()</code>。</li>
+  <li><strong>防 <code>None</code> 陷阱</strong>：<code>s.get('metrics') or {}</code> 連值為 <code>None</code> 都能擋。</li>
+  <li><strong>攤平成乾淨結構</strong>：轉成標準 <code>list[dict]</code> 交給下游使用。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 parse_nested_json.py</div><pre><code># 模擬真實 API 回傳的多層巢狀 JSON（常有缺欄位驚喜！）
+api_payload = {
+&#x27;city&#x27;: &#x27;Taichung&#x27;,
+&#x27;sensors&#x27;: [
+{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}},
+{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}},    # 濕度與溫度感測器暫時漏報！
+]
+}
+
+def extract_sensor_rows(payload: dict) -&gt; list[dict]:
+city = payload.get(&#x27;city&#x27;, &#x27;Unknown&#x27;)
+cleaned = []
+for s in payload.get(&#x27;sensors&#x27;, []):
+m = s.get(&#x27;metrics&#x27;) or {}
+cleaned.append({
+&#x27;city&#x27;: city,
+&#x27;id&#x27;: s.get(&#x27;id&#x27;, &#x27;N/A&#x27;),
+&#x27;temp&#x27;: m.get(&#x27;temp&#x27;),          # 缺漏安全回傳 None
+&#x27;humidity&#x27;: m.get(&#x27;humidity&#x27;),
+})
+return cleaned
+
+for row in extract_sensor_rows(api_payload):
+print(row)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這招在 Ch 11 串接 Pandas pd.DataFrame(rows) 與 Ch 12 處理 AI 回傳 JSON 時完全通用！</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 感測器收集程式半夜卡死 8 小時不動？原來忘了寫 timeout！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：在 requests 裡甚至可以寫 timeout=(3, 10)，代表「連線最多等 3 秒、等待資料回傳最多 10 秒」！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 把報表 CSV 寄給指導教授，Excel 一雙擊全部變成火星文！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 實戰筆記：小口訣：寫給程式讀的純文字／JSON 用 utf-8；寫給人類用 Excel 雙擊開的中文 CSV 用 utf-8-sig！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 測試技巧：把「連網抓取」與「JSON 解析」拆開，離線秒測！</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>測試外部服務的三個心法：</strong>
+<ul>
+  <li><strong>I/O 與邏輯分離</strong>：網路請求放外層、解析驗證放純函式。</li>
+  <li><strong>用假資料（Fixture）測試</strong>：正常資料、缺欄位、異常值都能隨心模擬。</li>
+  <li><strong>快速且穩定</strong>：沒網路也能跑完全部測試套件！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 test_api_parser.py</div><pre><code># 秘訣：把「網路抓取」跟「純資料解析」拆成兩個函式，解析就能離線秒測！
+def parse_weather(data: dict) -&gt; dict:
+cw = data.get(&#x27;current_weather&#x27;) or {}
+if &#x27;temperature&#x27; not in cw:
+raise ValueError(&#x27;API 回傳缺少 temperature 欄位&#x27;)
+return {
+&#x27;temp_c&#x27;: float(cw[&#x27;temperature&#x27;]),
+&#x27;is_hot&#x27;: float(cw[&#x27;temperature&#x27;]) &gt;= 30.0,
+}
+
+# === 單元測試：完全不連網，用假 JSON 0.01 秒驗收！ ===
+def test_parse_weather_normal():
+fake = {&#x27;current_weather&#x27;: {&#x27;temperature&#x27;: 31.5}}
+assert parse_weather(fake) == {&#x27;temp_c&#x27;: 31.5, &#x27;is_hot&#x27;: True}
+
+def test_parse_weather_missing_field():
+try:
+parse_weather({&#x27;current_weather&#x27;: {}})
+assert False
+except ValueError:
+pass
+
+for fn in [test_parse_weather_normal, test_parse_weather_missing_field]:
+fn()
+print(f&#x27;✅ PASS: {fn.__name__}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這套「把外部依賴拆開、用假資料測試核心邏輯」的技巧，在 Ch 12 測試 AI 應用時也會派上超大用場！</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 深度觀念辨析 ①：CSV、JSON 跟資料庫（SQLite）到底該選哪一個？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>什麼情況下存 <code>CSV</code> 最好？</span></div><div class="qa-a">資料是<strong>扁平的二維表格</strong>（像成績單、感測器時間序列、銷售明細），而且常需要直接用 Excel 開啟或丟進 Pandas 分析時，<code>CSV</code> 最輕巧通用！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>什麼情況下存 <code>JSON</code> 最好？</span></div><div class="qa-a">資料有<strong>巢狀結構</strong>（例如一位會員裡面有清單、設定檔裡面有多層選項）或要跟網頁／行動 App／REST API 交換資料時，<code>JSON</code> 最自然！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>那什麼時候應該從純文字檔升級到資料庫（例如 Python 內建的 <code>sqlite3</code>）？</span></div><div class="qa-a">當資料量超過數萬筆、需要頻繁「只改其中一筆」而不必整份重寫、或有多人同時讀寫怕搶檔撞壞時，就是請出資料庫的時機！</div>
+<div class="h-tip">💡 薛教授 實戰筆記：小資料用 CSV / JSON 夠用就好，別一開始就搬出笨重的大型資料庫；等真的有併發或大量查詢需求再升級！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 深度觀念辨析 ②：HTTP 常見狀態碼（200 / 401 / 404 / 429 / 500）怎麼快速判讀？</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>收到 <code>401 Unauthorized</code> 跟 <code>403 Forbidden</code> 差在哪？</span></div><div class="qa-a"><code>401</code> 是「你沒帶證件或 API Key 打錯（未通過身分驗證）」；<code>403</code> 是「我認得你是誰，但你的帳號權限不夠（例如免費方案想呼叫付費功能）」。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>收到 <code>429 Too Many Requests</code> 代表什麼？</span></div><div class="qa-a">代表你的程式<strong>呼叫太快、超過速率限制（Rate Limit）</strong>！解法是在迴圈裡加上適度 <code>time.sleep()</code> 或指數退避重試，千萬別用無限迴圈狂刷！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>收到 <code>500</code> / <code>502</code> / <code>503</code> 時，是我的 Python 程式寫錯嗎？</span></div><div class="qa-a">通常是<strong>對方伺服器內部異常或暫時過載</strong>！這類 5xx 錯誤最適合搭配我們剛學的指數退避重試機制（最多重試 3 次）。</div>
+<div class="h-tip">💡 薛教授 實戰筆記：除錯 API 時第一步永遠先印出 resp.status_code 與 resp.text[:200]，90% 的問題看這兩行就真相大白！</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 追蹤測驗 ①：JSON 還原與防禦性 .get()</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>import json
+raw = &#x27;{&quot;city&quot;: &quot;Taipei&quot;, &quot;meta&quot;: null}&#x27;
+d = json.loads(raw)
+m = d.get(&#x27;meta&#x27;) or {}
+print(d[&#x27;city&#x27;], m.get(&#x27;temp&#x27;, &#x27;無資料&#x27;))</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：d.get(&#x27;meta&#x27;, {}) 在值明確是 None 時仍會回傳 None！寫 d.get(&#x27;meta&#x27;) or {} 才是雙重保險！</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 觀念測驗 ②：網路程式與 CSV 編碼避雷</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code># 情境 A：呼叫外部天氣 API 時沒設定 timeout
+# 情境 B：匯出中文 CSV 讓 Windows Excel 直接雙擊開啟
+print(&#x27;下列哪一個處理方式最正確？&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 實戰筆記：這兩個小習慣能幫你省下無數次半夜查亂碼與卡死的冤枉時間！</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 點擊底線檢核六大資料持久化與 API 核心心法</h2><ol class="h-checklist"><li><strong>1. 用 json.dumps() 輸出中文時，避免變成 \uXXXX 必加哪個參數？</strong><br><span class="h-ans">👉 ensure_ascii=False（並可搭配 indent=2 排版）</span></li><li><strong>2. 匯出中文 CSV 讓 Windows Excel 直接雙擊不亂碼的編碼寫法？</strong><br><span class="h-ans">👉 encoding=&#x27;utf-8-sig&#x27; 且搭配 newline=&#x27;&#x27;</span></li><li><strong>3. 把自訂物件（如 Member）存成 JSON 再讀回來的標準雙方法？</strong><br><span class="h-ans">👉 to_dict() 轉純字典 ＋ @classmethod from_dict(d) 還原物件</span></li><li><strong>4. 用 requests.get() 呼叫外部 API 時，哪兩行是防卡死與防錯基本功？</strong><br><span class="h-ans">👉 設定 timeout=5 秒 ＋ 呼叫 resp.raise_for_status()</span></li><li><strong>5. 收到 HTTP 429 或 503 時，最專業的容錯策略是？</strong><br><span class="h-ans">👉 指數退避重試（等待 1s → 2s → 4s，設重試上限；404/401 不重試）</span></li><li><strong>6. 如何替串接外部 API 的程式寫快速穩定的單元測試？</strong><br><span class="h-ans">👉 把網路抓取與純 JSON 解析拆開，用假 JSON 離線測試解析函式</span></li></ol></section>
+  </main>
+</body>
+</html>

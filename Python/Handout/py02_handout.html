@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Ch 02：Python 基本元素、變數型態、字串與檔案 I/O — 閱讀講義 | nLearn Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffdf7; --ink: #0f172a; --muted: #475569; --accent: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink); padding: 0.65rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .tb-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.85rem;
+      border-radius: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn:hover { background: #fef9c3; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #115e59; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .doc-head {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%); color: #fff;
+      padding: 1.8rem 2rem; border-radius: 16px; border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1.8rem;
+    }
+    .doc-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fde047; color: #0f172a; font-weight: 800; font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .doc-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.35; }
+    .toc {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 1.15rem 1.4rem; margin-bottom: 2rem; box-shadow: 4px 4px 0 #cbd5e1;
+    }
+    .toc h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--accent); }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.35rem 1rem; }
+    .toc a { color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); font-weight: 800; margin-right: 4px; }
+    .h-sec {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px;
+      padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; page-break-inside: avoid;
+    }
+    .h-sec h2 { font-size: 1.24rem; font-weight: 800; border-bottom: 2.5px solid var(--accent); padding-bottom: 0.45rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .h-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f0fdfa; color: var(--accent); border: 1.5px solid var(--accent); }
+    .h-note { background: #f8fafc; border-left: 4px solid #64748b; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.85rem; font-size: 0.94rem; white-space: pre-line; }
+    .h-keypoints { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .h-keypoints ul { padding-left: 1.3rem; margin-top: 0.35rem; }
+    .h-keypoints li { margin-bottom: 0.3rem; }
+    .h-code-box { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin-bottom: 0.9rem; }
+    .h-code-head { background: #1e293b; color: #5eead4; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; padding: 0.42rem 0.9rem; }
+    .h-code-box pre { background: #0f172a; color: #f1f5f9; padding: 0.95rem 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.6; }
+    .h-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1.5px solid #cbd5e1; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #0f766e; color: #fff; font-weight: 800; }
+    .h-qa { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.92rem; }
+    .h-tip { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #78350f; font-weight: 600; margin-top: 0.5rem; }
+    .h-checklist { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem; }
+    .h-ans { color: #0f766e; font-weight: 700; }
+    code { font-family: 'JetBrains Mono', monospace; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .doc-head, .toc, .h-sec { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-group">
+      <a class="btn" href="../index.html">← Python 首頁</a>
+      <a class="btn primary" href="../Slide/py02_basics.html">🚀 開啟互動簡報</a>
+      <a class="btn" href="../Code/py02_examples.py" download>💻 下載本章程式碼 (.py)</a>
+    </div>
+    <div class="tb-group">
+      <button type="button" class="btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-head">
+      <div class="doc-badge">nLearn Python · Ch 02 閱讀版講義</div>
+      <h1>📄 Ch 02：Python 基本元素、變數型態、字串與檔案 I/O</h1>
+    </div>
+    <nav class="toc">
+      <h3>📑 本章講義目錄</h3>
+      <ul><li><a href="#sec-02"><span class="toc-p">P.02</span> 本章由淺入深四階段（共 24 頁）</a></li><li><a href="#sec-03"><span class="toc-p">P.03</span> 程式的基本架構：PEP 8 命名規範與 __main__ 模組入口點</a></li><li><a href="#sec-04"><span class="toc-p">P.04</span> 圖解：變數不是盒子，是貼在物件上的標籤</a></li><li><a href="#sec-05"><span class="toc-p">P.05</span> 變數的本質：不是裝值的盒子，是「貼在物件上的標籤」</a></li><li><a href="#sec-06"><span class="toc-p">P.06</span> 基本資料型態全景表與 isinstance() 嚴謹型態檢查</a></li><li><a href="#sec-07"><span class="toc-p">P.07</span> 浮點數精度陷阱（IEEE 754）：為什麼 0.1 + 0.2 != 0.3？</a></li><li><a href="#sec-08"><span class="toc-p">P.08</span> 算數運算子與優先權：/ 永遠是 float、// 地板除法與負數取餘</a></li><li><a href="#sec-09"><span class="toc-p">P.09</span> 型態轉換與隱性風險：為什麼 bool(&quot;False&quot;) 竟然是 True？</a></li><li><a href="#sec-10"><span class="toc-p">P.10</span> 帳務專題災難現場：多出來的 0.00000000000000004 元！</a></li><li><a href="#sec-11"><span class="toc-p">P.11</span> 圖解：字串正負索引與切片 s[start:stop:step] 流動</a></li><li><a href="#sec-12"><span class="toc-p">P.12</span> 字串索引、負索引、切片（Slicing）與不可變性（Immutability）</a></li><li><a href="#sec-13"><span class="toc-p">P.13</span> 現代 f-string 格式化神器：對齊、千分位、小數位與 f&quot;{x=}&quot; 除錯</a></li><li><a href="#sec-14"><span class="toc-p">P.14</span> 高頻字串方法實戰與 Raw String 防跳脫字元雷區</a></li><li><a href="#sec-15"><span class="toc-p">P.15</span> 比較運算、邏輯優先權（not &gt; and &gt; or）與 is vs ==</a></li><li><a href="#sec-16"><span class="toc-p">P.16</span> 標準輸入與輸出：input() 必轉型、print(sep, end) 與 sys.stdin</a></li><li><a href="#sec-17"><span class="toc-p">P.17</span> 圖解：為什麼讀大檔要用 for line in f 串流？</a></li><li><a href="#sec-18"><span class="toc-p">P.18</span> 檔案讀取實戰：with open() Context Manager 與大檔迭代策略</a></li><li><a href="#sec-19"><span class="toc-p">P.19</span> 檔案寫入模式（w / a / x）、pathlib 跨平台路徑與 JSON 實戰</a></li><li><a href="#sec-20"><span class="toc-p">P.20</span> 實習生驚魂記：誤用 &quot;w&quot; 洗白整月 Log ＋ Windows 中文亂碼！</a></li><li><a href="#sec-21"><span class="toc-p">P.21</span> 註解的藝術、三引號 Docstring 與現代 Type Hints 型別提示</a></li><li><a href="#sec-22"><span class="toc-p">P.22</span> 深度觀念辨析 ①：變數貼標籤、不可變物件與可變物件預告</a></li><li><a href="#sec-23"><span class="toc-p">P.23</span> 深度觀念辨析 ②：Windows 編碼地雷與 2GB 大檔讀取記憶體差異</a></li><li><a href="#sec-24"><span class="toc-p">P.24</span> 預測輸出測驗 ①：算數 / vs //、字串乘法與 bool(&quot;False&quot;)</a></li><li><a href="#sec-25"><span class="toc-p">P.25</span> 預測輸出測驗 ②：字串切片 s[1:6:2] 與輸入型態陷阱</a></li><li><a href="#sec-26"><span class="toc-p">P.26</span> 預測輸出測驗 ③：檔案模式 &quot;w&quot; vs &quot;a&quot; 與 with open 行為</a></li><li><a href="#sec-28"><span class="toc-p">P.28</span> 點擊底線檢核六大基礎核心觀念</a></li></ul>
+    </nav>
+    <section class="h-sec" id="sec-02"><h2><span class="h-num">P.02</span> 本章由淺入深四階段（共 24 頁）</h2><div class="h-tip">💡 薛教授 工程筆記：建議每頁都點開右側的「👣 逐步追蹤」與「📖 逐行解析」，把直譯器背後的記憶體狀態與轉型細節看個透徹。</div></section><section class="h-sec" id="sec-03"><h2><span class="h-num">P.03</span> 程式的基本架構：PEP 8 命名規範與 __main__ 模組入口點</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>資工工程檢查清單（PEP 8）：</strong>
+<ul>
+  <li><strong>檔案區塊順序</strong>：Module Docstring ➔ <code>import</code>（標準庫 → 第三方 → 自訂）➔ 常數 ➔ 函式／類別 ➔ <code>__main__</code> 入口。</li>
+  <li><strong>命名語意</strong>：<code>total_price</code>（變數／函式）、<code>MAX_RETRY</code>（常數）、<code>UserProfile</code>（類別）。</li>
+  <li><strong>模組可重用性</strong>：沒有 <code>__main__</code> 守門員的腳本，一旦被單元測試匯入就會把測試環境搞亂！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 invoice_app.py</div><pre><code>import math  # 1. 模組匯入一律放檔案最上方
+
+TAX_RATE = 0.05  # 2. 全大寫 UPPER_CASE 表示常數
+
+def calc_total(unit_price, qty):  # 3. snake_case 命名
+subtotal = unit_price * qty
+return math.ceil(subtotal * (1 + TAX_RATE))
+
+if __name__ == &#x27;__main__&#x27;:  # 4. 僅直接執行此檔時才跑
+total = calc_total(120, 3)
+print(f&#x27;含稅總額：{total} 元&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：VS Code 安裝 Ruff 或 Flake8 外掛就能自動檢查 PEP 8 風格與 import 排序，從大學第一支程式就養成好習慣。</div></section><section class="h-sec" id="sec-04"><h2><span class="h-num">P.04</span> 圖解：變數不是盒子，是貼在物件上的標籤</h2><div class="h-tip">💡 薛教授 圖解筆記：一邊對照左側第 1、2、3 步程式碼，一邊點右側按鈕觀察標籤怎麼流動！</div></section><section class="h-sec" id="sec-05"><h2><span class="h-num">P.05</span> 變數的本質：不是裝值的盒子，是「貼在物件上的標籤」</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>C 語言 vs. Python 變數思維轉換：</strong>
+<ul>
+  <li><strong>賦值 <code>=</code> 的意義</strong>：在 Python 中 <code>b = a</code> 是「共享參考（Aliasing）」，成本只有 <code>O(1)</code>，不會複製整個資料。</li>
+  <li><strong>交換技巧 <code>x, y = y, x</code></strong>：直譯器會先評估右側成為 <code>(y, x)</code>，再依序解包綁定，不需要像 C 寫 <code>tmp = x</code>。</li>
+  <li><strong>型態屬於物件</strong>：<code>type(x)</code> 其實是在查「標籤 <code>x</code> 目前指到的那個物件」是什麼型態。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 object_labels.py</div><pre><code>a = 1000
+b = a          # 不是複製盒子，是把標籤 b 也貼到同一個物件！
+print(&#x27;同一個物件嗎？&#x27;, id(a) == id(b), type(a))
+a = &#x27;Python&#x27;   # 動態型別：標籤 a 改貼到新的 str 物件
+print(&#x27;a =&#x27;, a, &#x27;| b =&#x27;, b)
+# 多重賦值（Tuple Unpacking）：免 temp 變數直接交換！
+x, y = 10, 20
+x, y = y, x
+print(f&#x27;交換後：x={x}, y={y}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在 CPython 底層，id(obj) 回傳的就是該物件在記憶體中的位址（Address）；當物件再也沒人貼標籤時，垃圾回收（GC）會自動釋放它。</div></section><section class="h-sec" id="sec-06"><h2><span class="h-num">P.06</span> 基本資料型態全景表與 isinstance() 嚴謹型態檢查</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+  <thead><tr style="border-bottom:1.5px solid #cbd5e1;text-align:left;"><th style="padding:3px 4px;">型態</th><th style="padding:3px 4px;">範例</th><th style="padding:3px 4px;">底層特性</th></tr></thead>
+  <tbody>
+    <tr><td style="padding:3px 4px;"><code>int</code></td><td><code>42, 1_000</code></td><td>任意精度，無溢位上限</td></tr>
+    <tr><td style="padding:3px 4px;"><code>float</code></td><td><code>3.14, 1e-5</code></td><td>IEEE 754 64-bit 雙精度</td></tr>
+    <tr><td style="padding:3px 4px;"><code>bool</code></td><td><code>True, False</code></td><td><code>int</code> 子類別（1 與 0）</td></tr>
+    <tr><td style="padding:3px 4px;"><code>str</code></td><td><code>"Hi"</code></td><td>不可變 Unicode 字元序列</td></tr>
+    <tr><td style="padding:3px 4px;"><code>NoneType</code></td><td><code>None</code></td><td>全局唯一空值單例</td></tr>
+  </tbody>
+</table></div>
+<div class="h-table-wrap"><table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+  <thead><tr style="border-bottom:1.5px solid #cbd5e1;text-align:left;"><th style="padding:3px 4px;">型態</th><th style="padding:3px 4px;">範例</th><th style="padding:3px 4px;">底層特性</th></tr></thead>
+  <tbody>
+    <tr><td style="padding:3px 4px;"><code>int</code></td><td><code>42, 1_000</code></td><td>任意精度，無溢位上限</td></tr>
+    <tr><td style="padding:3px 4px;"><code>float</code></td><td><code>3.14, 1e-5</code></td><td>IEEE 754 64-bit 雙精度</td></tr>
+    <tr><td style="padding:3px 4px;"><code>bool</code></td><td><code>True, False</code></td><td><code>int</code> 子類別（1 與 0）</td></tr>
+    <tr><td style="padding:3px 4px;"><code>str</code></td><td><code>"Hi"</code></td><td>不可變 Unicode 字元序列</td></tr>
+    <tr><td style="padding:3px 4px;"><code>NoneType</code></td><td><code>None</code></td><td>全局唯一空值單例</td></tr>
+  </tbody>
+</table></div>
+<div class="h-code-box"><div class="h-code-head">💻 core_types.py</div><pre><code>huge = 2 ** 100          # 任意精度整數，絕不溢位！
+pi = 3.14159             # IEEE 754 雙精度浮點數
+is_ok = True             # 布林值（其實是 int 的子類別！）
+msg = &#x27;資工系&#x27;            # Unicode 字串（UTF-8 支援多語）
+empty = None             # NoneType，代表「尚無值」
+print(&#x27;2^100 =&#x27;, huge)
+print(&#x27;isinstance(is_ok, int):&#x27;, isinstance(is_ok, int))
+print(&#x27;True + True =&#x27;, True + True)
+print(&#x27;empty is None:&#x27;, empty is None)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：小細節：因為 bool 是 int 的子類別，若想嚴格排除布林值，需寫 isinstance(x, int) and not isinstance(x, bool)。</div></section><section class="h-sec" id="sec-07"><h2><span class="h-num">P.07</span> 浮點數精度陷阱（IEEE 754）：為什麼 0.1 + 0.2 != 0.3？</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>浮點數三大防禦鐵律：</strong>
+<ul>
+  <li><strong>禁止直接比對</strong>：永遠不要寫 <code>if a + b == 0.3:</code>，改用 <code>math.isclose(a + b, 0.3)</code>。</li>
+  <li><strong>金融金額鐵律</strong>：使用 <code>Decimal('0.1')</code>（從字串建構）或以整數「分（cents）」做運算。</li>
+  <li><strong>看懂誤差來源</strong>：0.1 在二進位是無限循環小數 <code>0.0001100110011...<sub>2</sub></code>，截斷於 53 位尾數。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 float_precision.py</div><pre><code>import math
+from decimal import Decimal
+
+raw = 0.1 + 0.2
+print(&#x27;0.1 + 0.2 =&#x27;, repr(raw))
+print(&#x27;直接用 == 比對：&#x27;, raw == 0.3)
+# 解法 1：科學運算用 math.isclose() 設定誤差容忍度
+print(&#x27;math.isclose：&#x27;, math.isclose(raw, 0.3))
+# 解法 2：金融帳務用 Decimal(&#x27;字串&#x27;) 精確十進位！
+exact = Decimal(&#x27;0.1&#x27;) + Decimal(&#x27;0.2&#x27;)
+print(&#x27;Decimal 精確比對：&#x27;, exact == Decimal(&#x27;0.3&#x27;), exact)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：另外留意：Python 的 round(2.5) 回傳 2 而非 3！因為 Python 3 採用「銀行家捨入法（四捨六入五成雙）」來減少統計偏差。</div></section><section class="h-sec" id="sec-08"><h2><span class="h-num">P.08</span> 算數運算子與優先權：/ 永遠是 float、// 地板除法與負數取餘</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>優先權由高到低速查：</strong>
+<ul>
+  <li><code>()</code> 括號 ➔ <code>**</code> 次方（右結合）➔ <code>+x, -x</code> 正負號 ➔ <code>* / // %</code> ➔ <code>+ -</code>。</li>
+  <li><strong>地板除法恆等式</strong>：<code>a == (a // b) * b + (a % b)</code>，因此 <code>-7 // 2 == -4</code> 且 <code>-7 % 2 == 1</code>。</li>
+  <li><strong>陣列索引注意</strong>：<code>n / 2</code> 是 <code>float</code>，不能當清單索引，務必用 <code>n // 2</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 arithmetic_ops.py</div><pre><code>print(&#x27;8 / 2  =&#x27;, 8 / 2, type(8 / 2))    # 永遠是 float！
+print(&#x27;7 // 2 =&#x27;, 7 // 2)                # 地板除法 -&gt; 3
+print(&#x27;-7 // 2 =&#x27;, -7 // 2)              # 向負無窮取整 -&gt; -4！
+print(&#x27;-7 % 2  =&#x27;, -7 % 2)               # 餘數與除數同號 -&gt; 1
+# 優先權陷阱：** 優先於一元負號 -
+print(&#x27;-3 ** 2   =&#x27;, -3 ** 2)            # 等價於 -(3 ** 2)
+print(&#x27;(-3) ** 2 =&#x27;, (-3) ** 2)          # 加括號才是 9
+print(&#x27;2 ** 3 ** 2 =&#x27;, 2 ** 3 ** 2)      # 右結合：2 ** (3 ** 2)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：不確定優先權時，請大方加上小括號 ()！清楚表達運算順序永遠比考驗隊友背誦優先權表更重要。</div></section><section class="h-sec" id="sec-09"><h2><span class="h-num">P.09</span> 型態轉換與隱性風險：為什麼 bool(&quot;False&quot;) 竟然是 True？</h2><div class="h-note">宇軒</div>
+<div class="h-keypoints"><strong>轉型四大常見雷區：</strong>
+<ul>
+  <li><code>bool("False")</code> 與 <code>bool("0")</code> 皆為 <strong><code>True</code></strong>（非空字串皆真）。</li>
+  <li><code>int("3.14")</code> 會拋出 <code>ValueError</code>，必須先 <code>float()</code> 再 <code>int()</code>（且向零截斷）。</li>
+  <li><strong>強型別原則</strong>：<code>"10" + 5</code> 報 <code>TypeError</code>；但 <code>"10" * 3</code> 合法，代表重複 3 次得 <code>"101010"</code>。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 type_casting.py</div><pre><code># 1. 強型別：拒絕「字串 + 數字」隱性轉型
+price_str = &#x27;120&#x27;
+print(&#x27;顯式轉型相加：&#x27;, int(price_str) + 30)
+# 2. int() 轉浮點字串會炸掉，需先轉 float 再 int
+print(&#x27;先 float 再 int：&#x27;, int(float(&#x27;3.9&#x27;)))  # 無條件捨去小數！
+# 3. 最經典大坑：任何「非空字串」轉 bool 都是 True！
+print(&#x27;bool(&quot;False&quot;) =&#x27;, bool(&#x27;False&#x27;))
+print(&#x27;bool(&quot;0&quot;)     =&#x27;, bool(&#x27;0&#x27;))
+print(&#x27;bool(&quot;&quot;)      =&#x27;, bool(&#x27;&#x27;))
+# 正確解析設定檔布林字串的方式：
+flag = &#x27;False&#x27;.strip().lower() == &#x27;true&#x27;
+print(&#x27;安全解析結果：&#x27;, flag)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在讀取環境變數（os.getenv）或命令列參數時，千萬別用 bool(val)，那幾乎是每個後端工程師都踩過的經典地雷！</div></section><section class="h-sec" id="sec-10"><h2><span class="h-num">P.10</span> 帳務專題災難現場：多出來的 0.00000000000000004 元！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 工程筆記：永遠區分「測量值（溫度、座標 ➔ float）」與「精確十進位值（金錢、點數 ➔ Decimal 或整數分）」，這是軟體工程師的基本素養。</div></section><section class="h-sec" id="sec-11"><h2><span class="h-num">P.11</span> 圖解：字串正負索引與切片 s[start:stop:step] 流動</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側四行切片語法，點擊右側對應按鈕看黃圈取出順序！</div></section><section class="h-sec" id="sec-12"><h2><span class="h-num">P.12</span> 字串索引、負索引、切片（Slicing）與不可變性（Immutability）</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>切片核心規則 <code>s[start:stop:step]</code>：</strong>
+<ul>
+  <li><strong>含頭不含尾</strong>：<code>s[1:4]</code> 取索引 1, 2, 3，不包含索引 4。</li>
+  <li><strong>省略預設值</strong>：<code>s[:n]</code> 取前 n 字、<code>s[-n:]</code> 取後 n 字、<code>s[::-1]</code> 整串反轉。</li>
+  <li><strong>不可變性警示</strong>：在迴圈裡反覆 <code>res += ch</code> 會不斷配置新字串變 <code>O(n<sup>2</sup>)</code>，大量拼接請改用 <code>''.join(parts)</code>！</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 str_slicing.py</div><pre><code>s = &#x27;PYTHON-CS&#x27;
+print(&#x27;首字 / 尾字：&#x27;, s[0], s[-1])
+print(&#x27;前 6 字 s[:6]：&#x27;, s[:6])       # 索引 0..5（不含 6）
+print(&#x27;後 2 字 s[-2:]：&#x27;, s[-2:])     # 從倒數第 2 個到結尾
+print(&#x27;跳步取字 s[::2]：&#x27;, s[::2])    # 步長 2：P, T, O, -, S
+print(&#x27;反轉字串 s[::-1]：&#x27;, s[::-1])  # 步長 -1 瞬間反轉！
+# 字串不可變：s[0] = &#x27;J&#x27; 會報 TypeError，必須建新字串！
+s2 = &#x27;J&#x27; + s[1:]
+print(&#x27;新字串 s2：&#x27;, s2, &#x27;| 原字串不變：&#x27;, s)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：記憶半開區間的好處：s[:k] + s[k:] 永遠精準等於原字串 s，而且切片長度永遠等於 stop - start！</div></section><section class="h-sec" id="sec-13"><h2><span class="h-num">P.13</span> 現代 f-string 格式化神器：對齊、千分位、小數位與 f&quot;{x=}&quot; 除錯</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>f-string 工程高頻格式速查：</strong>
+<ul>
+  <li><code>{n:,}</code> 千分位分隔　｜　<code>{x:.2f}</code> 固定 2 位小數　｜　<code>{r:.1%}</code> 百分比。</li>
+  <li><code>{i:04d}</code> 4 位補零　｜　<code>{s:&lt;10}</code> 左對齊 10 格　｜　<code>{s:^10}</code> 置中對齊。</li>
+  <li><code>{expr=}</code>（Py 3.8+）除錯神技，同時輸出表達式原文與計算結果。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 fstring_power.py</div><pre><code>item = &#x27;GPU-Server&#x27;
+price = 128500
+ratio = 0.87654
+# 1. 千分位逗號與指定小數位數
+print(f&#x27;品項：{item:&lt;12} | 價格：TWD {price:&gt;10,}&#x27;)
+print(f&#x27;良率：{ratio:.2%}（取兩位小數百分比）&#x27;)
+# 2. 補零（常用於檔名編號、時間戳記）
+slide_no = 7
+print(f&#x27;檔名：ch02_slide_{slide_no:03d}.png&#x27;)
+# 3. Python 3.8+ 除錯神器：自動印出「表達式=結果」
+x, y = 15, 4
+print(f&#x27;{x=}, {y=}, {x / y=:.2f}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：Python 3.12 更進一步解除了 f-string 內不能重複使用相同引號與反斜線的限制，寫巢狀字典取值如 f&quot;{user[&#x27;name&#x27;]}&quot; 更自由。</div></section><section class="h-sec" id="sec-14"><h2><span class="h-num">P.14</span> 高頻字串方法實戰與 Raw String 防跳脫字元雷區</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>文字處理四大核心武器：</strong>
+<ul>
+  <li><code>.strip()</code> / <code>.lstrip()</code> / <code>.rstrip()</code>：清除頭尾空白、<code>\n</code>、<code>\r</code> 或指定字元。</li>
+  <li><code>.split(sep)</code> 與 <code>sep.join(iterable)</code>：字串與清單之間的雙向轉換橋樑。</li>
+  <li><code>r"..."</code> Raw String：寫正規表達式（<code>re</code>）與 Windows 路徑必備，防止 <code>\n</code>、<code>\t</code> 誤觸跳脫。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 str_methods.py</div><pre><code>raw_line = &#x27;  alice, bob , carol\n&#x27;
+# 1. 鏈式清洗：去頭尾空白/換行 -&gt; 用逗號切開
+names = [n.strip().title() for n in raw_line.strip().split(&#x27;,&#x27;)]
+print(&#x27;清洗後清單：&#x27;, names)
+# 2. 用 &#x27; | &#x27; 高效串接清單（O(n) 線性時間！）
+report = &#x27; | &#x27;.join(names).replace(&#x27;Bob&#x27;, &#x27;Robert&#x27;)
+print(&#x27;串接並取代：&#x27;, report)
+# 3. Raw String：讓 \n 與 \t 保持原本字元，不被當成換行！
+win_path = r&#x27;C:\new_project\temp\data.csv&#x27;
+print(&#x27;安全路徑：&#x27;, win_path)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：提醒：所有字串方法都不會修改原字串（因為不可變），一定要把回傳值重新接住，例如 s = s.strip()！</div></section><section class="h-sec" id="sec-15"><h2><span class="h-num">P.15</span> 比較運算、邏輯優先權（not &gt; and &gt; or）與 is vs ==</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>比較與邏輯三大黃金守則：</strong>
+<ul>
+  <li><strong>優先權順序</strong>：比較運算（<code>==, &lt;, in, is</code>）➔ <code>not</code> ➔ <code>and</code> ➔ <code>or</code>。</li>
+  <li><strong><code>==</code> vs. <code>is</code></strong>：比內容一律用 <code>==</code>；比 <code>None</code> 一律用 <code>is None</code> / <code>is not None</code>。</li>
+  <li><strong>成員測試</strong>：<code>'py' in 'python'</code> 與 <code>3 not in nums</code> 比手寫迴圈更語意化。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 logic_identity.py</div><pre><code># 1. 優先權：not &gt; and &gt; or
+# 等價於 True or (False and False) -&gt; True or False -&gt; True
+res = True or False and False
+print(&#x27;True or False and False =&#x27;, res)
+# 2. 鏈式比較（數學不等式直覺寫法）
+score = 85
+print(&#x27;及格區間：&#x27;, 60 &lt;= score &lt; 100)
+# 3. == 比值，is 比記憶體位址 id()
+a = [1, 2, 3]
+b = [1, 2, 3]
+print(&#x27;a == b (值相同):&#x27;, a == b)
+print(&#x27;a is b (同物件):&#x27;, a is b)
+token = None
+print(&#x27;檢查 None 一律用 is:&#x27;, token is None)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：除了 is None，也請使用 x is not None（不要寫成 not x is None），這是 PEP 8 明確建議的寫法。</div></section><section class="h-sec" id="sec-16"><h2><span class="h-num">P.16</span> 標準輸入與輸出：input() 必轉型、print(sep, end) 與 sys.stdin</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>I/O 實戰必備技巧：</strong>
+<ul>
+  <li><strong>單行多數字讀取</strong>：<code>a, b = map(int, input().split())</code> 或清單 <code>nums = list(map(int, input().split()))</code>。</li>
+  <li><strong>進度列不換行</strong>：<code>print('.', end='', flush=True)</code> 強制即時刷新緩衝區。</li>
+  <li><strong>除錯資訊分離</strong>：正式輸出走 <code>stdout</code>，除錯日誌走 <code>file=sys.stderr</code> 或 <code>logging</code> 模組。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 std_io_demo.py</div><pre><code># 模擬使用者輸入：raw = input(&#x27;請輸入兩科成績：&#x27;) -&gt; &#x27;85 92&#x27;
+raw = &#x27;85 92&#x27;
+# 一次拆開並轉成整數（解題與讀資料必備起手式！）
+math_sc, cs_sc = map(int, raw.split())
+avg = (math_sc + cs_sc) / 2
+# print() 的 sep（分隔符）與 end（結尾字元）參數
+print(&#x27;Math&#x27;, math_sc, &#x27;CS&#x27;, cs_sc, sep=&#x27; | &#x27;, end=&#x27; -&gt; &#x27;)
+print(f&#x27;平均 {avg:.1f} 分&#x27;)
+# 進階提示：大量輸入時用 sys.stdin.readline() 比 input() 快 5~10 倍</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：在實務專案處理使用者輸入時，請務必搭配 try ... except ValueError: 防呆，避免使用者輸入非數字造成程式當機。</div></section><section class="h-sec" id="sec-17"><h2><span class="h-num">P.17</span> 圖解：為什麼讀大檔要用 for line in f 串流？</h2><div class="h-tip">💡 薛教授 圖解筆記：對照左側兩種讀檔寫法，點右側按鈕感受「細水長流」與「灌爆記憶體」的差別！</div></section><section class="h-sec" id="sec-18"><h2><span class="h-num">P.18</span> 檔案讀取實戰：with open() Context Manager 與大檔迭代策略</h2><div class="h-note">陳助教</div>
+<div class="h-keypoints"><strong>讀檔工程三大黃金準則：</strong>
+<ul>
+  <li><strong>永遠用 <code>with open(...) as f:</code></strong>：即使中途當機拋例外，依然保證自動關閉檔案。</li>
+  <li><strong>永遠顯式指定 <code>encoding="utf-8"</code></strong>：徹底終結 Windows <code>cp950</code> 與 macOS/Linux 亂碼差異。</li>
+  <li><strong>大檔一律用 <code>for line in f:</code></strong>：記憶體佔用極低，讀 10GB 日誌也不會 OOM。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 read_file_demo.py</div><pre><code># 1. 檔案小（幾 KB ~ 幾 MB）：可一次讀取，但記得指定 UTF-8！
+# with open(&#x27;notes.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+#     full_text = f.read()
+
+# 2. 最佳實務（適用任何大小，含 2GB 超大 Log 檔）：逐行惰性迭代！
+mock_file = [&#x27;ERROR 資料庫連線逾時\n&#x27;, &#x27;INFO 啟動完成\n&#x27;, &#x27;ERROR 權限不足\n&#x27;]
+error_count = 0
+for line_no, line in enumerate(mock_file, 1):
+clean = line.strip()  # 去掉每行尾端的 \n
+if clean.startswith(&#x27;ERROR&#x27;):
+error_count += 1
+print(f&#x27;第 {line_no} 行異常：{clean}&#x27;)
+print(f&#x27;掃描完畢，共 {error_count} 筆錯誤&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：with 語法背後的機制叫 Context Manager（__enter__ / __exit__），同樣適用於資料庫連線、網路 Socket 與執行緒鎖（Lock）。</div></section><section class="h-sec" id="sec-19"><h2><span class="h-num">P.19</span> 檔案寫入模式（w / a / x）、pathlib 跨平台路徑與 JSON 實戰</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>檔案模式速查表（切勿搞混！）：</strong>
+<ul>
+  <li><code>"r"</code> 唯讀（檔案不存在報 <code>FileNotFoundError</code>）　｜　<code>"w"</code> <strong>清空覆寫</strong>（危險！）。</li>
+  <li><code>"a"</code> 附加寫入（Log 紀錄首選，保留舊資料）　｜　<code>"x"</code> 獨佔建立（已存在就報錯防洗白）。</li>
+  <li><code>"rb" / "wb"</code> 二進位模式（圖片、PDF、模型權重檔專用，不可加 <code>encoding</code>）。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 pathlib_json.py</div><pre><code>from pathlib import Path
+import json
+
+# 1. pathlib 用 / 運算子組路徑，自動相容 Windows 與 macOS/Linux！
+base_dir = Path(&#x27;data&#x27;) / &#x27;logs&#x27;
+cfg_path = base_dir / &#x27;config.json&#x27;
+print(&#x27;跨平台路徑：&#x27;, cfg_path, &#x27;| 副檔名：&#x27;, cfg_path.suffix)
+# 2. 序列化為 JSON 字串（ensure_ascii=False 讓中文正常顯示！）
+record = {&#x27;course&#x27;: &#x27;Python 資工&#x27;, &#x27;week&#x27;: 2, &#x27;active&#x27;: True}
+payload = json.dumps(record, ensure_ascii=False, indent=2)
+print(payload)
+# 實務寫檔：cfg_path.write_text(payload, encoding=&#x27;utf-8&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：如果是簡單的純文字設定檔，Path(&#x27;a.txt&#x27;).read_text(encoding=&#x27;utf-8&#x27;) 與 .write_text(..., encoding=&#x27;utf-8&#x27;) 一行就能安全開關檔！</div></section><section class="h-sec" id="sec-20"><h2><span class="h-num">P.20</span> 實習生驚魂記：誤用 &quot;w&quot; 洗白整月 Log ＋ Windows 中文亂碼！</h2><div class="h-note">宇軒</div>
+<div class="h-note">陳助教</div>
+<div class="h-note">宇軒</div>
+<div class="h-note">薛教授</div>
+<div class="h-tip">💡 薛教授 工程筆記：在正式後端系統中，寫 Log 通常不會手刻 open(&#x27;a&#x27;)，而是使用標準庫 logging 模組（支援自動切檔 RotatingFileHandler 與多執行緒安全）。</div></section><section class="h-sec" id="sec-21"><h2><span class="h-num">P.21</span> 註解的藝術、三引號 Docstring 與現代 Type Hints 型別提示</h2><div class="h-note">薛教授</div>
+<div class="h-keypoints"><strong>三層文件化工程標準：</strong>
+<ul>
+  <li><strong>單行 <code>#</code> 註解</strong>：解釋「為何這樣設計（Why）」或演算法邊界假設，不重複字面程式碼。</li>
+  <li><strong><code>"""Docstring"""</code></strong>：寫在模組、類別、函式第一行，支援 Google Style（Args / Returns / Raises）。</li>
+  <li><strong>Type Hints</strong>：函式簽章加上型別標註，IDE 自動補全與靜態檢查工具（mypy / Pyright）戰力倍增。</li>
+</ul></div>
+<div class="h-code-box"><div class="h-code-head">💻 docstring_typing.py</div><pre><code>def calc_final_price(price: float, tax: float = 0.05) -&gt; float:
+&quot;&quot;&quot;計算含稅最終售價（四捨五入至小數第 2 位）。
+
+Args:
+price: 未稅原價（不可為負數）
+tax: 營業稅率，預設為 5% (0.05)
+&quot;&quot;&quot;
+# 台灣統一發票營業稅採四捨五入，先算稅後總額再取兩位
+return round(price * (1 + tax), 2)
+
+print(&#x27;含稅價：&#x27;, calc_final_price(1000.0))
+print(&#x27;註解文件：&#x27;, calc_final_price.__doc__.splitlines()[0])
+print(&#x27;型別標註：&#x27;, calc_final_price.__annotations__)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：壞註解比沒註解更糟——一旦改了程式碼卻忘記更新註解，誤導隊友的代價極高！讓清晰的變數命名本身就是最好的文件。</div></section><section class="h-sec" id="sec-22"><h2><span class="h-num">P.22</span> 深度觀念辨析 ①：變數貼標籤、不可變物件與可變物件預告</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>變數既然是「貼標籤」，那 <code>a = 10; b = a; a = 20</code> 為什麼 <code>b</code> 還是 <code>10</code>，沒有跟著變成 <code>20</code>？</span></div><div class="qa-a">因為整數 <code>int</code> 是<strong>不可變物件（Immutable）</strong>！執行 <code>a = 20</code> 並不是把記憶體裡的 <code>10</code> 塗改掉，而是把標籤 <code>a</code> 撕下來「重新綁定（Rebind）」貼到另一個新物件 <code>20</code> 上；標籤 <code>b</code> 從頭到尾都穩穩貼在 <code>10</code> 上，所以完全不受影響！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>那什麼情況下改 <code>a</code> 會害 <code>b</code> 一起被改掉？（可變物件預告）</span></div><div class="qa-a">當標籤貼的是<strong>可變物件（Mutable，如 <code>list</code>、<code>dict</code>、<code>set</code>）</strong>，而且你做的是「原地修改（例如 <code>a.append(99)</code>）」而非重新賦值時！因為 <code>a</code> 與 <code>b</code> 指向同一個清單物件，從 <code>a</code> 塞元素進去，透過 <code>b</code> 也會立刻看到 <code>99</code>（Ch 04 容器篇會深入剖析淺拷貝與深拷貝）。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>那 <code>s = 'hi'; s += '!'</code> 看起來像原地修改字串，底層其實發生了什麼？</span></div><div class="qa-a">因為 <code>str</code> 也是不可變物件，<code>s += '!'</code> 其實是在記憶體中<strong>建立全新字串 <code>'hi!'</code></strong>，再把標籤 <code>s</code> 改貼過去（<code>id(s)</code> 會改變）！因此千萬別在迴圈裡對字串反覆 <code>+=</code>，請收集進清單最後一次 <code>''.join()</code>。</div>
+<div class="h-tip">💡 薛教授 工程筆記：掌握「重新綁定（Rebinding）」與「原地修改（In-place Mutation）」的差異，你就打通了 Python 物件模型最核心的任督二脈。</div></section><section class="h-sec" id="sec-23"><h2><span class="h-num">P.23</span> 深度觀念辨析 ②：Windows 編碼地雷與 2GB 大檔讀取記憶體差異</h2><div class="h-qa"><div class="qa-q"><span class="qa-badge">Q1</span><span>為什麼同一份程式碼在 macOS / Linux 跑得好好的，搬到 Windows 讀中文 UTF-8 檔卻常炸出 <code>UnicodeDecodeError</code>？</span></div><div class="qa-a">因為 Python 的 <code>open()</code> 若不指定 <code>encoding</code>，會套用作業系統的預設地區編碼（<code>locale.getpreferredencoding()</code>）：macOS/Linux 是 <strong>UTF-8</strong>，繁體中文 Windows 卻常是 <strong><code>cp950</code>（Big5）</strong>。當它試圖用 cp950 解碼 UTF-8 位元組時立刻失敗！<strong>唯一正解：永遠顯式寫 <code>encoding='utf-8'</code></strong>（若讀 Excel 匯出的含 BOM 檔則用 <code>encoding='utf-8-sig'</code>）。</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q2</span><span>讀取一個 2GB 的伺服器 Log 檔，用 <code>f.read()</code>、<code>f.readlines()</code> 跟 <code>for line in f:</code> 差在哪？</span></div><div class="qa-a"><code>f.read()</code> 與 <code>f.readlines()</code> 會把整個 2GB 檔案一次塞進 RAM（甚至因為 Python 字串物件標頭開銷，實際膨脹到 4~6GB，直接 OOM 當機！）；而 <code>for line in f:</code> 採用<strong>緩衝串流逐行迭代</strong>，記憶體中永遠只保留目前這一行，空間複雜度僅 <strong><code>O(1)</code></strong>，就算讀 50GB 大檔也游刃有餘！</div>
+<div class="h-qa"><div class="qa-q"><span class="qa-badge">Q3</span><span>為什麼寫檔後沒關檔，有時打開檔案居然看到「內容是空的」或少了最後幾行？</span></div><div class="qa-a">為了降低硬碟 I/O 次數，作業系統會把寫入資料先暫存在記憶體<strong>緩衝區（Buffer）</strong>裡。若沒呼叫 <code>f.close()</code>（或 <code>f.flush()</code>）程式就意外結束，緩衝區內的資料根本還沒落盤！這也是為什麼一律要使用 <code>with open(...) as f:</code> 確保自動 flush 並關檔。</div>
+<div class="h-tip">💡 薛教授 工程筆記：資工人的專業往往體現在「跨平台相容性」與「大資料量邊界處理」：指定 UTF-8 與串流讀檔，是上線系統不爆炸的基本功。</div></section><section class="h-sec" id="sec-24"><h2><span class="h-num">P.24</span> 預測輸出測驗 ①：算數 / vs //、字串乘法與 bool(&quot;False&quot;)</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>a = 10 / 2
+b = -7 // 2
+c = &#x27;2&#x27; * 3
+d = bool(&#x27;False&#x27;)
+print(type(a).__name__, b, c, d)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：期中考與技術面試最常針對「型態細節、切片邊界與檔案模式」出題，務必先在腦中模擬直譯器逐行追蹤！</div></section><section class="h-sec" id="sec-25"><h2><span class="h-num">P.25</span> 預測輸出測驗 ②：字串切片 s[1:6:2] 與輸入型態陷阱</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>s = &#x27;ABCDEFG&#x27;
+part = s[1:6:2]
+x = &#x27;10&#x27;   # 模擬 input() 回傳值
+y = &#x27;5&#x27;
+print(f&#x27;{part=}, {x + y=}&#x27;)</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：期中考與技術面試最常針對「型態細節、切片邊界與檔案模式」出題，務必先在腦中模擬直譯器逐行追蹤！</div></section><section class="h-sec" id="sec-26"><h2><span class="h-num">P.26</span> 預測輸出測驗 ③：檔案模式 &quot;w&quot; vs &quot;a&quot; 與 with open 行為</h2><div class="h-code-box"><div class="h-code-head">💻 challenge.py</div><pre><code>with open(&#x27;demo.txt&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+f.write(&#x27;A\n&#x27;)
+with open(&#x27;demo.txt&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+f.write(&#x27;B\n&#x27;)
+with open(&#x27;demo.txt&#x27;, &#x27;a&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+f.write(&#x27;C\n&#x27;)
+with open(&#x27;demo.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+print(f.read().splitlines())</code></pre></div>
+<div class="h-tip">💡 薛教授 工程筆記：期中考與技術面試最常針對「型態細節、切片邊界與檔案模式」出題，務必先在腦中模擬直譯器逐行追蹤！</div></section><section class="h-sec" id="sec-28"><h2><span class="h-num">P.28</span> 點擊底線檢核六大基礎核心觀念</h2><ol class="h-checklist"><li><strong>1. 避免模組被 import 時誤跑主程式的守門寫法？</strong><br><span class="h-ans">👉 if __name__ == &#x27;__main__&#x27;:</span></li><li><strong>2. 金融計算要避開 0.1 + 0.2 誤差應使用？</strong><br><span class="h-ans">👉 Decimal(&#x27;0.1&#x27;)（字串建構）或以最小幣別整數儲存</span></li><li><strong>3. Python 中 -7 // 2 與 bool(&#x27;False&#x27;) 的結果是？</strong><br><span class="h-ans">👉 -4（向負無窮地板除法）與 True（非空字串皆真）</span></li><li><strong>4. 一行反轉字串 s 與除錯印出變數名及值？</strong><br><span class="h-ans">👉 s[::-1] 與 f&#x27;{x=}&#x27;（Python 3.8+）</span></li><li><strong>5. 跨平台讀大檔不爆記憶體也不亂碼的標準寫法？</strong><br><span class="h-ans">👉 with open(path, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f: for line in f:</span></li><li><strong>6. 寫 Log 檔應選哪個模式？防誤覆寫又該選哪個？</strong><br><span class="h-ans">👉 &#x27;a&#x27;（附加模式）寫 Log；&#x27;x&#x27;（獨佔建立）防誤覆寫</span></li></ol></section>
+  </main>
+</body>
+</html>

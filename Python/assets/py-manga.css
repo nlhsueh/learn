@@ -2184,3 +2184,93 @@ body.dark-mode .bubble-toggle-btn.is-ta {
   color: #a5b4fc;
   border-color: #818cf8;
 }
+
+/* ===== Non-Jumping Floating Quiz Feedback Toast ===== */
+.quiz-fb { display: none !important; }
+.py-quiz-toast {
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 990;
+  max-width: min(740px, 92vw);
+  width: max-content;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2.5px solid #0f172a;
+  box-shadow: 5px 5px 0 #0f172a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.py-quiz-toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.py-quiz-toast.ok { background: #dcfce7; color: #14532d; border-color: #16a34a; box-shadow: 5px 5px 0 #16a34a; }
+.py-quiz-toast.no { background: #fee2e2; color: #7f1d1d; border-color: #dc2626; box-shadow: 5px 5px 0 #dc2626; }
+.py-quiz-toast-close {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: rgba(255, 255, 255, 0.7);
+  color: inherit;
+  font-weight: 900;
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Info (i) icon button inside page status pill */
+.page-status-pill { cursor: pointer; }
+.status-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: rgba(255, 255, 255, 0.75);
+  color: inherit;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 2px;
+}
+.status-info-btn:hover { background: #0f172a; color: #fde047; border-color: #0f172a; }
+
+.py-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.py-info-warn {
+  background: #fffbeb;
+  border: 2px solid #d97706;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #78350f;
+  font-weight: 700;
+}
+body.dark-mode .py-info-warn {
+  background: #3b2609;
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
