@@ -897,39 +897,6 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>工具會演進（從 pipenv、poetry 到 uv），但核心工程原則永遠不變：『環境隔離』與『依賴版本可重現』。</div>
 </div>
-</section><section class="slide" data-title="測驗：AI 產出程式碼安全與品質審查實戰" data-audio-id="ch01_p22">
-  <div class="slide-head">
-    <span class="slide-tag tag-quiz">CHALLENGE // AI 程式審查測驗</span>
-    <h2 class="slide-h2">AI 產出程式碼安全與品質審查實戰</h2>
-  </div>
-  <div class="slide-body">
-    <div class="manga-split">
-      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="86.0" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：定義函式 eval_formula()&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;eval_formula&quot;, &quot;locals&quot;: {&quot;user_expr&quot;: &quot;&#x27;80 * 0.4 + 90 * 0.6&#x27;&quot;}, &quot;changed&quot;: [&quot;user_expr&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（eval_formula() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;86.0&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[]">
-  <div class="py-runner-bar">
-    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>ai_review_quiz.py</span></div>
-    <div class="py-runner-btns">
-      <button type="button" class="run-btn">▶ 執行</button>
-      <button type="button" class="step-btn">👣 逐步追蹤</button>
-      
-      
-      <button type="button" class="reset-btn" title="重置">↺</button>
-    </div>
-  </div>
-  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 某位同學請 AI 幫忙寫的「簡易成績公式計算器」</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">def</span> eval_formula(user_expr: <span class="fn">str</span>) -&gt; <span class="fn">float</span>:</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="cm"># AI 註解：直接用 eval 算最快最方便！</span></span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">return</span> <span class="fn">float</span>(<span class="fn">eval</span>(user_expr))</span></div><div class="code-line"><span class="ln-num">5</span><span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="fn">print</span>(eval_formula(<span class="str">&#x27;80 * 0.4 + 90 * 0.6&#x27;</span>))</span></div></div>
-  <div class="py-state-bar"></div>
-  <div class="py-console"></div>
-</div></div>
-      <div class="quiz-box" data-answer="B" data-explain="eval() 會直接把字串當成完整 Python 程式碼執行！攻擊者只要輸入 __import__(&#x27;os&#x27;).system(&#x27;rm -rf ...&#x27;) 或讀取環境變數密鑰就能接管伺服器。正確做法是改用 AST 白名單數學解析器或受限運算器，絕不對外部輸入呼叫 eval()！">
-        <div class="quiz-q">這段 AI 生成的程式碼在測試 <code>'80 * 0.4 + 90 * 0.6'</code> 時能正確印出 <code>86.0</code>。身為 Code Reviewer，你最應該指出哪一個<strong>致命問題</strong>？</div>
-        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> 完全沒問題，只要加上 try/except 捕捉語法錯誤就可以安心上線。</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> 直接將未過濾的使用者輸入交給 <code>eval()</code>，會造成任意程式碼執行（RCE）重大資安漏洞！</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> 函式加上了 Type Hints（<code>str -&gt; float</code>），會讓 Python 執行變慢應該全部刪掉。</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> 應該把整個程式碼改成在 Google Colab 裡執行就能徹底解決資安問題。</button></div>
-        <div class="quiz-fb"></div>
-      </div>
-    </div>
-  </div>
-  <div class="sensei-tip">
-  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
-  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>「測試範例能跑過」絕不等於「程式碼安全可上線」——這正是 AI 時代最需要人類工程師把關的地方！</div>
-</div>
 </section><section class="slide" data-audio-id="none" data-quiz-pack="v1" data-title="隨堂實戰測驗：Ch 01 綜合演練">
   <div class="slide-head">
     <span class="slide-tag tag-quiz">QUIZ PACK // Ch 01 隨堂實戰測驗（全數作答計入本章互動進度）</span>
@@ -1009,28 +976,40 @@ Installed 12 packages in 19ms
     <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
     <a class="tb-btn primary" href="py02_basics.html">前往 Ch 02：變數、物件模型與基礎型別 →</a>
   </div>
-</section><section class="slide slide-video" data-title="🎬 結尾影片：Ch 01 重點回顧與下章預告">
-  <div class="slide-head" style="justify-content:space-between;">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span class="slide-tag tag-quiz">CLOSING VIDEO // 結尾總結</span>
-      <h2 class="slide-h2">🎬 結尾影片：Ch 01 重點回顧與 Ch 02 預告</h2>
-    </div>
-    <button type="button" class="tb-btn" disabled style="opacity:0.5;cursor:not-allowed;">⛶ 滿版劇院模式（待上傳）</button>
+</section><section class="slide" data-title="結尾總結：Ch 01 重點回顧與下章預告" data-audio-id="ch01_closing">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CLOSING // 本章重點總結</span>
+    <h2 class="slide-h2">Ch 01 重點回顧與 Ch 02 預告</h2>
   </div>
-  <div class="slide-body yt-slide-panel">
-    <div class="yt-placeholder-stage">
-      <div class="yt-ph-play">▶</div>
-      <div class="yt-ph-title">結尾總結影片預留位（約 1 – 1.5 分鐘）</div>
-      <div class="yt-ph-sub">規劃內容：快速複習 Ch 01 六大核心觀念、提醒 AI 協作防雷三步驟，並預告 Ch 02「變數貼標籤模型與檔案讀寫」，引導學生進入下一頁領取徽章證書！</div>
-      <span class="yt-ph-pill">STATUS: DISABLED PREVIEW // 影片錄製後填入 YouTube ID 即啟用防快轉追蹤</span>
-    </div>
-    <div class="yt-progress-panel" style="opacity:0.65;">
-      <div class="yt-prog-head">
-        <span>有效觀看進度：待影片上線後啟用</span>
-        <span style="color:#64748b;">目標 80% 解鎖 🎬 專注觀影徽章</span>
+  <div class="slide-body">
+    <div class="manga-split" style="grid-template-columns:minmax(260px,0.9fr) minmax(360px,1.3fr);">
+      <div class="panel bg-mint" style="justify-content:center;align-items:center;text-align:center;gap:12px;">
+        <span class="sfx">WRAP UP</span>
+        <span class="cast-avatar" data-role="prof" data-size="108" style="display:inline-flex;flex-shrink:0;"></span>
+        <div class="comic-bubble" style="text-align:left;width:100%;">
+          <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span> 結語</div></div>
+          恭喜大家輕鬆走完第一章！我們還沒急著背一堆語法，而是先把<strong>方向、環境與正確心態</strong>一次打通。接下來翻到下一頁，就可以領取本章的學習徽章與證書囉！
+        </div>
       </div>
-      <div class="yt-prog-bar"><div class="yt-prog-fill" style="width:0%;"></div></div>
+      <div class="panel bg-indigo" style="justify-content:space-between;gap:10px;">
+        <span class="sfx">KEY TAKEAWAYS</span>
+        <div class="key-points" style="margin:0;"><strong>🌟 Ch 01 四大核心重點：</strong>
+          <ul style="margin-top:6px;">
+            <li><strong>為什麼學程式：</strong>不只為了能審查與除錯 AI 的程式碼，更是為了理解程式的基本運作原理，親自體驗邏輯之美。</li>
+            <li><strong>認識 Python：</strong>直覺易讀、動態強型別、擅長串接各領域高效能工具的跨領域利器。</li>
+            <li><strong>打造開發環境：</strong>剛入門用 <strong>Google Colab</strong> 零安裝上手；做專案時用 <strong>VS Code ＋ 虛擬環境（venv / uv）</strong>隔離套件。</li>
+            <li><strong>與 AI 正確協作：</strong>把 AI 當成副駕駛而非代寫機，先講清楚規格與邊界條件，再驗證每一段產出。</li>
+          </ul>
+        </div>
+        <div class="key-points" style="margin:0;border-left-color:#d97706;background:#fffbeb;"><strong>🚀 下一章預告（Ch 02）：</strong>
+          我們將正式寫下第一批 Python 程式，揭開「變數不是盒子、而是貼標籤」的秘密，並學會處理文字、數字與檔案讀寫！
+        </div>
+      </div>
     </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
+    <a class="tb-btn primary" href="py02_basics.html">前往 Ch 02：基本元素與檔案讀寫 →</a>
   </div>
 </section>
   </main>
