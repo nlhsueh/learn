@@ -82,6 +82,16 @@
       speedBtn.title = '切換語音播放速度（1.0x / 1.2x 加速 20%）';
       speedBtn.textContent = '1.0x';
       actions.appendChild(speedBtn);
+
+      if (window.PY_TRANSCRIPT_MAP && window.PY_TRANSCRIPT_MAP[pageAudioId]) {
+        const tsBtn = document.createElement('button');
+        tsBtn.type = 'button';
+        tsBtn.className = 'head-media-btn voice-transcript-btn';
+        tsBtn.setAttribute('data-transcript-id', pageAudioId);
+        tsBtn.title = '開啟／收起右側語音逐字講稿側邊欄（方便閱讀與點擊跳句）';
+        tsBtn.textContent = '📝 講稿';
+        actions.appendChild(tsBtn);
+      }
     } else {
       voiceBtn.className = 'head-media-btn voice-page-btn is-disabled';
       voiceBtn.disabled = true;
@@ -138,10 +148,177 @@
     });
   }
 
+  // 0b. Single-Line Synced Subtitles + Right-Side Transcript Reading Sidebar
+  let subtitleEnabled = true;
+  try { subtitleEnabled = localStorage.getItem('nlh_py_subtitle_off') !== '1'; } catch (_) {}
+
+  const subtitleBar = document.createElement('div');
+  subtitleBar.id = 'pySubtitleBar';
+  subtitleBar.className = 'py-subtitle-bar';
+  subtitleBar.setAttribute('aria-live', 'polite');
+  document.body.appendChild(subtitleBar);
+
+  const tsSidebar = document.createElement('aside');
+  tsSidebar.id = 'pyTranscriptSidebar';
+  tsSidebar.className = 'py-transcript-sidebar';
+  tsSidebar.setAttribute('aria-label', '本頁語音講稿側邊欄');
+  tsSidebar.innerHTML = `
+    <div class="ts-head">
+      <h4 id="tsHeadTitle">📝 本頁語音講稿</h4>
+      <div class="ts-head-actions">
+        <button type="button" class="ts-mini-btn" id="tsCcToggleBtn" title="顯示或隱藏底部單行字幕">CC 開</button>
+        <button type="button" class="ts-mini-btn" id="tsCloseBtn" aria-label="關閉">✕</button>
+      </div>
+    </div>
+    <div class="ts-subbar">
+      <span>點擊任一句可跳轉語音位置</span>
+      <span id="tsCountInfo"></span>
+    </div>
+    <div class="ts-body" id="tsBody"></div>
+  `;
+  document.body.appendChild(tsSidebar);
+
+  const tsHeadTitle = tsSidebar.querySelector('#tsHeadTitle');
+  const tsBody = tsSidebar.querySelector('#tsBody');
+  const tsCountInfo = tsSidebar.querySelector('#tsCountInfo');
+  const tsCcToggleBtn = tsSidebar.querySelector('#tsCcToggleBtn');
+  const tsCloseBtn = tsSidebar.querySelector('#tsCloseBtn');
+
+  function syncCcBtn() {
+    if (tsCcToggleBtn) tsCcToggleBtn.textContent = subtitleEnabled ? 'CC 開' : 'CC 關';
+    if (!subtitleEnabled) subtitleBar.classList.remove('show');
+  }
+  syncCcBtn();
+
+  tsCcToggleBtn.addEventListener('click', () => {
+    subtitleEnabled = !subtitleEnabled;
+    try { localStorage.setItem('nlh_py_subtitle_off', subtitleEnabled ? '0' : '1'); } catch (_) {}
+    syncCcBtn();
+  });
+  tsCloseBtn.addEventListener('click', () => closeTranscriptSidebar());
+
+  const cueCache = new Map();
+  function buildSubtitleCues(audioId) {
+    if (cueCache.has(audioId)) return cueCache.get(audioId);
+    const raw = (window.PY_TRANSCRIPT_MAP && window.PY_TRANSCRIPT_MAP[audioId]) || '';
+    if (!raw) return [];
+    // Split cleanly into natural single-line clauses (~14-28 chars each)
+    const rough = raw.replace(/\s+/g, ' ').trim().split(/(?<=[。！？；，、!?])/);
+    const lines = [];
+    let buf = '';
+    rough.forEach((seg) => {
+      const s = seg.trim();
+      if (!s) return;
+      if (buf && (buf.length + s.length > 26 || /[。！？!?]$/.test(buf))) {
+        lines.push(buf);
+        buf = s;
+      } else {
+        buf += s;
+      }
+    });
+    if (buf) lines.push(buf);
+
+    // Weight each line by character length + pause weight for sentence-ending punctuation
+    const weights = lines.map((ln) => ln.length + (/[。！？!?]$/.test(ln) ? 4.5 : 1.5));
+    const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const cues = lines.map((text, idx) => {
+      const startRatio = acc / totalW;
+      acc += weights[idx];
+      const endRatio = acc / totalW;
+      return { idx, text, startRatio, endRatio };
+    });
+    cueCache.set(audioId, cues);
+    return cues;
+  }
+
+  let activeTranscriptAudioId = '';
+  let activeCueIdx = -1;
+
+  function renderTranscriptSidebar(audioId) {
+    activeTranscriptAudioId = audioId || '';
+    const cues = audioId ? buildSubtitleCues(audioId) : [];
+    const slideTitle = slides[current]?.getAttribute('data-title') || `第 ${current + 1} 頁`;
+    if (tsHeadTitle) tsHeadTitle.textContent = `📝 語音講稿 · P.${current + 1}`;
+    if (tsCountInfo) tsCountInfo.textContent = cues.length ? `共 ${cues.length} 句` : '';
+
+    if (!cues.length) {
+      tsBody.innerHTML = `<div class="ts-empty">本頁（${slideTitle}）目前尚無語音講稿。</div>`;
+      return;
+    }
+
+    tsBody.innerHTML = cues.map((c) => `
+      <div class="ts-cue${c.idx === activeCueIdx ? ' active' : ''}" data-cue-idx="${c.idx}" data-cue-ratio="${c.startRatio.toFixed(4)}">
+        ${c.text}
+      </div>
+    `).join('');
+
+    tsBody.querySelectorAll('.ts-cue').forEach((el) => {
+      el.addEventListener('click', () => {
+        const ratio = parseFloat(el.getAttribute('data-cue-ratio') || '0');
+        const curSlide = slides[current];
+        const vBtn = curSlide && curSlide.querySelector(`.voice-btn[data-audio-id="${audioId}"]`);
+        if (!vBtn) return;
+        if (activeVoiceBtn === vBtn && currentAudio && currentAudio.duration > 0) {
+          currentAudio.currentTime = Math.max(0, Math.min(currentAudio.duration - 0.1, currentAudio.duration * ratio));
+          if (currentAudio.paused) toggleVoice(vBtn, autoQueueVoice);
+        } else {
+          toggleVoice(vBtn, false);
+          const seekOnReady = () => {
+            if (currentAudio && currentAudio.duration > 0) {
+              currentAudio.currentTime = Math.max(0, Math.min(currentAudio.duration - 0.1, currentAudio.duration * ratio));
+            }
+          };
+          if (currentAudio) currentAudio.addEventListener('loadedmetadata', seekOnReady, { once: true });
+        }
+      });
+    });
+  }
+
+  function openTranscriptSidebar(audioId) {
+    renderTranscriptSidebar(audioId);
+    tsSidebar.classList.add('open');
+    document.querySelectorAll('.voice-transcript-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-transcript-id') === audioId));
+  }
+
+  function closeTranscriptSidebar() {
+    tsSidebar.classList.remove('open');
+    document.querySelectorAll('.voice-transcript-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function updateSubtitleAndSidebar(audioId, ratio, isTa) {
+    const cues = buildSubtitleCues(audioId);
+    if (!cues.length) {
+      subtitleBar.classList.remove('show');
+      return;
+    }
+    const found = cues.find((c) => ratio >= c.startRatio && ratio < c.endRatio) || cues[cues.length - 1];
+    if (found) {
+      if (subtitleEnabled) {
+        const who = isTa ? '助教' : '老師';
+        subtitleBar.innerHTML = `<span class="py-subtitle-tag">${who}</span>${found.text}`;
+        subtitleBar.classList.add('show');
+      }
+      if (activeCueIdx !== found.idx) {
+        activeCueIdx = found.idx;
+        if (tsSidebar.classList.contains('open') && activeTranscriptAudioId === audioId) {
+          tsBody.querySelectorAll('.ts-cue').forEach((el, k) => {
+            const isCur = k === activeCueIdx;
+            el.classList.toggle('active', isCur);
+            if (isCur) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+        }
+      }
+    }
+  }
+
   let autoQueueVoice = false;
 
   function stopVoice() {
     autoQueueVoice = false;
+    activeCueIdx = -1;
+    subtitleBar.classList.remove('show');
+    tsBody.querySelectorAll('.ts-cue.active').forEach(el => el.classList.remove('active'));
     if (currentAudio) {
       try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
       currentAudio = null;
@@ -201,9 +378,12 @@
     btn.classList.add('playing');
     btn.textContent = `⏸ 暫停 · 0%${isVoiceDone(btn) ? ' ✓' : ''}`;
 
+    const isTaBtn = btn.classList.contains('ta-voice');
     const updateProgress = () => {
       if (currentAudio !== audio || !audio.duration || !isFinite(audio.duration)) return;
-      const pct = Math.min(100, Math.round((audio.currentTime / audio.duration) * 100));
+      const ratio = audio.currentTime / audio.duration;
+      const pct = Math.min(100, Math.round(ratio * 100));
+      updateSubtitleAndSidebar(id, ratio, isTaBtn);
       if (pct >= 80 && btn.dataset.iid && !completedInteractions.has(btn.dataset.iid)) {
         recordInteraction(btn.dataset.iid);
         btn.classList.add('is-done');
@@ -213,6 +393,7 @@
         btn.textContent = `⏸ 暫停 · ${pct}%${mark}`;
       }
     };
+    updateSubtitleAndSidebar(id, 0, isTaBtn);
 
     audio.addEventListener('timeupdate', updateProgress);
     audio.onended = () => {
@@ -1949,6 +2130,17 @@
       toggleVoiceSpeed();
       return;
     }
+    const tsBtn = e.target.closest('.voice-transcript-btn[data-transcript-id]');
+    if (tsBtn) {
+      e.stopPropagation();
+      const tid = tsBtn.getAttribute('data-transcript-id');
+      if (tsSidebar.classList.contains('open') && activeTranscriptAudioId === tid) {
+        closeTranscriptSidebar();
+      } else {
+        openTranscriptSidebar(tid);
+      }
+      return;
+    }
     const vBtn = e.target.closest('.voice-btn[data-audio-id]');
     if (vBtn) {
       e.stopPropagation();
@@ -2270,6 +2462,10 @@
     if (jumpMenu) jumpMenu.querySelectorAll('.jump-item').forEach((it, i) => it.classList.toggle('current', i === current));
     recordInteraction('slide-' + current);
     refreshPageStatusIndicators();
+    if (tsSidebar.classList.contains('open')) {
+      const nextTsBtn = slides[current] && slides[current].querySelector('.voice-transcript-btn[data-transcript-id]');
+      renderTranscriptSidebar(nextTsBtn ? nextTsBtn.getAttribute('data-transcript-id') : '');
+    }
     history.replaceState(null, '', '#' + (current + 1));
   }
 
@@ -2289,7 +2485,8 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'Escape') {
-      if (infoModal.classList.contains('open')) infoModal.classList.remove('open');
+      if (tsSidebar.classList.contains('open')) closeTranscriptSidebar();
+      else if (infoModal.classList.contains('open')) infoModal.classList.remove('open');
       else if (ytModal.classList.contains('open')) closeYtModal();
       else if (modal.classList.contains('open')) modal.classList.remove('open');
       else if (floatDock && floatDock.classList.contains('open')) closeFloatDock();
