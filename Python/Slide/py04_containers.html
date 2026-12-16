@@ -44,7 +44,7 @@
   <div>
     <button type="button" class="tb-btn primary" data-open-cast="1" style="padding:8px 18px;font-size:0.9rem;">🎭 點此自訂薛教授裝扮、助教與你的照片／小名（跨章自動記憶）</button>
   </div>
-</section><section class="slide" data-title="學習路線圖：Ch 04 四大階段">
+</section><section class="slide" data-title="學習路線圖：Ch 04 四大階段" data-step-reveal="panels">
   <div class="slide-head">
     <span class="slide-tag">ROADMAP</span>
     <h2 class="slide-h2">本章由淺入深四大階段（共 21 頁）</h2>
@@ -536,7 +536,7 @@ int vs tuple" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &qu
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>因為 <code>set</code> 沒有固定順序，如果你需要「去重又保留原本出現順序」，可以用 <code>list(dict.fromkeys(raw_list))</code> 這招小密技！</div>
 </div>
-</section><section class="slide" data-title="實務劇本：咖啡店點餐系統驚魂記：改了 A 桌訂單，B 桌竟然跟著換成去冰！">
+</section><section class="slide" data-title="實務劇本：咖啡店點餐系統驚魂記：改了 A 桌訂單，B 桌竟然跟著換成去冰！" data-step-reveal="panels">
   <div class="slide-head">
     <span class="slide-tag tag-manga">SCENE // 實務情境劇場</span>
     <h2 class="slide-h2">咖啡店點餐系統驚魂記：改了 A 桌訂單，B 桌竟然跟著換成去冰！</h2>
@@ -767,7 +767,7 @@ int vs tuple" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &qu
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>記得：推導式是用來「建立新容器」的！千萬不要為了執行 <code>print()</code> 等副作用而寫推導式。</div>
 </div>
-</section><section class="slide" data-title="實務劇本：活動報到系統大卡頓：十萬筆名單比對竟然跑了半分鐘！">
+</section><section class="slide" data-title="實務劇本：活動報到系統大卡頓：十萬筆名單比對竟然跑了半分鐘！" data-step-reveal="panels">
   <div class="slide-head">
     <span class="slide-tag tag-manga">SCENE // 實務情境劇場</span>
     <h2 class="slide-h2">活動報到系統大卡頓：十萬筆名單比對竟然跑了半分鐘！</h2>
@@ -817,7 +817,7 @@ int vs tuple" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &qu
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>只要看到「迴圈裡面寫 <code>if x in big_list:</code>」，腦中就要亮起黃燈：立刻思考能不能先把 <code>big_list</code> 轉成 <code>set</code>！</div>
 </div>
-</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ①：為什麼 list 不能當字典的鍵？空集合為什麼不能寫 {}？">
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ①：為什麼 list 不能當字典的鍵？空集合為什麼不能寫 {}？" data-step-reveal="qa">
   <div class="slide-head">
     <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
     <h2 class="slide-h2">深度觀念辨析 ①：為什麼 list 不能當字典的鍵？空集合為什麼不能寫 {}？</h2>
@@ -827,7 +827,7 @@ int vs tuple" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &qu
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>簡單記法：不可變（<code>int</code>、<code>str</code>、<code>tuple</code>）就能當鍵、能進集合；可變（<code>list</code>、<code>dict</code>、<code>set</code>）就不行！</div>
 </div>
-</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ②：append vs extend、in 查字典到底在查什麼？">
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ②：append vs extend、in 查字典到底在查什麼？" data-step-reveal="qa">
   <div class="slide-head">
     <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
     <h2 class="slide-h2">深度觀念辨析 ②：append vs extend、in 查字典到底在查什麼？</h2>
@@ -964,7 +964,7 @@ int vs tuple" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &qu
     </div>
   </div>
 </section>
-<section class="slide" data-title="總結：Ch 04 核心檢核表">
+<section class="slide" data-title="總結：Ch 04 核心檢核表" data-step-reveal="pills">
   <div class="slide-head">
     <span class="slide-tag tag-quiz">SUMMARY // Ch 04 核心檢核表</span>
     <h2 class="slide-h2">點擊底線檢核六大資料容器核心心法</h2>
@@ -1000,6 +1000,42 @@ int vs tuple" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &qu
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
     <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
     <a class="tb-btn primary" href="py05_functions_modules.html">下一章：Ch 05 函式與模組化設計 →</a>
+  </div>
+</section>
+  <section class="slide" data-title="結尾總結：Ch 04 重點回顧與下章預告" data-audio-id="ch04_closing">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CLOSING // 本章重點總結</span>
+    <h2 class="slide-h2">Ch 04 重點回顧與下章預告</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split" style="grid-template-columns:minmax(260px,0.9fr) minmax(360px,1.3fr);">
+      <div class="panel bg-mint" style="justify-content:center;align-items:center;text-align:center;gap:12px;">
+        <span class="sfx">WRAP UP</span>
+        <span class="cast-avatar" data-role="prof" data-size="108" style="display:inline-flex;flex-shrink:0;"></span>
+        <div class="comic-bubble" style="text-align:left;width:100%;">
+          <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span> 結語</div></div>
+          辛苦大家完成 <strong>Ch 04</strong> 的學習！回顧右邊的四個核心重點，確認觀念都已經內化後，翻到下一頁就能領取本章的學習徽章與證書囉！
+        </div>
+      </div>
+      <div class="panel bg-indigo" style="justify-content:space-between;gap:10px;">
+        <span class="sfx">KEY TAKEAWAYS</span>
+        <div class="key-points" style="margin:0;"><strong>🌟 Ch 04 四大核心重點：</strong>
+          <ul style="margin-top:6px;">
+            <li><strong>四大容器各司其職：</strong><code>list</code> 有序可變、<code>tuple</code> 不可變防誤改、<code>dict</code> 鍵值秒查、<code>set</code> 去重與集合運算。</li>
+            <li><strong>字典安全存取：</strong>善用 <code>d.get(key, default)</code>、<code>setdefault</code> 與 <code>collections.Counter</code> 優雅統計資料。</li>
+            <li><strong>淺拷貝 vs. 深拷貝：</strong>分清參照共享、<code>copy()</code> 與 <code>deepcopy()</code>，避免修改複本時意外改壞原始資料。</li>
+            <li><strong>資料結構選型思維：</strong>寫程式前先問「我最常查、改、還是去重？」，選對容器往往勝過苦寫一百行演算法。</li>
+          </ul>
+        </div>
+        <div class="key-points" style="margin:0;border-left-color:#d97706;background:#fffbeb;"><strong>🚀 下一步預告：</strong>
+          下一章（Ch 05）我們將學習把重複邏輯打包成「函式與模組」，讓程式碼從單檔腳本進化成可重用工具箱！
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
+    <a class="tb-btn primary" href="py05_functions_modules.html">前往 Ch 05：函式與模組化設計 →</a>
   </div>
 </section>
   </main>
