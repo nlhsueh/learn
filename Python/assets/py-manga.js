@@ -166,7 +166,10 @@
     <div class="ts-head">
       <h4 id="tsHeadTitle">📝 本頁語音講稿</h4>
       <div class="ts-head-actions">
-        <button type="button" class="ts-mini-btn" id="tsCcToggleBtn" title="顯示或隱藏底部單行字幕">CC 開</button>
+        <button type="button" class="ts-cc-switch" id="tsCcToggleBtn" role="switch" aria-checked="true" title="顯示或隱藏底部單行字幕">
+          <span class="ts-cc-label">CC</span>
+          <span class="ts-switch-track" aria-hidden="true"><span class="ts-switch-thumb"></span></span>
+        </button>
         <button type="button" class="ts-mini-btn" id="tsCloseBtn" aria-label="關閉">✕</button>
       </div>
     </div>
@@ -185,7 +188,11 @@
   const tsCloseBtn = tsSidebar.querySelector('#tsCloseBtn');
 
   function syncCcBtn() {
-    if (tsCcToggleBtn) tsCcToggleBtn.textContent = subtitleEnabled ? 'CC 開' : 'CC 關';
+    if (tsCcToggleBtn) {
+      tsCcToggleBtn.classList.toggle('on', subtitleEnabled);
+      tsCcToggleBtn.setAttribute('aria-checked', subtitleEnabled ? 'true' : 'false');
+      tsCcToggleBtn.title = subtitleEnabled ? '單行字幕：已開啟（點擊關閉）' : '單行字幕：已關閉（點擊開啟）';
+    }
     if (!subtitleEnabled) subtitleBar.classList.remove('show');
   }
   syncCcBtn();
@@ -196,6 +203,31 @@
     syncCcBtn();
   });
   tsCloseBtn.addEventListener('click', () => closeTranscriptSidebar());
+
+  function positionTranscriptSidebar() {
+    const curHead = slides[current] && slides[current].querySelector('.slide-head');
+    if (curHead) {
+      const rect = curHead.getBoundingClientRect();
+      if (rect.bottom > 0) {
+        const targetTop = Math.max(122, Math.min(196, Math.round(rect.bottom + 8)));
+        tsSidebar.style.top = targetTop + 'px';
+        return;
+      }
+    }
+    tsSidebar.style.top = '136px';
+  }
+  window.addEventListener('resize', () => {
+    if (tsSidebar.classList.contains('open')) positionTranscriptSidebar();
+  });
+
+  // Clicking anywhere on the main window outside the transcript sidebar auto-closes it
+  // (use capture phase so clicks on inner slide controls also close it, while keeping voice/speed/transcript buttons exempt)
+  document.addEventListener('click', (e) => {
+    if (!tsSidebar.classList.contains('open')) return;
+    if (tsSidebar.contains(e.target)) return;
+    if (e.target.closest('.voice-transcript-btn, .voice-btn, .voice-speed-btn')) return;
+    closeTranscriptSidebar();
+  }, true);
 
   const cueCache = new Map();
   function buildSubtitleCues(audioId) {
@@ -276,6 +308,7 @@
   }
 
   function openTranscriptSidebar(audioId) {
+    positionTranscriptSidebar();
     renderTranscriptSidebar(audioId);
     tsSidebar.classList.add('open');
     document.querySelectorAll('.voice-transcript-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-transcript-id') === audioId));
@@ -2463,6 +2496,7 @@
     recordInteraction('slide-' + current);
     refreshPageStatusIndicators();
     if (tsSidebar.classList.contains('open')) {
+      positionTranscriptSidebar();
       const nextTsBtn = slides[current] && slides[current].querySelector('.voice-transcript-btn[data-transcript-id]');
       renderTranscriptSidebar(nextTsBtn ? nextTsBtn.getAttribute('data-transcript-id') : '');
     }
