@@ -13,9 +13,18 @@
       accent: '#ca8a04',
       indexPath: 'Python/index.html',
       units: [
-        { id: 'py01', code: 'Ch01', title: '導論：AI 時代的程式思維、Python 特色與開發環境', path: 'Python/Slide/py01_intro.html' },
-        { id: 'py02', code: 'Ch02', title: '基本元素：變數型態、算數、字串、邏輯與檔案讀寫', path: 'Python/Slide/py02_basics.html' },
-        { id: 'py03', code: 'Ch03', title: '流程控制與 Pythonic 底層慣用法（if / for / while）', path: 'Python/Slide/py03_control_flow.html' }
+        { id: 'py01', code: 'Ch01', slides: 25, title: '導論：AI 時代的程式思維、Python 特色與開發環境', path: 'Python/Slide/py01_intro.html' },
+        { id: 'py02', code: 'Ch02', slides: 28, title: '基本元素：變數型態、算數、字串、邏輯與檔案讀寫', path: 'Python/Slide/py02_basics.html' },
+        { id: 'py03', code: 'Ch03', slides: 29, title: '流程控制與 Pythonic 底層慣用法（if / for / while）', path: 'Python/Slide/py03_control_flow.html' },
+        { id: 'py04', code: 'Ch04', slides: 26, title: '資料容器：List、Tuple、Dict 與 Set', path: 'Python/Slide/py04_containers.html' },
+        { id: 'py05', code: 'Ch05', slides: 25, title: '函式與模組化：把程式碼變成好用的積木', path: 'Python/Slide/py05_functions_modules.html' },
+        { id: 'py06', code: 'Ch06', slides: 27, title: '綜合實戰：用 Python 拆解並解決真實世界的複雜問題', path: 'Python/Slide/py06_problem_solving.html' },
+        { id: 'py07', code: 'Ch07', slides: 23, title: '大型系統拆解實戰：精品咖啡廳點餐、庫存與會員系統', path: 'Python/Slide/py07_system_decomposition.html' },
+        { id: 'py08', code: 'Ch08', slides: 23, title: '物件導向設計（OOP）：類別、封裝、組合、繼承與多型', path: 'Python/Slide/py08_oop_basics.html' },
+        { id: 'py09', code: 'Ch09', slides: 22, title: '物件導向系統重構：用 OOP 重新打造 Ch 07 咖啡廳系統', path: 'Python/Slide/py09_oop_cafe_redesign.html' },
+        { id: 'py10', code: 'Ch10', slides: 19, title: '資料持久化與網路 API 串接：JSON、CSV 與 HTTP 實戰', path: 'Python/Slide/py10_data_api.html' },
+        { id: 'py11', code: 'Ch11', slides: 19, title: '科學運算與資料視覺化：NumPy、Pandas 與 Matplotlib', path: 'Python/Slide/py11_data_science.html' },
+        { id: 'py12', code: 'Ch12', slides: 19, title: 'AI 應用開發實戰：Gemini API、結構化輸出與智慧點餐系統', path: 'Python/Slide/py12_ai_app.html' }
       ]
     },
     {
@@ -82,38 +91,294 @@
 
   // Built-in Mini Quiz Bank across all 4 courses
   const QUIZ_BANK = [
-    // Python
+    // Python (Ch 01 - Ch 12, 36 questions)
     {
-      id: 'q_py_1', course: 'python',
-      q: '🐍 在 Python 中，變數賦值 `a = [1, 2]; b = a` 的底層機制最接近哪種模型？',
+      id: 'q_py_ch01_1', course: 'python',
+      q: '🐍 [Ch01] AI 已經能快速產生程式碼，為什麼學習者仍需要學懂 Python？',
+      opts: ['因為 AI 不能寫 Python', '為了能拆解問題、審查 AI 的邏輯與資安漏洞並負責除錯', '因為語法規定必須手寫', '只有考證照才需要'],
+      ans: 1,
+      front: '[Ch01] AI 時代的程式思維',
+      meaning: 'AI 是副駕駛，開發者必須懂邏輯與驗證，才能找出 eval() 漏洞與邊界錯誤。'
+    },
+    {
+      id: 'q_py_ch01_2', course: 'python',
+      q: '🐍 [Ch01] 同時開發多個 Python 專案時，避免套件版本衝突的最佳做法是？',
+      opts: ['全部裝進全域 Python', '為每個專案建立獨立虛擬環境（venv / uv）', '把專案全部合併在同一個資料夾', '關閉所有套件更新'],
+      ans: 1,
+      front: '[Ch01] 虛擬環境隔離（venv / uv）',
+      meaning: '每個專案獨立虛擬環境可隔離不同版本的第三方套件，避免彼此相衝。'
+    },
+    {
+      id: 'q_py_ch01_3', course: 'python',
+      q: '🐍 [Ch01] 直接把外部使用者輸入的字串交給 `eval()` 執行，會帶來什麼風險？',
+      opts: ['沒有風險', '任意程式碼執行（RCE）重大資安漏洞', '只是速度慢一點', '只會印出亂碼'],
+      ans: 1,
+      front: '[Ch01] 禁用 eval() 處理外部輸入',
+      meaning: 'eval() 會執行任意 Python 運算式，攻擊者可藉此存取檔案或系統指令。'
+    },
+    {
+      id: 'q_py_ch02_1', course: 'python',
+      q: '🐍 [Ch02] 變數賦值 `a = [1, 2]; b = a` 的底層機制最接近哪種模型？',
       opts: ['把記憶體盒子完整複製一份給 b', '貼標籤模型：a 與 b 指向同一個 list 物件參考', 'b 變成唯讀常數', '自動轉成 tuple'],
       ans: 1,
-      front: 'Python 變數＝物件參考（貼標籤模型）',
-      meaning: 'Python 變數是貼在物件上的名稱標籤，b = a 只是多貼一張標籤指向同一個 list，修改 b 也會影響 a。'
+      front: '[Ch02] Python 變數＝貼標籤模型',
+      meaning: 'b = a 只是多貼一張標籤指向同一個 list，修改 b 也會影響 a。'
     },
     {
-      id: 'q_py_2', course: 'python',
-      q: '🐍 為什麼讀寫檔案時強烈建議使用 `with open(...) as f:`？',
-      opts: ['執行速度會快 100 倍', '離開區塊時會自動關閉檔案資源，即使發生例外也不會漏關', '可以自動加密檔案', '只有 with 才能讀取 UTF-8'],
+      id: 'q_py_ch02_2', course: 'python',
+      q: '🐍 [Ch02] 為什麼讀寫檔案時強烈建議使用 `with open(..., encoding="utf-8") as f:`？',
+      opts: ['執行速度會快 100 倍', '離開區塊自動關閉檔案資源且跨平台讀寫中文不亂碼', '可以自動加密檔案', '只有 with 才能讀文字檔'],
       ans: 1,
-      front: 'Context Manager：with open(...) as f:',
-      meaning: 'with 語句保證離開區塊（無論正常結束或拋出例外）都會自動呼叫 __exit__ 關閉檔案句柄。'
+      front: '[Ch02] Context Manager 與 UTF-8',
+      meaning: 'with 區塊離開時必定自動關閉檔案，指定 utf-8 則避免中文編碼錯誤。'
     },
     {
-      id: 'q_py_3', course: 'python',
-      q: '🐍 Python 的 `for ... else:` 結構中，`else` 區塊什麼時候會執行？',
+      id: 'q_py_ch02_3', course: 'python',
+      q: '🐍 [Ch02] 比對浮點數計算結果（如 `0.1 + 0.2` 與 `0.3`）時，較安全的寫法是？',
+      opts: ['直接用 == 比較', '使用 math.isclose()（或金額改用 Decimal / 整數分）', '先轉成布林值', '用 is 比較'],
+      ans: 1,
+      front: '[Ch02] 浮點數精度避雷',
+      meaning: '二進位浮點數有微小誤差，應用 math.isclose() 或 Decimal 處理金額。'
+    },
+    {
+      id: 'q_py_ch03_1', course: 'python',
+      q: '🐍 [Ch03] Python 的 `for ... else:` 結構中，`else` 區塊什麼時候會執行？',
       opts: ['迴圈一次都沒執行時', '迴圈正常跑完且「沒有被 break 中斷」時', '每次迭代都會執行', '發生例外時'],
       ans: 1,
-      front: 'for ... else:（無 break 才執行 else）',
-      meaning: 'for...else 常用於搜尋情境：找到目標就 break；如果整圈跑完都沒觸發 break，就會進入 else。'
+      front: '[Ch03] for ... else:（無 break 才進 else）',
+      meaning: '常用於搜尋情境：找到就 break，整圈跑完沒找到就會進入 else。'
     },
     {
-      id: 'q_py_4', course: 'python',
-      q: '🐍 在 Python 中，判斷 `if x in my_set:` 相較於 `if x in my_list:` 的主要優勢是？',
-      opts: ['set 的成員檢查平均為 O(1)，可將 O(n²) 降維成 O(n)', 'set 會自動排序所有元素', 'list 不能用 in 運算子', 'set 佔用更少程式碼字元'],
+      id: 'q_py_ch03_2', course: 'python',
+      q: '🐍 [Ch03] 迴圈中想「跳過本筆資料，繼續跑下一筆」，應使用哪個關鍵字？',
+      opts: ['break', 'continue', 'pass', 'stop'],
+      ans: 1,
+      front: '[Ch03] continue vs break',
+      meaning: 'continue 跳過本輪剩餘程式進入下一輪；break 則是直接結束整個迴圈。'
+    },
+    {
+      id: 'q_py_ch03_3', course: 'python',
+      q: '🐍 [Ch03] 想要同時取得清單元素的「編號（從 1 開始）」與「元素值」，最推薦的寫法是？',
+      opts: ['for i, x in enumerate(items, start=1):', 'for i in range(items):', 'while items.hasNext():', 'for x in items.count():'],
       ans: 0,
-      front: 'Hash Set 查詢 O(1) 降維優化',
-      meaning: 'list 線性掃描為 O(n)，改用 set 雜湊表查詢平均僅 O(1)，能大幅優化雙層迴圈效能。'
+      front: '[Ch03] enumerate(items, start=1)',
+      meaning: 'enumerate() 直接產生 (索引, 元素) 配對，可讀性高且不易出錯。'
+    },
+    {
+      id: 'q_py_ch04_1', course: 'python',
+      q: '🐍 [Ch04] 判斷 `if x in my_set:` 相較於 `if x in my_list:` 的主要優勢是？',
+      opts: ['set 的成員檢查平均為 O(1)，可大幅加速大量比對', 'set 會自動排序所有元素', 'list 不能用 in 運算子', 'set 佔用更少程式碼字元'],
+      ans: 0,
+      front: '[Ch04] Set 雜湊查找 O(1)',
+      meaning: 'list 線性掃描為 O(n)，改用 set 雜湊查詢平均僅 O(1)。'
+    },
+    {
+      id: 'q_py_ch04_2', course: 'python',
+      q: '🐍 [Ch04] 讀取字典中可能不存在的鍵而不觸發 `KeyError`，應使用？',
+      opts: ['d[key]', 'd.get(key, 預設值)', 'd.find(key)', 'd.index(key)'],
+      ans: 1,
+      front: '[Ch04] dict.get(key, default)',
+      meaning: 'get() 在鍵不存在時回傳預設值，避免程式因 KeyError 中斷。'
+    },
+    {
+      id: 'q_py_ch04_3', course: 'python',
+      q: '🐍 [Ch04] 複製巢狀清單 `a = [1, [2, 3]]` 時，想讓內層清單也完全獨立互不影響，應使用？',
+      opts: ['b = a', 'b = a.copy()', 'copy.deepcopy(a)', 'b = list(a)'],
+      ans: 2,
+      front: '[Ch04] 淺拷貝 vs copy.deepcopy()',
+      meaning: 'a.copy() 只複製外層，內層仍共享；巢狀結構必須用 copy.deepcopy()。'
+    },
+    {
+      id: 'q_py_ch05_1', course: 'python',
+      q: '🐍 [Ch05] 為什麼 `def add(item, bag=[]):` 是一個經典地雷？',
+      opts: ['list 不能當預設值', '預設的 [] 只建立一次，會跨次呼叫互相污染；應改用 bag=None', 'append 不能在函式裡用', '會導致語法錯誤'],
+      ans: 1,
+      front: '[Ch05] 避免可變預設參數（改用 None）',
+      meaning: '可變物件作為預設參數只會在 def 時建立一次，標準寫法是預設 None 再於內部建新 list。'
+    },
+    {
+      id: 'q_py_ch05_2', course: 'python',
+      q: '🐍 [Ch05] 函式內只有 `print(x)` 而沒有 `return x`，呼叫端接收到的回傳值是？',
+      opts: ['x 的值', 'None', '0', '空字串'],
+      ans: 1,
+      front: '[Ch05] print vs return',
+      meaning: 'print 只印出給人看，未寫 return 的函式一律回傳 None。'
+    },
+    {
+      id: 'q_py_ch05_3', course: 'python',
+      q: '🐍 [Ch05] 在模組檔案底部加上 `if __name__ == "__main__":` 的主要目的是？',
+      opts: ['讓程式跑更快', '確保測試或啟動碼只在直接執行該檔時運行，被 import 時不誤觸發', '自動匯出所有函式', '防止語法錯誤'],
+      ans: 1,
+      front: '[Ch05] __main__ 模組守衛',
+      meaning: '讓檔案同時具備「可被他人 import 重用」與「可獨立執行測試」兩種用途。'
+    },
+    {
+      id: 'q_py_ch06_1', course: 'python',
+      q: '🐍 [Ch06] 單元測試的 3A 模式（Arrange / Act / Assert）代表哪三個步驟？',
+      opts: ['安裝 / 執行 / 移除', '準備輸入資料 / 呼叫待測函式 / 驗證結果是否符合預期', '複製 / 貼上 / 存檔', '編譯 / 連結 / 除錯'],
+      ans: 1,
+      front: '[Ch06] 單元測試 3A 原則',
+      meaning: 'Arrange 備妥測試案例、Act 呼叫目標函式、Assert 斷言輸出是否正確。'
+    },
+    {
+      id: 'q_py_ch06_2', course: 'python',
+      q: '🐍 [Ch06] 設計函式測試案例時，除了正常輸入（Happy Path）外，最關鍵要補測的是？',
+      opts: ['只測一筆就好', '邊界值與異常輸入（空清單、0、負數、剛好等於門檻）', '把資料放大十倍即可', '測註解字數'],
+      ans: 1,
+      front: '[Ch06] 邊界條件測試案例',
+      meaning: '大多數實務 Bug 都發生在空值、0、邊界剛好相等或格式異常的情境。'
+    },
+    {
+      id: 'q_py_ch06_3', course: 'python',
+      q: '🐍 [Ch06] 面對多步驟複雜問題（如自動分帳或區間排程），最建議的解題起手式是？',
+      opts: ['直接從第一行硬寫到底', '先確認輸入輸出規格 → 畫流程圖拆步驟 → 分段實作與測試', '先寫美化輸出格式', '把全部變數設成全域變數'],
+      ans: 1,
+      front: '[Ch06] 需求 → 流程圖 → 實作三部曲',
+      meaning: '先拆解問題與流程再動手寫程式，能大幅降低邏輯混亂與返工成本。'
+    },
+    {
+      id: 'q_py_ch07_1', course: 'python',
+      q: '🐍 [Ch07] 咖啡廳結帳時「先檢查全部品項庫存都足夠，才一次扣除」的設計原則稱作？',
+      opts: ['隨機扣款', '交易原子性（All-or-Nothing），防止扣到一半缺貨造成錯帳', '無限重試', '淺拷貝'],
+      ans: 1,
+      front: '[Ch07] 交易原子性（All-or-Nothing）',
+      meaning: '驗證與核銷分離，確保要嘛整筆成功、要嘛完全不動庫存。'
+    },
+    {
+      id: 'q_py_ch07_2', course: 'python',
+      q: '🐍 [Ch07] 三層功能分解中，把「計算優惠金額」做成不改庫存的純函式有什麼好處？',
+      opts: ['可重複試算且單元測試極簡單，不會誤扣點數或庫存', '不需要傳任何參數', '只能處理整數', '執行時自動存檔'],
+      ans: 0,
+      front: '[Ch07] 計算與副作用分離',
+      meaning: '純函式只依輸入回傳結果，方便購物車預覽試算與獨立測試。'
+    },
+    {
+      id: 'q_py_ch07_3', course: 'python',
+      q: '🐍 [Ch07] 設計多層子系統時，最底層葉子函式最應該遵守哪項原則？',
+      opts: ['越長越好，全部寫一起', '單一職責：只做好一件事、輸入輸出明確', '直接依賴多個全域變數', '每顆函式都自己印收據'],
+      ans: 1,
+      front: '[Ch07] 單一職責與模組化',
+      meaning: '單一職責的葉子函式好讀、好測、好抽換，修改單一規則不會波及全系統。'
+    },
+    {
+      id: 'q_py_ch08_1', course: 'python',
+      q: '🐍 [Ch08] 想讓 `item.price` 像屬性一樣好讀寫，又能擋下負數設定，最適合用？',
+      opts: ['全域常數', '@property 與 @price.setter 封裝防呆', 'tuple 打包', '字串切片'],
+      ans: 1,
+      front: '[Ch08] @property 封裝與資料驗證',
+      meaning: '透過 setter 攔截不合法的賦值，將資料正確性保護鎖在類別內部。'
+    },
+    {
+      id: 'q_py_ch08_2', course: 'python',
+      q: '🐍 [Ch08] 咖啡廳「擁有」庫存物件（Has-A）時，為什麼建議優先用組合而非繼承？',
+      opts: ['Python 不支援繼承', '組合耦合度更低、職責更清楚且更容易替換元件', '繼承不能寫方法', '組合不需要 __init__'],
+      ans: 1,
+      front: '[Ch08] 優先組合（Has-A）勝於繼承（Is-A）',
+      meaning: '只有在明確屬於「是一種」關係時才用繼承，否則組合更具彈性。'
+    },
+    {
+      id: 'q_py_ch08_3', course: 'python',
+      q: '🐍 [Ch08] 多種優惠券各自實作同名 `apply(subtotal)` 方法，讓結帳免寫一堆 `if/elif`，這是？',
+      opts: ['多型（Polymorphism）', '全域狀態', '淺拷貝', '遞迴'],
+      ans: 0,
+      front: '[Ch08] 多型與開放封閉原則（OCP）',
+      meaning: '新增優惠券只需新增類別，不必修改既有的結帳主流程。'
+    },
+    {
+      id: 'q_py_ch09_1', course: 'python',
+      q: '🐍 [Ch09] 為什麼 `OrderItem` 要記錄結帳當下的 `unit_price` 而不是日後再查最新菜單？',
+      opts: ['保留歷史成交快照，避免日後調價改壞過去的收據與營收', '菜單無法被查詢', '為了多佔記憶體', 'dataclass 強制要求'],
+      ans: 0,
+      front: '[Ch09] 歷史成交快照設計',
+      meaning: '歷史訂單屬於不可變事實紀錄，必須與會變動的最新商品價格脫鉤。'
+    },
+    {
+      id: 'q_py_ch09_2', course: 'python',
+      q: '🐍 [Ch09] 沒輸入優惠碼時回傳預設折 0 元的 `Coupon()` 而非 `None`，這種設計技巧是？',
+      opts: ['空物件模式（Null Object Pattern）', '無窮迴圈模式', '暴力搜尋模式', '深拷貝模式'],
+      ans: 0,
+      front: '[Ch09] 空物件模式（Null Object）',
+      meaning: '用無害的預設物件取代 None，消除四處散落的 if coupon is not None 判斷。'
+    },
+    {
+      id: 'q_py_ch09_3', course: 'python',
+      q: '🐍 [Ch09] 從函式版（Ch 07）重構為 OOP 版（Ch 09）時，確保沒改壞商業規則的最佳依據是？',
+      opts: ['靠印象檢查', '用同一套自動化單元與整合測試驗證所有商業規則全過綠燈', '刪掉舊測試重寫', '先上線再看報錯'],
+      ans: 1,
+      front: '[Ch09] 重構的測試安全網',
+      meaning: '測試驗證的是外部商業行為，只要測試全綠燈就代表重構維持等價正確性。'
+    },
+    {
+      id: 'q_py_ch10_1', course: 'python',
+      q: '🐍 [Ch10] 匯出中文 CSV 讓 Windows Excel 直接雙擊開啟不亂碼，應設定哪種編碼？',
+      opts: ['ascii', 'utf-8-sig（並搭配 newline=""）', 'latin-1', '不指定編碼'],
+      ans: 1,
+      front: '[Ch10] CSV 匯出 utf-8-sig 避雷',
+      meaning: 'utf-8-sig 帶 BOM 標記可讓 Excel 正確辨識中文，newline="" 避免空白隔行。'
+    },
+    {
+      id: 'q_py_ch10_2', course: 'python',
+      q: '🐍 [Ch10] 使用 `requests.get(url)` 串接外部 API 時，為何務必加上 `timeout` 參數？',
+      opts: ['不加會語法錯誤', '避免遠端伺服器無回應時程式永遠卡死不釋放資源', '可以免費提速', '用來驗證 API Key'],
+      ans: 1,
+      front: '[Ch10] HTTP 請求必設 timeout',
+      meaning: 'requests 預設無逾時上限，實務上一定要設 timeout 並處理 Timeout 例外。'
+    },
+    {
+      id: 'q_py_ch10_3', course: 'python',
+      q: '🐍 [Ch10] 呼叫 REST API 收到 `response.status_code == 404` 與 `503` 分別代表？',
+      opts: ['都代表成功', '404 找不到資源（路徑錯）；503 伺服器暫時過載或維護中', '都是帳密錯', '都是 JSON 解析錯'],
+      ans: 1,
+      front: '[Ch10] HTTP 狀態碼判讀',
+      meaning: '4xx 為請求端問題，5xx 為伺服器端問題，503 常可配合短暫退避重試。'
+    },
+    {
+      id: 'q_py_ch11_1', course: 'python',
+      q: '🐍 [Ch11] 處理百萬筆數值轉換時，NumPy 陣列運算比純 Python `for` 迴圈快非常多的主因是？',
+      opts: ['NumPy 會自動略過一半資料', '連續記憶體與底層向量化（Vectorization）批次運算', 'for 迴圈不能算浮點數', 'NumPy 不用佔記憶體'],
+      ans: 1,
+      front: '[Ch11] NumPy 向量化加速',
+      meaning: '向量化將大量重複運算交給連續記憶體底層批次執行，快數十倍且語法更精簡。'
+    },
+    {
+      id: 'q_py_ch11_2', course: 'python',
+      q: '🐍 [Ch11] 在 Pandas 中計算「各商品分類（category）的營收總和（revenue）」，最精簡寫法是？',
+      opts: ['df.groupby("category")["revenue"].sum()', 'df.sort("category").sum()', 'df.dropna("revenue")', 'df.merge("category")'],
+      ans: 0,
+      front: '[Ch11] Pandas groupby() 分組聚合',
+      meaning: 'groupby() 搭配 sum / mean / count 可一行完成樞紐分組統計。'
+    },
+    {
+      id: 'q_py_ch11_3', course: 'python',
+      q: '🐍 [Ch11] 用 Matplotlib 繪製多張子圖儀表板時，最推薦的標準起手式是？',
+      opts: ['fig, axes = plt.subplots(1, 2) 物件導向 API', '用 print() 畫長條圖', '手動截圖拼貼', '轉成 TXT 檔'],
+      ans: 0,
+      front: '[Ch11] Matplotlib fig, axes 物件導向繪圖',
+      meaning: '明確操作 fig 與每個 ax 物件可精準控制標題、版面與高解析 savefig。'
+    },
+    {
+      id: 'q_py_ch12_1', course: 'python',
+      q: '🐍 [Ch12] 管理 Gemini API Key 最安全的做法是？',
+      opts: ['直接寫死在程式碼並上傳 GitHub', '放進 .env、將 .env 加入 .gitignore，並用 os.getenv() 讀取', '寫在註解裡', '把金鑰改名成 my_key'],
+      ans: 1,
+      front: '[Ch12] .env + .gitignore 金鑰防護',
+      meaning: '機密金鑰絕不能進版控，應透過環境變數注入，外洩即刻撤銷。'
+    },
+    {
+      id: 'q_py_ch12_2', course: 'python',
+      q: '🐍 [Ch12] 開啟 Structured JSON Output 後，為何仍必須在寫入系統前加上 Python 驗證防線？',
+      opts: ['JSON 不能被 Python 讀取', '格式合法不代表內容無幻覺，仍需過濾無效品項、異常數量與 Prompt Injection', '為了拖慢執行速度', 'AI 不會回傳中文字'],
+      ans: 1,
+      front: '[Ch12] LLM 理解 + Python 驗證黃金分工',
+      meaning: 'AI 負責語意解析，商業規則、白名單、扣款與權限永遠由確定的 Python 程式碼把關。'
+    },
+    {
+      id: 'q_py_ch12_3', course: 'python',
+      q: '🐍 [Ch12] 如何替呼叫付費 AI API 的程式撰寫 0 費用、毫秒跑完且可測幻覺的單元測試？',
+      opts: ['每次都真打線上付費 API', '用依賴注入傳入 parse_fn，測試時換成可控的 Mock 假函式', 'AI 程式無法做測試', '拔掉網路線測試'],
+      ans: 1,
+      front: '[Ch12] 依賴注入 + Mock 單元測試',
+      meaning: '將外部 API 呼叫抽成可替換依賴，測試時注入假函式即可穩定驗證正常與異常情境。'
     },
     // Japanese
     {
@@ -334,10 +599,75 @@
     return COURSES.reduce((acc, c) => acc + c.units.length, 0);
   }
 
+  const PY_PROGRESS_KEY = 'nlh_py_chapter_progress_v1';
+
+  function getPythonChapterProgress(unit) {
+    const file = (unit && unit.path ? unit.path.split('/').pop() : '').trim();
+    const fallbackTotal = (unit && unit.slides) || 20;
+    try {
+      const all = JSON.parse(localStorage.getItem(PY_PROGRESS_KEY) || '{}');
+      const rec = all && all[file];
+      if (rec && typeof rec === 'object' && rec.totalInteractive > 0) {
+        const doneSlides = Number(rec.doneSlides || 0);
+        const totalSlides = Number(rec.totalSlides || fallbackTotal);
+        const rawPct = Math.max(0, Math.min(100, Number(rec.rawPct || 0)));
+        const activePct = typeof rec.activePct === 'number'
+          ? Math.max(0, Math.min(100, rec.activePct))
+          : rawPct;
+        const score100 = Math.max(0, Math.min(100, Number(rec.score100 || 0)));
+        const completed = typeof rec.completed === 'boolean' ? rec.completed : (score100 >= 80 && activePct >= 70);
+        const perfect = typeof rec.perfect === 'boolean' ? rec.perfect : (completed && score100 >= 100);
+        const started = doneSlides > 0 || Number(rec.doneTotal || 0) > 0;
+        return { started, completed, perfect, score100, rawPct, activePct, doneSlides, totalSlides, pct: score100, hasExact: true };
+      }
+    } catch (_) {}
+    // Fallback for chapters visited before PY_PROGRESS_KEY existed (never marks 100% from page-flipping alone)
+    try {
+      const rawArr = JSON.parse(localStorage.getItem('nlh_py_interact_v1_' + file) || '[]');
+      if (Array.isArray(rawArr) && rawArr.length > 0) {
+        const slideSet = new Set(rawArr.filter((x) => typeof x === 'string' && x.startsWith('slide-')));
+        const activeCount = rawArr.filter((x) => typeof x === 'string' && !x.startsWith('slide-')).length;
+        const doneSlides = Math.min(fallbackTotal, slideSet.size);
+        const readPart = Math.round((doneSlides / fallbackTotal) * 20);
+        const activeEst = Math.min(75, activeCount * 3);
+        const pct = Math.min(95, readPart + activeEst);
+        return {
+          started: true,
+          completed: false,
+          perfect: false,
+          score100: pct,
+          rawPct: pct,
+          activePct: activeCount > 0 ? activeEst : 0,
+          doneSlides,
+          totalSlides: fallbackTotal,
+          pct,
+          hasExact: false
+        };
+      }
+    } catch (_) {}
+    return {
+      started: false,
+      completed: false,
+      perfect: false,
+      score100: 0,
+      rawPct: 0,
+      activePct: 0,
+      doneSlides: 0,
+      totalSlides: fallbackTotal,
+      pct: 0,
+      hasExact: false
+    };
+  }
+
+  function isUnitCompleted(data, courseId, unit) {
+    if (courseId === 'python') return getPythonChapterProgress(unit).completed;
+    return !!data.completedUnits[unit.id];
+  }
+
   function getCourseStats(data, courseId) {
     const c = COURSES.find((x) => x.id === courseId);
     if (!c) return { done: 0, total: 0, pct: 0 };
-    const done = c.units.filter((u) => !!data.completedUnits[u.id]).length;
+    const done = c.units.filter((u) => isUnitCompleted(data, c.id, u)).length;
     return { done, total: c.units.length, pct: Math.round((done / c.units.length) * 100) };
   }
 
@@ -345,7 +675,7 @@
     const total = getTotalUnits();
     let done = 0;
     COURSES.forEach((c) => {
-      done += c.units.filter((u) => !!data.completedUnits[u.id]).length;
+      done += c.units.filter((u) => isUnitCompleted(data, c.id, u)).length;
     });
     const bookmarkedUnitCount = Object.keys(data.bookmarkedUnits).filter((k) => data.bookmarkedUnits[k]).length;
     const unfamiliarCount = data.unfamiliarItems.length + bookmarkedUnitCount;
@@ -362,7 +692,7 @@
 
   function inferUnitIdFromHref(href) {
     if (!href) return null;
-    const m = href.match(/(py0[1-3]|sec0[1-5]|qc0[1-5]|jp0[1-5]|kr0[1-5])/i);
+    const m = href.match(/(py\d{2}|sec0[1-5]|qc0[1-5]|jp0[1-5]|kr0[1-5])/i);
     return m ? m[1].toLowerCase() : null;
   }
 
@@ -512,6 +842,82 @@
       }
       .st-toggle-chip.marked {
         background: #fef3c7; border-color: #d97706; color: #b45309;
+      }
+
+      /* Auto Chapter Learning Progress Block (Python Index Cards) */
+      .st-py-progress {
+        margin-top: 0.65rem;
+        padding: 0.55rem 0.7rem;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1.5px solid #cbd5e1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.42rem;
+      }
+      .st-py-progress.is-done {
+        background: #f0fdf4;
+        border-color: #86efac;
+      }
+      .st-py-progress.is-perfect {
+        background: #fefce8;
+        border-color: #facc15;
+      }
+      .st-py-prog-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+      .st-py-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.14rem 0.52rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        background: #e2e8f0;
+        color: #475569;
+      }
+      .st-py-status.in-prog {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .st-py-status.done {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .st-py-status.perfect {
+        background: #fef08a;
+        color: #854d0e;
+      }
+      .st-py-meta {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #64748b;
+      }
+      .st-py-bar {
+        width: 100%;
+        height: 7px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+      .st-py-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #3b82f6, #06b6d4);
+        transition: width 0.25s ease;
+      }
+      .st-py-progress.is-done .st-py-bar-fill {
+        background: linear-gradient(90deg, #22c55e, #10b981);
+      }
+      .st-py-progress.is-perfect .st-py-bar-fill {
+        background: linear-gradient(90deg, #f59e0b, #eab308);
       }
 
       /* Hub compact unit row checkbox & star */
@@ -1135,6 +1541,23 @@
       <div class="st-prog-group">
         <div class="st-prog-list">
           ${course.units.map((u) => {
+            if (course.id === 'python') {
+              const p = getPythonChapterProgress(u);
+              const statusTxt = p.perfect
+                ? '🏆 已完成（滿分 100）'
+                : (p.completed ? `✅ 已完成（${p.score100} 分）` : (p.started ? `📖 進行中 ${p.pct}%` : '⬜ 尚未開始'));
+              return `
+                <div class="st-prog-row${p.completed ? ' is-done' : ''}">
+                  <div style="display:flex;flex-direction:column;gap:0.15rem;min-width:0;flex:1;">
+                    <span style="font-weight:800;font-size:0.9rem;">${u.code} · ${escapeHtml(u.title)}</span>
+                    <span style="font-size:0.76rem;font-weight:700;color:#64748b;">${statusTxt} · 已讀 ${p.doneSlides}/${p.totalSlides} 頁</span>
+                  </div>
+                  <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+                    <a class="st-icon-btn" href="${pageBase}${u.path}" title="開啟此單元" style="text-decoration:none;">→</a>
+                  </div>
+                </div>
+              `;
+            }
             const isDone = !!data.completedUnits[u.id];
             const isBm = !!data.bookmarkedUnits[u.id];
             return `
@@ -1236,6 +1659,45 @@
       const link = card.querySelector('a[href]');
       const uid = inferUnitIdFromHref(link ? link.getAttribute('href') : '');
       if (!uid) return;
+
+      if (pageCourse === 'python') {
+        const oldCtrl = card.querySelector('.st-unit-controls');
+        if (oldCtrl) oldCtrl.remove();
+        const found = findUnitById(uid);
+        const p = getPythonChapterProgress(found ? found.unit : null);
+        let progBox = card.querySelector('.st-py-progress');
+        if (!progBox) {
+          progBox = document.createElement('div');
+          progBox.className = 'st-py-progress';
+          const btnWrap = link ? link.parentElement : null;
+          if (btnWrap && btnWrap.parentElement === card) {
+            card.insertBefore(progBox, btnWrap);
+          } else {
+            card.appendChild(progBox);
+          }
+        }
+        progBox.className = 'st-py-progress' + (p.perfect ? ' is-perfect' : (p.completed ? ' is-done' : ''));
+        const statusCls = p.perfect ? 'perfect' : (p.completed ? 'done' : (p.started ? 'in-prog' : ''));
+        const statusText = p.perfect
+          ? '🏆 已完成 · 滿分 100'
+          : (p.completed
+            ? `✅ 已完成 · ${p.score100} 分`
+            : (p.started ? `📖 進行中 · ${p.pct}%` : '⬜ 尚未開始'));
+        const metaText = p.hasExact
+          ? `已讀 ${p.doneSlides}/${p.totalSlides} 頁 · 互動 ${p.activePct}%`
+          : `已讀 ${p.doneSlides}/${p.totalSlides} 頁 · 實作待補`;
+        progBox.innerHTML = `
+          <div class="st-py-prog-row">
+            <span class="st-py-status ${statusCls}">${statusText}</span>
+            <span class="st-py-meta">${metaText}</span>
+          </div>
+          <div class="st-py-bar" title="目前進度 ${p.pct}%（需閱讀 ≥80% 且互動 ≥70% 才算完成）">
+            <div class="st-py-bar-fill" style="width:${p.pct}%;"></div>
+          </div>
+        `;
+        return;
+      }
+
       let ctrl = card.querySelector('.st-unit-controls');
       if (!ctrl) {
         ctrl = document.createElement('div');
@@ -1413,7 +1875,12 @@
   });
 
   window.addEventListener('storage', (e) => {
-    if (e.key === STORAGE_KEY) refreshAllUI();
+    if (e.key === STORAGE_KEY || e.key === PY_PROGRESS_KEY || (e.key && e.key.startsWith('nlh_py_interact_v1_'))) {
+      refreshAllUI();
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    if (pageCourse) refreshAllUI();
   });
 
   window.NLearnStudy = {

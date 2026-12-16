@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 05：函式與模組化設計 | nlh-learn</title>
+  <link rel="stylesheet" href="../assets/py-manga.css">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="topbar-left">
+      <a class="tb-btn" href="../index.html">← Python 首頁</a>
+      <div class="jump-wrap">
+        <button type="button" id="jumpBtn" class="tb-btn">📑 章節跳頁 ▾</button>
+        <div id="jumpMenu" class="jump-menu"></div>
+      </div>
+      <span class="deck-title-pill">Ch 05：函式與模組化 — 把程式碼變成好用的積木</span>
+    </div>
+    <div class="topbar-right">
+      <span id="slideCounter" class="slide-counter">1 / 24</span>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-cover" data-title="封面：函式與模組化：把程式碼變成好用的積木">
+  <div class="cover-badge">PYTHON FOR EVERYONE · 互動圖解講義 · CH 05</div>
+  <h1 class="cover-title">函式與模組化：把程式碼變成好用的積木</h1>
+  <div class="cover-sub">def / return · Parameters · Mutable Default Trap · *args / **kwargs · Scope · Lambda · Modules</div>
+  <p class="cover-desc">當程式從 20 行長大到 200 行，複製貼上只會讓維護變成惡夢！本章帶你把重複邏輯封裝成清晰好測的「函式積木」、避開可變預設參數與作用域陷阱，並學會善用模組與標準函式庫打造整齊的專案結構。</p>
+  <div class="cover-cast">
+    <div class="cover-cast-item" data-open-cast="1" title="點擊自訂你的頭像與姓名">
+      <span class="cast-avatar" data-role="student" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.86rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="student">宇軒</span>（你自己）</div>
+    </div>
+    <div class="cover-cast-item" data-open-cast="1" title="點擊更換助教造型與稱呼">
+      <span class="cast-avatar" data-role="ta" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.86rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="ta">陳助教</span>（助教）</div>
+    </div>
+    <div class="cover-cast-item" data-open-cast="1" title="點擊更換薛教授裝扮">
+      <span class="cast-avatar" data-role="prof" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.86rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="prof">薛教授</span>（授課老師）</div>
+    </div>
+  </div>
+  <div>
+    <button type="button" class="tb-btn primary" data-open-cast="1" style="padding:8px 18px;font-size:0.9rem;">🎭 點此自訂薛教授裝扮、助教與你的照片／小名（跨章自動記憶）</button>
+  </div>
+</section><section class="slide" data-title="學習路線圖：Ch 05 四大階段">
+  <div class="slide-head">
+    <span class="slide-tag">ROADMAP</span>
+    <h2 class="slide-h2">本章由淺入深四大階段（共 21 頁）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-grid-2">
+      <div class="panel bg-mint">
+        <span class="panel-num">STAGE 1 · 函式基礎與參數設計（P.3–6）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">DRY 思維、return 與預設參數避雷</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">理解為什麼要拆函式、分辨 <code>print</code> 與 <code>return</code>、設計好讀的預設與關鍵字參數，徹底避開 <code>items=[]</code> 大坑。</div>
+      </div>
+      <div class="panel bg-sky">
+        <span class="panel-num">STAGE 2 · 彈性參數與作用域（P.7–10）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">*args/**kwargs、LEGB 與 Lambda</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">掌握不定長度參數、搞懂變數住在哪層作用域、用 <code>lambda</code> 搭配高階函式，加上團購購物車踩雷劇場 ①。</div>
+      </div>
+      <div class="panel bg-indigo">
+        <span class="panel-num">STAGE 3 · 遞迴、防錯與模組化（P.11–15）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">遞迴直覺、例外處理與模組架構</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">用俄羅斯娃娃理解遞迴、用 <code>try/except</code> 與 <code>raise</code> 做防禦檢查、拆分 <code>.py</code> 模組與避開撞名地雷劇場 ②。</div>
+      </div>
+      <div class="panel bg-amber">
+        <span class="panel-num">STAGE 4 · 深度辨析與追蹤測驗（P.16–21）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">傳參機制、拆解心法與 3 題測驗</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">一次釐清函式改動外部清單的秘密、單一職責命名心法、3 題預測輸出測驗與 6 張核心檢核卡。</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>好的函式就像好用的家電：你只需要知道「插進什麼輸入、拿到什麼輸出」，內部細節整齊收在盒子裡！</div>
+</div>
+</section><section class="slide" data-title="為什麼要寫函式？DRY 原則與「自動販賣機」思維">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">STAGE 1 · 為什麼寫函式</span>
+    <h2 class="slide-h2">為什麼要寫函式？DRY 原則與「自動販賣機」思維</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">DRY PRINCIPLE</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            想像你在做團購結帳，如果在十個地方都手寫 <code>round(price * 0.9)</code>，哪天老闆改成「滿額打 85 折」，你得翻遍整份程式改十次、還可能漏掉一處！把這段邏輯包成<strong>函式</strong>，就像做一台販賣機：投入參數、吐出結果。
+          </div>
+        </div>
+        <div class="key-points"><strong>函式積木的四大部位：</strong>
+<ul>
+  <li><strong>名稱</strong>：用動詞開頭的 <code>snake_case</code>（如 <code>calc_final</code>、<code>clean_text</code>）。</li>
+  <li><strong>參數（Input）</strong>：從外部送進機器的材料。</li>
+  <li><strong>回傳值（Output）</strong>：用 <code>return</code> 把成品交回給呼叫端。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="咖啡九折： 108
+蛋糕八折： 200
+禮盒八五折： 510" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：def 只「登記」這台機器，還沒真的執行裡面的計算&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：未傳 rate 時自動套用預設 0.9&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;calc_final&quot;, &quot;locals&quot;: {&quot;price&quot;: &quot;120&quot;, &quot;rate&quot;: &quot;0.9&quot;}, &quot;changed&quot;: [&quot;price&quot;, &quot;rate&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_final() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;咖啡九折： 108&quot;, &quot;note&quot;: &quot;即將執行第 7 行：用關鍵字 rate=0.8 呼叫，意思一目了然&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;calc_final&quot;, &quot;locals&quot;: {&quot;price&quot;: &quot;250&quot;, &quot;rate&quot;: &quot;0.8&quot;}, &quot;changed&quot;: [&quot;price&quot;, &quot;rate&quot;], &quot;stdout&quot;: &quot;咖啡九折： 108&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_final() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;咖啡九折： 108\n蛋糕八折： 200&quot;, &quot;note&quot;: &quot;即將執行第 8 行：未來改折扣進位規則，只要改函式裡那一行就全體生效！&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;calc_final&quot;, &quot;locals&quot;: {&quot;price&quot;: &quot;600&quot;, &quot;rate&quot;: &quot;0.85&quot;}, &quot;changed&quot;: [&quot;price&quot;, &quot;rate&quot;], &quot;stdout&quot;: &quot;咖啡九折： 108\n蛋糕八折： 200&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_final() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;咖啡九折： 108\n蛋糕八折： 200\n禮盒八五折： 510&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;DRY 原則（Don&#x27;t Repeat Yourself）&lt;/strong&gt;：只要發現自己在複製貼上同一段邏輯超過兩次，就是把它抽成函式的最佳時機。&quot;, &quot;&lt;strong&gt;好函式的三大好處&lt;/strong&gt;：① 改規則只需改一處、② 幫複雜步驟取一個看得懂的名字、③ 可以單獨拿出來測試有沒有算錯！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>dry_discount.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> calc_final(price: <span class="fn">int</span>, rate: <span class="fn">float</span> = <span class="num">0.9</span>) -&gt; <span class="fn">int</span>:</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="str">&quot;&quot;&quot;套用折扣並四捨五入回傳整數售價。&quot;&quot;&quot;</span></span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">return</span> <span class="fn">round</span>(price * rate)</span></div><div class="code-line"><span class="ln-num">4</span><span></span></div><div class="code-line"><span class="ln-num">5</span><span><span class="cm"># 不同商品直接重複呼叫，不用複製貼上公式！</span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="fn">print</span>(<span class="str">&#x27;咖啡九折：&#x27;</span>, calc_final(<span class="num">120</span>))</span></div><div class="code-line"><span class="ln-num">7</span><span><span class="fn">print</span>(<span class="str">&#x27;蛋糕八折：&#x27;</span>, calc_final(<span class="num">250</span>, rate=<span class="num">0.8</span>))</span></div><div class="code-line"><span class="ln-num">8</span><span><span class="fn">print</span>(<span class="str">&#x27;禮盒八五折：&#x27;</span>, calc_final(<span class="num">600</span>, rate=<span class="num">0.85</span>))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>幫函式取好名字非常重要！看到 <code>calc_shipping_fee()</code> 就懂它在做什麼，根本不需要額外寫註解解釋。</div>
+</div>
+</section><section class="slide" data-title="def 與 return：print() 跟 return 的天壤之別">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 1 · 回傳值核心</span>
+    <h2 class="slide-h2">def 與 return：print() 跟 return 的天壤之別</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">RETURN!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            新手寫函式最常疑惑：「我明明看到螢幕印出 <code>8</code> 了，為什麼外面接到的變數卻是 <code>None</code>？」因為 <code>print()</code> 只是把答案貼在公告欄上，沒有把錢交到你手上；只有寫 <strong><code>return</code></strong>，呼叫端才能真的把結果接回去繼續算！
+          </div>
+        </div>
+        <div class="key-points"><strong>掌握 return 的兩個重點：</strong>
+<ul>
+  <li><strong>沒有 <code>return</code> 就是回傳 <code>None</code></strong>：導致外面拿去加減乘除直接報 <code>TypeError</code>。</li>
+  <li><strong>一次回傳多個值</strong>：<code>return total, avg</code> 會自動打包成元組，外面直接 <code>t, m = ...</code> 接住。</li>
+  <li><strong>職責分離</strong>：算資料的函式負責 <code>return</code>，印畫面的工作交給外層。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="8
+bad_add 拿到的值是： None
+總分 270，平均 90.0，加權後 99.0" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：沒寫 return 的函式，執行完預設回傳 None&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：定義函式 good_stats()&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：x 拿到的是 None，完全沒辦法拿去做後續計算！&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;bad_add&quot;, &quot;locals&quot;: {&quot;a&quot;: &quot;3&quot;, &quot;b&quot;: &quot;5&quot;}, &quot;changed&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行（bad_add() 內）：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;None&quot;}, &quot;changed&quot;: [&quot;x&quot;], &quot;stdout&quot;: &quot;8&quot;, &quot;note&quot;: &quot;即將執行第 10 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;None&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;8\nbad_add 拿到的值是： None&quot;, &quot;note&quot;: &quot;即將執行第 12 行：good_stats 用 return 回傳兩個結果，呼叫端直接解包接住&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;good_stats&quot;, &quot;locals&quot;: {&quot;nums&quot;: &quot;[80, 90, 100]&quot;}, &quot;changed&quot;: [&quot;nums&quot;], &quot;stdout&quot;: &quot;8\nbad_add 拿到的值是： None&quot;, &quot;note&quot;: &quot;即將執行第 5 行（good_stats() 內）：計算並指派變數 total&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;good_stats&quot;, &quot;locals&quot;: {&quot;nums&quot;: &quot;[80, 90, 100]&quot;, &quot;total&quot;: &quot;270&quot;}, &quot;changed&quot;: [&quot;total&quot;], &quot;stdout&quot;: &quot;8\nbad_add 拿到的值是： None&quot;, &quot;note&quot;: &quot;即將執行第 6 行（good_stats() 內）：計算並指派變數 avg&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;good_stats&quot;, &quot;locals&quot;: {&quot;nums&quot;: &quot;[80, 90, 100]&quot;, &quot;total&quot;: &quot;270&quot;, &quot;avg&quot;: &quot;90.0&quot;}, &quot;changed&quot;: [&quot;avg&quot;], &quot;stdout&quot;: &quot;8\nbad_add 拿到的值是： None&quot;, &quot;note&quot;: &quot;即將執行第 7 行（good_stats() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;None&quot;, &quot;t&quot;: &quot;270&quot;, &quot;m&quot;: &quot;90.0&quot;}, &quot;changed&quot;: [&quot;t&quot;, &quot;m&quot;], &quot;stdout&quot;: &quot;8\nbad_add 拿到的值是： None&quot;, &quot;note&quot;: &quot;即將執行第 13 行：因為真的拿回了數值，才能繼續做加權、存檔或畫圖&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;None&quot;, &quot;t&quot;: &quot;270&quot;, &quot;m&quot;: &quot;90.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;8\nbad_add 拿到的值是： None\n總分 270，平均 90.0，加權後 99.0&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;&lt;code&gt;print()&lt;/code&gt; 是給人看的，&lt;code&gt;return&lt;/code&gt; 才是給程式接力用的&lt;/strong&gt;！實務上計算函式應該專心 &lt;code&gt;return&lt;/code&gt; 結果，把 &lt;code&gt;print()&lt;/code&gt; 留給最外層主程式決定要不要印。&quot;, &quot;&lt;strong&gt;遇到 &lt;code&gt;return&lt;/code&gt; 會立刻結束函式&lt;/strong&gt;：寫在 &lt;code&gt;return&lt;/code&gt; 後面的同一區塊程式碼永遠不會被執行，因此也能用來做提早返回（Early Return）減少巢狀。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>print_vs_return.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> bad_add(a, b):</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="fn">print</span>(a + b)       <span class="cm"># 只印在螢幕，沒有 return！</span></span></div><div class="code-line"><span class="ln-num">3</span><span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="kw">def</span> good_stats(nums):</span></div><div class="code-line"><span class="ln-num">5</span><span>    total = <span class="fn">sum</span>(nums)</span></div><div class="code-line"><span class="ln-num">6</span><span>    avg = total / <span class="fn">len</span>(nums)</span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="kw">return</span> total, avg  <span class="cm"># 一次回傳多個值（自動打包成 tuple）</span></span></div><div class="code-line"><span class="ln-num">8</span><span></span></div><div class="code-line"><span class="ln-num">9</span><span>x = bad_add(<span class="num">3</span>, <span class="num">5</span>)</span></div><div class="code-line"><span class="ln-num">10</span><span><span class="fn">print</span>(<span class="str">&#x27;bad_add 拿到的值是：&#x27;</span>, x)</span></div><div class="code-line"><span class="ln-num">11</span><span></span></div><div class="code-line"><span class="ln-num">12</span><span>t, m = good_stats([<span class="num">80</span>, <span class="num">90</span>, <span class="num">100</span>])</span></div><div class="code-line"><span class="ln-num">13</span><span><span class="fn">print</span>(<span class="str">f&#x27;總分 {t}，平均 {m:.1f}，加權後 {m * 1.1:.1f}&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>如果函式需要回傳超過 3 個欄位，建議改成回傳一個有欄位名的 <code>dict</code>，呼叫端才不會搞混順序！</div>
+</div>
+</section><section class="slide" data-title="參數設計四重奏：位置、關鍵字、預設值與防呆星號 *">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 1 · 參數設計</span>
+    <h2 class="slide-h2">參數設計四重奏：位置、關鍵字、預設值與防呆星號 *</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">CLEAN API</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+            大家有沒有看過那種呼叫起來寫著 <code>send_mail(u, True, False, 3)</code> 的程式？過兩天連自己都忘記那兩個布林值是什麼！只要善用<strong>預設值</strong>和<strong>強制關鍵字參數 <code>*</code></strong>，就能讓你的函式呼叫讀起來像自然語言一樣清楚。
+          </div>
+        </div>
+        <div class="key-points"><strong>設計好用參數的三大習慣：</strong>
+<ul>
+  <li><strong>必填放前面、預設放後面</strong>：讓常用情境只需傳 1～2 個參數就能跑。</li>
+  <li><strong>關鍵字呼叫</strong>：呼叫時寫出 <code>express=True</code>，順序對調也不怕傳錯。</li>
+  <li><strong>用 <code>*</code> 強制命名</strong>：在布林選項前放一個 <code>*</code>，強迫呼叫端寫出參數名防呆。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="一般件 1.5kg： 60
+急件會員 3kg： 120" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：放一個單獨的 *，後面的布林開關就必須寫名稱才能傳&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：只傳必填參數，其餘自動用預設值 False&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;1.5&quot;, &quot;express&quot;: &quot;False&quot;, &quot;member&quot;: &quot;False&quot;}, &quot;changed&quot;: [&quot;weight&quot;, &quot;express&quot;, &quot;member&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_shipping() 內）：計算並指派變數 fee&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;1.5&quot;, &quot;express&quot;: &quot;False&quot;, &quot;member&quot;: &quot;False&quot;, &quot;fee&quot;: &quot;60&quot;}, &quot;changed&quot;: [&quot;fee&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（calc_shipping() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;1.5&quot;, &quot;express&quot;: &quot;False&quot;, &quot;member&quot;: &quot;False&quot;, &quot;fee&quot;: &quot;60&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（calc_shipping() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;1.5&quot;, &quot;express&quot;: &quot;False&quot;, &quot;member&quot;: &quot;False&quot;, &quot;fee&quot;: &quot;60&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行（calc_shipping() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;一般件 1.5kg： 60&quot;, &quot;note&quot;: &quot;即將執行第 11 行：呼叫端寫 express=True, member=True，半年後回來看依然一眼看懂！&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;3.0&quot;, &quot;express&quot;: &quot;True&quot;, &quot;member&quot;: &quot;True&quot;}, &quot;changed&quot;: [&quot;weight&quot;, &quot;express&quot;, &quot;member&quot;], &quot;stdout&quot;: &quot;一般件 1.5kg： 60&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_shipping() 內）：計算並指派變數 fee&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;3.0&quot;, &quot;express&quot;: &quot;True&quot;, &quot;member&quot;: &quot;True&quot;, &quot;fee&quot;: &quot;100&quot;}, &quot;changed&quot;: [&quot;fee&quot;], &quot;stdout&quot;: &quot;一般件 1.5kg： 60&quot;, &quot;note&quot;: &quot;即將執行第 4 行（calc_shipping() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;3.0&quot;, &quot;express&quot;: &quot;True&quot;, &quot;member&quot;: &quot;True&quot;, &quot;fee&quot;: &quot;100&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;一般件 1.5kg： 60&quot;, &quot;note&quot;: &quot;即將執行第 5 行（calc_shipping() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;3.0&quot;, &quot;express&quot;: &quot;True&quot;, &quot;member&quot;: &quot;True&quot;, &quot;fee&quot;: &quot;150&quot;}, &quot;changed&quot;: [&quot;fee&quot;], &quot;stdout&quot;: &quot;一般件 1.5kg： 60&quot;, &quot;note&quot;: &quot;即將執行第 6 行（calc_shipping() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;3.0&quot;, &quot;express&quot;: &quot;True&quot;, &quot;member&quot;: &quot;True&quot;, &quot;fee&quot;: &quot;150&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;一般件 1.5kg： 60&quot;, &quot;note&quot;: &quot;即將執行第 7 行（calc_shipping() 內）：計算並指派變數 fee&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;calc_shipping&quot;, &quot;locals&quot;: {&quot;weight&quot;: &quot;3.0&quot;, &quot;express&quot;: &quot;True&quot;, &quot;member&quot;: &quot;True&quot;, &quot;fee&quot;: &quot;120&quot;}, &quot;changed&quot;: [&quot;fee&quot;], &quot;stdout&quot;: &quot;一般件 1.5kg： 60&quot;, &quot;note&quot;: &quot;即將執行第 8 行（calc_shipping() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;一般件 1.5kg： 60\n急件會員 3kg： 120&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;為什麼推薦布林開關用關鍵字傳參？&lt;/strong&gt;比較 &lt;code&gt;calc_shipping(3.0, True, False)&lt;/code&gt; 跟 &lt;code&gt;calc_shipping(3.0, express=True, member=False)&lt;/code&gt;——前者根本看不出 &lt;code&gt;True/False&lt;/code&gt; 是什麼意思！&quot;, &quot;&lt;strong&gt;預設參數必須放在必填參數後面&lt;/strong&gt;：&lt;code&gt;def f(a=1, b):&lt;/code&gt; 是語法錯誤，Python 規定有預設值的參數要排在後面。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>shipping_params.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> calc_shipping(weight, *, express=<span class="kw">False</span>, member=<span class="kw">False</span>):</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="str">&quot;&quot;&quot;計算運費（* 後方的參數強制用關鍵字指定，防呆超清楚）。&quot;&quot;&quot;</span></span></div><div class="code-line"><span class="ln-num">3</span><span>    fee = <span class="num">60</span> <span class="kw">if</span> weight &lt;= <span class="num">2</span> <span class="kw">else</span> <span class="num">100</span></span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">if</span> express:</span></div><div class="code-line"><span class="ln-num">5</span><span>        fee += <span class="num">50</span></span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="kw">if</span> member:</span></div><div class="code-line"><span class="ln-num">7</span><span>        fee = <span class="fn">max</span>(<span class="num">0</span>, fee - <span class="num">30</span>)</span></div><div class="code-line"><span class="ln-num">8</span><span>    <span class="kw">return</span> fee</span></div><div class="code-line"><span class="ln-num">9</span><span></span></div><div class="code-line"><span class="ln-num">10</span><span><span class="fn">print</span>(<span class="str">&#x27;一般件 1.5kg：&#x27;</span>, calc_shipping(<span class="num">1.5</span>))</span></div><div class="code-line"><span class="ln-num">11</span><span><span class="fn">print</span>(<span class="str">&#x27;急件會員 3kg：&#x27;</span>, calc_shipping(<span class="num">3.0</span>, express=<span class="kw">True</span>, member=<span class="kw">True</span>))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>這也是為什麼 Python 內建的 <code>sorted(items, key=..., reverse=True)</code> 都把選項設計成強制關鍵字參數！</div>
+</div>
+</section><section class="slide slide-diagram" data-audio-id="none" data-title="互動圖解：圖解：為什麼 bag=[] 會串味？bag=None 怎麼隔離？">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">VISUAL // 預設參數流向圖解</span>
+    <h2 class="slide-h2">圖解：為什麼 bag=[] 會串味？bag=None 怎麼隔離？</h2>
+  </div>
+  <div class="slide-body" style="justify-content:space-evenly;gap:10px;">
+    <div class="diag-code-split">
+      <div class="diag-code-box"><div class="diag-code-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>default_trap.py</span></div><div class="diag-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># ❌ 地雷：預設 [] 只建立一次，全部客人共用！</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">def</span> bad_add(item, bag=[]):</span></div><div class="code-line"><span class="ln-num">3</span><span>    bag.append(item)</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">return</span> bag</span></div><div class="code-line"><span class="ln-num">5</span><span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="cm"># ✅ 正解：預設 None，每次呼叫建全新袋子！</span></span></div><div class="code-line"><span class="ln-num">7</span><span><span class="kw">def</span> good_add(item, bag=<span class="kw">None</span>):</span></div><div class="code-line"><span class="ln-num">8</span><span>    <span class="kw">if</span> bag <span class="kw">is</span> <span class="kw">None</span>:</span></div><div class="code-line"><span class="ln-num">9</span><span>        bag = []</span></div><div class="code-line"><span class="ln-num">10</span><span>    bag.append(item)</span></div><div class="code-line"><span class="ln-num">11</span><span>    <span class="kw">return</span> bag</span></div></div></div>
+      <div class="py-diag-host" data-diagram="ch05_mutable_default"></div>
+    </div>
+    <div class="diag-takeaway-grid"><div class="diag-takeaway-card"><strong>預設值只在 def 建一次</strong>寫 <code>bag=[]</code> 會讓每次呼叫都丟進同一個袋子！</div><div class="diag-takeaway-card"><strong>標準正解 bag=None</strong>預設給不可變的 <code>None</code>，進函式再建新清單。</div><div class="diag-takeaway-card"><strong>連續測兩次最保險</strong>測試函式連續呼叫兩次，立刻抓出殘留問題。</div></div>
+  </div>
+  <div class="sensei-tip">
+    <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+    <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 圖解筆記：</strong>對照左側 <code>bad_add</code> 與 <code>good_add</code>，切換右側兩種模式看清楚記憶體流向！</div>
+  </div>
+</section><section class="slide" data-title="新手頭號大坑：永遠不要用可變物件當預設參數！">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">STAGE 1 · 頭號大坑</span>
+    <h2 class="slide-h2">新手頭號大坑：永遠不要用可變物件當預設參數！</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-amber" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">TRAP ALERT</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            如果你問有經驗的 Python 開發者「哪個 Bug 最容易讓人懷疑人生」，前五名一定有 <code>def add(item, bag=[]):</code>！因為預設清單只在 <code>def</code> 定義那刻建立<strong>一次</strong>，後續每次不傳參數呼叫都會共用同一個清單！
+          </div>
+        </div>
+        <div class="key-points"><strong>一眼識破與標準解法：</strong>
+<ul>
+  <li><strong>看到 <code>=[]</code> 或 <code>={}</code> 立刻拉警報</strong>：這會導致前一次呼叫的資料殘留到下一次。</li>
+  <li><strong>標準黃金寫法</strong>：預設改寫成 <code>bag=None</code>，函式第一行寫 <code>if bag is None: bag = []</code>。</li>
+  <li><strong>不可變預設值則完全安全</strong>：<code>rate=0.9</code>、<code>title=''</code>、<code>flag=False</code> 都很 OK。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="客人 A (地雷)： [&#x27;拿鐵&#x27;]
+客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]
+客人 A (正解)： [&#x27;拿鐵&#x27;]
+客人 B (正解)： [&#x27;紅茶&#x27;]" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：這份空清單被綁死在 bad_cart 函式物件上，不會每次呼叫都重建&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：第一次呼叫把 &#x27;拿鐵&#x27; 塞進那份共用清單&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;bad_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;拿鐵&#x27;&quot;, &quot;bag&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;item&quot;, &quot;bag&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（bad_cart() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;bad_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;拿鐵&#x27;&quot;, &quot;bag&quot;: &quot;[&#x27;拿鐵&#x27;]&quot;}, &quot;changed&quot;: [&quot;bag&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（bad_cart() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 7 行：第二次呼叫沒傳 bag，又拿到同一個清單，直接串味！&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;bad_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;紅茶&#x27;&quot;, &quot;bag&quot;: &quot;[&#x27;拿鐵&#x27;]&quot;}, &quot;changed&quot;: [&quot;item&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 3 行（bad_cart() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;bad_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;紅茶&#x27;&quot;, &quot;bag&quot;: &quot;[&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]&quot;}, &quot;changed&quot;: [&quot;bag&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 4 行（bad_cart() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 10 行：None 是不可變的，安全無副作用&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 16 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;拿鐵&#x27;&quot;, &quot;bag&quot;: &quot;None&quot;}, &quot;changed&quot;: [&quot;item&quot;, &quot;bag&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 11 行（good_cart() 內）：每次呼叫才各自建立全新空清單，兩位客人徹底隔離！&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;拿鐵&#x27;&quot;, &quot;bag&quot;: &quot;None&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 12 行（good_cart() 內）：計算並指派變數 bag&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;拿鐵&#x27;&quot;, &quot;bag&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;bag&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 13 行（good_cart() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;拿鐵&#x27;&quot;, &quot;bag&quot;: &quot;[&#x27;拿鐵&#x27;]&quot;}, &quot;changed&quot;: [&quot;bag&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 14 行（good_cart() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]\n客人 A (正解)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 17 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;紅茶&#x27;&quot;, &quot;bag&quot;: &quot;None&quot;}, &quot;changed&quot;: [&quot;item&quot;, &quot;bag&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]\n客人 A (正解)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 11 行（good_cart() 內）：每次呼叫才各自建立全新空清單，兩位客人徹底隔離！&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;紅茶&#x27;&quot;, &quot;bag&quot;: &quot;None&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]\n客人 A (正解)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 12 行（good_cart() 內）：計算並指派變數 bag&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;紅茶&#x27;&quot;, &quot;bag&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;bag&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]\n客人 A (正解)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 13 行（good_cart() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;good_cart&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;紅茶&#x27;&quot;, &quot;bag&quot;: &quot;[&#x27;紅茶&#x27;]&quot;}, &quot;changed&quot;: [&quot;bag&quot;], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]\n客人 A (正解)： [&#x27;拿鐵&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 14 行（good_cart() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;客人 A (地雷)： [&#x27;拿鐵&#x27;]\n客人 B (地雷)： [&#x27;拿鐵&#x27;, &#x27;紅茶&#x27;]\n客人 A (正解)： [&#x27;拿鐵&#x27;]\n客人 B (正解)： [&#x27;紅茶&#x27;]&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;為什麼 Python 會這樣設計？&lt;/strong&gt;因為函式在 &lt;code&gt;def&lt;/code&gt; 執行當下就會把預設參數的值算好並存起來（提升效能），之後每次呼叫都直接拿來用。如果預設值是 &lt;code&gt;int&lt;/code&gt;、&lt;code&gt;str&lt;/code&gt;、&lt;code&gt;None&lt;/code&gt; 等不可變物件就沒事，但如果是 &lt;code&gt;[]&lt;/code&gt; 或 &lt;code&gt;{}&lt;/code&gt; 就會一路累積！&quot;, &quot;&lt;strong&gt;鐵律記起來&lt;/strong&gt;：預設參數永遠只放不可變物件（&lt;code&gt;None&lt;/code&gt;、數字、字串、布林、元組），需要空清單或空字典時一律寫 &lt;code&gt;param=None&lt;/code&gt;！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>mutable_default.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># ❌ 地雷寫法：預設清單只會在 def 那刻建立一次，全體共用！</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">def</span> bad_cart(item, bag=[]):</span></div><div class="code-line"><span class="ln-num">3</span><span>    bag.append(item)</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">return</span> bag</span></div><div class="code-line"><span class="ln-num">5</span><span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="fn">print</span>(<span class="str">&#x27;客人 A (地雷)：&#x27;</span>, bad_cart(<span class="str">&#x27;拿鐵&#x27;</span>))</span></div><div class="code-line"><span class="ln-num">7</span><span><span class="fn">print</span>(<span class="str">&#x27;客人 B (地雷)：&#x27;</span>, bad_cart(<span class="str">&#x27;紅茶&#x27;</span>))   <span class="cm"># 竟然出現拿鐵！</span></span></div><div class="code-line"><span class="ln-num">8</span><span></span></div><div class="code-line"><span class="ln-num">9</span><span><span class="cm"># ✅ 正解寫法：預設用 None，進函式再建新清單！</span></span></div><div class="code-line"><span class="ln-num">10</span><span><span class="kw">def</span> good_cart(item, bag=<span class="kw">None</span>):</span></div><div class="code-line"><span class="ln-num">11</span><span>    <span class="kw">if</span> bag <span class="kw">is</span> <span class="kw">None</span>:</span></div><div class="code-line"><span class="ln-num">12</span><span>        bag = []</span></div><div class="code-line"><span class="ln-num">13</span><span>    bag.append(item)</span></div><div class="code-line"><span class="ln-num">14</span><span>    <span class="kw">return</span> bag</span></div><div class="code-line"><span class="ln-num">15</span><span></span></div><div class="code-line"><span class="ln-num">16</span><span><span class="fn">print</span>(<span class="str">&#x27;客人 A (正解)：&#x27;</span>, good_cart(<span class="str">&#x27;拿鐵&#x27;</span>))</span></div><div class="code-line"><span class="ln-num">17</span><span><span class="fn">print</span>(<span class="str">&#x27;客人 B (正解)：&#x27;</span>, good_cart(<span class="str">&#x27;紅茶&#x27;</span>))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>VS Code 搭配 Ruff 或 Pylint 外掛時，只要你一寫 <code>bag=[]</code> 就會立刻跳出黃色波浪線提醒你！</div>
+</div>
+</section><section class="slide" data-title="不定長度參數：*args 與 **kwargs 實戰">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 2 · 彈性參數</span>
+    <h2 class="slide-h2">不定長度參數：*args 與 **kwargs 實戰</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">*ARGS **KW</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+            你有沒有好奇過，為什麼內建的 <code>print(a, b, c, d)</code> 不管你塞幾個東西進去都吃得下？秘密就是 <strong><code>*args</code></strong>（把多出來的位置參數收成 <code>tuple</code>）與 <strong><code>**kwargs</code></strong>（把多出來的命名參數收成 <code>dict</code>）！
+          </div>
+        </div>
+        <div class="key-points"><strong>一顆星 vs 兩顆星：</strong>
+<ul>
+  <li><strong><code>*args</code>（收集成 tuple）</strong>：不知道會傳幾個值時使用（如算平均、求最大）。</li>
+  <li><strong><code>**kwargs</code>（收集成 dict）</strong>：不知道會傳哪些設定選項時使用（如自訂標籤、設定檔）。</li>
+  <li><strong>呼叫端也能拆包</strong>：<code>fn(*my_list)</code> 與 <code>fn(**my_dict)</code> 把容器拆開傳入。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="3 科平均： 88.3
+5 科平均： 80.0
+個人卡： {&#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;city&#x27;: &#x27;台中&#x27;, &#x27;hobby&#x27;: &#x27;攝影&#x27;}
+拆包計算： 92.0" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：不管呼叫端傳 2 個還是 10 個數字，都會收進 scores 元組&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：沒事先宣告的 key=value 都會自動收進 extra 字典&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：傳 3 個數字直接算平均&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;calc_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;(80, 90, 95)&quot;}, &quot;changed&quot;: [&quot;scores&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_average() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;3 科平均： 88.3&quot;, &quot;note&quot;: &quot;即將執行第 10 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;calc_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;(70, 75, 80, 85, 90)&quot;}, &quot;changed&quot;: [&quot;scores&quot;], &quot;stdout&quot;: &quot;3 科平均： 88.3&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_average() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;3 科平均： 88.3\n5 科平均： 80.0&quot;, &quot;note&quot;: &quot;即將執行第 11 行：彈性附加任意欄位，寫報表或設定工具超方便&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;make_profile&quot;, &quot;locals&quot;: {&quot;name&quot;: &quot;&#x27;宇軒&#x27;&quot;, &quot;extra&quot;: &quot;{&#x27;city&#x27;: &#x27;台中&#x27;, &#x27;hobby&#x27;: &#x27;攝影&#x27;}&quot;}, &quot;changed&quot;: [&quot;name&quot;, &quot;extra&quot;], &quot;stdout&quot;: &quot;3 科平均： 88.3\n5 科平均： 80.0&quot;, &quot;note&quot;: &quot;即將執行第 7 行（make_profile() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;3 科平均： 88.3\n5 科平均： 80.0\n個人卡： {&#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;city&#x27;: &#x27;台中&#x27;, &#x27;hobby&#x27;: &#x27;攝影&#x27;}&quot;, &quot;note&quot;: &quot;即將執行第 14 行：計算並指派變數 my_scores&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;my_scores&quot;: &quot;[88, 92, 96]&quot;}, &quot;changed&quot;: [&quot;my_scores&quot;], &quot;stdout&quot;: &quot;3 科平均： 88.3\n5 科平均： 80.0\n個人卡： {&#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;city&#x27;: &#x27;台中&#x27;, &#x27;hobby&#x27;: &#x27;攝影&#x27;}&quot;, &quot;note&quot;: &quot;即將執行第 15 行：在呼叫時加 *，可以把現有清單拆開送進函式&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;calc_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;(88, 92, 96)&quot;}, &quot;changed&quot;: [&quot;scores&quot;], &quot;stdout&quot;: &quot;3 科平均： 88.3\n5 科平均： 80.0\n個人卡： {&#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;city&#x27;: &#x27;台中&#x27;, &#x27;hobby&#x27;: &#x27;攝影&#x27;}&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_average() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;my_scores&quot;: &quot;[88, 92, 96]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;3 科平均： 88.3\n5 科平均： 80.0\n個人卡： {&#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;city&#x27;: &#x27;台中&#x27;, &#x27;hobby&#x27;: &#x27;攝影&#x27;}\n拆包計算： 92.0&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;重點是星號 &lt;code&gt;*&lt;/code&gt; 與 &lt;code&gt;**&lt;/code&gt;，名字可以自訂&lt;/strong&gt;：業界習慣叫 &lt;code&gt;*args&lt;/code&gt;、&lt;code&gt;**kwargs&lt;/code&gt;，但取更有意義的名字如 &lt;code&gt;*scores&lt;/code&gt;、&lt;code&gt;**options&lt;/code&gt; 可讀性更高！&quot;, &quot;&lt;strong&gt;參數順序規則&lt;/strong&gt;：&lt;code&gt;def f(一般參數, *args, 關鍵字參數=預設, **kwargs):&lt;/code&gt;，單星號永遠在雙星號前面。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>args_kwargs.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> calc_average(*scores):</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="str">&quot;&quot;&quot;接受任意數量的成績（打包成 tuple）。&quot;&quot;&quot;</span></span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">return</span> <span class="fn">round</span>(<span class="fn">sum</span>(scores) / <span class="fn">len</span>(scores), <span class="num">1</span>) <span class="kw">if</span> scores <span class="kw">else</span> <span class="num">0.0</span></span></div><div class="code-line"><span class="ln-num">4</span><span></span></div><div class="code-line"><span class="ln-num">5</span><span><span class="kw">def</span> make_profile(name, **extra):</span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="str">&quot;&quot;&quot;接受任意數量的關鍵字設定（打包成 dict）。&quot;&quot;&quot;</span></span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="kw">return</span> {<span class="str">&#x27;name&#x27;</span>: name} | extra</span></div><div class="code-line"><span class="ln-num">8</span><span></span></div><div class="code-line"><span class="ln-num">9</span><span><span class="fn">print</span>(<span class="str">&#x27;3 科平均：&#x27;</span>, calc_average(<span class="num">80</span>, <span class="num">90</span>, <span class="num">95</span>))</span></div><div class="code-line"><span class="ln-num">10</span><span><span class="fn">print</span>(<span class="str">&#x27;5 科平均：&#x27;</span>, calc_average(<span class="num">70</span>, <span class="num">75</span>, <span class="num">80</span>, <span class="num">85</span>, <span class="num">90</span>))</span></div><div class="code-line"><span class="ln-num">11</span><span><span class="fn">print</span>(<span class="str">&#x27;個人卡：&#x27;</span>, make_profile(<span class="str">&#x27;宇軒&#x27;</span>, city=<span class="str">&#x27;台中&#x27;</span>, hobby=<span class="str">&#x27;攝影&#x27;</span>))</span></div><div class="code-line"><span class="ln-num">12</span><span></span></div><div class="code-line"><span class="ln-num">13</span><span><span class="cm"># 呼叫端反向拆包：把清單拆成獨立參數送進去！</span></span></div><div class="code-line"><span class="ln-num">14</span><span>my_scores = [<span class="num">88</span>, <span class="num">92</span>, <span class="num">96</span>]</span></div><div class="code-line"><span class="ln-num">15</span><span><span class="fn">print</span>(<span class="str">&#x27;拆包計算：&#x27;</span>, calc_average(*my_scores))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>如果函式參數數量其實是固定的（例如固定要 3 個欄位），就直接明確列出名字，不要濫用 <code>**kwargs</code>，否則 IDE 沒辦法幫你自動提示參數名稱喔！</div>
+</div>
+</section><section class="slide slide-diagram" data-audio-id="none" data-title="互動圖解：圖解：Python 找變數的 LEGB 四層同心圓順序">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">VISUAL // LEGB 作用域雷達圖</span>
+    <h2 class="slide-h2">圖解：Python 找變數的 LEGB 四層同心圓順序</h2>
+  </div>
+  <div class="slide-body" style="justify-content:space-evenly;gap:10px;">
+    <div class="diag-code-split">
+      <div class="diag-code-box"><div class="diag-code-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>scope_legb.py</span></div><div class="diag-code-lines"><div class="code-line"><span class="ln-num">1</span><span>TAX_RATE = <span class="num">0.05</span>       <span class="cm"># G: Global（全域）</span></span></div><div class="code-line"><span class="ln-num">2</span><span></span></div><div class="code-line"><span class="ln-num">3</span><span><span class="kw">def</span> calc_tax(amount):</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="cm"># L: Local（區域變數）</span></span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="cm"># round 來自 B: Built-in（內建）</span></span></div><div class="code-line"><span class="ln-num">6</span><span>    tax = <span class="fn">round</span>(amount * TAX_RATE)</span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="kw">return</span> tax</span></div></div></div>
+      <div class="py-diag-host" data-diagram="ch05_legb"></div>
+    </div>
+    <div class="diag-takeaway-grid"><div class="diag-takeaway-card"><strong>由內向外依序查找</strong>Local → Enclosing → Global → Built-in。</div><div class="diag-takeaway-card"><strong>少用 global 偷改外面</strong>用「參數輸入、<code>return</code> 輸出」保持純淨好測。</div><div class="diag-takeaway-card"><strong>別遮蔽內建名稱</strong>不要把變數取名叫 <code>list</code>、<code>dict</code>、<code>sum</code>！</div></div>
+  </div>
+  <div class="sensei-tip">
+    <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+    <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 圖解筆記：</strong>對照左側的 <code>tax</code>、<code>TAX_RATE</code>、<code>round</code>，點右側按鈕看雷達停在哪一層！</div>
+  </div>
+</section><section class="slide" data-title="變數住在哪裡？LEGB 作用域與「純函式」好習慣">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">STAGE 2 · 作用域觀念</span>
+    <h2 class="slide-h2">變數住在哪裡？LEGB 作用域與「純函式」好習慣</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">LEGB SCOPE</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            把變數想成你家裡的東西：函式裡建立的變數（<strong>Local</strong>）就像你房間裡的私人物品，走出房門就看不到；寫在檔案最外層的（<strong>Global</strong>）像客廳公告欄，大家都能看。實務上最穩的習慣是：<strong>讀全域常數 OK，但盡量別用 <code>global</code> 偷改外部變數</strong>！
+          </div>
+        </div>
+        <div class="key-points"><strong>寫出好除錯函式的關鍵：</strong>
+<ul>
+  <li><strong>LEGB 查找順序</strong>：先找自己函式（L）→ 外層函式（E）→ 全域（G）→ 內建（B）。</li>
+  <li><strong>擁抱「純函式」思維</strong>：相同輸入永遠給相同輸出，不偷改外面狀態，超好測試。</li>
+  <li><strong>別遮蔽內建名</strong>：避免取名 <code>list</code>、<code>dict</code>、<code>str</code>、<code>sum</code>、<code>id</code>。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="稅額： 25 | 剩餘餘額： 750" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：定義在最外層的全域常數，任何函式都能「讀取」&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;TAX_RATE&quot;: &quot;0.05&quot;}, &quot;changed&quot;: [&quot;TAX_RATE&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：定義函式 calc_tax()&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;TAX_RATE&quot;: &quot;0.05&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：計算並指派變數 balance&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;TAX_RATE&quot;: &quot;0.05&quot;, &quot;balance&quot;: &quot;1000&quot;}, &quot;changed&quot;: [&quot;balance&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：不直接修改外面的 balance，而是把新結果 return 回來更新&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;TAX_RATE&quot;: &quot;0.05&quot;, &quot;balance&quot;: &quot;1000&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行：計算並指派變數 balance&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;spend&quot;, &quot;locals&quot;: {&quot;current_balance&quot;: &quot;1000&quot;, &quot;cost&quot;: &quot;250&quot;}, &quot;changed&quot;: [&quot;current_balance&quot;, &quot;cost&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行（spend() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;TAX_RATE&quot;: &quot;0.05&quot;, &quot;balance&quot;: &quot;750&quot;}, &quot;changed&quot;: [&quot;balance&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行：資料流向一清二楚，除錯與測試都超輕鬆！&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;calc_tax&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;500&quot;}, &quot;changed&quot;: [&quot;amount&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（calc_tax() 內）：函式裡建立的 tax 只存在函式內，外面存取不到&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;calc_tax&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;500&quot;, &quot;tax&quot;: &quot;25&quot;}, &quot;changed&quot;: [&quot;tax&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（calc_tax() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;TAX_RATE&quot;: &quot;0.05&quot;, &quot;balance&quot;: &quot;750&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;稅額： 25 | 剩餘餘額： 750&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;LEGB 搜尋順序&lt;/strong&gt;：Python 找一個變數時會依序找 &lt;strong&gt;L&lt;/strong&gt;ocal（自家函式內）→ &lt;strong&gt;E&lt;/strong&gt;nclosing（外層包住的函式）→ &lt;strong&gt;G&lt;/strong&gt;lobal（整個檔案最外層）→ &lt;strong&gt;B&lt;/strong&gt;uilt-in（內建如 &lt;code&gt;len&lt;/code&gt;、&lt;code&gt;sum&lt;/code&gt;）。&quot;, &quot;&lt;strong&gt;不要拿內建函式當變數名&lt;/strong&gt;：如果你寫了 &lt;code&gt;list = [1, 2]&lt;/code&gt; 或 &lt;code&gt;sum = 100&lt;/code&gt;，會把 Built-in 遮蔽掉，後面呼叫 &lt;code&gt;sum([1, 2])&lt;/code&gt; 就會爆炸！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>scope_legb.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>TAX_RATE = <span class="num">0.05</span>   <span class="cm"># Global（全域常數，全檔皆可讀取）</span></span></div><div class="code-line"><span class="ln-num">2</span><span></span></div><div class="code-line"><span class="ln-num">3</span><span><span class="kw">def</span> calc_tax(amount):</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="cm"># Local（區域變數，只活在這函式執行期間）</span></span></div><div class="code-line"><span class="ln-num">5</span><span>    tax = <span class="fn">round</span>(amount * TAX_RATE)</span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="kw">return</span> tax</span></div><div class="code-line"><span class="ln-num">7</span><span></span></div><div class="code-line"><span class="ln-num">8</span><span><span class="cm"># 推薦寫法：不靠 global 偷改外面變數，改用「參數進、return 出」</span></span></div><div class="code-line"><span class="ln-num">9</span><span>balance = <span class="num">1000</span></span></div><div class="code-line"><span class="ln-num">10</span><span><span class="kw">def</span> spend(current_balance, cost):</span></div><div class="code-line"><span class="ln-num">11</span><span>    <span class="kw">return</span> current_balance - cost</span></div><div class="code-line"><span class="ln-num">12</span><span></span></div><div class="code-line"><span class="ln-num">13</span><span>balance = spend(balance, <span class="num">250</span>)</span></div><div class="code-line"><span class="ln-num">14</span><span><span class="fn">print</span>(<span class="str">&#x27;稅額：&#x27;</span>, calc_tax(<span class="num">500</span>), <span class="str">&#x27;| 剩餘餘額：&#x27;</span>, balance)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>如果在函式內想「直接改寫」外面的同名變數卻沒宣告 <code>global</code>，Python 會拋出 <code>UnboundLocalError</code>——這正好提醒你改用參數與 <code>return</code>！</div>
+</div>
+</section><section class="slide" data-title="函式也能當資料傳：lambda 匿名函式與高階函式">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 2 · 高階函式</span>
+    <h2 class="slide-h2">函式也能當資料傳：lambda 匿名函式與高階函式</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">LAMBDA!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+            在 Python 裡，函式跟數字、字串一樣，都可以放進變數、塞進字典、甚至當成參數傳給另一個函式！當你只需要一個超短的臨時規則（像是排序時告訴 <code>sorted()</code> 要比哪個欄位），寫 <strong><code>lambda</code></strong> 一行就收工。
+          </div>
+        </div>
+        <div class="key-points"><strong>Lambda 使用黃金守則：</strong>
+<ul>
+  <li><strong>語法結構</strong>：<code>lambda 參數: 回傳運算式</code>（只能寫單一運算式，自動回傳）。</li>
+  <li><strong>最佳舞台</strong>：<code>sorted(..., key=lambda x: ...)</code>、<code>max()</code>、<code>min()</code>。</li>
+  <li><strong>別寫太長</strong>：需要多步驟或想重用時，寫 <code>def</code> 永遠更清楚！</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="最高評價： 機械鍵盤
+千元以上： [&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]
+套用 square(5)： 25" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：執行此行敘述&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：執行此行敘述&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：執行此行敘述&quot;}, {&quot;line&quot;: 1, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：計算並指派變數 products&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;products&quot;: &quot;[{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8}, {&#x27;name&#x27;: &#x27;滑鼠墊&#x27;, &#x27;price…&quot;}, &quot;changed&quot;: [&quot;products&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行：lambda 是一個免取名的單行小函式，專門配給 key= 使用&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;products&quot;: &quot;[{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8}, {&#x27;name&#x27;: &#x27;滑鼠墊&#x27;, &#x27;price…&quot;, &quot;by_rating&quot;: &quot;[{&#x27;name&#x27;: &#x27;機械鍵盤&#x27;, &#x27;price&#x27;: 2490, &#x27;rating&#x27;: 4.9}, {&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;pric…&quot;}, &quot;changed&quot;: [&quot;by_rating&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;products&quot;: &quot;[{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8}, {&#x27;name&#x27;: &#x27;滑鼠墊&#x27;, &#x27;price…&quot;, &quot;by_rating&quot;: &quot;[{&#x27;name&#x27;: &#x27;機械鍵盤&#x27;, &#x27;price&#x27;: 2490, &#x27;rating&#x27;: 4.9}, {&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;pric…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;最高評價： 機械鍵盤&quot;, &quot;note&quot;: &quot;即將執行第 12 行：對清單做篩選與轉換時，推導式往往比 filter/map 更好讀&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;products&quot;: &quot;[{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8}, {&#x27;name&#x27;: &#x27;滑鼠墊&#x27;, &#x27;price…&quot;, &quot;by_rating&quot;: &quot;[{&#x27;name&#x27;: &#x27;機械鍵盤&#x27;, &#x27;price&#x27;: 2490, &#x27;rating&#x27;: 4.9}, {&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;pric…&quot;, &quot;premium&quot;: &quot;[&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]&quot;}, &quot;changed&quot;: [&quot;premium&quot;], &quot;stdout&quot;: &quot;最高評價： 機械鍵盤&quot;, &quot;note&quot;: &quot;即將執行第 13 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;products&quot;: &quot;[{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8}, {&#x27;name&#x27;: &#x27;滑鼠墊&#x27;, &#x27;price…&quot;, &quot;by_rating&quot;: &quot;[{&#x27;name&#x27;: &#x27;機械鍵盤&#x27;, &#x27;price&#x27;: 2490, &#x27;rating&#x27;: 4.9}, {&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;pric…&quot;, &quot;premium&quot;: &quot;[&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;最高評價： 機械鍵盤\n千元以上： [&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 16 行：在 Python 裡函式跟數字一樣，可以放進字典或當參數傳遞！&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;products&quot;: &quot;[{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8}, {&#x27;name&#x27;: &#x27;滑鼠墊&#x27;, &#x27;price…&quot;, &quot;by_rating&quot;: &quot;[{&#x27;name&#x27;: &#x27;機械鍵盤&#x27;, &#x27;price&#x27;: 2490, &#x27;rating&#x27;: 4.9}, {&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;pric…&quot;, &quot;premium&quot;: &quot;[&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]&quot;, &quot;ops&quot;: &quot;{&#x27;double&#x27;: &lt;function &lt;lambda&gt; at 0x105fd2820&gt;, &#x27;square&#x27;: &lt;function &lt;lam…&quot;}, &quot;changed&quot;: [&quot;ops&quot;], &quot;stdout&quot;: &quot;最高評價： 機械鍵盤\n千元以上： [&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 17 行：查字典拿到函式後直接加括號呼叫&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;products&quot;: &quot;[{&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;price&#x27;: 1290, &#x27;rating&#x27;: 4.8}, {&#x27;name&#x27;: &#x27;滑鼠墊&#x27;, &#x27;price…&quot;, &quot;by_rating&quot;: &quot;[{&#x27;name&#x27;: &#x27;機械鍵盤&#x27;, &#x27;price&#x27;: 2490, &#x27;rating&#x27;: 4.9}, {&#x27;name&#x27;: &#x27;藍牙耳機&#x27;, &#x27;pric…&quot;, &quot;premium&quot;: &quot;[&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]&quot;, &quot;ops&quot;: &quot;{&#x27;double&#x27;: &lt;function &lt;lambda&gt; at 0x105fd2820&gt;, &#x27;square&#x27;: &lt;function &lt;lam…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;最高評價： 機械鍵盤\n千元以上： [&#x27;藍牙耳機&#x27;, &#x27;機械鍵盤&#x27;]\n套用 square(5)： 25&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;什麼時候用 &lt;code&gt;lambda&lt;/code&gt;，什麼時候用 &lt;code&gt;def&lt;/code&gt;？&lt;/strong&gt;只在需要「一次性的極短運算」（特別是 &lt;code&gt;sorted&lt;/code&gt; / &lt;code&gt;max&lt;/code&gt; / &lt;code&gt;min&lt;/code&gt; 的 &lt;code&gt;key=&lt;/code&gt;）時用 &lt;code&gt;lambda&lt;/code&gt;；只要超過一行或想重複用，一律用 &lt;code&gt;def&lt;/code&gt; 取個好名字！&quot;, &quot;&lt;strong&gt;函式是一等公民（First-Class Function）&lt;/strong&gt;：可以當參數傳、可以存進清單或字典、也可以當成另一個函式的回傳值。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>lambda_hof.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>products = [</span></div><div class="code-line"><span class="ln-num">2</span><span>    {<span class="str">&#x27;name&#x27;</span>: <span class="str">&#x27;藍牙耳機&#x27;</span>, <span class="str">&#x27;price&#x27;</span>: <span class="num">1290</span>, <span class="str">&#x27;rating&#x27;</span>: <span class="num">4.8</span>},</span></div><div class="code-line"><span class="ln-num">3</span><span>    {<span class="str">&#x27;name&#x27;</span>: <span class="str">&#x27;滑鼠墊&#x27;</span>,   <span class="str">&#x27;price&#x27;</span>: <span class="num">290</span>,  <span class="str">&#x27;rating&#x27;</span>: <span class="num">4.5</span>},</span></div><div class="code-line"><span class="ln-num">4</span><span>    {<span class="str">&#x27;name&#x27;</span>: <span class="str">&#x27;機械鍵盤&#x27;</span>, <span class="str">&#x27;price&#x27;</span>: <span class="num">2490</span>, <span class="str">&#x27;rating&#x27;</span>: <span class="num">4.9</span>},</span></div><div class="code-line"><span class="ln-num">5</span><span>]</span></div><div class="code-line"><span class="ln-num">6</span><span></span></div><div class="code-line"><span class="ln-num">7</span><span><span class="cm"># 1. lambda 臨時小函式：依評分由高到低排序</span></span></div><div class="code-line"><span class="ln-num">8</span><span>by_rating = <span class="fn">sorted</span>(products, key=<span class="kw">lambda</span> p: p[<span class="str">&#x27;rating&#x27;</span>], reverse=<span class="kw">True</span>)</span></div><div class="code-line"><span class="ln-num">9</span><span><span class="fn">print</span>(<span class="str">&#x27;最高評價：&#x27;</span>, by_rating[<span class="num">0</span>][<span class="str">&#x27;name&#x27;</span>])</span></div><div class="code-line"><span class="ln-num">10</span><span></span></div><div class="code-line"><span class="ln-num">11</span><span><span class="cm"># 2. 篩選千元以上商品（推導式通常比 filter 更直覺！）</span></span></div><div class="code-line"><span class="ln-num">12</span><span>premium = [p[<span class="str">&#x27;name&#x27;</span>] <span class="kw">for</span> p <span class="kw">in</span> products <span class="kw">if</span> p[<span class="str">&#x27;price&#x27;</span>] &gt;= <span class="num">1000</span>]</span></div><div class="code-line"><span class="ln-num">13</span><span><span class="fn">print</span>(<span class="str">&#x27;千元以上：&#x27;</span>, premium)</span></div><div class="code-line"><span class="ln-num">14</span><span></span></div><div class="code-line"><span class="ln-num">15</span><span><span class="cm"># 3. 函式本身也能存進字典，變成指令分派表！</span></span></div><div class="code-line"><span class="ln-num">16</span><span>ops = {<span class="str">&#x27;double&#x27;</span>: <span class="kw">lambda</span> x: x * <span class="num">2</span>, <span class="str">&#x27;square&#x27;</span>: <span class="kw">lambda</span> x: x ** <span class="num">2</span>}</span></div><div class="code-line"><span class="ln-num">17</span><span><span class="fn">print</span>(<span class="str">&#x27;套用 square(5)：&#x27;</span>, ops[<span class="str">&#x27;square&#x27;</span>](<span class="num">5</span>))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>用「字典存函式」（分派表）常常能取代一長串重複的 <code>if/elif/elif</code>，程式碼會瞬間俐落很多！</div>
+</div>
+</section><section class="slide" data-title="實務劇本：團購系統大烏龍：昨天客人的便當竟然跑進今天客人的購物車！">
+  <div class="slide-head">
+    <span class="slide-tag tag-manga">SCENE // 實務情境劇場</span>
+    <h2 class="slide-h2">團購系統大烏龍：昨天客人的便當竟然跑進今天客人的購物車！</h2>
+  </div>
+  <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">
+  <span class="panel-num">PANEL 01</span>
+  <span class="sfx">MYSTERY!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      慘了！我寫的團購下單函式 <code>def add_order(item, cart=[]):</code> 剛上線，結果第一位客人點了雞腿便當，第二位沒傳購物車的客人竟然也多出一個雞腿便當！
+    </div>
+  </div>
+</div><div class="panel bg-indigo">
+  <span class="panel-num">PANEL 02</span>
+  <span class="sfx">MUTABLE!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+      這是 Python 經典頭號地雷！預設參數 <code>cart=[]</code> 只在程式啟動、定義函式時建立了一次，之後所有沒傳 <code>cart</code> 的客人都在用同一個袋子！
+    </div>
+  </div>
+</div><div class="panel bg-sky">
+  <span class="panel-num">PANEL 03</span>
+  <span class="sfx">FIX IT!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      原來如此！難怪我在本機只測一次都沒發現，測第二次才炸開！所以我該把預設值改成 <code>None</code> 對吧？
+    </div>
+  </div>
+</div><div class="panel bg-mint">
+  <span class="panel-num">PANEL 04</span>
+  <span class="sfx">CART=NONE</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="prof" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+      沒錯！改成 <code>def add_order(item, cart=None):</code>，進去後寫 <code>if cart is None: cart = []</code>。以後寫完函式，養成習慣連續呼叫兩次測試看看！
+    </div>
+  </div>
+</div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>測試任何函式時，務必「連續呼叫兩次」以上，才能立刻抓出狀態殘留或預設參數污染！</div>
+</div>
+</section><section class="slide slide-diagram" data-audio-id="none" data-title="互動圖解：圖解：遞迴「俄羅斯娃娃」往下展開與往上加總">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">VISUAL // 遞迴展開與回傳流向圖</span>
+    <h2 class="slide-h2">圖解：遞迴「俄羅斯娃娃」往下展開與往上加總</h2>
+  </div>
+  <div class="slide-body" style="justify-content:space-evenly;gap:10px;">
+    <div class="diag-code-split">
+      <div class="diag-code-box"><div class="diag-code-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>recursion_tree.py</span></div><div class="diag-code-lines"><div class="code-line"><span class="ln-num">1</span><span>folder = {</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="str">&#x27;report.pdf&#x27;</span>: <span class="num">4</span>,</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="str">&#x27;photos&#x27;</span>: {<span class="str">&#x27;a.jpg&#x27;</span>: <span class="num">3</span>, <span class="str">&#x27;b.jpg&#x27;</span>: <span class="num">5</span>},</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="str">&#x27;backup&#x27;</span>: {<span class="str">&#x27;old&#x27;</span>: {<span class="str">&#x27;data.csv&#x27;</span>: <span class="num">10</span>}},</span></div><div class="code-line"><span class="ln-num">5</span><span>}</span></div><div class="code-line"><span class="ln-num">6</span><span><span class="kw">def</span> total_size(node):</span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="kw">if</span> <span class="fn">isinstance</span>(node, <span class="fn">int</span>):   <span class="cm"># 基底條件</span></span></div><div class="code-line"><span class="ln-num">8</span><span>        <span class="kw">return</span> node</span></div><div class="code-line"><span class="ln-num">9</span><span>    <span class="kw">return</span> <span class="fn">sum</span>(total_size(c) <span class="kw">for</span> c <span class="kw">in</span> node.values())</span></div></div></div>
+      <div class="py-diag-host" data-diagram="ch05_recursion"></div>
+    </div>
+    <div class="diag-takeaway-grid"><div class="diag-takeaway-card"><strong>一定要有基底條件</strong>拆到單一檔案（<code>int</code>）就停下來直接回傳。</div><div class="diag-takeaway-card"><strong>往下展開、往上收斂</strong>每層把子項目交給自己算完，再加總回報。</div><div class="diag-takeaway-card"><strong>樹狀巢狀最合適</strong>層數不固定的資料夾、分類樹用遞迴最自然！</div></div>
+  </div>
+  <div class="sensei-tip">
+    <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+    <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 圖解筆記：</strong>對照左側 4 行函式，切換右側「1. 往下展開」與「2. 往上回傳」就能看透遞迴！</div>
+  </div>
+</section><section class="slide" data-title="遞迴（Recursion）的直覺：打開一層層俄羅斯娃娃">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">STAGE 3 · 遞迴直覺</span>
+    <h2 class="slide-h2">遞迴（Recursion）的直覺：打開一層層俄羅斯娃娃</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">RECURSION</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            很多人聽到「函式自己呼叫自己」會覺得很玄，其實就像打開<strong>俄羅斯娃娃</strong>：如果手上是最小的那顆，就直接停下；如果裡面還有娃娃，就打開來用一樣的方法繼續拆！處理「層數不固定的資料夾或巢狀分類」時，遞迴比寫五層迴圈優雅一百倍。
+          </div>
+        </div>
+        <div class="key-points"><strong>寫對遞迴的兩個保命符：</strong>
+<ul>
+  <li><strong>先寫停止條件（Base Case）</strong>：沒寫煞車就會無限呼叫直到噴 <code>RecursionError</code>。</li>
+  <li><strong>每次呼叫都要縮小規模</strong>：確保一定會走到停止條件。</li>
+  <li><strong>簡單計數仍用迴圈</strong>：Python 預設遞迴深度上限約 1000 層，線性任務用 <code>for</code> 更穩。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="資料夾總大小： 22 MB" data-steps="[{&quot;line&quot;: 3, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：執行此行敘述&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：執行此行敘述&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：執行此行敘述&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：資料夾裡可能還有資料夾，層數事先不知道有幾層&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;folder&quot;: &quot;{&#x27;report.pdf&#x27;: 4, &#x27;photos&#x27;: {&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5}, &#x27;backup&#x27;:…&quot;}, &quot;changed&quot;: [&quot;folder&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行：定義函式 total_size()&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;folder&quot;: &quot;{&#x27;report.pdf&#x27;: 4, &#x27;photos&#x27;: {&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5}, &#x27;backup&#x27;:…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行：不管資料夾藏了幾層，短短 5 行全都能算出來&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;report.pdf&#x27;: 4, &#x27;photos&#x27;: {&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5}, &#x27;backup&#x27;:…&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;report.pdf&#x27;: 4, &#x27;photos&#x27;: {&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5}, &#x27;backup&#x27;:…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（total_size() 內）：每一層只管把子項目交給 total_size 算完相加，邏輯超精簡！&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;4&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;4&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行（total_size() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5}&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（total_size() 內）：每一層只管把子項目交給 total_size 算完相加，邏輯超精簡！&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;3&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;3&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行（total_size() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;5&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;5&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行（total_size() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;old&#x27;: {&#x27;data.csv&#x27;: 10}}&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;old&#x27;: {&#x27;data.csv&#x27;: 10}}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（total_size() 內）：每一層只管把子項目交給 total_size 算完相加，邏輯超精簡！&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;data.csv&#x27;: 10}&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;{&#x27;data.csv&#x27;: 10}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（total_size() 內）：每一層只管把子項目交給 total_size 算完相加，邏輯超精簡！&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;10&quot;}, &quot;changed&quot;: [&quot;node&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（total_size() 內）：拆到最裡層是數字（檔案大小）就停下來直接回傳&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;total_size&quot;, &quot;locals&quot;: {&quot;node&quot;: &quot;10&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行（total_size() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;folder&quot;: &quot;{&#x27;report.pdf&#x27;: 4, &#x27;photos&#x27;: {&#x27;trip1.jpg&#x27;: 3, &#x27;trip2.jpg&#x27;: 5}, &#x27;backup&#x27;:…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;資料夾總大小： 22 MB&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;遞迴的兩大必備元件&lt;/strong&gt;：① &lt;strong&gt;基底條件（Base Case）&lt;/strong&gt;——什麼時候停下來；② &lt;strong&gt;遞迴步驟&lt;/strong&gt;——每次呼叫都必須把問題「縮小」一步，否則會無限呼叫做爆堆疊（&lt;code&gt;RecursionError&lt;/code&gt;）！&quot;, &quot;&lt;strong&gt;何時用遞迴、何時用迴圈？&lt;/strong&gt;一般線性計數用 &lt;code&gt;for&lt;/code&gt; / &lt;code&gt;while&lt;/code&gt; 最快最省記憶體；但遇到「不知道有幾層的樹狀／巢狀結構」（資料夾、分類樹、JSON 巢狀）時，遞迴最自然好寫！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>recursion_demo.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 情境：計算「巢狀資料夾」裡所有檔案的總大小 (MB)</span></span></div><div class="code-line"><span class="ln-num">2</span><span>folder = {</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="str">&#x27;report.pdf&#x27;</span>: <span class="num">4</span>,</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="str">&#x27;photos&#x27;</span>: {<span class="str">&#x27;trip1.jpg&#x27;</span>: <span class="num">3</span>, <span class="str">&#x27;trip2.jpg&#x27;</span>: <span class="num">5</span>},</span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="str">&#x27;backup&#x27;</span>: {<span class="str">&#x27;old&#x27;</span>: {<span class="str">&#x27;data.csv&#x27;</span>: <span class="num">10</span>}},</span></div><div class="code-line"><span class="ln-num">6</span><span>}</span></div><div class="code-line"><span class="ln-num">7</span><span></span></div><div class="code-line"><span class="ln-num">8</span><span><span class="kw">def</span> total_size(node):</span></div><div class="code-line"><span class="ln-num">9</span><span>    <span class="kw">if</span> <span class="fn">isinstance</span>(node, <span class="fn">int</span>):           <span class="cm"># 1. 基底條件：遇到單一檔案，直接回傳大小</span></span></div><div class="code-line"><span class="ln-num">10</span><span>        <span class="kw">return</span> node</span></div><div class="code-line"><span class="ln-num">11</span><span>    <span class="cm"># 2. 遞迴步驟：遇到資料夾，把裡頭每一項交給自己加總！</span></span></div><div class="code-line"><span class="ln-num">12</span><span>    <span class="kw">return</span> <span class="fn">sum</span>(total_size(child) <span class="kw">for</span> child <span class="kw">in</span> node.values())</span></div><div class="code-line"><span class="ln-num">13</span><span></span></div><div class="code-line"><span class="ln-num">14</span><span><span class="fn">print</span>(<span class="str">&#x27;資料夾總大小：&#x27;</span>, total_size(folder), <span class="str">&#x27;MB&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>想驗證遞迴對不對，先用最簡單的小例子（只有 1 個檔案、只有 1 層空資料夾）手工跑一遍！</div>
+</div>
+</section><section class="slide" data-title="防禦性設計：raise 主動把關與 try / except 優雅容錯">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 3 · 防錯護欄</span>
+    <h2 class="slide-h2">防禦性設計：raise 主動把關與 try / except 優雅容錯</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">TRY / EXCEPT</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            真實世界的使用者輸入常常充滿驚喜——把數量打成 0、把金額打成中文、把檔案刪掉。好的函式會先在入口檢查輸入合不合理（不合理就 <code>raise ValueError</code>），再由外層用 <code>try / except</code> 接住，讓單筆錯誤不會弄垮整批作業！
+          </div>
+        </div>
+        <div class="key-points"><strong>例外處理三大好習慣：</strong>
+<ul>
+  <li><strong>精準捕捉型別</strong>：寫 <code>except ValueError as e:</code>，不要什麼錯都一網打盡。</li>
+  <li><strong>只包最小範圍</strong>：<code>try</code> 裡面只放真的可能出錯的那一兩行。</li>
+  <li><strong>錯誤訊息要能救命</strong>：<code>raise ValueError</code> 時把收到的異常值一起印出來。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="300 / 4 -&gt; 單價 75.0 元
+[略過異常資料] 數量必須大於 0，收到：0
+180 / 3 -&gt; 單價 60.0 元" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：定義函式 calc_unit_price()&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行：計算並指派變數 samples&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;}, &quot;changed&quot;: [&quot;samples&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;300&quot;, &quot;qty&quot;: &quot;4&quot;}, &quot;changed&quot;: [&quot;total&quot;, &quot;qty&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：第一筆 (300, 4) 順利算出 75.0 元&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;300&quot;, &quot;qty&quot;: &quot;4&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：計算並指派變數 unit&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;calc_unit_price&quot;, &quot;locals&quot;: {&quot;total&quot;: &quot;300&quot;, &quot;qty&quot;: &quot;4&quot;}, &quot;changed&quot;: [&quot;total&quot;, &quot;qty&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行（calc_unit_price() 內）：在函式入口主動把關，遇到不合理輸入直接 raise ValueError&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;calc_unit_price&quot;, &quot;locals&quot;: {&quot;total&quot;: &quot;300&quot;, &quot;qty&quot;: &quot;4&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（calc_unit_price() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;300&quot;, &quot;qty&quot;: &quot;4&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [&quot;unit&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;300&quot;, &quot;qty&quot;: &quot;4&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元&quot;, &quot;note&quot;: &quot;即將執行第 8 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;500&quot;, &quot;qty&quot;: &quot;0&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [&quot;total&quot;, &quot;qty&quot;], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元&quot;, &quot;note&quot;: &quot;即將執行第 9 行：第一筆 (300, 4) 順利算出 75.0 元&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;500&quot;, &quot;qty&quot;: &quot;0&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元&quot;, &quot;note&quot;: &quot;即將執行第 10 行：計算並指派變數 unit&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;calc_unit_price&quot;, &quot;locals&quot;: {&quot;total&quot;: &quot;500&quot;, &quot;qty&quot;: &quot;0&quot;}, &quot;changed&quot;: [&quot;total&quot;, &quot;qty&quot;], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元&quot;, &quot;note&quot;: &quot;即將執行第 2 行（calc_unit_price() 內）：在函式入口主動把關，遇到不合理輸入直接 raise ValueError&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;calc_unit_price&quot;, &quot;locals&quot;: {&quot;total&quot;: &quot;500&quot;, &quot;qty&quot;: &quot;0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_unit_price() 內）：主動拋出例外&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;500&quot;, &quot;qty&quot;: &quot;0&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元&quot;, &quot;note&quot;: &quot;即將執行第 12 行：印出清楚錯誤原因並略過，程式繼續順利處理下一筆 (180, 3)！&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;500&quot;, &quot;qty&quot;: &quot;0&quot;, &quot;unit&quot;: &quot;75.0&quot;, &quot;err&quot;: &quot;ValueError(&#x27;數量必須大於 0，收到：0&#x27;)&quot;}, &quot;changed&quot;: [&quot;err&quot;], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元&quot;, &quot;note&quot;: &quot;即將執行第 13 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;500&quot;, &quot;qty&quot;: &quot;0&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0&quot;, &quot;note&quot;: &quot;即將執行第 8 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;180&quot;, &quot;qty&quot;: &quot;3&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [&quot;total&quot;, &quot;qty&quot;], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0&quot;, &quot;note&quot;: &quot;即將執行第 9 行：第一筆 (300, 4) 順利算出 75.0 元&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;180&quot;, &quot;qty&quot;: &quot;3&quot;, &quot;unit&quot;: &quot;75.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0&quot;, &quot;note&quot;: &quot;即將執行第 10 行：計算並指派變數 unit&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;calc_unit_price&quot;, &quot;locals&quot;: {&quot;total&quot;: &quot;180&quot;, &quot;qty&quot;: &quot;3&quot;}, &quot;changed&quot;: [&quot;total&quot;, &quot;qty&quot;], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0&quot;, &quot;note&quot;: &quot;即將執行第 2 行（calc_unit_price() 內）：在函式入口主動把關，遇到不合理輸入直接 raise ValueError&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;calc_unit_price&quot;, &quot;locals&quot;: {&quot;total&quot;: &quot;180&quot;, &quot;qty&quot;: &quot;3&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0&quot;, &quot;note&quot;: &quot;即將執行第 4 行（calc_unit_price() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;180&quot;, &quot;qty&quot;: &quot;3&quot;, &quot;unit&quot;: &quot;60.0&quot;}, &quot;changed&quot;: [&quot;unit&quot;], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0&quot;, &quot;note&quot;: &quot;即將執行第 11 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;180&quot;, &quot;qty&quot;: &quot;3&quot;, &quot;unit&quot;: &quot;60.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0\n180 / 3 -&gt; 單價 60.0 元&quot;, &quot;note&quot;: &quot;即將執行第 8 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;samples&quot;: &quot;[(300, 4), (500, 0), (180, 3)]&quot;, &quot;total&quot;: &quot;180&quot;, &quot;qty&quot;: &quot;3&quot;, &quot;unit&quot;: &quot;60.0&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;300 / 4 -&gt; 單價 75.0 元\n[略過異常資料] 數量必須大於 0，收到：0\n180 / 3 -&gt; 單價 60.0 元&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;千萬不要寫空的 &lt;code&gt;except:&lt;/code&gt;（Bare Except）&lt;/strong&gt;！把所有錯誤全吞掉會讓你連拼字錯誤都看不到；請精準捕捉預期錯誤（如 &lt;code&gt;ValueError&lt;/code&gt;、&lt;code&gt;FileNotFoundError&lt;/code&gt;、&lt;code&gt;ZeroDivisionError&lt;/code&gt;）。&quot;, &quot;&lt;strong&gt;提早報錯（Fail Fast）&lt;/strong&gt;：與其讓錯誤數字默默流到最後把報表算歪，不如在函式開頭用 &lt;code&gt;raise ValueError(&#x27;清楚原因&#x27;)&lt;/code&gt; 提早喊停！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>safe_parse.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> calc_unit_price(total: <span class="fn">float</span>, qty: <span class="fn">int</span>) -&gt; <span class="fn">float</span>:</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="kw">if</span> qty &lt;= <span class="num">0</span>:</span></div><div class="code-line"><span class="ln-num">3</span><span>        <span class="kw">raise</span> ValueError(<span class="str">f&#x27;數量必須大於 0，收到：{qty}&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">return</span> <span class="fn">round</span>(total / qty, <span class="num">2</span>)</span></div><div class="code-line"><span class="ln-num">5</span><span></span></div><div class="code-line"><span class="ln-num">6</span><span><span class="cm"># 外層用 try / except 優雅接住錯誤，不讓整個程式崩潰！</span></span></div><div class="code-line"><span class="ln-num">7</span><span>samples = [(<span class="num">300</span>, <span class="num">4</span>), (<span class="num">500</span>, <span class="num">0</span>), (<span class="num">180</span>, <span class="num">3</span>)]</span></div><div class="code-line"><span class="ln-num">8</span><span><span class="kw">for</span> total, qty <span class="kw">in</span> samples:</span></div><div class="code-line"><span class="ln-num">9</span><span>    <span class="kw">try</span>:</span></div><div class="code-line"><span class="ln-num">10</span><span>        unit = calc_unit_price(total, qty)</span></div><div class="code-line"><span class="ln-num">11</span><span>        <span class="fn">print</span>(<span class="str">f&#x27;{total} / {qty} -&gt; 單價 {unit} 元&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">12</span><span>    <span class="kw">except</span> ValueError <span class="kw">as</span> err:</span></div><div class="code-line"><span class="ln-num">13</span><span>        <span class="fn">print</span>(<span class="str">f&#x27;[略過異常資料] {err}&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong><code>try / except</code> 還可以搭配 <code>else</code>（完全沒出錯才跑）與 <code>finally</code>（不管有沒有出錯最後都一定會跑，例如清理資源）。</div>
+</div>
+</section><section class="slide" data-title="模組（Module）基礎：import 寫法與內建標準函式庫寶庫">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 3 · 模組與標準庫</span>
+    <h2 class="slide-h2">模組（Module）基礎：import 寫法與內建標準函式庫寶庫</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">IMPORT!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+            寫 Python 最棒的福利就是「不用什麼都從零手刻」！任何一個 <code>.py</code> 檔就是一個<strong>模組</strong>，Python 還內建了一整座超好用的「標準函式庫工具箱」——算數學、抽獎、算日期、讀 CSV／JSON，只要一行 <code>import</code> 就能直接拿來用！
+          </div>
+        </div>
+        <div class="key-points"><strong>四大必認識內建神器：</strong>
+<ul>
+  <li><strong><code>math</code> / <code>statistics</code></strong>：進位、開根號、平均數、中位數。</li>
+  <li><strong><code>random</code></strong>：抽獎 <code>sample()</code>、洗牌 <code>shuffle()</code>、亂數。</li>
+  <li><strong><code>datetime</code> / <code>pathlib</code> / <code>json</code> / <code>csv</code></strong>：日期、跨平台路徑與檔案格式。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="25 件商品（每箱 6 件）需要 5 箱
+抽獎得主： [&#x27;小美&#x27;, &#x27;志豪&#x27;]
+繳交截止日： 2026-12-30" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：Python 內建『自帶電池』標準函式庫，完全免安裝就能 import&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：匯入模組或工具&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：匯入模組或工具&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：計算並指派變數 items&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;}, &quot;changed&quot;: [&quot;items&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行：算箱數、頁數必備的無條件進位&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;}, &quot;changed&quot;: [&quot;boxes&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱&quot;, &quot;note&quot;: &quot;即將執行第 11 行：執行此行敘述&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱&quot;, &quot;note&quot;: &quot;即將執行第 12 行：計算並指派變數 members&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;, &quot;members&quot;: &quot;[&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;]&quot;}, &quot;changed&quot;: [&quot;members&quot;], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱&quot;, &quot;note&quot;: &quot;即將執行第 13 行：抽獎用 sample 保證不重複；抽可重複才用 choices&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;, &quot;members&quot;: &quot;[&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;]&quot;, &quot;winners&quot;: &quot;[&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;}, &quot;changed&quot;: [&quot;winners&quot;], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱&quot;, &quot;note&quot;: &quot;即將執行第 14 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;, &quot;members&quot;: &quot;[&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;]&quot;, &quot;winners&quot;: &quot;[&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱\n抽獎得主： [&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 17 行：計算並指派變數 start&quot;}, {&quot;line&quot;: 18, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;, &quot;members&quot;: &quot;[&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;]&quot;, &quot;winners&quot;: &quot;[&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;, &quot;start&quot;: &quot;datetime.date(2026, 12, 16)&quot;}, &quot;changed&quot;: [&quot;start&quot;], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱\n抽獎得主： [&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 18 行：timedelta 自動幫你算跨月、跨年與閏年，別自己手算日期！&quot;}, {&quot;line&quot;: 19, &quot;prevLine&quot;: 18, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;, &quot;members&quot;: &quot;[&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;]&quot;, &quot;winners&quot;: &quot;[&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;, &quot;start&quot;: &quot;datetime.date(2026, 12, 16)&quot;, &quot;deadline&quot;: &quot;datetime.date(2026, 12, 30)&quot;}, &quot;changed&quot;: [&quot;deadline&quot;], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱\n抽獎得主： [&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;, &quot;note&quot;: &quot;即將執行第 19 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 19, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;items&quot;: &quot;25&quot;, &quot;boxes&quot;: &quot;5&quot;, &quot;members&quot;: &quot;[&#x27;小美&#x27;, &#x27;阿明&#x27;, &#x27;宇軒&#x27;, &#x27;雅婷&#x27;, &#x27;志豪&#x27;]&quot;, &quot;winners&quot;: &quot;[&#x27;小美&#x27;, &#x27;志豪&#x27;]&quot;, &quot;start&quot;: &quot;datetime.date(2026, 12, 16)&quot;, &quot;deadline&quot;: &quot;datetime.date(2026, 12, 30)&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;25 件商品（每箱 6 件）需要 5 箱\n抽獎得主： [&#x27;小美&#x27;, &#x27;志豪&#x27;]\n繳交截止日： 2026-12-30&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;四種常見 &lt;code&gt;import&lt;/code&gt; 寫法&lt;/strong&gt;：① &lt;code&gt;import math&lt;/code&gt;（推薦，來源最清楚）、② &lt;code&gt;from datetime import date&lt;/code&gt;（常用小工具）、③ &lt;code&gt;import pandas as pd&lt;/code&gt;（長名字取簡稱）、④ &lt;code&gt;from math import *&lt;/code&gt;（❌ 避免！容易撞名覆蓋）。&quot;, &quot;&lt;strong&gt;善用「自帶電池（Batteries Included）」&lt;/strong&gt;：寫工具前先想一下標準庫有沒有——日期用 &lt;code&gt;datetime&lt;/code&gt;、路徑用 &lt;code&gt;pathlib&lt;/code&gt;、表格用 &lt;code&gt;csv&lt;/code&gt;、資料交換用 &lt;code&gt;json&lt;/code&gt;、統計用 &lt;code&gt;statistics&lt;/code&gt;！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>stdlib_showcase.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">import</span> math</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">import</span> random</span></div><div class="code-line"><span class="ln-num">3</span><span><span class="kw">from</span> datetime <span class="kw">import</span> date, timedelta</span></div><div class="code-line"><span class="ln-num">4</span><span></span></div><div class="code-line"><span class="ln-num">5</span><span><span class="cm"># 1. math：無條件進位算需要幾個包裝箱</span></span></div><div class="code-line"><span class="ln-num">6</span><span>items = <span class="num">25</span></span></div><div class="code-line"><span class="ln-num">7</span><span>boxes = math.ceil(items / <span class="num">6</span>)</span></div><div class="code-line"><span class="ln-num">8</span><span><span class="fn">print</span>(<span class="str">f&#x27;{items} 件商品（每箱 6 件）需要 {boxes} 箱&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">9</span><span></span></div><div class="code-line"><span class="ln-num">10</span><span><span class="cm"># 2. random：固定隨機種子，從名單公平抽獎</span></span></div><div class="code-line"><span class="ln-num">11</span><span>random.seed(<span class="num">42</span>)</span></div><div class="code-line"><span class="ln-num">12</span><span>members = [<span class="str">&#x27;小美&#x27;</span>, <span class="str">&#x27;阿明&#x27;</span>, <span class="str">&#x27;宇軒&#x27;</span>, <span class="str">&#x27;雅婷&#x27;</span>, <span class="str">&#x27;志豪&#x27;</span>]</span></div><div class="code-line"><span class="ln-num">13</span><span>winners = random.sample(members, k=<span class="num">2</span>)</span></div><div class="code-line"><span class="ln-num">14</span><span><span class="fn">print</span>(<span class="str">&#x27;抽獎得主：&#x27;</span>, winners)</span></div><div class="code-line"><span class="ln-num">15</span><span></span></div><div class="code-line"><span class="ln-num">16</span><span><span class="cm"># 3. datetime：計算 14 天後的截止日</span></span></div><div class="code-line"><span class="ln-num">17</span><span>start = date(<span class="num">2026</span>, <span class="num">12</span>, <span class="num">16</span>)</span></div><div class="code-line"><span class="ln-num">18</span><span>deadline = start + timedelta(days=<span class="num">14</span>)</span></div><div class="code-line"><span class="ln-num">19</span><span><span class="fn">print</span>(<span class="str">&#x27;繳交截止日：&#x27;</span>, deadline.isoformat())</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>千萬別用 <code>from xxx import *</code>！它會把整個模組上百個名字全倒進來，很容易不知不覺蓋掉你自己的變數或函式。</div>
+</div>
+</section><section class="slide" data-title="打造自己的模組架構：拆檔案與 __main__ 守門員">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">STAGE 3 · 模組化架構</span>
+    <h2 class="slide-h2">打造自己的模組架構：拆檔案與 __main__ 守門員</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">MODULAR!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            把所有功能塞進一支 500 行的 <code>app.py</code>，就像把衣服、鍋碗、工具全倒進同一個衣櫃！只要依照職責拆成 <strong>計算模組</strong>、<strong>排版模組</strong>、<strong>主流程</strong>，每支檔案短短幾十行，找問題跟加新功能都輕鬆十倍。
+          </div>
+        </div>
+        <div class="key-points"><strong>拆分模組的三個黃金原則：</strong>
+<ul>
+  <li><strong>邏輯與介面分離</strong>：算錢的歸 <code>pricing.py</code>，印畫面的歸 <code>formatter.py</code>。</li>
+  <li><strong>加上 <code>if __name__ == '__main__':</code></strong>：保護測試碼不在被 <code>import</code> 時亂跑。</li>
+  <li><strong>保持單向匯入</strong>：主程式匯入工具模組，避免 A 匯入 B、B 又匯入 A。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="panel bg-slate" style="padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.86rem;line-height:1.7;">
+      <div style="font-weight:800;color:#0f766e;margin-bottom:6px;font-family:'Noto Sans TC',sans-serif;">📁 清楚的模組化小專案結構</div>
+      <div>my_shop/</div>
+      <div>├── <strong>pricing.py</strong> &nbsp;&nbsp;&nbsp;<span style="color:#64748b;"># 純計算：折扣、運費、稅額（零 print）</span></div>
+      <div>├── <strong>formatter.py</strong> &nbsp;<span style="color:#64748b;"># 排版輸出：產生收據文字、金額格式</span></div>
+      <div>├── <strong>main.py</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#64748b;"># 主流程：import 上面兩個並串起流程</span></div>
+      <div>└── <strong>test_pricing.py</strong> <span style="color:#64748b;"># 驗證測試：assert 檢查邊界條件</span></div>
+    </div>
+    <div class="py-runner" data-output="【收據】手沖咖啡豆 實付 NT$ 945" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：只做數學運算，不碰螢幕或檔案，最容易單獨驗證&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：專心管文字排版與千分位格式&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行：加上守門員，讓檔案既能直接執行，也能被其他檔案安全 import&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：計算並指派變數 amt&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;price&quot;: &quot;350&quot;, &quot;qty&quot;: &quot;3&quot;, &quot;discount&quot;: &quot;0.9&quot;}, &quot;changed&quot;: [&quot;price&quot;, &quot;qty&quot;, &quot;discount&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_total() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;amt&quot;: &quot;945&quot;}, &quot;changed&quot;: [&quot;amt&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;format_receipt&quot;, &quot;locals&quot;: {&quot;item&quot;: &quot;&#x27;手沖咖啡豆&#x27;&quot;, &quot;total&quot;: &quot;945&quot;}, &quot;changed&quot;: [&quot;item&quot;, &quot;total&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（format_receipt() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;amt&quot;: &quot;945&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;【收據】手沖咖啡豆 實付 NT$ 945&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;為什麼要分檔案？&lt;/strong&gt;把「計算」跟「排版／讀檔」分開後，哪天你想把終端機介面換成網頁版或 LINE Bot，&lt;code&gt;pricing.py&lt;/code&gt; 一行都不用改就能直接沿用！&quot;, &quot;&lt;strong&gt;單向相依原則&lt;/strong&gt;：讓 &lt;code&gt;main.py&lt;/code&gt; 去匯入 &lt;code&gt;pricing.py&lt;/code&gt;，不要讓兩個檔案互相匯入（否則會造成循環匯入 &lt;code&gt;ImportError&lt;/code&gt;）。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>modular_preview.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 模擬 main.py 串接「計算模組」與「輸出模組」的清爽寫法</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">def</span> calc_total(price, qty, discount=<span class="num">0.9</span>):</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">return</span> <span class="fn">round</span>(price * qty * discount)</span></div><div class="code-line"><span class="ln-num">4</span><span></span></div><div class="code-line"><span class="ln-num">5</span><span><span class="kw">def</span> format_receipt(item, total):</span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="kw">return</span> <span class="str">f&#x27;【收據】{item} 實付 NT$ {total:,}&#x27;</span></span></div><div class="code-line"><span class="ln-num">7</span><span></span></div><div class="code-line"><span class="ln-num">8</span><span><span class="kw">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:</span></div><div class="code-line"><span class="ln-num">9</span><span>    amt = calc_total(<span class="num">350</span>, <span class="num">3</span>)</span></div><div class="code-line"><span class="ln-num">10</span><span>    <span class="fn">print</span>(format_receipt(<span class="str">&#x27;手沖咖啡豆&#x27;</span>, amt))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>小提醒：當多個模組放在同一個資料夾裡被當成「套件（Package）」匯入時，可以在資料夾裡放一個空的 <code>__init__.py</code> 讓結構更明確！</div>
+</div>
+</section><section class="slide" data-title="實務劇本：神秘的 AttributeError：我只是把練習檔取名叫 random.py！">
+  <div class="slide-head">
+    <span class="slide-tag tag-manga">SCENE // 實務情境劇場</span>
+    <h2 class="slide-h2">神秘的 AttributeError：我只是把練習檔取名叫 random.py！</h2>
+  </div>
+  <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">
+  <span class="panel-num">PANEL 01</span>
+  <span class="sfx">WHAT?!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      老師，我的程式明明只寫了 <code>import random</code> 跟 <code>random.randint(1, 6)</code>，竟然跳出 <code>AttributeError: module 'random' has no attribute 'randint'</code>！Python 壞掉了嗎？
+    </div>
+  </div>
+</div><div class="panel bg-indigo">
+  <span class="panel-num">PANEL 02</span>
+  <span class="sfx">FILENAME!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+      哈哈這題我超熟！快看一下你左側資料夾——你是不是把這支練習檔取名叫 <strong><code>random.py</code></strong>？
+    </div>
+  </div>
+</div><div class="panel bg-sky">
+  <span class="panel-num">PANEL 03</span>
+  <span class="sfx">OH NO...</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      對耶！我練習抽獎就順手存成 <code>random.py</code>……所以它 <code>import random</code> 時其實匯入了我自己？！
+    </div>
+  </div>
+</div><div class="panel bg-mint">
+  <span class="panel-num">PANEL 04</span>
+  <span class="sfx">SHADOWING</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="prof" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+      完全答對！Python 匯入模組時會「先找目前資料夾」，結果找到了你自己的 <code>random.py</code>（模組遮蔽）。只要改名成 <code>dice_demo.py</code> 並刪掉舊的 <code>__pycache__</code> 就立刻恢復正常！
+    </div>
+  </div>
+</div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>檔案命名避雷清單：絕對不要把自己的 <code>.py</code> 檔命名成 <code>random.py</code>、<code>math.py</code>、<code>json.py</code>、<code>csv.py</code>、<code>test.py</code>！</div>
+</div>
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ①：在函式裡改了外面的清單，為什麼外面真的變了？">
+  <div class="slide-head">
+    <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
+    <h2 class="slide-h2">深度觀念辨析 ①：在函式裡改了外面的清單，為什麼外面真的變了？</h2>
+  </div>
+  <div class="slide-body"><div class="qa-stack"><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q1</span><span>呼叫函式把一個 <code>list</code> 傳進去，在裡面做 <code>data.append(99)</code>，為什麼函式結束後外面的清單也多出 <code>99</code>？</span></div><div class="qa-a">因為 Python 傳參數是「傳物件參考（Pass by Object Reference）」——函式裡拿到的參數跟外面變數貼在<strong>同一個清單物件</strong>上！做「原地修改（<code>.append()</code>、<code>.sort()</code>）」就會改到同一個物件；但如果做「重新綁定（<code>data = [1, 2]</code>）」就只會影響函式內部。</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q2</span><span>如果我希望函式「不要不小心改壞呼叫端的原始清單」，該怎麼寫？</span></div><div class="qa-a">最乾淨的做法是在函式內建立新清單（例如用 <code>sorted(data)</code>、推導式 <code>[...]</code>，或先寫 <code>result = data.copy()</code> 再改 <code>result</code>），最後把新清單 <code>return</code> 出去！</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q3</span><span>那傳入整數或字串（如 <code>def inc(n): n += 1</code>）為什麼不會改到外面的 <code>n</code>？</span></div><div class="qa-a">因為整數 <code>int</code> 和字串 <code>str</code> 是不可變物件！<code>n += 1</code> 其實是建立新數字並把區域標籤 <code>n</code> 改貼過去，外面的標籤完全沒動。</div></div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>一個好習慣：如果函式會「原地修改」傳入的清單，請在函式名字或 Docstring 寫清楚；否則預設都應該「不改原資料、回傳新結果」。</div>
+</div>
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ②：函式要拆多細才剛好？命名與單一職責心法">
+  <div class="slide-head">
+    <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
+    <h2 class="slide-h2">深度觀念辨析 ②：函式要拆多細才剛好？命名與單一職責心法</h2>
+  </div>
+  <div class="slide-body"><div class="qa-stack"><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q1</span><span>一支程式裡，什麼時候代表一個函式「寫太長了，該拆開」？</span></div><div class="qa-a">三個明顯訊號：① 超過約 25～30 行，一個螢幕塞不下；② 你很難用「一個簡短動詞短語」形容它做什麼（得說「讀取並清洗並計算並寄信」）；③ 裡面縮排超過 3 層！</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q2</span><span>函式命名有什麼實用的好技巧？</span></div><div class="qa-a">一律用<strong>動詞開頭</strong>表達動作：計算用 <code>calc_...</code>、檢查真假用 <code>is_...</code> 或 <code>has_...</code>（如 <code>is_valid_email</code>）、轉換資料用 <code>parse_...</code> 或 <code>format_...</code>、讀取用 <code>load_...</code>。</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q3</span><span>拆成很多小函式會不會讓程式變慢？</span></div><div class="qa-a">對 99% 的日常工具、資料分析與網站應用來說，呼叫函式的時間成本微乎其微（奈秒等級），但換來的「易讀、好除錯、可重用」價值卻是百倍以上！</div></div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>記住單一職責原則（SRP）：讓每個小函式只專心把一件事做到滿分，再由主流程把它們串成一條流暢的管線！</div>
+</div>
+</section><section class="slide" data-title="測驗：預測輸出測驗 ①：可變預設參數連續呼叫追蹤">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">預測輸出測驗 ①：可變預設參數連續呼叫追蹤</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="[1, 2] [1, 2] [3]" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：定義函式 collect()&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：計算並指派變數 a&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;collect&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;1&quot;, &quot;box&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;x&quot;, &quot;box&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行（collect() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;collect&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;1&quot;, &quot;box&quot;: &quot;[1]&quot;}, &quot;changed&quot;: [&quot;box&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（collect() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;a&quot;: &quot;[1]&quot;}, &quot;changed&quot;: [&quot;a&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：計算並指派變數 b&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;collect&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;2&quot;, &quot;box&quot;: &quot;[1]&quot;}, &quot;changed&quot;: [&quot;x&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行（collect() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;collect&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;2&quot;, &quot;box&quot;: &quot;[1, 2]&quot;}, &quot;changed&quot;: [&quot;box&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（collect() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;a&quot;: &quot;[1, 2]&quot;, &quot;b&quot;: &quot;[1, 2]&quot;}, &quot;changed&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行：計算並指派變數 c&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;collect&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;3&quot;, &quot;box&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;x&quot;, &quot;box&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行（collect() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;collect&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;3&quot;, &quot;box&quot;: &quot;[3]&quot;}, &quot;changed&quot;: [&quot;box&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（collect() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;a&quot;: &quot;[1, 2]&quot;, &quot;b&quot;: &quot;[1, 2]&quot;, &quot;c&quot;: &quot;[3]&quot;}, &quot;changed&quot;: [&quot;c&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;a&quot;: &quot;[1, 2]&quot;, &quot;b&quot;: &quot;[1, 2]&quot;, &quot;c&quot;: &quot;[3]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;[1, 2] [1, 2] [3]&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn">👣 逐步追蹤</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> collect(x, box=[]):</span></div><div class="code-line"><span class="ln-num">2</span><span>    box.append(x)</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="kw">return</span> box</span></div><div class="code-line"><span class="ln-num">4</span><span></span></div><div class="code-line"><span class="ln-num">5</span><span>a = collect(<span class="num">1</span>)</span></div><div class="code-line"><span class="ln-num">6</span><span>b = collect(<span class="num">2</span>)</span></div><div class="code-line"><span class="ln-num">7</span><span>c = collect(<span class="num">3</span>, [])</span></div><div class="code-line"><span class="ln-num">8</span><span><span class="fn">print</span>(a, b, c)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="B" data-explain="a 與 b 都沒傳第二個參數，所以共用同一個預設清單，先加 1 再加 2，兩者都指向 [1, 2]；第三次 c 明確傳入全新的 []，所以 c 是獨立的 [3]！">
+        <div class="quiz-q">請追蹤三次呼叫 <code>collect</code> 後，<code>a</code>、<code>b</code>、<code>c</code> 分別是什麼？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> [1] [2] [3]</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> [1, 2] [1, 2] [3]</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> [1] [1, 2] [1, 2, 3]</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> [1, 2, 3] [1, 2, 3] [3]</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>再強調一次：實務上永遠寫 box=None 並在函式裡建新清單！</div>
+</div>
+</section><section class="slide" data-title="測驗：預測輸出測驗 ②：LEGB 作用域與 print vs return">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">預測輸出測驗 ②：LEGB 作用域與 print vs return</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="50
+10 None 10" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：計算並指派變數 rate&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;rate&quot;: &quot;10&quot;}, &quot;changed&quot;: [&quot;rate&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：定義函式 compute()&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;rate&quot;: &quot;10&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行：定義函式 show()&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;rate&quot;: &quot;10&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：計算並指派變數 r1&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;compute&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;5&quot;}, &quot;changed&quot;: [&quot;x&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（compute() 內）：計算並指派變數 rate&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;compute&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;5&quot;, &quot;rate&quot;: &quot;2&quot;}, &quot;changed&quot;: [&quot;rate&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（compute() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;rate&quot;: &quot;10&quot;, &quot;r1&quot;: &quot;10&quot;}, &quot;changed&quot;: [&quot;r1&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行：計算並指派變數 r2&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;show&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;5&quot;}, &quot;changed&quot;: [&quot;x&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行（show() 內）：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;rate&quot;: &quot;10&quot;, &quot;r1&quot;: &quot;10&quot;, &quot;r2&quot;: &quot;None&quot;}, &quot;changed&quot;: [&quot;r2&quot;], &quot;stdout&quot;: &quot;50&quot;, &quot;note&quot;: &quot;即將執行第 12 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;rate&quot;: &quot;10&quot;, &quot;r1&quot;: &quot;10&quot;, &quot;r2&quot;: &quot;None&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;50\n10 None 10&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn">👣 逐步追蹤</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span>rate = <span class="num">10</span></span></div><div class="code-line"><span class="ln-num">2</span><span></span></div><div class="code-line"><span class="ln-num">3</span><span><span class="kw">def</span> compute(x):</span></div><div class="code-line"><span class="ln-num">4</span><span>    rate = <span class="num">2</span></span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="kw">return</span> x * rate</span></div><div class="code-line"><span class="ln-num">6</span><span></span></div><div class="code-line"><span class="ln-num">7</span><span><span class="kw">def</span> show(x):</span></div><div class="code-line"><span class="ln-num">8</span><span>    <span class="fn">print</span>(x * rate)</span></div><div class="code-line"><span class="ln-num">9</span><span></span></div><div class="code-line"><span class="ln-num">10</span><span>r1 = compute(<span class="num">5</span>)</span></div><div class="code-line"><span class="ln-num">11</span><span>r2 = show(<span class="num">5</span>)</span></div><div class="code-line"><span class="ln-num">12</span><span><span class="fn">print</span>(r1, r2, rate)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="B" data-explain="compute 內的區域變數 rate=2 只活在函式裡，不影響外面的全域 rate=10，回傳 10；show 沒有寫 return（只印出 50），所以 r2 是 None；最後印出 10 None 10！">
+        <div class="quiz-q">注意最後一行 <code>print(r1, r2, rate)</code> 會印出什麼？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> 10 50 2</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> 10 None 10</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> 50 None 10</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> 10 50 10</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>分清楚「函式裡 print 出的字」跟「函式真正 return 回來的值」，就不會再被 None 嚇到了！</div>
+</div>
+</section><section class="slide" data-title="測驗：預測輸出測驗 ③：*args 與 lambda 排序">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">預測輸出測驗 ③：*args 與 lambda 排序</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="americano 9" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：定義函式 pick_longest()&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：計算並指派變數 ans&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;pick_longest&quot;, &quot;locals&quot;: {&quot;words&quot;: &quot;(&#x27;tea&#x27;, &#x27;latte&#x27;, &#x27;mocha&#x27;, &#x27;americano&#x27;)&quot;}, &quot;changed&quot;: [&quot;words&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行（pick_longest() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;ans&quot;: &quot;&#x27;americano&#x27;&quot;}, &quot;changed&quot;: [&quot;ans&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;ans&quot;: &quot;&#x27;americano&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;americano 9&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn">👣 逐步追蹤</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">def</span> pick_longest(*words):</span></div><div class="code-line"><span class="ln-num">2</span><span>    <span class="kw">return</span> <span class="fn">max</span>(words, key=<span class="kw">lambda</span> w: <span class="fn">len</span>(w))</span></div><div class="code-line"><span class="ln-num">3</span><span></span></div><div class="code-line"><span class="ln-num">4</span><span>ans = pick_longest(<span class="str">&#x27;tea&#x27;</span>, <span class="str">&#x27;latte&#x27;</span>, <span class="str">&#x27;mocha&#x27;</span>, <span class="str">&#x27;americano&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">5</span><span><span class="fn">print</span>(ans, <span class="fn">len</span>(ans))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="C" data-explain="*words 把四個字串收成元組，max() 搭配 key=lambda w: len(w) 依字串長度比大小，找出最長的 &#x27;americano&#x27;（長度 9）！">
+        <div class="quiz-q">請問執行左側程式碼後，會印出哪個結果？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> tea 3</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> latte 5</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> americano 9</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> 跳出 TypeError</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>其實這裡直接寫 key=len 更精簡喔——因為 len 本身就是一個函式！</div>
+</div>
+</section><section class="slide" data-audio-id="none" data-quiz-pack="v1" data-title="隨堂實戰測驗：Ch 05 綜合演練">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">QUIZ PACK // Ch 05 隨堂實戰測驗（全數作答計入本章互動進度）</span>
+    <h2 class="slide-h2">Ch 05 隨堂實戰測驗：回傳值、預設參數地雷與模組化檢核</h2>
+  </div>
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem;align-items:stretch;">
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 1 / 3</div>
+        <div class="quiz-box" data-answer="B" data-explain="print() 只負責把字印在畫面上；沒有 return 的函式預設回傳 None，無法把結果交給後續運算。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">函式裡只寫了 <code>print(a + b)</code> 卻忘記寫 <code>return</code>，呼叫 <code>total = add(3, 5)</code> 後 <code>total</code> 的值是？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> 8</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> None</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 0</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> &#x27;8&#x27;</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 2 / 3</div>
+        <div class="quiz-box" data-answer="B" data-explain="可變預設參數在 def 定義當下只建立一次，會在不同次呼叫之間互相污染；標準解法是設為 None。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">為什麼寫 <code>def add_item(item, cart=[]):</code> 是經典大雷？該如何修正？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> list 不能當參數，必須改用 tuple</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 預設 list 只建立一次會跨次共用；應改寫成 cart=None 再於函式內建立新 list</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 函式內不能呼叫 append()</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> 會導致程式跑得非常慢</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 3 / 3</div>
+        <div class="quiz-box" data-answer="B" data-explain="加上 __main__ 守衛後，同一支檔案既能單獨執行測試，又能安全地被其他模組 import 重用。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">檔案底部常看到 <code>if __name__ == '__main__':</code>，它的主要用途是？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> 讓程式加速執行</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 確保測試或啟動碼只在「直接執行本檔」時跑，被其他檔案 import 時不會誤觸發</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 宣告這是一個主函式庫</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> 自動安裝缺少的套件</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="總結：Ch 05 核心檢核表">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">SUMMARY // Ch 05 核心檢核表</span>
+    <h2 class="slide-h2">點擊底線檢核六大函式與模組化核心心法</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-grid-2">
+      <div class="panel bg-mint">
+        <div style="font-weight:800;font-size:0.96rem;">1. 函式裡只寫了 <code>print(x)</code> 沒有寫 <code>return</code>，呼叫端會拿到什麼？</div>
+        <div><span class="reveal-pill" data-answer="None">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-sky">
+        <div style="font-weight:800;font-size:0.96rem;">2. 避免「可變預設參數」讓多次呼叫互相污染的標準寫法是？</div>
+        <div><span class="reveal-pill" data-answer="def f(item, bag=None): if bag is None: bag = []">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-indigo">
+        <div style="font-weight:800;font-size:0.96rem;">3. <code>*args</code> 與 <code>**kwargs</code> 分別會把多餘參數收集成哪兩種容器？</div>
+        <div><span class="reveal-pill" data-answer="*args 收集成 tuple；**kwargs 收集成 dict">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-amber">
+        <div style="font-weight:800;font-size:0.96rem;">4. Python 查找變數名稱的 LEGB 順序分別代表什麼？</div>
+        <div><span class="reveal-pill" data-answer="Local（區域）→ Enclosing（外層函式）→ Global（全域）→ Built-in（內建）">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-slate">
+        <div style="font-weight:800;font-size:0.96rem;">5. 在函式參數列放一個單獨的 <code>*</code>（如 <code>def f(a, *, flag=False):</code>）有何作用？</div>
+        <div><span class="reveal-pill" data-answer="強制 * 後方的參數在呼叫時必須寫出關鍵字名稱">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-mint">
+        <div style="font-weight:800;font-size:0.96rem;">6. 為什麼不可以把自己的練習檔取名叫 <code>random.py</code> 或 <code>json.py</code>？</div>
+        <div><span class="reveal-pill" data-answer="會發生模組遮蔽（Shadowing），import 時匯入到自己而非標準庫">點擊揭曉</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
+    <a class="tb-btn primary" href="py06_problem_solving.html">下一章：Ch 06 綜合實戰 — 拆解並解決複雜問題 →</a>
+  </div>
+</section>
+  </main>
+
+  <footer class="deck-bottombar">
+    <button type="button" id="prevBtn" class="tb-btn">← 上一頁</button>
+    <div id="progressTrack" class="progress-track" title="點擊進度條快速跳頁">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <button type="button" id="nextBtn" class="tb-btn">下一頁 →</button>
+  </footer>
+
+  <script src="../assets/py-audio-map.js"></script>
+  <script src="../assets/py-manga.js"></script>
+  <script src="../assets/py-diagrams.js"></script>
+  <script src="../assets/py-cast.js"></script>
+</body>
+</html>

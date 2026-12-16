@@ -6,7 +6,7 @@
   <title>Ch 01：導論、AI 時代的程式思維與 Python 開發環境 | nlh-learn</title>
   <link rel="stylesheet" href="../assets/py-manga.css">
 </head>
-<body>
+<body data-floating-output="1">
   <header class="deck-topbar">
     <div class="topbar-left">
       <a class="tb-btn" href="../index.html">← Python 首頁</a>
@@ -67,7 +67,7 @@
       <div class="yt-prog-bar"><div class="yt-prog-fill" style="width:0%;"></div></div>
     </div>
   </div>
-</section><section class="slide" data-title="學習路線圖：Ch 01 四大階段">
+</section><section class="slide" data-title="學習路線圖：Ch 01 四大階段" data-audio-id="ch01_p03">
   <div class="slide-head">
     <span class="slide-tag">ROADMAP</span>
     <h2 class="slide-h2">本章由觀念到實戰四大階段（共 22 頁）</h2>
@@ -100,7 +100,7 @@
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>建議先點選上方「🎭 自訂角色」換上自己的名字，並善用每頁程式碼卡的「▶ 執行」與「👣 逐步追蹤」，建立動手驗證的工程習慣。</div>
 </div>
-</section><section class="slide" data-title="為什麼在 AI 時代，程式語言反而更重要？①">
+</section><section class="slide" data-title="為什麼在 AI 時代，程式語言反而更重要？①" data-audio-id="ch01_p04">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 1 · AI 時代思維 ①</span>
     <h2 class="slide-h2">為什麼在 AI 時代，程式語言反而更重要？①</h2>
@@ -161,7 +161,7 @@
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>不會寫程式的人用 AI，只要程式報錯超過三行就會陷入無止盡的盲目複製貼上；懂程式的人用 AI，生產力則是十倍放大。</div>
 </div>
-</section><section class="slide" data-title="自然語言充滿歧義：程式碼才是可驗證的精確契約">
+</section><section class="slide" data-title="自然語言充滿歧義：程式碼才是可驗證的精確契約" data-audio-id="ch01_p05">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 1 · AI 時代思維 ②</span>
     <h2 class="slide-h2">自然語言充滿歧義：程式碼才是可驗證的精確契約</h2>
@@ -185,7 +185,7 @@
     </ul></div>
       </div>
       <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
-        <div class="py-runner" data-output="所有邊界契約驗證通過！✅" data-steps="[{&quot;line&quot;: 3, &quot;vars&quot;: [&quot;amount 檢查 &lt; 0&quot;], &quot;note&quot;: &quot;先用防禦檢查排除不合法負數輸入&quot;}, {&quot;line&quot;: 5, &quot;vars&quot;: [&quot;amount=1000 &gt;= 1000 -&gt; True&quot;], &quot;note&quot;: &quot;明確定義「滿千」包含 1000 本身&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;1005 * 0.9 = 904.5 -&gt; 905&quot;], &quot;note&quot;: &quot;避開銀行家捨入 round(904.5)==904 的商業爭議&quot;}, {&quot;line&quot;: 12, &quot;vars&quot;: [&quot;3 個 assert 全過&quot;], &quot;note&quot;: &quot;契約可自動執行驗證，絕不靠口頭猜測&quot;, &quot;out&quot;: &quot;所有邊界契約驗證通過！✅&quot;}]" data-explain="[&quot;在 Python 中 &lt;code&gt;round(2.5)&lt;/code&gt; 會回傳 &lt;code&gt;2&lt;/code&gt;（四捨六入五成雙），金融與電商系統通常需改用 &lt;code&gt;Decimal&lt;/code&gt; 或明確定義進位規則。&quot;, &quot;當你把規則寫成 &lt;code&gt;Type Hints + Guard Clause + assert&lt;/code&gt;，不管是人還是 AI 都能精準理解並自動驗證。&quot;]">
+        <div class="py-runner" data-output="所有邊界契約驗證通過！✅" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：定義函式 calc_total()&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：執行 assert 斷言驗證&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;999&quot;}, &quot;changed&quot;: [&quot;amount&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_total() 內）：先用防禦檢查排除不合法負數輸入&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;999&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（calc_total() 內）：明確定義「滿千」包含 1000 本身&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;999&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行（calc_total() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：執行 assert 斷言驗證&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;1000&quot;}, &quot;changed&quot;: [&quot;amount&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_total() 內）：先用防禦檢查排除不合法負數輸入&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;1000&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（calc_total() 內）：明確定義「滿千」包含 1000 本身&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;1000&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（calc_total() 內）：避開銀行家捨入 round(904.5)==904 的商業爭議&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行：執行 assert 斷言驗證&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;1005&quot;}, &quot;changed&quot;: [&quot;amount&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（calc_total() 內）：先用防禦檢查排除不合法負數輸入&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;1005&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（calc_total() 內）：明確定義「滿千」包含 1000 本身&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;calc_total&quot;, &quot;locals&quot;: {&quot;amount&quot;: &quot;1005&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（calc_total() 內）：避開銀行家捨入 round(904.5)==904 的商業爭議&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行：契約可自動執行驗證，絕不靠口頭猜測&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;所有邊界契約驗證通過！✅&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;在 Python 中 &lt;code&gt;round(2.5)&lt;/code&gt; 會回傳 &lt;code&gt;2&lt;/code&gt;（四捨六入五成雙），金融與電商系統通常需改用 &lt;code&gt;Decimal&lt;/code&gt; 或明確定義進位規則。&quot;, &quot;當你把規則寫成 &lt;code&gt;Type Hints + Guard Clause + assert&lt;/code&gt;，不管是人還是 AI 都能精準理解並自動驗證。&quot;]">
   <div class="py-runner-bar">
     <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>discount_contract.py</span></div>
     <div class="py-runner-btns">
@@ -206,7 +206,7 @@
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>程式語言不是為了「討好電腦」，而是人類歷經七十年演化出「最精準、無歧義且可自動驗證」的邏輯表達工具。</div>
 </div>
-</section><section class="slide" data-title="Python 的由來與哲學：《The Zen of Python》">
+</section><section class="slide" data-title="Python 的由來與哲學：《The Zen of Python》" data-audio-id="ch01_p06">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 2 · 語言哲學</span>
     <h2 class="slide-h2">Python 的由來與哲學：《The Zen of Python》</h2>
@@ -231,11 +231,30 @@
       </div>
       <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
         <div class="py-runner" data-output="The Zen of Python, by Tim Peters
-...
+
+Beautiful is better than ugly.
+Explicit is better than implicit.
+Simple is better than complex.
+Complex is better than complicated.
+Flat is better than nested.
+Sparse is better than dense.
+Readability counts.
+Special cases aren&#x27;t special enough to break the rules.
+Although practicality beats purity.
+Errors should never pass silently.
+Unless explicitly silenced.
+In the face of ambiguity, refuse the temptation to guess.
+There should be one-- and preferably only one --obvious way to do it.
+Although that way may not be obvious at first unless you&#x27;re Dutch.
+Now is better than never.
+Although never is often better than *right* now.
+If the implementation is hard to explain, it&#x27;s a bad idea.
+If the implementation is easy to explain, it may be a good idea.
+Namespaces are one honking great idea -- let&#x27;s do more of those!
 1. Beautiful is better than ugly.
 2. Explicit is better than implicit.
 3. Flat is better than nested.
-4. Readability counts." data-steps="[{&quot;line&quot;: 1, &quot;vars&quot;: [&quot;載入標準庫 this&quot;], &quot;note&quot;: &quot;this.py 內藏一段 ROT13 編碼彩蛋，匯入即自動解碼印出 19 條箴言&quot;, &quot;out&quot;: &quot;The Zen of Python, by Tim Peters\n...&quot;}, {&quot;line&quot;: 10, &quot;vars&quot;: [&quot;走訪 zen_core&quot;], &quot;note&quot;: &quot;用最直覺的 for 迴圈逐條輸出核心哲學&quot;}, {&quot;line&quot;: 11, &quot;vars&quot;: [&quot;輸出完成&quot;], &quot;note&quot;: &quot;「明確勝於隱晦、扁平勝於巢狀」將貫穿整學期課程！&quot;, &quot;out&quot;: &quot;1. Beautiful is better than ugly.\n2. Explicit is better than implicit.\n3. Flat is better than nested.\n4. Readability counts.&quot;}]" data-explain="[&quot;&lt;code&gt;Explicit is better than implicit&lt;/code&gt;（明確勝於隱晦）：這也是為什麼後面我們推崇明確的型別標註與具名參數。&quot;, &quot;&lt;code&gt;There should be one-- and preferably only one --obvious way to do it.&lt;/code&gt; 讓不同工程師寫出的 Python 風格高度一致。&quot;]">
+4. Readability counts." data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：this.py 內藏一段 ROT13 編碼彩蛋，匯入即自動解碼印出 19 條箴言&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!&quot;, &quot;note&quot;: &quot;即將執行第 4 行：計算並指派變數 zen_core&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;}, &quot;changed&quot;: [&quot;zen_core&quot;], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!&quot;, &quot;note&quot;: &quot;即將執行第 10 行：用最直覺的 for 迴圈逐條輸出核心哲學&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;1. Beautiful is better than ugly.&#x27;&quot;}, &quot;changed&quot;: [&quot;line&quot;], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!&quot;, &quot;note&quot;: &quot;即將執行第 11 行：「明確勝於隱晦、扁平勝於巢狀」將貫穿整學期課程！&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;1. Beautiful is better than ugly.&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.&quot;, &quot;note&quot;: &quot;即將執行第 10 行：用最直覺的 for 迴圈逐條輸出核心哲學&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;2. Explicit is better than implicit.&#x27;&quot;}, &quot;changed&quot;: [&quot;line&quot;], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.&quot;, &quot;note&quot;: &quot;即將執行第 11 行：「明確勝於隱晦、扁平勝於巢狀」將貫穿整學期課程！&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;2. Explicit is better than implicit.&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.\n2. Explicit is better than implicit.&quot;, &quot;note&quot;: &quot;即將執行第 10 行：用最直覺的 for 迴圈逐條輸出核心哲學&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;3. Flat is better than nested.&#x27;&quot;}, &quot;changed&quot;: [&quot;line&quot;], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.\n2. Explicit is better than implicit.&quot;, &quot;note&quot;: &quot;即將執行第 11 行：「明確勝於隱晦、扁平勝於巢狀」將貫穿整學期課程！&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;3. Flat is better than nested.&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.\n2. Explicit is better than implicit.\n3. Flat is better than nested.&quot;, &quot;note&quot;: &quot;即將執行第 10 行：用最直覺的 for 迴圈逐條輸出核心哲學&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;4. Readability counts.&#x27;&quot;}, &quot;changed&quot;: [&quot;line&quot;], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.\n2. Explicit is better than implicit.\n3. Flat is better than nested.&quot;, &quot;note&quot;: &quot;即將執行第 11 行：「明確勝於隱晦、扁平勝於巢狀」將貫穿整學期課程！&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;4. Readability counts.&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.\n2. Explicit is better than implicit.\n3. Flat is better than nested.\n4. Readability counts.&quot;, &quot;note&quot;: &quot;即將執行第 10 行：用最直覺的 for 迴圈逐條輸出核心哲學&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;zen_core&quot;: &quot;[&#x27;1. Beautiful is better than ugly.&#x27;, &#x27;2. Explicit is better than impli…&quot;, &quot;line&quot;: &quot;&#x27;4. Readability counts.&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;The Zen of Python, by Tim Peters\n\nBeautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren&#x27;t special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one-- and preferably only one --obvious way to do it.\nAlthough that way may not be obvious at first unless you&#x27;re Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it&#x27;s a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let&#x27;s do more of those!\n1. Beautiful is better than ugly.\n2. Explicit is better than implicit.\n3. Flat is better than nested.\n4. Readability counts.&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;code&gt;Explicit is better than implicit&lt;/code&gt;（明確勝於隱晦）：這也是為什麼後面我們推崇明確的型別標註與具名參數。&quot;, &quot;&lt;code&gt;There should be one-- and preferably only one --obvious way to do it.&lt;/code&gt; 讓不同工程師寫出的 Python 風格高度一致。&quot;]">
   <div class="py-runner-bar">
     <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>zen_demo.py</span></div>
     <div class="py-runner-btns">
@@ -256,7 +275,7 @@
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>這門課我們不只教你「讓程式能動」，更教你寫出符合《The Zen of Python》與 PEP 8 的高品質 Pythonic 程式碼。</div>
 </div>
-</section><section class="slide" data-title="Python 四大核心語言特色：直譯、動態強型別與膠水語言">
+</section><section class="slide" data-title="Python 四大核心語言特色：直譯、動態強型別與膠水語言" data-audio-id="ch01_p07">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 2 · 核心特色</span>
     <h2 class="slide-h2">Python 四大核心語言特色：直譯、動態強型別與膠水語言</h2>
@@ -282,7 +301,7 @@
       <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
         <div class="py-runner" data-output="int -&gt; 42
 str -&gt; Python 3.12
-強型別攔截錯誤： can only concatenate str (not &quot;int&quot;) to str" data-steps="[{&quot;line&quot;: 2, &quot;vars&quot;: [&quot;x -&gt; int(42)&quot;], &quot;note&quot;: &quot;標籤 x 綁定到整數物件 42&quot;, &quot;out&quot;: &quot;int -&gt; 42&quot;}, {&quot;line&quot;: 4, &quot;vars&quot;: [&quot;x -&gt; str(&#x27;Python 3.12&#x27;)&quot;], &quot;note&quot;: &quot;動態型別允許同一標籤重新綁定字串物件&quot;, &quot;out&quot;: &quot;str -&gt; Python 3.12&quot;}, {&quot;line&quot;: 9, &quot;vars&quot;: [&quot;&#x27;10&#x27; + 5 -&gt; TypeError&quot;], &quot;note&quot;: &quot;強型別機制立刻拒絕字串與整數直接相加！&quot;}, {&quot;line&quot;: 11, &quot;vars&quot;: [&quot;攔截成功&quot;], &quot;note&quot;: &quot;必須明確寫 int(&#x27;10&#x27;) + 5 或 &#x27;10&#x27; + str(5) 才合法&quot;, &quot;out&quot;: &quot;強型別攔截錯誤： can only concatenate str (not \&quot;int\&quot;) to str&quot;}]" data-explain="[&quot;&lt;strong&gt;動態 vs. 靜態&lt;/strong&gt;看的是「型別檢查發生在執行期還是編譯期」；&lt;strong&gt;強 vs. 弱&lt;/strong&gt;看的是「是否允許未經轉換的混型運算」。&quot;, &quot;Python 屬於「動態強型別」：寫起來輕快，同時又守住型別安全底線；加上 Type Hints + mypy 還能獲得靜態檢查保護。&quot;]">
+強型別攔截錯誤： can only concatenate str (not &quot;int&quot;) to str" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：標籤 x 綁定到整數物件 42&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;42&quot;}, &quot;changed&quot;: [&quot;x&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;42&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;int -&gt; 42&quot;, &quot;note&quot;: &quot;即將執行第 4 行：動態型別允許同一標籤重新綁定字串物件&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;&#x27;Python 3.12&#x27;&quot;}, &quot;changed&quot;: [&quot;x&quot;], &quot;stdout&quot;: &quot;int -&gt; 42&quot;, &quot;note&quot;: &quot;即將執行第 5 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;&#x27;Python 3.12&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;int -&gt; 42\nstr -&gt; Python 3.12&quot;, &quot;note&quot;: &quot;即將執行第 8 行：進入 try 錯誤保護區塊&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;&#x27;Python 3.12&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;int -&gt; 42\nstr -&gt; Python 3.12&quot;, &quot;note&quot;: &quot;即將執行第 9 行：強型別機制立刻拒絕字串與整數直接相加！&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;&#x27;Python 3.12&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;int -&gt; 42\nstr -&gt; Python 3.12&quot;, &quot;note&quot;: &quot;即將執行第 10 行：進入 except 攔截例外&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;&#x27;Python 3.12&#x27;&quot;, &quot;e&quot;: &quot;TypeError(&#x27;can only concatenate str (not \&quot;int\&quot;) to str&#x27;)&quot;}, &quot;changed&quot;: [&quot;e&quot;], &quot;stdout&quot;: &quot;int -&gt; 42\nstr -&gt; Python 3.12&quot;, &quot;note&quot;: &quot;即將執行第 11 行：必須明確寫 int(&#x27;10&#x27;) + 5 或 &#x27;10&#x27; + str(5) 才合法&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;x&quot;: &quot;&#x27;Python 3.12&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;int -&gt; 42\nstr -&gt; Python 3.12\n強型別攔截錯誤： can only concatenate str (not \&quot;int\&quot;) to str&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;動態 vs. 靜態&lt;/strong&gt;看的是「型別檢查發生在執行期還是編譯期」；&lt;strong&gt;強 vs. 弱&lt;/strong&gt;看的是「是否允許未經轉換的混型運算」。&quot;, &quot;Python 屬於「動態強型別」：寫起來輕快，同時又守住型別安全底線；加上 Type Hints + mypy 還能獲得靜態檢查保護。&quot;]">
   <div class="py-runner-bar">
     <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>python_traits.py</span></div>
     <div class="py-runner-btns">
@@ -303,7 +322,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>記住這個面試高頻題：Python 是「動態強型別」語言，而不是「弱型別」語言！</div>
 </div>
-</section><section class="slide" data-title="Python 五大應用領域全景表">
+</section><section class="slide" data-title="Python 五大應用領域全景表" data-audio-id="ch01_p08">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 2 · 生態全景</span>
     <h2 class="slide-h2">Python 五大應用領域與代表工具全景表</h2>
@@ -356,7 +375,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>TIOBE 與 GitHub Octoverse 連續多年將 Python 列為全球最受歡迎語言，核心原因不在語法多酷，而在「幾乎每個跨領域問題都有成熟套件可銜接」。</div>
 </div>
-</section><section class="slide" data-title="實務劇本：開學第一週：「AI 都會寫 Python 了，我幹嘛還要自己學？」">
+</section><section class="slide" data-title="實務劇本：開學第一週：「AI 都會寫 Python 了，我幹嘛還要自己學？」" data-audio-id="ch01_p09">
   <div class="slide-head">
     <span class="slide-tag tag-manga">SCENE // 工程實務情境</span>
     <h2 class="slide-h2">開學第一週：「AI 都會寫 Python 了，我幹嘛還要自己學？」</h2>
@@ -406,7 +425,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>「能用 AI 產出程式碼」已經是免費能力；「能判斷 AI 產出的程式碼對不對、安不安全、好不好維護」才是大學資工要培養的稀缺能力。</div>
 </div>
-</section><section class="slide" data-title="開發環境地圖：線上雲端 vs. 地端專業環境">
+</section><section class="slide" data-title="開發環境地圖：線上雲端 vs. 地端專業環境" data-audio-id="ch01_p10">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 3 · 開發環境地圖</span>
     <h2 class="slide-h2">Python 開發環境全景：雲端零安裝 vs. 地端工程化</h2>
@@ -458,7 +477,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>初學前兩週用 Google Colab 零阻力上手完全沒問題；但進入多檔案模組與專題開發時，請務必切換到地端 VS Code + 虛擬環境！</div>
 </div>
-</section><section class="slide" data-title="線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）" data-demo-title="3 分鐘 Google Colab 官方教學" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80">
+</section><section class="slide" data-title="線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）" data-demo-title="3 分鐘 Google Colab 官方教學" data-yt-id="inN8seMm7UI" data-yt-title="3 分鐘 Google Colab 官方教學" data-yt-goal="80" data-audio-id="ch01_p11">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 3 · 線上環境 ①</span>
     <h2 class="slide-h2">線上環境實戰 ①：Google Colab（零安裝＋免費 GPU）</h2>
@@ -501,7 +520,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>Colab 非常適合「探索與實驗」，但記住：交作業前一定要執行一次 Restart &amp; Run All，確認由上到下完全可重現！</div>
 </div>
-</section><section class="slide" data-title="線上環境實戰 ②：GitHub Codespaces、Kaggle 與 Replit" data-demo-title="Codespaces 雲端開發 Demo">
+</section><section class="slide" data-title="線上環境實戰 ②：GitHub Codespaces、Kaggle 與 Replit" data-demo-title="Codespaces 雲端開發 Demo" data-audio-id="ch01_p12">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 3 · 線上環境 ②</span>
     <h2 class="slide-h2">線上環境實戰 ②：GitHub Codespaces、Kaggle 與 Replit</h2>
@@ -544,7 +563,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>雲端工具不是只能選一個：資料分析用 Colab / Kaggle，跨機工程協作用 Codespaces，正式專案主力則回到地端 VS Code。</div>
 </div>
-</section><section class="slide" data-title="地端專業配置 ①：VS Code 必裝外掛與中斷點除錯器" data-demo-title="VS Code 中斷點除錯 Demo">
+</section><section class="slide" data-title="地端專業配置 ①：VS Code 必裝外掛與中斷點除錯器" data-demo-title="VS Code 中斷點除錯 Demo" data-audio-id="ch01_p13">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 3 · 地端環境 ①</span>
     <h2 class="slide-h2">地端專業配置 ①：VS Code 必裝外掛與中斷點除錯器</h2>
@@ -589,7 +608,7 @@ str -&gt; Python 3.12
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>熟練 VS Code 的 Select Interpreter、整合終端機與中斷點除錯，是你從「寫作業新手」邁向「專業工程師」的分水嶺。</div>
 </div>
-</section><section class="slide" data-title="地端專業配置 ②：虛擬環境（venv / uv）終結依賴地獄" data-demo-title="venv / uv 建立虛擬環境 Demo">
+</section><section class="slide" data-title="地端專業配置 ②：虛擬環境（venv / uv）終結依賴地獄" data-demo-title="venv / uv 建立虛擬環境 Demo" data-audio-id="ch01_p14">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 3 · 地端環境 ②</span>
     <h2 class="slide-h2">地端專業配置 ②：虛擬環境（venv / uv）終結依賴地獄</h2>
@@ -633,7 +652,7 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>工程鐵律：養成「開新資料夾 → 建虛擬環境 → 再裝套件」的肌肉記憶，未來十年都能遠離『在我電腦上可以跑啊』的慘劇！</div>
 </div>
-</section><section class="slide" data-title="執行 Python 的三種方式與使用時機對照">
+</section><section class="slide" data-title="執行 Python 的三種方式與使用時機對照" data-audio-id="ch01_p15">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 3 · 執行模式</span>
     <h2 class="slide-h2">執行 Python 的三種方式：REPL、腳本與 Notebook 對照</h2>
@@ -678,7 +697,7 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>記住口訣：試語法用 REPL、做實驗用 Notebook、要上線與協作一律寫成乾淨的 .py 腳本模組。</div>
 </div>
-</section><section class="slide" data-title="在 AI 時代如何善用 AI 學 Python ①：正確協作姿勢">
+</section><section class="slide" data-title="在 AI 時代如何善用 AI 學 Python ①：正確協作姿勢" data-audio-id="ch01_p16">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 4 · AI 協作 ①</span>
     <h2 class="slide-h2">在 AI 時代如何善用 AI 學 Python ①：正確協作姿勢</h2>
@@ -725,7 +744,7 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>檢驗你是否真的學會的唯一標準：關掉 AI，你能不能向同學口頭解釋這段程式碼的每一行邏輯，並徒手修改一個新需求？</div>
 </div>
-</section><section class="slide" data-title="善用 AI 學 Python ②：模糊提問 vs. 精準規格 Prompt 實戰" data-demo-title="精準規格 Prompt 實戰 Demo">
+</section><section class="slide" data-title="善用 AI 學 Python ②：模糊提問 vs. 精準規格 Prompt 實戰" data-demo-title="精準規格 Prompt 實戰 Demo" data-audio-id="ch01_p17">
   <div class="slide-head">
     <span class="slide-tag tag-code">STAGE 4 · AI 協作 ②</span>
     <h2 class="slide-h2">善用 AI 學 Python ②：模糊提問 vs. 精準規格 Prompt 實戰</h2>
@@ -750,7 +769,7 @@ Installed 12 packages in 19ms
     </ul></div>
       </div>
       <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
-        <div class="py-runner" data-output="邊界防護成功攔截： 分數清單不可為空" data-steps="[{&quot;line&quot;: 4, &quot;vars&quot;: [&quot;scores=[] -&gt; not scores 為 True&quot;], &quot;note&quot;: &quot;若模糊提問，AI 常漏寫空清單檢查，導致 ZeroDivisionError 炸機&quot;}, {&quot;line&quot;: 6, &quot;vars&quot;: [&quot;檢查 0 &lt;= s &lt;= 100&quot;], &quot;note&quot;: &quot;用生成器搭配 any() 防堵 -50 或 999 等異常髒資料&quot;}, {&quot;line&quot;: 10, &quot;vars&quot;: [&quot;88.33 == 88.33&quot;], &quot;note&quot;: &quot;正常案例驗證通過&quot;}, {&quot;line&quot;: 14, &quot;vars&quot;: [&quot;捕捉 ValueError&quot;], &quot;note&quot;: &quot;邊界案例主動報錯而非靜默算出垃圾結果！&quot;, &quot;out&quot;: &quot;邊界防護成功攔截： 分數清單不可為空&quot;}]" data-explain="[&quot;&lt;strong&gt;模糊 Prompt&lt;/strong&gt;：「寫一個算平均的函式」➔ AI 只寫 &lt;code&gt;sum(x)/len(x)&lt;/code&gt;，遇到空清單直接當機。&quot;, &quot;&lt;strong&gt;規格 Prompt&lt;/strong&gt;：「寫一個 Python 3.12 函式 &lt;code&gt;safe_average(scores: list[float]) -&amp;gt; float&lt;/code&gt;，空清單或超出 0~100 拋 &lt;code&gt;ValueError&lt;/code&gt;，四捨五入到小數兩位並附測試」➔ 一次產出可上線等級程式碼！&quot;]">
+        <div class="py-runner" data-output="邊界防護成功攔截： 分數清單不可為空" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：定義函式 safe_average()&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：正常案例驗證通過&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;safe_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;[80, 90, 95]&quot;}, &quot;changed&quot;: [&quot;scores&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（safe_average() 內）：若模糊提問，AI 常漏寫空清單檢查，導致 ZeroDivisionError 炸機&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;safe_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;[80, 90, 95]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（safe_average() 內）：用生成器搭配 any() 防堵 -50 或 999 等異常髒資料&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;safe_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;[80, 90, 95]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行（safe_average() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行：進入 try 錯誤保護區塊&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行：執行此行敘述&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;safe_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;scores&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（safe_average() 內）：若模糊提問，AI 常漏寫空清單檢查，導致 ZeroDivisionError 炸機&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;safe_average&quot;, &quot;locals&quot;: {&quot;scores&quot;: &quot;[]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（safe_average() 內）：主動拋出例外&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行：進入 except 攔截例外&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;err&quot;: &quot;ValueError(&#x27;分數清單不可為空&#x27;)&quot;}, &quot;changed&quot;: [&quot;err&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行：邊界案例主動報錯而非靜默算出垃圾結果！&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;邊界防護成功攔截： 分數清單不可為空&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;模糊 Prompt&lt;/strong&gt;：「寫一個算平均的函式」➔ AI 只寫 &lt;code&gt;sum(x)/len(x)&lt;/code&gt;，遇到空清單直接當機。&quot;, &quot;&lt;strong&gt;規格 Prompt&lt;/strong&gt;：「寫一個 Python 3.12 函式 &lt;code&gt;safe_average(scores: list[float]) -&amp;gt; float&lt;/code&gt;，空清單或超出 0~100 拋 &lt;code&gt;ValueError&lt;/code&gt;，四捨五入到小數兩位並附測試」➔ 一次產出可上線等級程式碼！&quot;]">
   <div class="py-runner-bar">
     <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>prompt_spec_result.py</span></div>
     <div class="py-runner-btns">
@@ -771,7 +790,7 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>你對 Python 的規格與邊界知識越深，你寫出的 Prompt 就越精準，AI 回饋給你的程式碼品質就會呈指數級提升。</div>
 </div>
-</section><section class="slide" data-title="AI 寫 Python 的四大隱形地雷">
+</section><section class="slide" data-title="AI 寫 Python 的四大隱形地雷" data-audio-id="ch01_p18">
   <div class="slide-head">
     <span class="slide-tag tag-deep">STAGE 4 · 資安與除雷</span>
     <h2 class="slide-h2">盲貼 AI 程式碼必踩的四大隱形地雷</h2>
@@ -808,7 +827,7 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>記住這四個關鍵字：套件幻覺、過時 API、效能陷阱、安全漏洞——每當你要把 AI 程式碼貼進專案前，請逐一掃描一次！</div>
 </div>
-</section><section class="slide" data-title="實務劇本：作業救火實錄：AI 寫的成績平均程式，交出去竟然當機了！">
+</section><section class="slide" data-title="實務劇本：作業救火實錄：AI 寫的成績平均程式，交出去竟然當機了！" data-audio-id="ch01_p19">
   <div class="slide-head">
     <span class="slide-tag tag-manga">SCENE // 新手除錯情境</span>
     <h2 class="slide-h2">作業救火實錄：AI 寫的成績平均程式，交出去竟然當機了！</h2>
@@ -858,7 +877,7 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>新手審查口訣：① 先讀懂每行在做什麼 → ② 用空值／極端值自己測一次 → ③ 補上明確規格修正並驗證，馬上就能避免 90% 的 AI 翻車！</div>
 </div>
-</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ①：Python 這麼慢，為什麼 AI 框架全用 Python？">
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ①：Python 這麼慢，為什麼 AI 框架全用 Python？" data-audio-id="ch01_p20">
   <div class="slide-head">
     <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
     <h2 class="slide-h2">深度觀念辨析 ①：Python 這麼慢，為什麼 AI 框架全用 Python？</h2>
@@ -868,7 +887,7 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>懂了「Python 指揮層 + C/CUDA 運算層」的雙層架構，你就真正看懂現代 AI 工程生態為何離不開 Python。</div>
 </div>
-</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ②：Colab 跟 VS Code 怎麼選？該學 pip 還是 uv？">
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ②：Colab 跟 VS Code 怎麼選？該學 pip 還是 uv？" data-audio-id="ch01_p21">
   <div class="slide-head">
     <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
     <h2 class="slide-h2">深度觀念辨析 ②：Colab 跟 VS Code 怎麼選？該學 pip 還是 uv？</h2>
@@ -878,18 +897,19 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>工具會演進（從 pipenv、poetry 到 uv），但核心工程原則永遠不變：『環境隔離』與『依賴版本可重現』。</div>
 </div>
-</section><section class="slide" data-title="測驗：AI 產出程式碼安全與品質審查實戰">
+</section><section class="slide" data-title="測驗：AI 產出程式碼安全與品質審查實戰" data-audio-id="ch01_p22">
   <div class="slide-head">
     <span class="slide-tag tag-quiz">CHALLENGE // AI 程式審查測驗</span>
     <h2 class="slide-h2">AI 產出程式碼安全與品質審查實戰</h2>
   </div>
   <div class="slide-body">
     <div class="manga-split">
-      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="(先在右側作答，再核對審查解析！)" data-steps="[]" data-explain="[]">
+      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="86.0" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：定義函式 eval_formula()&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;eval_formula&quot;, &quot;locals&quot;: {&quot;user_expr&quot;: &quot;&#x27;80 * 0.4 + 90 * 0.6&#x27;&quot;}, &quot;changed&quot;: [&quot;user_expr&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（eval_formula() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;86.0&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[]">
   <div class="py-runner-bar">
     <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>ai_review_quiz.py</span></div>
     <div class="py-runner-btns">
       <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn">👣 逐步追蹤</button>
       
       
       <button type="button" class="reset-btn" title="重置">↺</button>
@@ -910,7 +930,49 @@ Installed 12 packages in 19ms
   <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
   <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 工程筆記：</strong>「測試範例能跑過」絕不等於「程式碼安全可上線」——這正是 AI 時代最需要人類工程師把關的地方！</div>
 </div>
-</section><section class="slide" data-title="總結：Ch 01 核心檢核表">
+</section><section class="slide" data-audio-id="none" data-quiz-pack="v1" data-title="隨堂實戰測驗：Ch 01 綜合演練">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">QUIZ PACK // Ch 01 隨堂實戰測驗（全數作答計入本章互動進度）</span>
+    <h2 class="slide-h2">Ch 01 隨堂實戰測驗：AI 時代程式思維、開發環境與專案隔離實戰檢核</h2>
+  </div>
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;align-items:stretch;">
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 1 / 4</div>
+        <div class="quiz-box" data-answer="B" data-explain="AI 是加速器而非替身：唯有自己懂邏輯與除錯，才能審核 AI 寫出的安全漏洞與邊界錯誤。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">AI 工具已經能秒寫程式，為什麼學習者仍必須看懂並掌握 Python 邏輯？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> 因為 AI 完全不能寫出可執行的 Python</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 為了拆解需求、驗證 AI 產出的漏洞並負起除錯責任</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 因為 Python 規定每行都要手寫不能複製</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> 只有考試時才需要自己寫程式</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 2 / 4</div>
+        <div class="quiz-box" data-answer="B" data-explain="虛擬環境能幫每個專案隔離獨立的套件版本，避免「在我電腦能跑、到別人電腦就壞」的相依性災難。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">在電腦上同時開發兩個專案，分別需要不同版本的套件時，最正確的做法是？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> 全部裝在全域系統 Python 裡，祈禱不會衝突</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 為每個專案建立獨立的虛擬環境（venv 或 uv）</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 每次切換專案都重新安裝作業系統</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> 把兩個專案的程式碼全部合併成同一個檔案</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 3 / 4</div>
+        <div class="quiz-box" data-answer="B" data-explain="Python 強調程式碼是寫給人讀的，清楚直覺、好維護遠比炫技重要。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">關於《The Zen of Python》的核心精神，下列哪一項最符合 Pythonic 風格？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> 把所有邏輯硬塞進同一行越短越好</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 可讀性很重要（Readability counts），清楚勝過隱晦</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 變數全部取名 a、b、c 最節省空間</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> 能用複雜寫法就絕不用簡單寫法</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 4 / 4</div>
+        <div class="quiz-box" data-answer="A" data-explain="Google Colab 是雲端 Jupyter Notebook 環境，打開瀏覽器即可執行 Python 與視覺化。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">剛開始體驗 Python，想在瀏覽器免安裝就能跑資料分析筆記本，哪種工具最合適？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> Google Colab</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 記事本（Notepad）</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 小畫家</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> PDF 閱讀器</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="總結：Ch 01 核心檢核表" data-audio-id="ch01_p23">
   <div class="slide-head">
     <span class="slide-tag tag-quiz">SUMMARY // Ch 01 核心檢核表</span>
     <h2 class="slide-h2">點擊底線檢核本章六大關鍵觀念</h2>
@@ -981,6 +1043,7 @@ Installed 12 packages in 19ms
     <button type="button" id="nextBtn" class="tb-btn">下一頁 →</button>
   </footer>
 
+  <script src="../assets/py-audio-map.js"></script>
   <script src="../assets/py-manga.js"></script>
   <script src="../assets/py-cast.js"></script>
 </body>

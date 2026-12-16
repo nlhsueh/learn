@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch 10：資料持久化與網路 API 串接 | nlh-learn</title>
+  <link rel="stylesheet" href="../assets/py-manga.css">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="topbar-left">
+      <a class="tb-btn" href="../index.html">← Python 首頁</a>
+      <div class="jump-wrap">
+        <button type="button" id="jumpBtn" class="tb-btn">📑 章節跳頁 ▾</button>
+        <div id="jumpMenu" class="jump-menu"></div>
+      </div>
+      <span class="deck-title-pill">Ch 10：資料持久化（JSON/CSV）與 REST API 實戰</span>
+    </div>
+    <div class="topbar-right">
+      <span id="slideCounter" class="slide-counter">1 / 18</span>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <section class="slide slide-cover" data-title="封面：資料持久化與網路 API 串接：連上真實世界">
+  <div class="cover-badge">PYTHON FOR EVERYONE · 互動圖解講義 · CH 10</div>
+  <h1 class="cover-title">資料持久化與網路 API 串接：連上真實世界</h1>
+  <div class="cover-sub">JSON Serialization · CSV DictReader · HTTP GET/POST · requests · Timeout &amp; Retry · Ch 09 Persistence</div>
+  <p class="cover-desc">前面九章的資料都只活在記憶體裡，程式一關就歸零！本章帶你用 <strong>JSON / CSV</strong> 讓資料永久保存（幫 Ch 09 咖啡廳系統加上存檔功能），並學會用 <strong>HTTP REST API ＋ <code>requests</code></strong> 抓取網路即時公開資料與防呆重試！</p>
+  <div class="cover-cast">
+    <div class="cover-cast-item" data-open-cast="1" title="點擊自訂你的頭像與姓名">
+      <span class="cast-avatar" data-role="student" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.86rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="student">宇軒</span>（你自己）</div>
+    </div>
+    <div class="cover-cast-item" data-open-cast="1" title="點擊更換助教造型與稱呼">
+      <span class="cast-avatar" data-role="ta" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.86rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="ta">陳助教</span>（助教）</div>
+    </div>
+    <div class="cover-cast-item" data-open-cast="1" title="點擊更換薛教授裝扮">
+      <span class="cast-avatar" data-role="prof" data-size="76" style="display:inline-flex;flex-shrink:0;"></span>
+      <div style="font-size:0.86rem;font-weight:700;margin-top:5px;"><span class="cast-name" data-role="prof">薛教授</span>（授課老師）</div>
+    </div>
+  </div>
+  <div>
+    <button type="button" class="tb-btn primary" data-open-cast="1" style="padding:8px 18px;font-size:0.9rem;">🎭 點此自訂薛教授裝扮、助教與你的照片／小名（跨章自動記憶）</button>
+  </div>
+</section><section class="slide" data-title="學習路線圖：Ch 10 四大階段">
+  <div class="slide-head">
+    <span class="slide-tag">ROADMAP</span>
+    <h2 class="slide-h2">本章由淺入深四大階段（共 18 頁）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-grid-2">
+      <div class="panel bg-mint">
+        <span class="panel-num">STAGE 1 · JSON 與 CSV 持久化（P.3–6）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">序列化存檔 ＋ 升級 Ch 09 咖啡廳存檔</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">搞懂記憶體 vs 硬碟存檔，熟練 <code>json</code>、<code>csv.DictReader</code> 與物件 <code>to_dict/from_dict</code>。</div>
+      </div>
+      <div class="panel bg-sky">
+        <span class="panel-num">STAGE 2 · HTTP 與 REST API 實戰（P.7–10）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">HTTP 對話原理、requests 與巢狀 JSON</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">看懂 GET/POST 與狀態碼，安全設定 <code>timeout</code>、自動重試，並從複雜 JSON 抽出乾淨資料。</div>
+      </div>
+      <div class="panel bg-indigo">
+        <span class="panel-num">STAGE 3 · 踩雷劇本與 API 測試（P.11–13）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">卡死無回應、Excel 亂碼與隔離測試</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">兩場真實翻車現場，並學會把「抓資料」與「解析資料」拆開，讓 API 程式也能秒速單元測試！</div>
+      </div>
+      <div class="panel bg-amber">
+        <span class="panel-num">STAGE 4 · Q&A、測驗與總檢核（P.14–18）</span>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:6px;">格式選型、狀態碼辨析與檢核卡</div>
+        <div style="font-size:0.94rem;color:#334155;line-height:1.6;">比較 CSV / JSON / SQLite 選型、釐清 4xx vs 5xx 錯誤責任歸屬、完成 2 題測驗與檢核表。</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>學會「讀寫標準檔案」加上「呼叫外部 API」，你的 Python 程式就正式從單機練習進化成能串接全世界的實用系統！</div>
+</div>
+</section><section class="slide" data-title="圖解：為什麼需要資料持久化？序列化與反序列化">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">VISUAL // 資料持久化（Persistence）</span>
+    <h2 class="slide-h2">圖解：記憶體物件 ↔ 硬碟檔案（序列化與反序列化）</h2>
+  </div>
+  <div class="slide-body" style="justify-content:space-evenly;gap:10px;">
+    <div class="panel bg-slate" style="padding:10px 12px;">
+      <svg viewBox="0 0 920 175" width="100%" style="max-height:170px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="rdarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+      <rect x="16" y="22" width="320" height="130" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2"/>
+      <text x="176" y="48" text-anchor="middle" font-size="14" font-weight="900" fill="#312e81">🧠 記憶體（Python 物件 / dict）</text>
+      <text x="176" y="74" text-anchor="middle" font-size="12" fill="#334155" font-family="JetBrains Mono,monospace">members = {'M01': 80}</text>
+      <text x="176" y="98" text-anchor="middle" font-size="11.5" fill="#4f46e5">⚡ 運算超快，但程式一關就歸零！</text>
+      <text x="176" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">（需要存檔才能跨次保留）</text>
+
+      <line x1="342" y1="66" x2="574" y2="66" stroke="#0f766e" stroke-width="3" class="flow-dash" marker-end="url(#rdarr)"/>
+      <text x="458" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">序列化 json.dump() → 寫入檔案</text>
+      <line x1="574" y1="108" x2="342" y2="108" stroke="#d97706" stroke-width="3" class="flow-dash" marker-end="url(#rdarr)"/>
+      <text x="458" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">← 反序列化 json.load() 還原物件</text>
+
+      <rect x="582" y="22" width="322" height="130" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+      <text x="743" y="48" text-anchor="middle" font-size="14" font-weight="900" fill="#115e59">💾 硬碟檔案（JSON / CSV）</text>
+      <text x="743" y="74" text-anchor="middle" font-size="12" fill="#334155" font-family="JetBrains Mono,monospace">store_state.json / orders.csv</text>
+      <text x="743" y="98" text-anchor="middle" font-size="11.5" fill="#0f766e">✅ 關機、重開、傳給別人都還在！</text>
+      <text x="743" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">（純文字跨平台標準格式）</text>
+    </svg>
+    </div>
+    <div class="diag-takeaway-grid">
+      <div class="diag-takeaway-card"><strong>JSON：最通用的巢狀格式</strong>支援字典、清單、數字、布林與 <code>null</code>，網頁 API 與設定檔的首選！</div>
+      <div class="diag-takeaway-card"><strong>CSV：最通用的表格格式</strong>純文字逗號分隔，直接用 Excel / Google 試算表就能打開看報表！</div>
+      <div class="diag-takeaway-card"><strong>記住編碼守則</strong>JSON 一律 <code>encoding='utf-8'</code>；給 Excel 開的 CSV 用 <code>encoding='utf-8-sig'</code> 防亂碼！</div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>「序列化（Serialization）」聽起來很學術，其實就是把記憶體裡的物件「壓成可存檔的文字」；「反序列化」就是「讀回來變回 Python 物件」！</div>
+</div>
+</section><section class="slide" data-title="JSON 序列化與反序列化：跨語言最通用的資料交換格式">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 1 · JSON 讀寫</span>
+    <h2 class="slide-h2">JSON 序列化與反序列化：跨語言最通用的資料交換格式</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">JSON!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            JSON 幾乎長得跟 Python 字典一模一樣！只要記住兩個小細節：輸出中文一定要加 <strong><code>ensure_ascii=False</code></strong>（否則中文字會變成一堆 <code>\u9022</code>），想讓人類好讀就加 <strong><code>indent=2</code></strong>！
+          </div>
+        </div>
+        <div class="key-points"><strong>JSON 四大常用函式：</strong>
+<ul>
+  <li><strong><code>json.dumps(obj)</code> / <code>json.loads(s)</code></strong>：在物件與字串之間轉換。</li>
+  <li><strong><code>json.dump(obj, f)</code> / <code>json.load(f)</code></strong>：直接寫入或讀取檔案。</li>
+  <li><strong>必備參數</strong>：<code>ensure_ascii=False, indent=2</code> 讓中文排版超美！</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="=== JSON 字串 ===
+{
+  &quot;store&quot;: &quot;逢甲手沖咖啡&quot;,
+  &quot;inventory&quot;: {
+    &quot;拿鐵&quot;: 3,
+    &quot;司康&quot;: 1
+  },
+  &quot;is_open&quot;: true
+}
+還原後司康庫存： 1 | 型態： dict" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：匯入模組或工具&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：執行此行敘述&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：執行此行敘述&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：執行此行敘述&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：計算並指派變數 state&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;state&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;}, &quot;changed&quot;: [&quot;state&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：json.dumps() 把字典轉成漂亮縮排的 JSON 字串&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;state&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;, &quot;text&quot;: &quot;&#x27;{\\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\\n  \&quot;inventory\&quot;: {\\n    \&quot;拿鐵\&quot;: 3,\\n    \&quot;司康\&quot;: 1\\n…&quot;}, &quot;changed&quot;: [&quot;text&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;state&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;, &quot;text&quot;: &quot;&#x27;{\\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\\n  \&quot;inventory\&quot;: {\\n    \&quot;拿鐵\&quot;: 3,\\n    \&quot;司康\&quot;: 1\\n…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;=== JSON 字串 ===&quot;, &quot;note&quot;: &quot;即將執行第 12 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;state&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;, &quot;text&quot;: &quot;&#x27;{\\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\\n  \&quot;inventory\&quot;: {\\n    \&quot;拿鐵\&quot;: 3,\\n    \&quot;司康\&quot;: 1\\n…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;=== JSON 字串 ===\n{\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\n  \&quot;inventory\&quot;: {\n    \&quot;拿鐵\&quot;: 3,\n    \&quot;司康\&quot;: 1\n  },\n  \&quot;is_open\&quot;: true\n}&quot;, &quot;note&quot;: &quot;即將執行第 15 行：json.loads() 把文字還原成真正可操作的 Python dict&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;state&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;, &quot;text&quot;: &quot;&#x27;{\\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\\n  \&quot;inventory\&quot;: {\\n    \&quot;拿鐵\&quot;: 3,\\n    \&quot;司康\&quot;: 1\\n…&quot;, &quot;restored&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;}, &quot;changed&quot;: [&quot;restored&quot;], &quot;stdout&quot;: &quot;=== JSON 字串 ===\n{\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\n  \&quot;inventory\&quot;: {\n    \&quot;拿鐵\&quot;: 3,\n    \&quot;司康\&quot;: 1\n  },\n  \&quot;is_open\&quot;: true\n}&quot;, &quot;note&quot;: &quot;即將執行第 16 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;state&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;, &quot;text&quot;: &quot;&#x27;{\\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\\n  \&quot;inventory\&quot;: {\\n    \&quot;拿鐵\&quot;: 3,\\n    \&quot;司康\&quot;: 1\\n…&quot;, &quot;restored&quot;: &quot;{&#x27;store&#x27;: &#x27;逢甲手沖咖啡&#x27;, &#x27;inventory&#x27;: {&#x27;拿鐵&#x27;: 3, &#x27;司康&#x27;: 1}, &#x27;is_open&#x27;: True}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;=== JSON 字串 ===\n{\n  \&quot;store\&quot;: \&quot;逢甲手沖咖啡\&quot;,\n  \&quot;inventory\&quot;: {\n    \&quot;拿鐵\&quot;: 3,\n    \&quot;司康\&quot;: 1\n  },\n  \&quot;is_open\&quot;: true\n}\n還原後司康庫存： 1 | 型態： dict&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;&lt;code&gt;dumps/loads&lt;/code&gt; vs &lt;code&gt;dump/load&lt;/code&gt;&lt;/strong&gt;：字尾有 &lt;code&gt;s&lt;/code&gt;（string）是處理「字串」；沒有 &lt;code&gt;s&lt;/code&gt; 是直接讀寫「檔案物件 &lt;code&gt;f&lt;/code&gt;」（如 &lt;code&gt;json.dump(data, f, ensure_ascii=False)&lt;/code&gt;）。&quot;, &quot;&lt;strong&gt;JSON 小限制&lt;/strong&gt;：JSON 的鍵（Key）只能是字串、而且沒有 &lt;code&gt;set&lt;/code&gt; 或 &lt;code&gt;tuple&lt;/code&gt;（tuple 存進去會變 list），所以存自訂物件前要先轉成純 &lt;code&gt;dict&lt;/code&gt;！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>json_demo.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">import</span> json</span></div><div class="code-line"><span class="ln-num">2</span><span></span></div><div class="code-line"><span class="ln-num">3</span><span>state = {</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="str">&#x27;store&#x27;</span>: <span class="str">&#x27;逢甲手沖咖啡&#x27;</span>,</span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="str">&#x27;inventory&#x27;</span>: {<span class="str">&#x27;拿鐵&#x27;</span>: <span class="num">3</span>, <span class="str">&#x27;司康&#x27;</span>: <span class="num">1</span>},</span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="str">&#x27;is_open&#x27;</span>: <span class="kw">True</span>,</span></div><div class="code-line"><span class="ln-num">7</span><span>}</span></div><div class="code-line"><span class="ln-num">8</span><span></span></div><div class="code-line"><span class="ln-num">9</span><span><span class="cm"># 1. 轉成易讀的 JSON 字串（ensure_ascii=False 讓中文不變 \uXXXX！）</span></span></div><div class="code-line"><span class="ln-num">10</span><span>text = json.dumps(state, ensure_ascii=<span class="kw">False</span>, indent=<span class="num">2</span>)</span></div><div class="code-line"><span class="ln-num">11</span><span><span class="fn">print</span>(<span class="str">&#x27;=== JSON 字串 ===&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">12</span><span><span class="fn">print</span>(text)</span></div><div class="code-line"><span class="ln-num">13</span><span></span></div><div class="code-line"><span class="ln-num">14</span><span><span class="cm"># 2. 從 JSON 字串還原回 Python 字典</span></span></div><div class="code-line"><span class="ln-num">15</span><span>restored = json.loads(text)</span></div><div class="code-line"><span class="ln-num">16</span><span><span class="fn">print</span>(<span class="str">&#x27;還原後司康庫存：&#x27;</span>, restored[<span class="str">&#x27;inventory&#x27;</span>][<span class="str">&#x27;司康&#x27;</span>], <span class="str">&#x27;| 型態：&#x27;</span>, <span class="fn">type</span>(restored).__name__)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>搭配 Ch 02 學過的 <code>Path('state.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')</code> 一行就能安全存檔！</div>
+</div>
+</section><section class="slide" data-title="CSV 表格處理：csv.DictReader 告別脆弱的 split(&#x27;,&#x27;)">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 1 · CSV 試算表</span>
+    <h2 class="slide-h2">CSV 表格處理：csv.DictReader 告別脆弱的 split(&#x27;,&#x27;)</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">CSV DICT</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+            日常工作與實驗數據最常拿到 <code>.csv</code> 檔！千萬別自己用 <code>line.split(',')</code> 硬切——改用標準庫 <strong><code>csv.DictReader</code></strong>，它會自動拿表頭當字典的鍵，讀出來的每一列直接就是超好操作的字典！
+          </div>
+        </div>
+        <div class="key-points"><strong>CSV 處理三大避雷點：</strong>
+<ul>
+  <li><strong>讀出來全是字串</strong>：數字欄位記得轉 <code>int()</code> 或 <code>float()</code>。</li>
+  <li><strong>防 Excel 亂碼</strong>：寫檔用 <code>encoding='utf-8-sig'</code>（帶 BOM 標記）。</li>
+  <li><strong>防多餘空行</strong>：Windows 寫 CSV 時 <code>open()</code> 記得加 <code>newline=''</code>。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="讀入筆數： 3 | 第 1 筆： {&#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;price&#x27;: &#x27;120&#x27;, &#x27;qty&#x27;: &#x27;2&#x27;}
+總銷售額： 555 元" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：匯入模組或工具&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：匯入模組或工具&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：計算並指派變數 csv_text&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;csv_text&quot;: &quot;&#x27;item,price,qty\\n拿鐵,120,2\\n司康,75,3\\n美式,90,1&#x27;&quot;}, &quot;changed&quot;: [&quot;csv_text&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：DictReader 自動拿第一列當字典鍵名（item, price, qty）&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;csv_text&quot;: &quot;&#x27;item,price,qty\\n拿鐵,120,2\\n司康,75,3\\n美式,90,1&#x27;&quot;, &quot;reader&quot;: &quot;&lt;csv.DictReader object at 0x10615c160&gt;&quot;}, &quot;changed&quot;: [&quot;reader&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行：計算並指派變數 rows&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;csv_text&quot;: &quot;&#x27;item,price,qty\\n拿鐵,120,2\\n司康,75,3\\n美式,90,1&#x27;&quot;, &quot;reader&quot;: &quot;&lt;csv.DictReader object at 0x10615c160&gt;&quot;, &quot;rows&quot;: &quot;[{&#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;price&#x27;: &#x27;120&#x27;, &#x27;qty&#x27;: &#x27;2&#x27;}, {&#x27;item&#x27;: &#x27;司康&#x27;, &#x27;price&#x27;: &#x27;7…&quot;}, &quot;changed&quot;: [&quot;rows&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行：注意：CSV 讀出來的每個欄位都是字串，算錢前要 int() 轉型！&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;csv_text&quot;: &quot;&#x27;item,price,qty\\n拿鐵,120,2\\n司康,75,3\\n美式,90,1&#x27;&quot;, &quot;reader&quot;: &quot;&lt;csv.DictReader object at 0x10615c160&gt;&quot;, &quot;rows&quot;: &quot;[{&#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;price&#x27;: &#x27;120&#x27;, &#x27;qty&#x27;: &#x27;2&#x27;}, {&#x27;item&#x27;: &#x27;司康&#x27;, &#x27;price&#x27;: &#x27;7…&quot;, &quot;total&quot;: &quot;555&quot;}, &quot;changed&quot;: [&quot;total&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;csv_text&quot;: &quot;&#x27;item,price,qty\\n拿鐵,120,2\\n司康,75,3\\n美式,90,1&#x27;&quot;, &quot;reader&quot;: &quot;&lt;csv.DictReader object at 0x10615c160&gt;&quot;, &quot;rows&quot;: &quot;[{&#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;price&#x27;: &#x27;120&#x27;, &#x27;qty&#x27;: &#x27;2&#x27;}, {&#x27;item&#x27;: &#x27;司康&#x27;, &#x27;price&#x27;: &#x27;7…&quot;, &quot;total&quot;: &quot;555&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;讀入筆數： 3 | 第 1 筆： {&#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;price&#x27;: &#x27;120&#x27;, &#x27;qty&#x27;: &#x27;2&#x27;}&quot;, &quot;note&quot;: &quot;即將執行第 15 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;csv_text&quot;: &quot;&#x27;item,price,qty\\n拿鐵,120,2\\n司康,75,3\\n美式,90,1&#x27;&quot;, &quot;reader&quot;: &quot;&lt;csv.DictReader object at 0x10615c160&gt;&quot;, &quot;rows&quot;: &quot;[{&#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;price&#x27;: &#x27;120&#x27;, &#x27;qty&#x27;: &#x27;2&#x27;}, {&#x27;item&#x27;: &#x27;司康&#x27;, &#x27;price&#x27;: &#x27;7…&quot;, &quot;total&quot;: &quot;555&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;讀入筆數： 3 | 第 1 筆： {&#x27;item&#x27;: &#x27;拿鐵&#x27;, &#x27;price&#x27;: &#x27;120&#x27;, &#x27;qty&#x27;: &#x27;2&#x27;}\n總銷售額： 555 元&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;為什麼推薦 &lt;code&gt;csv.DictReader&lt;/code&gt; 勝過手動 &lt;code&gt;line.split(&#x27;,&#x27;)&lt;/code&gt;？&lt;/strong&gt;因為如果某筆商品名稱裡本身就有逗號（例如 &lt;code&gt;\&quot;咖啡, 冰\&quot;&lt;/code&gt;），手動 &lt;code&gt;split(&#x27;,&#x27;)&lt;/code&gt; 會直接切錯欄，而內建 &lt;code&gt;csv&lt;/code&gt; 模組會完美處理引號與跳脫！&quot;, &quot;&lt;strong&gt;給 Excel 開的中文 CSV 秘訣&lt;/strong&gt;：寫檔時用 &lt;code&gt;open(&#x27;out.csv&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8-sig&#x27;, newline=&#x27;&#x27;)&lt;/code&gt;，Excel 雙擊打開立刻正常顯示中文、不會亂碼也不會多出空白列！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>csv_dict_demo.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">import</span> csv</span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">import</span> io</span></div><div class="code-line"><span class="ln-num">3</span><span></span></div><div class="code-line"><span class="ln-num">4</span><span>csv_text = <span class="str">&quot;&quot;</span>&quot;item,price,qty</span></div><div class="code-line"><span class="ln-num">5</span><span>拿鐵,<span class="num">120</span>,<span class="num">2</span></span></div><div class="code-line"><span class="ln-num">6</span><span>司康,<span class="num">75</span>,<span class="num">3</span></span></div><div class="code-line"><span class="ln-num">7</span><span>美式,<span class="num">90</span>,<span class="num">1</span><span class="str">&quot;&quot;</span>&quot;</span></div><div class="code-line"><span class="ln-num">8</span><span></span></div><div class="code-line"><span class="ln-num">9</span><span><span class="cm"># 用 csv.DictReader 讀取：每一列自動變成有欄位名的字典！</span></span></div><div class="code-line"><span class="ln-num">10</span><span>reader = csv.DictReader(io.StringIO(csv_text))</span></div><div class="code-line"><span class="ln-num">11</span><span>rows = <span class="fn">list</span>(reader)</span></div><div class="code-line"><span class="ln-num">12</span><span>total = <span class="fn">sum</span>(<span class="fn">int</span>(r[<span class="str">&#x27;price&#x27;</span>]) * <span class="fn">int</span>(r[<span class="str">&#x27;qty&#x27;</span>]) <span class="kw">for</span> r <span class="kw">in</span> rows)</span></div><div class="code-line"><span class="ln-num">13</span><span></span></div><div class="code-line"><span class="ln-num">14</span><span><span class="fn">print</span>(<span class="str">&#x27;讀入筆數：&#x27;</span>, <span class="fn">len</span>(rows), <span class="str">&#x27;| 第 1 筆：&#x27;</span>, rows[<span class="num">0</span>])</span></div><div class="code-line"><span class="ln-num">15</span><span><span class="fn">print</span>(<span class="str">&#x27;總銷售額：&#x27;</span>, total, <span class="str">&#x27;元&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>這裡為了讓網頁可直接實跑用 <code>io.StringIO</code> 模擬檔案；實際開硬碟檔案只要換成 <code>with open('sales.csv', encoding='utf-8-sig') as f:</code> 即可！</div>
+</div>
+</section><section class="slide" data-title="升級 Ch 09 咖啡廳：幫物件加上 to_dict() 與 from_dict() 存檔！">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">STAGE 1 · 銜接 Ch 09 存檔</span>
+    <h2 class="slide-h2">升級 Ch 09 咖啡廳：幫物件加上 to_dict() 與 from_dict() 存檔！</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">SAVE &amp; LOAD</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            如果直接把 Ch 09 的 <code>Member</code> 物件丟給 <code>json.dumps()</code>，Python 會報 <code>TypeError: not JSON serializable</code>！標準專業解法就是幫類別加上一對 <strong><code>to_dict()</code> 與 <code>@classmethod from_dict()</code></strong>，讓物件會自己存檔、也會自己復活！
+          </div>
+        </div>
+        <div class="key-points"><strong>物件持久化的黃金雙方法：</strong>
+<ul>
+  <li><strong><code>obj.to_dict()</code></strong>：把物件轉成純字典，輕鬆存進 JSON 檔。</li>
+  <li><strong><code>Class.from_dict(d)</code></strong>：把讀回來的字典還原成有完整方法的物件。</li>
+  <li><strong>跨重啟保留狀態</strong>：打烊存檔、隔天開店讀回，營業紀錄零遺失！</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="存檔內容： [{&quot;mid&quot;: &quot;M01&quot;, &quot;name&quot;: &quot;宇軒&quot;, &quot;points&quot;: 36}, {&quot;mid&quot;: &quot;M02&quot;, &quot;name&quot;: &quot;小美&quot;, &quot;points&quot;: 120}]
+隔天讀回： 宇軒 點數： 36" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：匯入模組或工具&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：定義類別&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;Member&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（Member() 內）：定義類別&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;Member&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（Member() 內）：定義函式 __init__()&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;Member&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行（Member() 內）：to_dict() 把物件屬性打包成 JSON 看得懂的字典&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;Member&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行（Member() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;Member&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（Member() 內）：@classmethod from_dict() 負責從字典重新建立物件&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 17 行：計算並指派變數 members&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;__init__&quot;, &quot;locals&quot;: {&quot;self&quot;: &quot;&lt;__main__.Member object at 0x1061a3fa0&gt;&quot;, &quot;mid&quot;: &quot;&#x27;M01&#x27;&quot;, &quot;name&quot;: &quot;&#x27;宇軒&#x27;&quot;, &quot;points&quot;: &quot;36&quot;}, &quot;changed&quot;: [&quot;self&quot;, &quot;mid&quot;, &quot;name&quot;, &quot;points&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（__init__() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;__init__&quot;, &quot;locals&quot;: {&quot;self&quot;: &quot;&lt;__main__.Member object at 0x1061a3490&gt;&quot;, &quot;mid&quot;: &quot;&#x27;M02&#x27;&quot;, &quot;name&quot;: &quot;&#x27;小美&#x27;&quot;, &quot;points&quot;: &quot;120&quot;}, &quot;changed&quot;: [&quot;self&quot;, &quot;mid&quot;, &quot;name&quot;, &quot;points&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（__init__() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 18, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;members&quot;: &quot;[&lt;__main__.Member object at 0x1061a3fa0&gt;, &lt;__main__.Member object at 0x…&quot;}, &quot;changed&quot;: [&quot;members&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 18 行：計算並指派變數 saved_json&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 18, &quot;func&quot;: &quot;to_dict&quot;, &quot;locals&quot;: {&quot;self&quot;: &quot;&lt;__main__.Member object at 0x1061a3fa0&gt;&quot;}, &quot;changed&quot;: [&quot;self&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（to_dict() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;to_dict&quot;, &quot;locals&quot;: {&quot;self&quot;: &quot;&lt;__main__.Member object at 0x1061a3490&gt;&quot;}, &quot;changed&quot;: [&quot;self&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行（to_dict() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 19, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;members&quot;: &quot;[&lt;__main__.Member object at 0x1061a3fa0&gt;, &lt;__main__.Member object at 0x…&quot;, &quot;saved_json&quot;: &quot;&#x27;[{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小…&quot;}, &quot;changed&quot;: [&quot;saved_json&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 19 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 22, &quot;prevLine&quot;: 19, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;members&quot;: &quot;[&lt;__main__.Member object at 0x1061a3fa0&gt;, &lt;__main__.Member object at 0x…&quot;, &quot;saved_json&quot;: &quot;&#x27;[{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;存檔內容： [{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小美\&quot;, \&quot;points\&quot;: 120}]&quot;, &quot;note&quot;: &quot;即將執行第 22 行：隔天重開程式，會員物件與點數 100% 滿血復活！&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 22, &quot;func&quot;: &quot;from_dict&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;mid&#x27;: &#x27;M01&#x27;, &#x27;name&#x27;: &#x27;宇軒&#x27;, &#x27;points&#x27;: 36}&quot;}, &quot;changed&quot;: [&quot;data&quot;], &quot;stdout&quot;: &quot;存檔內容： [{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小美\&quot;, \&quot;points\&quot;: 120}]&quot;, &quot;note&quot;: &quot;即將執行第 14 行（from_dict() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;__init__&quot;, &quot;locals&quot;: {&quot;self&quot;: &quot;&lt;__main__.Member object at 0x1061a3670&gt;&quot;, &quot;mid&quot;: &quot;&#x27;M01&#x27;&quot;, &quot;name&quot;: &quot;&#x27;宇軒&#x27;&quot;, &quot;points&quot;: &quot;36&quot;}, &quot;changed&quot;: [&quot;self&quot;, &quot;mid&quot;, &quot;name&quot;, &quot;points&quot;], &quot;stdout&quot;: &quot;存檔內容： [{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小美\&quot;, \&quot;points\&quot;: 120}]&quot;, &quot;note&quot;: &quot;即將執行第 5 行（__init__() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;from_dict&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;mid&#x27;: &#x27;M02&#x27;, &#x27;name&#x27;: &#x27;小美&#x27;, &#x27;points&#x27;: 120}&quot;}, &quot;changed&quot;: [&quot;data&quot;], &quot;stdout&quot;: &quot;存檔內容： [{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小美\&quot;, \&quot;points\&quot;: 120}]&quot;, &quot;note&quot;: &quot;即將執行第 14 行（from_dict() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;__init__&quot;, &quot;locals&quot;: {&quot;self&quot;: &quot;&lt;__main__.Member object at 0x1061a33a0&gt;&quot;, &quot;mid&quot;: &quot;&#x27;M02&#x27;&quot;, &quot;name&quot;: &quot;&#x27;小美&#x27;&quot;, &quot;points&quot;: &quot;120&quot;}, &quot;changed&quot;: [&quot;self&quot;, &quot;mid&quot;, &quot;name&quot;, &quot;points&quot;], &quot;stdout&quot;: &quot;存檔內容： [{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小美\&quot;, \&quot;points\&quot;: 120}]&quot;, &quot;note&quot;: &quot;即將執行第 5 行（__init__() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;members&quot;: &quot;[&lt;__main__.Member object at 0x1061a3fa0&gt;, &lt;__main__.Member object at 0x…&quot;, &quot;saved_json&quot;: &quot;&#x27;[{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小…&quot;, &quot;loaded&quot;: &quot;[&lt;__main__.Member object at 0x1061a3670&gt;, &lt;__main__.Member object at 0x…&quot;}, &quot;changed&quot;: [&quot;loaded&quot;], &quot;stdout&quot;: &quot;存檔內容： [{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小美\&quot;, \&quot;points\&quot;: 120}]&quot;, &quot;note&quot;: &quot;即將執行第 23 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;members&quot;: &quot;[&lt;__main__.Member object at 0x1061a3fa0&gt;, &lt;__main__.Member object at 0x…&quot;, &quot;saved_json&quot;: &quot;&#x27;[{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小…&quot;, &quot;loaded&quot;: &quot;[&lt;__main__.Member object at 0x1061a3670&gt;, &lt;__main__.Member object at 0x…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;存檔內容： [{\&quot;mid\&quot;: \&quot;M01\&quot;, \&quot;name\&quot;: \&quot;宇軒\&quot;, \&quot;points\&quot;: 36}, {\&quot;mid\&quot;: \&quot;M02\&quot;, \&quot;name\&quot;: \&quot;小美\&quot;, \&quot;points\&quot;: 120}]\n隔天讀回： 宇軒 點數： 36&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;&lt;code&gt;@classmethod&lt;/code&gt; 是什麼？&lt;/strong&gt;它是綁在「類別本身（&lt;code&gt;cls&lt;/code&gt;）」而非單一實例的方法，最常用來寫「替代建構子」（例如 &lt;code&gt;Member.from_dict(d)&lt;/code&gt;、&lt;code&gt;Member.from_json(s)&lt;/code&gt;）！&quot;, &quot;&lt;strong&gt;這就是 Ch 09 咖啡廳系統落地實用的最後一塊拼圖&lt;/strong&gt;：幫 &lt;code&gt;Inventory&lt;/code&gt; 和 &lt;code&gt;Member&lt;/code&gt; 加上 &lt;code&gt;to_dict / from_dict&lt;/code&gt;，系統重開機資料就永遠都在！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>member_persist.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">import</span> json</span></div><div class="code-line"><span class="ln-num">2</span><span></span></div><div class="code-line"><span class="ln-num">3</span><span><span class="kw">class</span> Member:</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">def</span> __init__(self, mid: <span class="fn">str</span>, name: <span class="fn">str</span>, points: <span class="fn">int</span> = <span class="num">0</span>):</span></div><div class="code-line"><span class="ln-num">5</span><span>        self.mid, self.name, self.points = mid, name, points</span></div><div class="code-line"><span class="ln-num">6</span><span></span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="kw">def</span> to_dict(self) -&gt; <span class="fn">dict</span>:</span></div><div class="code-line"><span class="ln-num">8</span><span>        <span class="str">&quot;&quot;&quot;把物件轉成可存進 JSON 的純字典。&quot;&quot;&quot;</span></span></div><div class="code-line"><span class="ln-num">9</span><span>        <span class="kw">return</span> {<span class="str">&#x27;mid&#x27;</span>: self.mid, <span class="str">&#x27;name&#x27;</span>: self.name, <span class="str">&#x27;points&#x27;</span>: self.points}</span></div><div class="code-line"><span class="ln-num">10</span><span></span></div><div class="code-line"><span class="ln-num">11</span><span>    @classmethod</span></div><div class="code-line"><span class="ln-num">12</span><span>    <span class="kw">def</span> from_dict(cls, data: <span class="fn">dict</span>) -&gt; <span class="str">&#x27;Member&#x27;</span>:</span></div><div class="code-line"><span class="ln-num">13</span><span>        <span class="str">&quot;&quot;&quot;從 JSON 字典還原成真正的 Member 物件！&quot;&quot;&quot;</span></span></div><div class="code-line"><span class="ln-num">14</span><span>        <span class="kw">return</span> cls(data[<span class="str">&#x27;mid&#x27;</span>], data[<span class="str">&#x27;name&#x27;</span>], data[<span class="str">&#x27;points&#x27;</span>])</span></div><div class="code-line"><span class="ln-num">15</span><span></span></div><div class="code-line"><span class="ln-num">16</span><span><span class="cm"># 1. 打烊存檔：物件清單 -&gt; JSON 字串</span></span></div><div class="code-line"><span class="ln-num">17</span><span>members = [Member(<span class="str">&#x27;M01&#x27;</span>, <span class="str">&#x27;宇軒&#x27;</span>, <span class="num">36</span>), Member(<span class="str">&#x27;M02&#x27;</span>, <span class="str">&#x27;小美&#x27;</span>, <span class="num">120</span>)]</span></div><div class="code-line"><span class="ln-num">18</span><span>saved_json = json.dumps([m.to_dict() <span class="kw">for</span> m <span class="kw">in</span> members], ensure_ascii=<span class="kw">False</span>)</span></div><div class="code-line"><span class="ln-num">19</span><span><span class="fn">print</span>(<span class="str">&#x27;存檔內容：&#x27;</span>, saved_json)</span></div><div class="code-line"><span class="ln-num">20</span><span></span></div><div class="code-line"><span class="ln-num">21</span><span><span class="cm"># 2. 隔天開店讀檔：JSON 字串 -&gt; 還原回 Member 物件清單！</span></span></div><div class="code-line"><span class="ln-num">22</span><span>loaded = [Member.from_dict(d) <span class="kw">for</span> d <span class="kw">in</span> json.loads(saved_json)]</span></div><div class="code-line"><span class="ln-num">23</span><span><span class="fn">print</span>(<span class="str">&#x27;隔天讀回：&#x27;</span>, loaded[<span class="num">0</span>].name, <span class="str">&#x27;點數：&#x27;</span>, loaded[<span class="num">0</span>].points)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>現代大型專案也常使用 <code>Pydantic</code> 套件，一行就能自動完成物件與 JSON 之間的雙向驗證與轉換！</div>
+</div>
+</section><section class="slide" data-title="圖解：HTTP Request / Response 與狀態碼全景">
+  <div class="slide-head">
+    <span class="slide-tag tag-deep">VISUAL // 網路 API 運作原理</span>
+    <h2 class="slide-h2">圖解：你的 Python 程式怎麼透過 REST API 向全世界拿資料？</h2>
+  </div>
+  <div class="slide-body" style="justify-content:space-evenly;gap:10px;">
+    <div class="panel bg-slate" style="padding:10px 12px;">
+      <svg viewBox="0 0 920 185" width="100%" style="max-height:180px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="htarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+      <rect x="16" y="26" width="230" height="132" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2"/>
+      <text x="131" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#312e81">💻 你的 Python 程式</text>
+      <text x="131" y="80" text-anchor="middle" font-size="11.5" fill="#4f46e5" font-family="JetBrains Mono,monospace">requests.get(url,</text>
+      <text x="131" y="98" text-anchor="middle" font-size="11.5" fill="#4f46e5" font-family="JetBrains Mono,monospace">  params=..., timeout=5)</text>
+      <text x="131" y="136" text-anchor="middle" font-size="11" fill="#475569">（Client 客戶端）</text>
+
+      <line x1="252" y1="66" x2="664" y2="66" stroke="#0f766e" stroke-width="3.2" class="flow-dash" marker-end="url(#htarr)"/>
+      <rect x="330" y="34" width="260" height="24" rx="6" fill="#ccfbf1"/>
+      <text x="460" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">HTTP Request（GET 查詢 / POST 送資料）</text>
+
+      <line x1="664" y1="118" x2="252" y2="118" stroke="#d97706" stroke-width="3.2" class="flow-dash" marker-end="url(#htarr)"/>
+      <rect x="310" y="128" width="300" height="24" rx="6" fill="#fef3c7"/>
+      <text x="460" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">HTTP Response（狀態碼 200 OK ＋ JSON 資料）</text>
+
+      <rect x="672" y="26" width="232" height="132" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+      <text x="788" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#115e59">🌐 遠端 API 伺服器</text>
+      <text x="788" y="82" text-anchor="middle" font-size="11.5" fill="#334155">氣象局 / 政府開放資料</text>
+      <text x="788" y="102" text-anchor="middle" font-size="11.5" fill="#334155">金流 / AI 模型服務</text>
+      <text x="788" y="136" text-anchor="middle" font-size="11" fill="#0f766e" font-weight="700">回傳結構化 JSON</text>
+    </svg>
+    </div>
+    <div class="diag-takeaway-grid">
+      <div class="diag-takeaway-card"><strong>2xx 成功（200 OK）</strong>伺服器順利處理並回傳你要的 JSON 資料。</div>
+      <div class="diag-takeaway-card"><strong>4xx 請求端問題</strong><code>401/403</code> 沒權限或金鑰錯、<code>404</code> 網址錯、<code>429</code> 呼叫太頻繁被限流！</div>
+      <div class="diag-takeaway-card"><strong>5xx 伺服器端故障</strong><code>500/503</code> 對方主機暫時掛掉或忙碌，通常等幾秒「重試」就會好。</div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>記住狀態碼口訣：2 字頭＝開心成功、4 字頭＝檢查看看自己這邊是不是打錯網址／金鑰／太快、5 字頭＝對方伺服器出狀況！</div>
+</div>
+</section><section class="slide" data-title="呼叫真實 REST API：requests.get() ＋ params ＋ resp.json()">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 2 · requests 實戰</span>
+    <h2 class="slide-h2">呼叫真實 REST API：requests.get() ＋ params ＋ resp.json()</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">REST API!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            抓氣象、查匯率、接物聯網感測器雲端、或問 AI 模型，在 Python 裡幾乎都是這四步固定招式：<strong>準備 <code>params</code> ➔ <code>requests.get(..., timeout=5)</code> ➔ <code>raise_for_status()</code> ➔ <code>resp.json()</code></strong>！
+          </div>
+        </div>
+        <div class="key-points"><strong>呼叫 API 四步安全守則：</strong>
+<ul>
+  <li><strong>用 <code>params=</code> 帶條件</strong>：乾淨安全、自動處理編碼。</li>
+  <li><strong>必寫 <code>timeout=5</code></strong>：絕不讓斷網卡死整支程式。</li>
+  <li><strong>先跑 <code>raise_for_status()</code></strong>：確認 200 OK 再解析 JSON。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="目前氣溫：21.2°C｜風速：11.2 km/h" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：匯入模組或工具&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：計算並指派變數 url&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;}, &quot;changed&quot;: [&quot;url&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：執行此行敘述&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：執行此行敘述&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行：執行此行敘述&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：把查詢條件放進 params 字典，requests 會自動幫你安全組網址！&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;, &quot;params&quot;: &quot;{&#x27;latitude&#x27;: 24.18, &#x27;longitude&#x27;: 120.65, &#x27;current_weather&#x27;: True}&quot;}, &quot;changed&quot;: [&quot;params&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行：永遠設定 timeout 秒數，避免網路斷線讓程式無限卡住&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;, &quot;params&quot;: &quot;{&#x27;latitude&#x27;: 24.18, &#x27;longitude&#x27;: 120.65, &#x27;current_weather&#x27;: True}&quot;, &quot;resp&quot;: &quot;&lt;Response [200]&gt;&quot;}, &quot;changed&quot;: [&quot;resp&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行：確認是 200 成功才繼續，避免把錯誤網頁當 JSON 解析&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;, &quot;params&quot;: &quot;{&#x27;latitude&#x27;: 24.18, &#x27;longitude&#x27;: 120.65, &#x27;current_weather&#x27;: True}&quot;, &quot;resp&quot;: &quot;&lt;Response [200]&gt;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 15 行：resp.json() 一行把回傳文字轉成 Python 字典！&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;, &quot;params&quot;: &quot;{&#x27;latitude&#x27;: 24.18, &#x27;longitude&#x27;: 120.65, &#x27;current_weather&#x27;: True}&quot;, &quot;resp&quot;: &quot;&lt;Response [200]&gt;&quot;, &quot;data&quot;: &quot;{&#x27;latitude&#x27;: 24.217924, &#x27;longitude&#x27;: 120.638306, &#x27;generationtime_ms&#x27;: 0…&quot;}, &quot;changed&quot;: [&quot;data&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 16 行：計算並指派變數 cw&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;, &quot;params&quot;: &quot;{&#x27;latitude&#x27;: 24.18, &#x27;longitude&#x27;: 120.65, &#x27;current_weather&#x27;: True}&quot;, &quot;resp&quot;: &quot;&lt;Response [200]&gt;&quot;, &quot;data&quot;: &quot;{&#x27;latitude&#x27;: 24.217924, &#x27;longitude&#x27;: 120.638306, &#x27;generationtime_ms&#x27;: 0…&quot;, &quot;cw&quot;: &quot;{&#x27;time&#x27;: &#x27;2026-12-16T09:00&#x27;, &#x27;interval&#x27;: 900, &#x27;temperature&#x27;: 21.2, &#x27;win…&quot;}, &quot;changed&quot;: [&quot;cw&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 17 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;url&quot;: &quot;&#x27;https://api.open-meteo.com/v1/forecast&#x27;&quot;, &quot;params&quot;: &quot;{&#x27;latitude&#x27;: 24.18, &#x27;longitude&#x27;: 120.65, &#x27;current_weather&#x27;: True}&quot;, &quot;resp&quot;: &quot;&lt;Response [200]&gt;&quot;, &quot;data&quot;: &quot;{&#x27;latitude&#x27;: 24.217924, &#x27;longitude&#x27;: 120.638306, &#x27;generationtime_ms&#x27;: 0…&quot;, &quot;cw&quot;: &quot;{&#x27;time&#x27;: &#x27;2026-12-16T09:00&#x27;, &#x27;interval&#x27;: 900, &#x27;temperature&#x27;: 21.2, &#x27;win…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;目前氣溫：21.2°C｜風速：11.2 km/h&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;安裝 &lt;code&gt;requests&lt;/code&gt;&lt;/strong&gt;：在虛擬環境終端機打 &lt;code&gt;pip install requests&lt;/code&gt;（或 &lt;code&gt;uv add requests&lt;/code&gt;）即可，它是 Python 界最受歡迎的 HTTP 套件！&quot;, &quot;&lt;strong&gt;永遠用 &lt;code&gt;params=&lt;/code&gt; 傳查詢參數&lt;/strong&gt;：不要自己用字串相加拼 &lt;code&gt;url + &#x27;?lat=&#x27; + str(lat)&lt;/code&gt;，交給 &lt;code&gt;params&lt;/code&gt; 會自動處理特殊符號與中文 URL 編碼。&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>fetch_weather.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">import</span> requests</span></div><div class="code-line"><span class="ln-num">2</span><span></span></div><div class="code-line"><span class="ln-num">3</span><span>url = <span class="str">&#x27;https://api.open-meteo.com/v1/forecast&#x27;</span></span></div><div class="code-line"><span class="ln-num">4</span><span>params = {</span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="str">&#x27;latitude&#x27;</span>: <span class="num">24.18</span>,         <span class="cm"># 台中逢甲緯度</span></span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="str">&#x27;longitude&#x27;</span>: <span class="num">120.65</span>,       <span class="cm"># 經度</span></span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="str">&#x27;current_weather&#x27;</span>: <span class="kw">True</span>,</span></div><div class="code-line"><span class="ln-num">8</span><span>}</span></div><div class="code-line"><span class="ln-num">9</span><span></span></div><div class="code-line"><span class="ln-num">10</span><span><span class="cm"># 1. 發送 GET 請求（務必加 timeout 防卡死！）</span></span></div><div class="code-line"><span class="ln-num">11</span><span>resp = requests.get(url, params=params, timeout=<span class="num">5</span>)</span></div><div class="code-line"><span class="ln-num">12</span><span><span class="cm"># 2. 若狀態碼是 4xx / 5xx，立刻拋出例外不繼續亂解析</span></span></div><div class="code-line"><span class="ln-num">13</span><span>resp.raise_for_status()</span></div><div class="code-line"><span class="ln-num">14</span><span><span class="cm"># 3. 直接把回傳的 JSON 解析成 Python 字典！</span></span></div><div class="code-line"><span class="ln-num">15</span><span>data = resp.json()</span></div><div class="code-line"><span class="ln-num">16</span><span>cw = data[<span class="str">&#x27;current_weather&#x27;</span>]</span></div><div class="code-line"><span class="ln-num">17</span><span><span class="fn">print</span>(<span class="str">f&quot;目前氣溫：{cw[&#x27;temperature&#x27;]}°C｜風速：{cw[&#x27;windspeed&#x27;]} km/h&quot;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>這段 <code>open-meteo.com</code> 是免費免金鑰的真實氣象 API，你可以直接貼到 VS Code 或 Colab 跑出此刻的真實天氣！</div>
+</div>
+</section><section class="slide" data-title="網路不穩怎麼辦？timeout ＋ 指數退避重試（Exponential Backoff）">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 2 · 網路防呆重試</span>
+    <h2 class="slide-h2">網路不穩怎麼辦？timeout ＋ 指數退避重試（Exponential Backoff）</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-sky" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">RETRY!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+            本機程式幾乎不會平白無故失敗，但<strong>網路永遠可能突然抖一下</strong>！只要加上短短幾行的「指數退避重試（等 1 秒 → 2 秒 → 4 秒）」，就能讓你的爬蟲、感測器上傳或 API 工具穩健度瞬間翻倍！
+          </div>
+        </div>
+        <div class="key-points"><strong>穩健網路程式三大原則：</strong>
+<ul>
+  <li><strong>設重試上限</strong>：通常 <code>max_retries = 3</code>，絕不無限卡死。</li>
+  <li><strong>指數退避等待</strong>：<code>wait = 2 ** (attempt - 1)</code>，對對方主機友善。</li>
+  <li><strong>區分可重試錯誤</strong>：逾時與 5xx/429 重試；404/401 直接報錯修正！</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="⚠️ 第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）
+⚠️ 第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）
+✅ 最終成功取得資料： {&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：計算並指派變數 attempts_log&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;attempts_log&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：定義函式 fake_fetch()&quot;}, {&quot;line&quot;: 9, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 9 行：封裝帶重試機制的 fetch_with_retry()&quot;}, {&quot;line&quot;: 20, &quot;prevLine&quot;: 9, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[]&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 20 行：前兩次失敗自動重試，第三次成功拿回資料！&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 20, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;}, &quot;changed&quot;: [&quot;max_retries&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行（fetch_with_retry() 內）：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;1&quot;}, &quot;changed&quot;: [&quot;attempt&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行（fetch_with_retry() 內）：進入 try 錯誤保護區塊&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;1&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（fetch_with_retry() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;fake_fetch&quot;, &quot;locals&quot;: {&quot;call_no&quot;: &quot;1&quot;}, &quot;changed&quot;: [&quot;call_no&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（fake_fetch() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;fake_fetch&quot;, &quot;locals&quot;: {&quot;call_no&quot;: &quot;1&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（fake_fetch() 內）：主動拋出例外&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;1&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行（fetch_with_retry() 內）：進入 except 攔截例外&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;1&quot;, &quot;err&quot;: &quot;ConnectionError(&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)&#x27;)&quot;}, &quot;changed&quot;: [&quot;err&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行（fetch_with_retry() 內）：指數退避：每次失敗多等一倍時間，避免把對方伺服器打掛&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;1&quot;, &quot;err&quot;: &quot;ConnectionError(&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)&#x27;)&quot;, &quot;wait_sec&quot;: &quot;1&quot;}, &quot;changed&quot;: [&quot;wait_sec&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 15 行（fetch_with_retry() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;1&quot;, &quot;err&quot;: &quot;ConnectionError(&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)&#x27;)&quot;, &quot;wait_sec&quot;: &quot;1&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 16 行（fetch_with_retry() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;1&quot;, &quot;wait_sec&quot;: &quot;1&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行（fetch_with_retry() 內）：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;2&quot;, &quot;wait_sec&quot;: &quot;1&quot;}, &quot;changed&quot;: [&quot;attempt&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行（fetch_with_retry() 內）：進入 try 錯誤保護區塊&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;2&quot;, &quot;wait_sec&quot;: &quot;1&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（fetch_with_retry() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;fake_fetch&quot;, &quot;locals&quot;: {&quot;call_no&quot;: &quot;2&quot;}, &quot;changed&quot;: [&quot;call_no&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（fake_fetch() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;fake_fetch&quot;, &quot;locals&quot;: {&quot;call_no&quot;: &quot;2&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（fake_fetch() 內）：主動拋出例外&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;2&quot;, &quot;wait_sec&quot;: &quot;1&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行（fetch_with_retry() 內）：進入 except 攔截例外&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;2&quot;, &quot;wait_sec&quot;: &quot;1&quot;, &quot;err&quot;: &quot;ConnectionError(&#x27;第 2 次呼叫：伺服器暫時忙碌 (503)&#x27;)&quot;}, &quot;changed&quot;: [&quot;err&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行（fetch_with_retry() 內）：指數退避：每次失敗多等一倍時間，避免把對方伺服器打掛&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;2&quot;, &quot;wait_sec&quot;: &quot;2&quot;, &quot;err&quot;: &quot;ConnectionError(&#x27;第 2 次呼叫：伺服器暫時忙碌 (503)&#x27;)&quot;}, &quot;changed&quot;: [&quot;wait_sec&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 15 行（fetch_with_retry() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;2&quot;, &quot;wait_sec&quot;: &quot;2&quot;, &quot;err&quot;: &quot;ConnectionError(&#x27;第 2 次呼叫：伺服器暫時忙碌 (503)&#x27;)&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 16 行（fetch_with_retry() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;2&quot;, &quot;wait_sec&quot;: &quot;2&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行（fetch_with_retry() 內）：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;3&quot;, &quot;wait_sec&quot;: &quot;2&quot;}, &quot;changed&quot;: [&quot;attempt&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行（fetch_with_retry() 內）：進入 try 錯誤保護區塊&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;fetch_with_retry&quot;, &quot;locals&quot;: {&quot;max_retries&quot;: &quot;3&quot;, &quot;attempt&quot;: &quot;3&quot;, &quot;wait_sec&quot;: &quot;2&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（fetch_with_retry() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;fake_fetch&quot;, &quot;locals&quot;: {&quot;call_no&quot;: &quot;3&quot;}, &quot;changed&quot;: [&quot;call_no&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行（fake_fetch() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;fake_fetch&quot;, &quot;locals&quot;: {&quot;call_no&quot;: &quot;3&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行（fake_fetch() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 21, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;, &#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試…&quot;, &quot;result&quot;: &quot;{&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;}, &quot;changed&quot;: [&quot;attempts_log&quot;, &quot;result&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 21 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 22, &quot;prevLine&quot;: 21, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;, &#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試…&quot;, &quot;result&quot;: &quot;{&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;, &quot;msg&quot;: &quot;&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;&quot;}, &quot;changed&quot;: [&quot;msg&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 22 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 21, &quot;prevLine&quot;: 22, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;, &#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試…&quot;, &quot;result&quot;: &quot;{&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;, &quot;msg&quot;: &quot;&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;⚠️ 第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&quot;, &quot;note&quot;: &quot;即將執行第 21 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 22, &quot;prevLine&quot;: 21, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;, &#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試…&quot;, &quot;result&quot;: &quot;{&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;, &quot;msg&quot;: &quot;&#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）&#x27;&quot;}, &quot;changed&quot;: [&quot;msg&quot;], &quot;stdout&quot;: &quot;⚠️ 第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&quot;, &quot;note&quot;: &quot;即將執行第 22 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 21, &quot;prevLine&quot;: 22, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;, &#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試…&quot;, &quot;result&quot;: &quot;{&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;, &quot;msg&quot;: &quot;&#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;⚠️ 第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）\n⚠️ 第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）&quot;, &quot;note&quot;: &quot;即將執行第 21 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 21, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;, &#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試…&quot;, &quot;result&quot;: &quot;{&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;, &quot;msg&quot;: &quot;&#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;⚠️ 第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）\n⚠️ 第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）&quot;, &quot;note&quot;: &quot;即將執行第 23 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;attempts_log&quot;: &quot;[&#x27;第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）&#x27;, &#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試…&quot;, &quot;result&quot;: &quot;{&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;, &quot;msg&quot;: &quot;&#x27;第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）&#x27;&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;⚠️ 第 1 次呼叫：伺服器暫時忙碌 (503)（模擬等待 1s 重試）\n⚠️ 第 2 次呼叫：伺服器暫時忙碌 (503)（模擬等待 2s 重試）\n✅ 最終成功取得資料： {&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;temp&#x27;: 24.5}&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;什麼是「指數退避（Exponential Backoff）」？&lt;/strong&gt;網路偶爾瞬斷或對方限流（429 / 503）很正常；不要用無窮迴圈瘋狂連打，而是第 1 次等 1 秒、第 2 次等 2 秒、第 3 次等 4 秒，超過上限就禮貌放棄並報錯！&quot;, &quot;&lt;strong&gt;注意：4xx 錯誤（如 404 網址錯、401 金鑰錯）不要重試&lt;/strong&gt;，因為重試 100 次還是錯；只對逾時、網路斷線、429、5xx 才重試！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>api_retry.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 模擬不穩定的網路 API：前 2 次失敗（503），第 3 次成功！</span></span></div><div class="code-line"><span class="ln-num">2</span><span>attempts_log = []</span></div><div class="code-line"><span class="ln-num">3</span><span></span></div><div class="code-line"><span class="ln-num">4</span><span><span class="kw">def</span> fake_fetch(call_no: <span class="fn">int</span>) -&gt; <span class="fn">dict</span>:</span></div><div class="code-line"><span class="ln-num">5</span><span>    <span class="kw">if</span> call_no &lt; <span class="num">3</span>:</span></div><div class="code-line"><span class="ln-num">6</span><span>        <span class="kw">raise</span> ConnectionError(<span class="str">f&#x27;第 {call_no} 次呼叫：伺服器暫時忙碌 (503)&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">7</span><span>    <span class="kw">return</span> {<span class="str">&#x27;status&#x27;</span>: <span class="str">&#x27;ok&#x27;</span>, <span class="str">&#x27;temp&#x27;</span>: <span class="num">24.5</span>}</span></div><div class="code-line"><span class="ln-num">8</span><span></span></div><div class="code-line"><span class="ln-num">9</span><span><span class="kw">def</span> fetch_with_retry(max_retries: <span class="fn">int</span> = <span class="num">3</span>) -&gt; <span class="fn">dict</span>:</span></div><div class="code-line"><span class="ln-num">10</span><span>    <span class="kw">for</span> attempt <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, max_retries + <span class="num">1</span>):</span></div><div class="code-line"><span class="ln-num">11</span><span>        <span class="kw">try</span>:</span></div><div class="code-line"><span class="ln-num">12</span><span>            <span class="kw">return</span> fake_fetch(attempt)</span></div><div class="code-line"><span class="ln-num">13</span><span>        <span class="kw">except</span> ConnectionError <span class="kw">as</span> err:</span></div><div class="code-line"><span class="ln-num">14</span><span>            wait_sec = <span class="num">2</span> ** (attempt - <span class="num">1</span>)   <span class="cm"># 指數退避：1s -&gt; 2s -&gt; 4s</span></span></div><div class="code-line"><span class="ln-num">15</span><span>            attempts_log.append(<span class="str">f&#x27;{err}（模擬等待 {wait_sec}s 重試）&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">16</span><span>            <span class="kw">if</span> attempt == max_retries:</span></div><div class="code-line"><span class="ln-num">17</span><span>                <span class="kw">raise</span></span></div><div class="code-line"><span class="ln-num">18</span><span>    <span class="kw">return</span> {}</span></div><div class="code-line"><span class="ln-num">19</span><span></span></div><div class="code-line"><span class="ln-num">20</span><span>result = fetch_with_retry(max_retries=<span class="num">3</span>)</span></div><div class="code-line"><span class="ln-num">21</span><span><span class="kw">for</span> msg <span class="kw">in</span> attempts_log:</span></div><div class="code-line"><span class="ln-num">22</span><span>    <span class="fn">print</span>(<span class="str">&#x27;⚠️&#x27;</span>, msg)</span></div><div class="code-line"><span class="ln-num">23</span><span><span class="fn">print</span>(<span class="str">&#x27;✅ 最終成功取得資料：&#x27;</span>, result)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>實際專案裡在 <code>except</code> 裡加上 <code>time.sleep(wait_sec)</code> 就能真的暫停等待！</div>
+</div>
+</section><section class="slide" data-title="安全解析真實巢狀 JSON：防禦性 .get() 與資料攤平">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 2 · 巢狀 JSON 解析</span>
+    <h2 class="slide-h2">安全解析真實巢狀 JSON：防禦性 .get() 與資料攤平</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-mint" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">SAFE PARSE</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="prof" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+            真實世界接回來的 API JSON 常常包了三四層，而且偶爾某顆感測器漏報欄位！只要把解析邏輯抽成純函式，並善用 <strong><code>.get()</code> 與 <code>or {}</code></strong>，就算少欄位也不會讓整支程式炸掉！
+          </div>
+        </div>
+        <div class="key-points"><strong>解析外部 JSON 三招防身術：</strong>
+<ul>
+  <li><strong>絕不直接鏈式硬取</strong>：少寫 <code>d['a']['b']['c']</code>，改用 <code>.get()</code>。</li>
+  <li><strong>防 <code>None</code> 陷阱</strong>：<code>s.get('metrics') or {}</code> 連值為 <code>None</code> 都能擋。</li>
+  <li><strong>攤平成乾淨結構</strong>：轉成標準 <code>list[dict]</code> 交給下游使用。</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}
+{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S2&#x27;, &#x27;temp&#x27;: None, &#x27;humidity&#x27;: None}" data-steps="[{&quot;line&quot;: 3, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：執行此行敘述&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：執行此行敘述&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行：執行此行敘述&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：執行此行敘述&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：計算並指派變數 api_payload&quot;}, {&quot;line&quot;: 10, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;api_payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;}, &quot;changed&quot;: [&quot;api_payload&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 10 行：把「解析巢狀 JSON」抽成獨立純函式，方便單元測試！&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 10, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;api_payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 23 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 11, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;}, &quot;changed&quot;: [&quot;payload&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 11 行（extract_sensor_rows() 內）：計算並指派變數 city&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 11, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;}, &quot;changed&quot;: [&quot;city&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行（extract_sensor_rows() 內）：計算並指派變數 cleaned&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;}, &quot;changed&quot;: [&quot;cleaned&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行（extract_sensor_rows() 內）：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;}, &quot;changed&quot;: [&quot;s&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行（extract_sensor_rows() 內）：s.get(&#x27;metrics&#x27;) or {} 防呆 metrics 是 None 或缺鍵&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [&quot;m&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 15 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 16 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 17 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 18, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 18 行（extract_sensor_rows() 內）：S2 缺漏數值時安全回傳 None，絕不炸出 KeyError！&quot;}, {&quot;line&quot;: 19, &quot;prevLine&quot;: 18, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 19 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 19, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 15 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [&quot;cleaned&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行（extract_sensor_rows() 內）：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{&#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [&quot;s&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行（extract_sensor_rows() 內）：s.get(&#x27;metrics&#x27;) or {} 防呆 metrics 是 None 或缺鍵&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [&quot;m&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 15 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 16 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 17 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 18, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 18 行（extract_sensor_rows() 內）：S2 缺漏數值時安全回傳 None，絕不炸出 KeyError！&quot;}, {&quot;line&quot;: 19, &quot;prevLine&quot;: 18, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 19 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 15, &quot;prevLine&quot;: 19, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}]&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 15 行（extract_sensor_rows() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 15, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}, {&#x27;city…&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [&quot;cleaned&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行（extract_sensor_rows() 內）：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 21, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;extract_sensor_rows&quot;, &quot;locals&quot;: {&quot;payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;city&quot;: &quot;&#x27;Taichung&#x27;&quot;, &quot;cleaned&quot;: &quot;[{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}, {&#x27;city…&quot;, &quot;s&quot;: &quot;{&#x27;id&#x27;: &#x27;S2&#x27;, &#x27;metrics&#x27;: {}}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 21 行（extract_sensor_rows() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 24, &quot;prevLine&quot;: 21, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;api_payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;row&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [&quot;row&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 24 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 24, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;api_payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;row&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;, &quot;note&quot;: &quot;即將執行第 23 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 24, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;api_payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;row&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S2&#x27;, &#x27;temp&#x27;: None, &#x27;humidity&#x27;: None}&quot;}, &quot;changed&quot;: [&quot;row&quot;], &quot;stdout&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}&quot;, &quot;note&quot;: &quot;即將執行第 24 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 24, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;api_payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;row&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S2&#x27;, &#x27;temp&#x27;: None, &#x27;humidity&#x27;: None}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}\n{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S2&#x27;, &#x27;temp&#x27;: None, &#x27;humidity&#x27;: None}&quot;, &quot;note&quot;: &quot;即將執行第 23 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;api_payload&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;sensors&#x27;: [{&#x27;id&#x27;: &#x27;S1&#x27;, &#x27;metrics&#x27;: {&#x27;temp&#x27;: 26.4,…&quot;, &quot;row&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S2&#x27;, &#x27;temp&#x27;: None, &#x27;humidity&#x27;: None}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S1&#x27;, &#x27;temp&#x27;: 26.4, &#x27;humidity&#x27;: 62}\n{&#x27;city&#x27;: &#x27;Taichung&#x27;, &#x27;id&#x27;: &#x27;S2&#x27;, &#x27;temp&#x27;: None, &#x27;humidity&#x27;: None}&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;防禦性 &lt;code&gt;.get()&lt;/code&gt; 鏈&lt;/strong&gt;：外部 API 隨時可能少回傳某個欄位（或回傳 &lt;code&gt;null&lt;/code&gt;），寫 &lt;code&gt;s.get(&#x27;metrics&#x27;) or {}&lt;/code&gt; 能同時擋掉「鍵不存在」與「值為 &lt;code&gt;None&lt;/code&gt;」兩種情況！&quot;, &quot;&lt;strong&gt;把 API 原始資料「攤平」&lt;/strong&gt;：寫一個轉換函式把三層巢狀 JSON 轉成乾淨的一層字典清單，後面不管存 CSV 還是丟進 Pandas 都超順手！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>parse_nested_json.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 模擬真實 API 回傳的多層巢狀 JSON（常有缺欄位驚喜！）</span></span></div><div class="code-line"><span class="ln-num">2</span><span>api_payload = {</span></div><div class="code-line"><span class="ln-num">3</span><span>    <span class="str">&#x27;city&#x27;</span>: <span class="str">&#x27;Taichung&#x27;</span>,</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="str">&#x27;sensors&#x27;</span>: [</span></div><div class="code-line"><span class="ln-num">5</span><span>        {<span class="str">&#x27;id&#x27;</span>: <span class="str">&#x27;S1&#x27;</span>, <span class="str">&#x27;metrics&#x27;</span>: {<span class="str">&#x27;temp&#x27;</span>: <span class="num">26.4</span>, <span class="str">&#x27;humidity&#x27;</span>: <span class="num">62</span>}},</span></div><div class="code-line"><span class="ln-num">6</span><span>        {<span class="str">&#x27;id&#x27;</span>: <span class="str">&#x27;S2&#x27;</span>, <span class="str">&#x27;metrics&#x27;</span>: {}},    <span class="cm"># 濕度與溫度感測器暫時漏報！</span></span></div><div class="code-line"><span class="ln-num">7</span><span>    ]</span></div><div class="code-line"><span class="ln-num">8</span><span>}</span></div><div class="code-line"><span class="ln-num">9</span><span></span></div><div class="code-line"><span class="ln-num">10</span><span><span class="kw">def</span> extract_sensor_rows(payload: <span class="fn">dict</span>) -&gt; <span class="fn">list</span>[<span class="fn">dict</span>]:</span></div><div class="code-line"><span class="ln-num">11</span><span>    city = payload.get(<span class="str">&#x27;city&#x27;</span>, <span class="str">&#x27;Unknown&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">12</span><span>    cleaned = []</span></div><div class="code-line"><span class="ln-num">13</span><span>    <span class="kw">for</span> s <span class="kw">in</span> payload.get(<span class="str">&#x27;sensors&#x27;</span>, []):</span></div><div class="code-line"><span class="ln-num">14</span><span>        m = s.get(<span class="str">&#x27;metrics&#x27;</span>) <span class="kw">or</span> {}</span></div><div class="code-line"><span class="ln-num">15</span><span>        cleaned.append({</span></div><div class="code-line"><span class="ln-num">16</span><span>            <span class="str">&#x27;city&#x27;</span>: city,</span></div><div class="code-line"><span class="ln-num">17</span><span>            <span class="str">&#x27;id&#x27;</span>: s.get(<span class="str">&#x27;id&#x27;</span>, <span class="str">&#x27;N/A&#x27;</span>),</span></div><div class="code-line"><span class="ln-num">18</span><span>            <span class="str">&#x27;temp&#x27;</span>: m.get(<span class="str">&#x27;temp&#x27;</span>),          <span class="cm"># 缺漏安全回傳 None</span></span></div><div class="code-line"><span class="ln-num">19</span><span>            <span class="str">&#x27;humidity&#x27;</span>: m.get(<span class="str">&#x27;humidity&#x27;</span>),</span></div><div class="code-line"><span class="ln-num">20</span><span>        })</span></div><div class="code-line"><span class="ln-num">21</span><span>    <span class="kw">return</span> cleaned</span></div><div class="code-line"><span class="ln-num">22</span><span></span></div><div class="code-line"><span class="ln-num">23</span><span><span class="kw">for</span> row <span class="kw">in</span> extract_sensor_rows(api_payload):</span></div><div class="code-line"><span class="ln-num">24</span><span>    <span class="fn">print</span>(row)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>這招在 Ch 11 串接 Pandas <code>pd.DataFrame(rows)</code> 與 Ch 12 處理 AI 回傳 JSON 時完全通用！</div>
+</div>
+</section><section class="slide" data-title="實務劇本：感測器收集程式半夜卡死 8 小時不動？原來忘了寫 timeout！">
+  <div class="slide-head">
+    <span class="slide-tag tag-manga">SCENE // 實務情境劇場</span>
+    <h2 class="slide-h2">感測器收集程式半夜卡死 8 小時不動？原來忘了寫 timeout！</h2>
+  </div>
+  <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">
+  <span class="panel-num">PANEL 01</span>
+  <span class="sfx">FROZEN!!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      老師，我的實驗數據抓取程式昨晚跑得好好的，結果今天早上一看，它停在凌晨 2 點第 42 筆資料整整 8 小時沒報錯也沒結束……
+    </div>
+  </div>
+</div><div class="panel bg-indigo">
+  <span class="panel-num">PANEL 02</span>
+  <span class="sfx">NO TIMEOUT!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+      快看你那行 <code>requests.get(url)</code>——你有加 <code>timeout</code> 嗎？<code>requests</code> 預設是<strong>無限等待（沒有逾時上限）</strong>，只要對方網路卡住沒斷開，程式就會等到天荒地老！
+    </div>
+  </div>
+</div><div class="panel bg-sky">
+  <span class="panel-num">PANEL 03</span>
+  <span class="sfx">TIMEOUT=5</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      天啊！我以為它預設幾秒就會自己放棄……所以永遠要寫 <code>requests.get(url, timeout=5)</code> 配上 <code>try/except requests.Timeout</code>？
+    </div>
+  </div>
+</div><div class="panel bg-mint">
+  <span class="panel-num">PANEL 04</span>
+  <span class="sfx">RULE #1</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="prof" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+      完全正確！記住網路程式第一條鐵律：<strong>任何對外連線，沒有 <code>timeout</code> 絕不上線</strong>！
+    </div>
+  </div>
+</div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>在 <code>requests</code> 裡甚至可以寫 <code>timeout=(3, 10)</code>，代表「連線最多等 3 秒、等待資料回傳最多 10 秒」！</div>
+</div>
+</section><section class="slide" data-title="實務劇本：把報表 CSV 寄給指導教授，Excel 一雙擊全部變成火星文！">
+  <div class="slide-head">
+    <span class="slide-tag tag-manga">SCENE // 實務情境劇場</span>
+    <h2 class="slide-h2">把報表 CSV 寄給指導教授，Excel 一雙擊全部變成火星文！</h2>
+  </div>
+  <div class="slide-body"><div class="manga-grid-2"><div class="panel bg-amber">
+  <span class="panel-num">PANEL 01</span>
+  <span class="sfx">GARBLED!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      慘了！我照 Ch 02 學的寫 <code>encoding='utf-8'</code> 匯出實驗報表 <code>report.csv</code>，在 VS Code 看明明好好的，寄給別人用 Windows Excel 一開竟然全是亂碼！
+    </div>
+  </div>
+</div><div class="panel bg-indigo">
+  <span class="panel-num">PANEL 02</span>
+  <span class="sfx">UTF-8-SIG!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="ta" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+      因為舊版與部分 Windows Excel 看到純 UTF-8 沒有檔頭標記（BOM）時，會傻傻用繁中 <code>cp950</code> 去解碼！
+    </div>
+  </div>
+</div><div class="panel bg-sky">
+  <span class="panel-num">PANEL 03</span>
+  <span class="sfx">ONE WORD!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="student" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="student">宇軒</span></div></div>
+      原來如此！那只要把 <code>encoding='utf-8'</code> 改成 <strong><code>encoding='utf-8-sig'</code></strong>，Excel 就會自動認出它是 UTF-8 了嗎？
+    </div>
+  </div>
+</div><div class="panel bg-mint">
+  <span class="panel-num">PANEL 04</span>
+  <span class="sfx">SOLVED!</span>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+    <span class="cast-avatar" data-role="prof" data-size="70" style="display:inline-flex;flex-shrink:0;"></span>
+    <div class="comic-bubble" style="flex:1;">
+      <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="prof">薛教授</span></div></div>
+      沒錯！<code>utf-8-sig</code> 會在檔頭加上 3 個看不見的識別位元組，VS Code、macOS、Windows Excel 三邊通吃零亂碼！
+    </div>
+  </div>
+</div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>小口訣：寫給程式讀的純文字／JSON 用 <code>utf-8</code>；寫給人類用 Excel 雙擊開的中文 CSV 用 <code>utf-8-sig</code>！</div>
+</div>
+</section><section class="slide" data-title="測試技巧：把「連網抓取」與「JSON 解析」拆開，離線秒測！">
+  <div class="slide-head">
+    <span class="slide-tag tag-code">STAGE 3 · API 單元測試</span>
+    <h2 class="slide-h2">測試技巧：把「連網抓取」與「JSON 解析」拆開，離線秒測！</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div class="panel bg-indigo" style="justify-content:space-between;gap:14px;">
+        <span class="sfx">MOCK JSON!</span>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-top:4px;">
+          <span class="cast-avatar" data-role="ta" data-size="82" style="display:inline-flex;flex-shrink:0;"></span>
+          <div class="comic-bubble" style="flex:1;">
+            <div class="speaker-row"><div class="speaker-name" style="margin:0;"><span class="cast-name" data-role="ta">陳助教</span></div></div>
+            很多同學問：「呼叫氣象 API 每次氣溫都不一樣，要怎麼寫 <code>assert</code> 測試？」秘訣超簡單——把 <strong><code>parse_weather(data)</code> 拆成純函式</strong>，測試時直接餵一份假的 JSON 字典，免連網 0.01 秒就能驗收！
+          </div>
+        </div>
+        <div class="key-points"><strong>測試外部服務的三個心法：</strong>
+<ul>
+  <li><strong>I/O 與邏輯分離</strong>：網路請求放外層、解析驗證放純函式。</li>
+  <li><strong>用假資料（Fixture）測試</strong>：正常資料、缺欄位、異常值都能隨心模擬。</li>
+  <li><strong>快速且穩定</strong>：沒網路也能跑完全部測試套件！</li>
+</ul></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <div class="py-runner" data-output="✅ PASS: test_parse_weather_normal
+✅ PASS: test_parse_weather_missing_field" data-steps="[{&quot;line&quot;: 2, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：把解析邏輯抽成純函式 parse_weather(data)&quot;}, {&quot;line&quot;: 12, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 12 行：用假 JSON 字典直接測正常高溫案例，免連網秒過！&quot;}, {&quot;line&quot;: 16, &quot;prevLine&quot;: 12, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 16 行：用殘缺 JSON 測異常防呆，確保真的會拋出 ValueError&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 16, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 23 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 24, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 24 行：執行此行敘述&quot;}, {&quot;line&quot;: 13, &quot;prevLine&quot;: 24, &quot;func&quot;: &quot;test_parse_weather_normal&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 13 行（test_parse_weather_normal() 內）：計算並指派變數 fake&quot;}, {&quot;line&quot;: 14, &quot;prevLine&quot;: 13, &quot;func&quot;: &quot;test_parse_weather_normal&quot;, &quot;locals&quot;: {&quot;fake&quot;: &quot;{&#x27;current_weather&#x27;: {&#x27;temperature&#x27;: 31.5}}&quot;}, &quot;changed&quot;: [&quot;fake&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 14 行（test_parse_weather_normal() 內）：執行 assert 斷言驗證&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 14, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {&#x27;temperature&#x27;: 31.5}}&quot;}, &quot;changed&quot;: [&quot;data&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行（parse_weather() 內）：計算並指派變數 cw&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {&#x27;temperature&#x27;: 31.5}}&quot;, &quot;cw&quot;: &quot;{&#x27;temperature&#x27;: 31.5}&quot;}, &quot;changed&quot;: [&quot;cw&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行（parse_weather() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 7, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {&#x27;temperature&#x27;: 31.5}}&quot;, &quot;cw&quot;: &quot;{&#x27;temperature&#x27;: 31.5}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 7 行（parse_weather() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 8, &quot;prevLine&quot;: 7, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {&#x27;temperature&#x27;: 31.5}}&quot;, &quot;cw&quot;: &quot;{&#x27;temperature&#x27;: 31.5}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 8 行（parse_weather() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 6, &quot;prevLine&quot;: 8, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {&#x27;temperature&#x27;: 31.5}}&quot;, &quot;cw&quot;: &quot;{&#x27;temperature&#x27;: 31.5}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 6 行（parse_weather() 內）：回傳結果並結束函式&quot;}, {&quot;line&quot;: 25, &quot;prevLine&quot;: 6, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 25 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 25, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 23 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 24, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 24 行：執行此行敘述&quot;}, {&quot;line&quot;: 17, &quot;prevLine&quot;: 24, &quot;func&quot;: &quot;test_parse_weather_missing_field&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 17 行（test_parse_weather_missing_field() 內）：進入 try 錯誤保護區塊&quot;}, {&quot;line&quot;: 18, &quot;prevLine&quot;: 17, &quot;func&quot;: &quot;test_parse_weather_missing_field&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 18 行（test_parse_weather_missing_field() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 18, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {}}&quot;}, &quot;changed&quot;: [&quot;data&quot;], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 3 行（parse_weather() 內）：計算並指派變數 cw&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {}}&quot;, &quot;cw&quot;: &quot;{}&quot;}, &quot;changed&quot;: [&quot;cw&quot;], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 4 行（parse_weather() 內）：檢查條件是否成立&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;parse_weather&quot;, &quot;locals&quot;: {&quot;data&quot;: &quot;{&#x27;current_weather&#x27;: {}}&quot;, &quot;cw&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 5 行（parse_weather() 內）：主動拋出例外&quot;}, {&quot;line&quot;: 20, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;test_parse_weather_missing_field&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 20 行（test_parse_weather_missing_field() 內）：進入 except 攔截例外&quot;}, {&quot;line&quot;: 21, &quot;prevLine&quot;: 20, &quot;func&quot;: &quot;test_parse_weather_missing_field&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 21 行（test_parse_weather_missing_field() 內）：執行此行敘述&quot;}, {&quot;line&quot;: 25, &quot;prevLine&quot;: 21, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal&quot;, &quot;note&quot;: &quot;即將執行第 25 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 23, &quot;prevLine&quot;: 25, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal\n✅ PASS: test_parse_weather_missing_field&quot;, &quot;note&quot;: &quot;即將執行第 23 行：進入／推進 for 迴圈下一輪&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 23, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;✅ PASS: test_parse_weather_normal\n✅ PASS: test_parse_weather_missing_field&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[&quot;&lt;strong&gt;為什麼不要在單元測試裡真的連網打外部 API？&lt;/strong&gt;① 斷網就失敗、② 外部數據每天在變（昨天 25 度今天 31 度）無法寫固定 &lt;code&gt;assert&lt;/code&gt;、③ 打太多次可能被限流甚至扣費！&quot;, &quot;&lt;strong&gt;好架構天生好測試&lt;/strong&gt;：把「網路 I/O」留在最外層 3 行，把「資料解析與商業規則」放進純函式，就能用假 JSON 秒速測完所有邊界！&quot;]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>test_api_parser.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn" title="單步追蹤執行與變數狀態">👣 逐步追蹤</button>
+      <button type="button" class="code-explain-btn" title="開啟逐行技術解析">📖 逐行解析</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 秘訣：把「網路抓取」跟「純資料解析」拆成兩個函式，解析就能離線秒測！</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="kw">def</span> parse_weather(data: <span class="fn">dict</span>) -&gt; <span class="fn">dict</span>:</span></div><div class="code-line"><span class="ln-num">3</span><span>    cw = data.get(<span class="str">&#x27;current_weather&#x27;</span>) <span class="kw">or</span> {}</span></div><div class="code-line"><span class="ln-num">4</span><span>    <span class="kw">if</span> <span class="str">&#x27;temperature&#x27;</span> <span class="kw">not</span> <span class="kw">in</span> cw:</span></div><div class="code-line"><span class="ln-num">5</span><span>        <span class="kw">raise</span> ValueError(<span class="str">&#x27;API 回傳缺少 temperature 欄位&#x27;</span>)</span></div><div class="code-line"><span class="ln-num">6</span><span>    <span class="kw">return</span> {</span></div><div class="code-line"><span class="ln-num">7</span><span>        <span class="str">&#x27;temp_c&#x27;</span>: <span class="fn">float</span>(cw[<span class="str">&#x27;temperature&#x27;</span>]),</span></div><div class="code-line"><span class="ln-num">8</span><span>        <span class="str">&#x27;is_hot&#x27;</span>: <span class="fn">float</span>(cw[<span class="str">&#x27;temperature&#x27;</span>]) &gt;= <span class="num">30.0</span>,</span></div><div class="code-line"><span class="ln-num">9</span><span>    }</span></div><div class="code-line"><span class="ln-num">10</span><span></span></div><div class="code-line"><span class="ln-num">11</span><span><span class="cm"># === 單元測試：完全不連網，用假 JSON 0.01 秒驗收！ ===</span></span></div><div class="code-line"><span class="ln-num">12</span><span><span class="kw">def</span> test_parse_weather_normal():</span></div><div class="code-line"><span class="ln-num">13</span><span>    fake = {<span class="str">&#x27;current_weather&#x27;</span>: {<span class="str">&#x27;temperature&#x27;</span>: <span class="num">31.5</span>}}</span></div><div class="code-line"><span class="ln-num">14</span><span>    <span class="kw">assert</span> parse_weather(fake) == {<span class="str">&#x27;temp_c&#x27;</span>: <span class="num">31.5</span>, <span class="str">&#x27;is_hot&#x27;</span>: <span class="kw">True</span>}</span></div><div class="code-line"><span class="ln-num">15</span><span></span></div><div class="code-line"><span class="ln-num">16</span><span><span class="kw">def</span> test_parse_weather_missing_field():</span></div><div class="code-line"><span class="ln-num">17</span><span>    <span class="kw">try</span>:</span></div><div class="code-line"><span class="ln-num">18</span><span>        parse_weather({<span class="str">&#x27;current_weather&#x27;</span>: {}})</span></div><div class="code-line"><span class="ln-num">19</span><span>        <span class="kw">assert</span> <span class="kw">False</span></span></div><div class="code-line"><span class="ln-num">20</span><span>    <span class="kw">except</span> ValueError:</span></div><div class="code-line"><span class="ln-num">21</span><span>        <span class="kw">pass</span></span></div><div class="code-line"><span class="ln-num">22</span><span></span></div><div class="code-line"><span class="ln-num">23</span><span><span class="kw">for</span> fn <span class="kw">in</span> [test_parse_weather_normal, test_parse_weather_missing_field]:</span></div><div class="code-line"><span class="ln-num">24</span><span>    fn()</span></div><div class="code-line"><span class="ln-num">25</span><span>    <span class="fn">print</span>(<span class="str">f&#x27;✅ PASS: {fn.__name__}&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>這套「把外部依賴拆開、用假資料測試核心邏輯」的技巧，在 Ch 12 測試 AI 應用時也會派上超大用場！</div>
+</div>
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ①：CSV、JSON 跟資料庫（SQLite）到底該選哪一個？">
+  <div class="slide-head">
+    <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
+    <h2 class="slide-h2">深度觀念辨析 ①：CSV、JSON 跟資料庫（SQLite）到底該選哪一個？</h2>
+  </div>
+  <div class="slide-body"><div class="qa-stack"><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q1</span><span>什麼情況下存 <code>CSV</code> 最好？</span></div><div class="qa-a">資料是<strong>扁平的二維表格</strong>（像成績單、感測器時間序列、銷售明細），而且常需要直接用 Excel 開啟或丟進 Pandas 分析時，<code>CSV</code> 最輕巧通用！</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q2</span><span>什麼情況下存 <code>JSON</code> 最好？</span></div><div class="qa-a">資料有<strong>巢狀結構</strong>（例如一位會員裡面有清單、設定檔裡面有多層選項）或要跟網頁／行動 App／REST API 交換資料時，<code>JSON</code> 最自然！</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q3</span><span>那什麼時候應該從純文字檔升級到資料庫（例如 Python 內建的 <code>sqlite3</code>）？</span></div><div class="qa-a">當資料量超過數萬筆、需要頻繁「只改其中一筆」而不必整份重寫、或有多人同時讀寫怕搶檔撞壞時，就是請出資料庫的時機！</div></div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>小資料用 CSV / JSON 夠用就好，別一開始就搬出笨重的大型資料庫；等真的有併發或大量查詢需求再升級！</div>
+</div>
+</section><section class="slide" data-title="Q&amp;A：深度觀念辨析 ②：HTTP 常見狀態碼（200 / 401 / 404 / 429 / 500）怎麼快速判讀？">
+  <div class="slide-head">
+    <span class="slide-tag tag-qa">DEEP Q&amp;A // 觀念辨析</span>
+    <h2 class="slide-h2">深度觀念辨析 ②：HTTP 常見狀態碼（200 / 401 / 404 / 429 / 500）怎麼快速判讀？</h2>
+  </div>
+  <div class="slide-body"><div class="qa-stack"><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q1</span><span>收到 <code>401 Unauthorized</code> 跟 <code>403 Forbidden</code> 差在哪？</span></div><div class="qa-a"><code>401</code> 是「你沒帶證件或 API Key 打錯（未通過身分驗證）」；<code>403</code> 是「我認得你是誰，但你的帳號權限不夠（例如免費方案想呼叫付費功能）」。</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q2</span><span>收到 <code>429 Too Many Requests</code> 代表什麼？</span></div><div class="qa-a">代表你的程式<strong>呼叫太快、超過速率限制（Rate Limit）</strong>！解法是在迴圈裡加上適度 <code>time.sleep()</code> 或指數退避重試，千萬別用無限迴圈狂刷！</div></div><div class="qa-card"><div class="qa-q"><span class="qa-badge">Q3</span><span>收到 <code>500</code> / <code>502</code> / <code>503</code> 時，是我的 Python 程式寫錯嗎？</span></div><div class="qa-a">通常是<strong>對方伺服器內部異常或暫時過載</strong>！這類 5xx 錯誤最適合搭配我們剛學的指數退避重試機制（最多重試 3 次）。</div></div></div></div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>除錯 API 時第一步永遠先印出 <code>resp.status_code</code> 與 <code>resp.text[:200]</code>，90% 的問題看這兩行就真相大白！</div>
+</div>
+</section><section class="slide" data-title="測驗：追蹤測驗 ①：JSON 還原與防禦性 .get()">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">追蹤測驗 ①：JSON 還原與防禦性 .get()</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="Taipei 無資料" data-steps="[{&quot;line&quot;: 1, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 1 行：匯入模組或工具&quot;}, {&quot;line&quot;: 2, &quot;prevLine&quot;: 1, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 2 行：計算並指派變數 raw&quot;}, {&quot;line&quot;: 3, &quot;prevLine&quot;: 2, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;raw&quot;: &quot;&#x27;{\&quot;city\&quot;: \&quot;Taipei\&quot;, \&quot;meta\&quot;: null}&#x27;&quot;}, &quot;changed&quot;: [&quot;raw&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：計算並指派變數 d&quot;}, {&quot;line&quot;: 4, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;raw&quot;: &quot;&#x27;{\&quot;city\&quot;: \&quot;Taipei\&quot;, \&quot;meta\&quot;: null}&#x27;&quot;, &quot;d&quot;: &quot;{&#x27;city&#x27;: &#x27;Taipei&#x27;, &#x27;meta&#x27;: None}&quot;}, &quot;changed&quot;: [&quot;d&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 4 行：計算並指派變數 m&quot;}, {&quot;line&quot;: 5, &quot;prevLine&quot;: 4, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;raw&quot;: &quot;&#x27;{\&quot;city\&quot;: \&quot;Taipei\&quot;, \&quot;meta\&quot;: null}&#x27;&quot;, &quot;d&quot;: &quot;{&#x27;city&#x27;: &#x27;Taipei&#x27;, &#x27;meta&#x27;: None}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [&quot;m&quot;], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 5 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 5, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {&quot;raw&quot;: &quot;&#x27;{\&quot;city\&quot;: \&quot;Taipei\&quot;, \&quot;meta\&quot;: null}&#x27;&quot;, &quot;d&quot;: &quot;{&#x27;city&#x27;: &#x27;Taipei&#x27;, &#x27;meta&#x27;: None}&quot;, &quot;m&quot;: &quot;{}&quot;}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;Taipei 無資料&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn">👣 逐步追蹤</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="kw">import</span> json</span></div><div class="code-line"><span class="ln-num">2</span><span>raw = <span class="str">&#x27;{&quot;city&quot;: &quot;Taipei&quot;, &quot;meta&quot;: null}&#x27;</span></span></div><div class="code-line"><span class="ln-num">3</span><span>d = json.loads(raw)</span></div><div class="code-line"><span class="ln-num">4</span><span>m = d.get(<span class="str">&#x27;meta&#x27;</span>) <span class="kw">or</span> {}</span></div><div class="code-line"><span class="ln-num">5</span><span><span class="fn">print</span>(d[<span class="str">&#x27;city&#x27;</span>], m.get(<span class="str">&#x27;temp&#x27;</span>, <span class="str">&#x27;無資料&#x27;</span>))</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="B" data-explain="JSON 的 null 反序列化成 Python 的 None；d.get(&#x27;meta&#x27;) 回傳 None，接著 or {} 巧妙把它換成空字典 {}，因此 m.get(&#x27;temp&#x27;, &#x27;無資料&#x27;) 安全回傳 &#x27;無資料&#x27;！">
+        <div class="quiz-q">注意 JSON 裡的 <code>null</code> 轉成 Python 會變成 <code>None</code>，請問會印出什麼？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> Taipei None</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> Taipei 無資料</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> 跳出 AttributeError</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> 跳出 KeyError</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>d.get('meta', {}) 在值明確是 None 時仍會回傳 None！寫 d.get('meta') or {} 才是雙重保險！</div>
+</div>
+</section><section class="slide" data-title="測驗：觀念測驗 ②：網路程式與 CSV 編碼避雷">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">CHALLENGE // 程式追蹤測驗</span>
+    <h2 class="slide-h2">觀念測驗 ②：網路程式與 CSV 編碼避雷</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-split">
+      <div style="display:flex;flex-direction:column;justify-content:center;"><div class="py-runner" data-output="下列哪一個處理方式最正確？" data-steps="[{&quot;line&quot;: 3, &quot;prevLine&quot;: null, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;&quot;, &quot;note&quot;: &quot;即將執行第 3 行：呼叫 print() 輸出結果到螢幕&quot;}, {&quot;line&quot;: 0, &quot;prevLine&quot;: 3, &quot;func&quot;: &quot;&quot;, &quot;locals&quot;: {}, &quot;changed&quot;: [], &quot;stdout&quot;: &quot;下列哪一個處理方式最正確？&quot;, &quot;note&quot;: &quot;✅ 程式執行完畢！上方顯示所有變數的最終狀態，下方為完整螢幕輸出。&quot;, &quot;done&quot;: true}]" data-explain="[]">
+  <div class="py-runner-bar">
+    <div class="py-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span>challenge.py</span></div>
+    <div class="py-runner-btns">
+      <button type="button" class="run-btn">▶ 執行</button>
+      <button type="button" class="step-btn">👣 逐步追蹤</button>
+      <button type="button" class="reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+  <div class="py-code-lines"><div class="code-line"><span class="ln-num">1</span><span><span class="cm"># 情境 A：呼叫外部天氣 API 時沒設定 timeout</span></span></div><div class="code-line"><span class="ln-num">2</span><span><span class="cm"># 情境 B：匯出中文 CSV 讓 Windows Excel 直接雙擊開啟</span></span></div><div class="code-line"><span class="ln-num">3</span><span><span class="fn">print</span>(<span class="str">&#x27;下列哪一個處理方式最正確？&#x27;</span>)</span></div></div>
+  <div class="py-state-bar"></div>
+  <div class="py-console"></div>
+</div></div>
+      <div class="quiz-box" data-answer="B" data-explain="呼叫外部 API 永遠要加 timeout 防止無限卡死；匯出給 Windows Excel 開啟的中文 CSV 使用 encoding=&#x27;utf-8-sig&#x27;（加 BOM）即可徹底避免亂碼！">
+        <div class="quiz-q">針對上面兩個真實開發情境，哪一個選項完全正確？</div>
+        <div class="quiz-opts"><button type="button" class="quiz-opt" data-opt="A"><strong>A.</strong> API 不需 timeout；Excel CSV 用 cp950</button><button type="button" class="quiz-opt" data-opt="B"><strong>B.</strong> API 必加 timeout；Excel CSV 用 encoding=&#x27;utf-8-sig&#x27;</button><button type="button" class="quiz-opt" data-opt="C"><strong>C.</strong> API 收到 404 要無限重試；Excel CSV 用 ascii</button><button type="button" class="quiz-opt" data-opt="D"><strong>D.</strong> API 直接手動拼接網址字串最安全</button></div>
+        <div class="quiz-fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sensei-tip">
+  <span class="cast-avatar" data-role="prof" data-size="42" style="display:inline-flex;flex-shrink:0;"></span>
+  <div style="flex:1;"><strong><span class="cast-name" data-role="prof">薛教授</span> 實戰筆記：</strong>這兩個小習慣能幫你省下無數次半夜查亂碼與卡死的冤枉時間！</div>
+</div>
+</section><section class="slide" data-audio-id="none" data-quiz-pack="v1" data-title="隨堂實戰測驗：Ch 10 綜合演練">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">QUIZ PACK // Ch 10 隨堂實戰測驗（全數作答計入本章互動進度）</span>
+    <h2 class="slide-h2">Ch 10 隨堂實戰測驗：JSON / CSV 持久化與 REST API 防禦檢核</h2>
+  </div>
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem;align-items:stretch;">
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 1 / 3</div>
+        <div class="quiz-box" data-answer="B" data-explain="utf-8-sig 會加上 BOM 標記，讓 Excel 正確識別 UTF-8 中文；newline=&#x27;&#x27; 則避免 Windows 出現空白隔行。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">用 Python 匯出 CSV 報表給同事直接用 Windows Excel 雙擊打開，最不容易變中文亂碼的編碼設定是？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> encoding=&#x27;ascii&#x27;</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> encoding=&#x27;utf-8-sig&#x27;（並搭配 newline=&#x27;&#x27;）</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 不指定任何 encoding</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> encoding=&#x27;latin-1&#x27;</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 2 / 3</div>
+        <div class="quiz-box" data-answer="B" data-explain="requests 預設沒有逾時上限！永遠要加上 timeout 並搭配 try/except 處理網路異常。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">在實務專案中呼叫 <code>requests.get(url)</code> 時，為什麼幾乎一定要帶上 <code>timeout=5</code>？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> 沒有 timeout 會直接語法錯誤</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 防止對方伺服器卡死無回應時，你的程式永遠掛住不結束</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 可以讓下載速度變快 5 倍</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> 用來設定 API 金鑰有效時間</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+      <div class="panel bg-white" style="padding:0.7rem 0.8rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-size:0.74rem;font-weight:900;color:#4f46e5;letter-spacing:0.04em;">實戰題 3 / 3</div>
+        <div class="quiz-box" data-answer="B" data-explain="4xx 通常是請求端問題（如路徑、權限）；5xx 則是伺服器端異常，503 常可透過短暫退避重試恢復。" style="border:none;padding:0;margin:0;box-shadow:none;background:transparent;">
+          <div class="quiz-q" style="font-size:0.88rem;line-height:1.42;margin-bottom:0.45rem;">呼叫 REST API 收到 HTTP 狀態碼 <code>404</code> 與 <code>503</code>，分別代表什麼意義？</div>
+          <div class="quiz-opts" style="gap:0.35rem;"><button type="button" class="quiz-opt" data-opt="A" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>A.</strong> 兩者都代表請求成功</button><button type="button" class="quiz-opt" data-opt="B" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>B.</strong> 404 是找不到指定資源（路徑錯）；503 是對方伺服器暫時忙碌或維護中</button><button type="button" class="quiz-opt" data-opt="C" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>C.</strong> 404 是密碼錯誤；503 是電腦沒電</button><button type="button" class="quiz-opt" data-opt="D" style="padding:0.42rem 0.58rem;font-size:0.82rem;line-height:1.35;"><strong>D.</strong> 代表 JSON 格式語法錯誤</button></div>
+          <div class="quiz-fb" style="font-size:0.8rem;margin-top:0.4rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="總結：Ch 10 核心檢核表">
+  <div class="slide-head">
+    <span class="slide-tag tag-quiz">SUMMARY // Ch 10 核心檢核表</span>
+    <h2 class="slide-h2">點擊底線檢核六大資料持久化與 API 核心心法</h2>
+  </div>
+  <div class="slide-body">
+    <div class="manga-grid-2">
+      <div class="panel bg-mint">
+        <div style="font-weight:800;font-size:0.96rem;">1. 用 <code>json.dumps()</code> 輸出中文時，避免變成 <code>\uXXXX</code> 必加哪個參數？</div>
+        <div><span class="reveal-pill" data-answer="ensure_ascii=False（並可搭配 indent=2 排版）">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-sky">
+        <div style="font-weight:800;font-size:0.96rem;">2. 匯出中文 CSV 讓 Windows Excel 直接雙擊不亂碼的編碼寫法？</div>
+        <div><span class="reveal-pill" data-answer="encoding=&#x27;utf-8-sig&#x27; 且搭配 newline=&#x27;&#x27;">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-indigo">
+        <div style="font-weight:800;font-size:0.96rem;">3. 把自訂物件（如 <code>Member</code>）存成 JSON 再讀回來的標準雙方法？</div>
+        <div><span class="reveal-pill" data-answer="to_dict() 轉純字典 ＋ @classmethod from_dict(d) 還原物件">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-amber">
+        <div style="font-weight:800;font-size:0.96rem;">4. 用 <code>requests.get()</code> 呼叫外部 API 時，哪兩行是防卡死與防錯基本功？</div>
+        <div><span class="reveal-pill" data-answer="設定 timeout=5 秒 ＋ 呼叫 resp.raise_for_status()">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-slate">
+        <div style="font-weight:800;font-size:0.96rem;">5. 收到 HTTP <code>429</code> 或 <code>503</code> 時，最專業的容錯策略是？</div>
+        <div><span class="reveal-pill" data-answer="指數退避重試（等待 1s → 2s → 4s，設重試上限；404/401 不重試）">點擊揭曉</span></div>
+      </div>
+      <div class="panel bg-mint">
+        <div style="font-weight:800;font-size:0.96rem;">6. 如何替串接外部 API 的程式寫快速穩定的單元測試？</div>
+        <div><span class="reveal-pill" data-answer="把網路抓取與純 JSON 解析拆開，用假 JSON 離線測試解析函式">點擊揭曉</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    <a class="tb-btn" href="../index.html">← 回 Python 課程首頁</a>
+    <a class="tb-btn primary" href="py11_data_science.html">下一章：Ch 11 科學運算與資料視覺化（NumPy / Pandas / Matplotlib）→</a>
+  </div>
+</section>
+  </main>
+
+  <footer class="deck-bottombar">
+    <button type="button" id="prevBtn" class="tb-btn">← 上一頁</button>
+    <div id="progressTrack" class="progress-track" title="點擊進度條快速跳頁">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <button type="button" id="nextBtn" class="tb-btn">下一頁 →</button>
+  </footer>
+
+  <script src="../assets/py-audio-map.js"></script>
+  <script src="../assets/py-manga.js"></script>
+  <script src="../assets/py-cast.js"></script>
+</body>
+</html>

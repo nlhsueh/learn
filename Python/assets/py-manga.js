@@ -19,8 +19,13 @@
   if (!slides.length) return;
   let current = 0;
 
-  // 0a. Inject preview Voice & Demo icon buttons into every content slide's .slide-head
-  slides.forEach((slide) => {
+  // 0a. Inject Voice & Demo icon buttons into every content slide's .slide-head
+  const deckFile = (location.pathname.split('/').pop() || '').trim();
+  const deckMatch = deckFile.match(/^py(\d+)/i);
+  const deckPrefix = deckMatch ? ('ch' + deckMatch[1].padStart(2, '0')) : '';
+  const audioMapInit = window.PY_AUDIO_MAP || {};
+
+  slides.forEach((slide, idx) => {
     if (slide.classList.contains('slide-cover') || slide.classList.contains('slide-video') || slide.classList.contains('slide-badges')) return;
     const head = slide.querySelector('.slide-head');
     if (!head || head.querySelector('.slide-head-actions')) return;
@@ -49,20 +54,89 @@
       actions.appendChild(demoBtn);
     }
 
+    const speakerRoles = Array.from(slide.querySelectorAll('.speaker-name .cast-name[data-role]'))
+      .map(el => el.getAttribute('data-role'));
+    const isTaSlide = speakerRoles.length === 1 && speakerRoles[0] === 'ta';
+
+    const explicitAudioId = slide.getAttribute('data-audio-id');
+    const pageAudioId = explicitAudioId === 'none'
+      ? ''
+      : (explicitAudioId || (deckPrefix ? `${deckPrefix}_p${String(idx + 1).padStart(2, '0')}` : ''));
+    const hasPageAudio = !!(pageAudioId && audioMapInit[pageAudioId]);
     const voiceBtn = document.createElement('button');
     voiceBtn.type = 'button';
-    voiceBtn.className = 'head-media-btn voice-page-btn is-disabled';
-    voiceBtn.disabled = true;
-    voiceBtn.title = '本頁語音講解（錄製中，即將上線）';
-    voiceBtn.innerHTML = '🎙️ 語音講解 <span class="soon-chip">待上線</span>';
-    actions.appendChild(voiceBtn);
+    if (hasPageAudio) {
+      const baseLabel = isTaSlide ? '🎙️ 助教講解' : '🎙️ 老師講解';
+      voiceBtn.className = 'head-media-btn voice-page-btn voice-btn' + (isTaSlide ? ' ta-voice' : '');
+      voiceBtn.setAttribute('data-audio-id', pageAudioId);
+      voiceBtn.setAttribute('data-label', baseLabel);
+      voiceBtn.title = isTaSlide
+        ? '點擊收聽助教自然語音講解（播滿 80% 計完成，可暫停／加速 20%）'
+        : '點擊收聽薛教授自然語音講解（播滿 80% 計完成，可暫停／加速 20%）';
+      voiceBtn.textContent = baseLabel;
+      actions.appendChild(voiceBtn);
+
+      const speedBtn = document.createElement('button');
+      speedBtn.type = 'button';
+      speedBtn.className = 'head-media-btn voice-speed-btn';
+      speedBtn.title = '切換語音播放速度（1.0x / 1.2x 加速 20%）';
+      speedBtn.textContent = '1.0x';
+      actions.appendChild(speedBtn);
+    } else {
+      voiceBtn.className = 'head-media-btn voice-page-btn is-disabled';
+      voiceBtn.disabled = true;
+      voiceBtn.title = '本頁語音講解（錄製中，即將上線）';
+      voiceBtn.innerHTML = '🎙️ 語音講解 <span class="soon-chip">待上線</span>';
+      actions.appendChild(voiceBtn);
+    }
 
     head.appendChild(actions);
   });
 
-  // 0. Natural Voice Explanation Player (Prof & TA MP3s)
+  // 0. Natural Voice Explanation Player (Prof & TA MP3s: Pause/Resume, 1.0x/1.2x, 80% Completion)
   let currentAudio = null;
   let activeVoiceBtn = null;
+  let voiceRate = 1.0;
+  try {
+    const savedRate = parseFloat(localStorage.getItem('nlh_py_voice_rate') || '1.0');
+    if (savedRate === 1.2) voiceRate = 1.2;
+  } catch (_) {}
+
+  function syncSpeedButtons() {
+    const label = voiceRate === 1.2 ? '1.2x' : '1.0x';
+    document.querySelectorAll('.voice-speed-btn').forEach(b => {
+      b.textContent = label;
+      b.classList.toggle('is-fast', voiceRate === 1.2);
+    });
+  }
+  syncSpeedButtons();
+
+  function toggleVoiceSpeed() {
+    voiceRate = voiceRate === 1.0 ? 1.2 : 1.0;
+    try { localStorage.setItem('nlh_py_voice_rate', String(voiceRate)); } catch (_) {}
+    syncSpeedButtons();
+    if (currentAudio) {
+      try { currentAudio.playbackRate = voiceRate; } catch (_) {}
+    }
+  }
+
+  function isVoiceDone(btn) {
+    return !!(btn && btn.dataset.iid && typeof completedInteractions !== 'undefined' && completedInteractions.has(btn.dataset.iid));
+  }
+
+  function setVoiceIdleLabel(btn) {
+    if (!btn) return;
+    const baseLbl = btn.getAttribute('data-label') || btn.textContent;
+    const done = isVoiceDone(btn);
+    btn.classList.toggle('is-done', done);
+    btn.textContent = done ? `${baseLbl} ✓` : baseLbl;
+  }
+
+  function refreshAllVoiceDoneUI() {
+    document.querySelectorAll('.voice-btn[data-audio-id]').forEach(btn => {
+      if (btn !== activeVoiceBtn) setVoiceIdleLabel(btn);
+    });
+  }
 
   function stopVoice() {
     if (currentAudio) {
@@ -70,9 +144,8 @@
       currentAudio = null;
     }
     if (activeVoiceBtn) {
-      activeVoiceBtn.classList.remove('playing');
-      const baseLbl = activeVoiceBtn.getAttribute('data-label');
-      if (baseLbl) activeVoiceBtn.textContent = baseLbl;
+      activeVoiceBtn.classList.remove('playing', 'paused');
+      setVoiceIdleLabel(activeVoiceBtn);
       activeVoiceBtn = null;
     }
   }
@@ -80,10 +153,28 @@
   function toggleVoice(btn) {
     const id = btn.getAttribute('data-audio-id');
     if (!id) return;
+
+    // Clicking the currently active button toggles Pause <-> Resume without resetting progress
     if (activeVoiceBtn === btn && currentAudio) {
-      stopVoice();
+      const pct = currentAudio.duration > 0
+        ? Math.min(100, Math.round((currentAudio.currentTime / currentAudio.duration) * 100))
+        : 0;
+      const mark = isVoiceDone(btn) ? ' ✓' : '';
+      if (!currentAudio.paused) {
+        currentAudio.pause();
+        btn.classList.remove('playing');
+        btn.classList.add('paused');
+        btn.textContent = `▶ 繼續 · ${pct}%${mark}`;
+      } else {
+        currentAudio.playbackRate = voiceRate;
+        btn.classList.remove('paused');
+        btn.classList.add('playing');
+        btn.textContent = `⏸ 暫停 · ${pct}%${mark}`;
+        currentAudio.play().catch(() => stopVoice());
+      }
       return;
     }
+
     stopVoice();
     const map = window.PY_AUDIO_MAP || {};
     let fname = map[id];
@@ -97,13 +188,38 @@
       fname = map[id + '_' + gender] || map[id + '_f'];
     }
     if (!fname) return;
-    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent.replace(/\s*✓$/, ''));
     const audio = new Audio('../audio/' + fname);
+    audio.playbackRate = voiceRate;
     currentAudio = audio;
     activeVoiceBtn = btn;
+    btn.classList.remove('paused');
     btn.classList.add('playing');
-    btn.textContent = '⏹ 停止講解';
-    audio.onended = audio.onerror = () => {
+    btn.textContent = `⏸ 暫停 · 0%${isVoiceDone(btn) ? ' ✓' : ''}`;
+
+    const updateProgress = () => {
+      if (currentAudio !== audio || !audio.duration || !isFinite(audio.duration)) return;
+      const pct = Math.min(100, Math.round((audio.currentTime / audio.duration) * 100));
+      if (pct >= 80 && btn.dataset.iid && !completedInteractions.has(btn.dataset.iid)) {
+        recordInteraction(btn.dataset.iid);
+        btn.classList.add('is-done');
+      }
+      const mark = isVoiceDone(btn) ? ' ✓' : '';
+      if (!audio.paused) {
+        btn.textContent = `⏸ 暫停 · ${pct}%${mark}`;
+      }
+    };
+
+    audio.addEventListener('timeupdate', updateProgress);
+    audio.onended = () => {
+      if (currentAudio === audio) {
+        if (btn.dataset.iid && !completedInteractions.has(btn.dataset.iid)) {
+          recordInteraction(btn.dataset.iid);
+        }
+        stopVoice();
+      }
+    };
+    audio.onerror = () => {
       if (currentAudio === audio) stopVoice();
     };
     audio.play().catch(() => stopVoice());
@@ -111,6 +227,203 @@
 
   // 1. Live Python Code Runner & Step-by-Step Debugger
   const runnerStates = new WeakMap();
+  const useFloatingOutput = document.body.getAttribute('data-floating-output') !== '0';
+
+  // Floating Output Dock (Option A: non-overlapping terminal popup)
+  let floatDock = null;
+  let floatDragged = false;
+  let floatActiveRunner = null;
+
+  function ensureFloatDock() {
+    if (floatDock) return floatDock;
+    const el = document.createElement('div');
+    el.id = 'pyFloatingOut';
+    el.className = 'py-float-dock';
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', '程式執行輸出視窗');
+    el.innerHTML = `
+      <div class="py-float-head" title="可拖曳移動位置">
+        <div class="py-float-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="py-float-fname">output</span>
+          <span class="py-float-badge">▶ 執行結果</span>
+        </div>
+        <div class="py-float-head-btns">
+          <button type="button" class="py-float-step-btn" data-step-dir="-1" title="上一步">◀</button>
+          <button type="button" class="py-float-step-btn" data-step-dir="1" title="下一步">▶</button>
+          <button type="button" class="py-float-close" aria-label="關閉輸出視窗" title="關閉（Esc）">✕</button>
+        </div>
+      </div>
+      <div class="py-float-body">
+        <div class="py-float-zone py-float-note-zone">
+          <span class="py-float-sec-label">💡 步驟說明</span>
+          <div class="py-float-note"></div>
+        </div>
+        <div class="py-float-zone py-float-vars-zone">
+          <span class="py-float-sec-label">📦 變數狀態 <span class="py-float-scope-tag"></span></span>
+          <div class="py-float-vars"></div>
+        </div>
+        <div class="py-float-zone py-float-console-zone">
+          <span class="py-float-sec-label">🖥️ 螢幕輸出</span>
+          <div class="py-float-console"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(el);
+
+    el.querySelectorAll('.py-float-step-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!floatActiveRunner) return;
+        const dir = parseInt(btn.getAttribute('data-step-dir') || '1', 10);
+        const steps = getRunnerSteps(floatActiveRunner);
+        if (!steps.length) return;
+        const cur = runnerStates.has(floatActiveRunner) ? runnerStates.get(floatActiveRunner) : -1;
+        const nextIdx = Math.max(0, Math.min(steps.length - 1, cur + dir));
+        renderStep(floatActiveRunner, nextIdx);
+      });
+    });
+
+    el.querySelector('.py-float-close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeFloatDock();
+    });
+
+    // Pointer drag on header
+    const head = el.querySelector('.py-float-head');
+    let dragStart = null;
+    head.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.py-float-close')) return;
+      const rect = el.getBoundingClientRect();
+      dragStart = { x: e.clientX, y: e.clientY, left: rect.left, top: rect.top };
+      head.setPointerCapture(e.pointerId);
+      el.classList.add('dragging');
+    });
+    head.addEventListener('pointermove', (e) => {
+      if (!dragStart) return;
+      floatDragged = true;
+      const nx = Math.max(8, Math.min(window.innerWidth - el.offsetWidth - 8, dragStart.left + (e.clientX - dragStart.x)));
+      const ny = Math.max(54, Math.min(window.innerHeight - el.offsetHeight - 54, dragStart.top + (e.clientY - dragStart.y)));
+      el.style.left = nx + 'px';
+      el.style.top = ny + 'px';
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+    });
+    const endDrag = () => {
+      if (!dragStart) return;
+      dragStart = null;
+      el.classList.remove('dragging');
+    };
+    head.addEventListener('pointerup', endDrag);
+    head.addEventListener('pointercancel', endDrag);
+
+    floatDock = el;
+    return el;
+  }
+
+  function closeFloatDock() {
+    if (!floatDock) return;
+    floatDock.classList.remove('open');
+    floatDragged = false;
+    floatActiveRunner = null;
+    floatDock.style.left = '';
+    floatDock.style.top = '';
+    floatDock.style.right = '';
+    floatDock.style.bottom = '';
+    floatDock.style.width = '';
+    floatDock.style.maxHeight = '';
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function showFloatDock(runner, { badge, noteText, localsObj, changedList, varsList, scopeLabel, consoleText, showStepNav }) {
+    const el = ensureFloatDock();
+    const fnameEl = runner.querySelector('.py-dots span:last-child');
+    el.querySelector('.py-float-fname').textContent = fnameEl ? fnameEl.textContent : 'output';
+    el.querySelector('.py-float-badge').textContent = badge || '▶ 執行結果';
+    el.querySelectorAll('.py-float-step-btn').forEach(b => {
+      b.style.display = showStepNav ? 'inline-flex' : 'none';
+    });
+
+    const noteZone = el.querySelector('.py-float-note-zone');
+    const noteEl = el.querySelector('.py-float-note');
+    if (noteText) {
+      noteEl.textContent = noteText;
+      noteZone.classList.add('show');
+    } else {
+      noteEl.textContent = '';
+      noteZone.classList.remove('show');
+    }
+
+    const varsZone = el.querySelector('.py-float-vars-zone');
+    const varsEl = el.querySelector('.py-float-vars');
+    const scopeTag = el.querySelector('.py-float-scope-tag');
+    if (scopeTag) scopeTag.textContent = scopeLabel || '';
+
+    if (localsObj && typeof localsObj === 'object') {
+      const entries = Object.entries(localsObj);
+      const changedSet = new Set(changedList || []);
+      if (entries.length) {
+        varsEl.innerHTML = entries.map(([k, v]) => {
+          const chgCls = changedSet.has(k) ? ' is-changed' : '';
+          return `<span class="var-item${chgCls}"><span class="var-k">${escHtml(k)}</span><span class="var-eq">=</span><span class="var-v">${escHtml(v)}</span></span>`;
+        }).join('');
+      } else {
+        varsEl.innerHTML = '<span class="var-empty">（尚無已建立的變數）</span>';
+      }
+      varsZone.classList.add('show');
+    } else if (Array.isArray(varsList) && varsList.length) {
+      varsEl.innerHTML = varsList
+        .map(v => '<span class="var-pill">' + escHtml(v) + '</span>')
+        .join('');
+      varsZone.classList.add('show');
+    } else {
+      varsEl.innerHTML = '';
+      varsZone.classList.remove('show');
+    }
+
+    const conEl = el.querySelector('.py-float-console');
+    conEl.textContent = consoleText || '(尚未輸出任何文字)';
+    el.querySelector('.py-float-console-zone').classList.add('show');
+
+    // Align to the bottom of the opposite card in .manga-split (e.g., Prof/TA panel on the left)
+    if (!floatDragged || floatActiveRunner !== runner) {
+      floatDragged = false;
+      el.style.left = '';
+      el.style.top = '';
+      el.style.right = '';
+      el.style.bottom = '';
+      el.style.width = '';
+      el.classList.remove('dock-left', 'dock-right');
+
+      const split = runner.closest('.manga-split');
+      const sibling = split
+        ? Array.from(split.children).find(ch => !ch.contains(runner))
+        : null;
+
+      if (sibling && window.innerWidth > 900) {
+        const sr = sibling.getBoundingClientRect();
+        const bottomGap = Math.max(58, window.innerHeight - sr.bottom);
+        el.style.left = Math.round(sr.left) + 'px';
+        el.style.width = Math.round(sr.width) + 'px';
+        el.style.bottom = Math.round(bottomGap) + 'px';
+        el.style.maxHeight = Math.max(180, Math.round(sr.height)) + 'px';
+        el.style.right = 'auto';
+        el.style.top = 'auto';
+      } else {
+        el.style.maxHeight = '52vh';
+        const rect = runner.getBoundingClientRect();
+        const runnerCenterX = rect.left + rect.width / 2;
+        const dockOnLeft = runnerCenterX > window.innerWidth * 0.48;
+        el.classList.toggle('dock-left', dockOnLeft);
+        el.classList.toggle('dock-right', !dockOnLeft);
+      }
+    }
+    floatActiveRunner = runner;
+    el.classList.add('open');
+  }
 
   function getRunnerSteps(runner) {
     try {
@@ -122,7 +435,13 @@
 
   function resetRunner(runner) {
     runnerStates.set(runner, -1);
-    runner.querySelectorAll('.code-line').forEach(l => l.classList.remove('hl'));
+    runner.querySelectorAll('.code-line').forEach(l => l.classList.remove('hl', 'hl-prev'));
+    const codeBox = runner.querySelector('.py-code-lines');
+    if (codeBox) codeBox.scrollTo({ top: 0, behavior: 'smooth' });
+    if (useFloatingOutput) {
+      if (floatActiveRunner === runner) closeFloatDock();
+      return;
+    }
     const st = runner.querySelector('.py-state-bar');
     const con = runner.querySelector('.py-console');
     if (st) { st.classList.remove('show'); st.innerHTML = ''; }
@@ -135,22 +454,69 @@
     if (stepIdx >= steps.length) stepIdx = 0;
     runnerStates.set(runner, stepIdx);
     const s = steps[stepIdx];
+    const isRealTrace = s && typeof s.locals === 'object' && s.locals !== null;
 
+    let activeLineEl = null;
     runner.querySelectorAll('.code-line').forEach((lineEl, i) => {
-      lineEl.classList.toggle('hl', (i + 1) === s.line);
+      const lno = i + 1;
+      const isHit = s.line > 0 && lno === s.line;
+      const isPrev = isRealTrace && s.prevLine > 0 && lno === s.prevLine && !isHit;
+      lineEl.classList.toggle('hl', isHit);
+      lineEl.classList.toggle('hl-prev', isPrev);
+      if (isHit) activeLineEl = lineEl;
     });
+    if (activeLineEl) {
+      const codeBox = runner.querySelector('.py-code-lines');
+      if (codeBox && codeBox.scrollHeight > codeBox.clientHeight) {
+        const targetTop = activeLineEl.offsetTop - codeBox.offsetTop - (codeBox.clientHeight / 2) + (activeLineEl.offsetHeight / 2);
+        codeBox.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+      }
+    }
+
+    if (useFloatingOutput) {
+      if (isRealTrace) {
+        const badgeTxt = s.done
+          ? `✅ 執行完畢（共 ${steps.length - 1} 步）`
+          : `👣 第 ${stepIdx + 1}/${steps.length - 1} 步 · 即將執行 L${s.line}`;
+        const scopeLabel = s.func ? `（${s.func}() 區域）` : '（主程式）';
+        showFloatDock(runner, {
+          badge: badgeTxt,
+          noteText: s.note || '',
+          localsObj: s.locals,
+          changedList: s.changed || [],
+          scopeLabel,
+          consoleText: s.stdout || '',
+          showStepNav: true
+        });
+      } else {
+        const outLines = [];
+        for (let i = 0; i <= stepIdx; i++) {
+          if (steps[i].out) outLines.push(steps[i].out);
+        }
+        showFloatDock(runner, {
+          badge: `👣 步驟 ${stepIdx + 1}/${steps.length}`,
+          noteText: s.note || `執行第 ${s.line} 行`,
+          varsList: s.vars || [],
+          consoleText: outLines.join('\n'),
+          showStepNav: true
+        });
+      }
+      return;
+    }
+
+    const varsHtml = (s.vars || []).map(v => '<span class="var-pill">' + v + '</span>').join('');
+    const stateHtml = '<span>👣 步驟 ' + (stepIdx + 1) + '/' + steps.length + '：' + (s.note || '') + '</span>' + varsHtml;
+    const outLines = [];
+    for (let i = 0; i <= stepIdx; i++) {
+      if (steps[i].out) outLines.push(steps[i].out);
+    }
     const st = runner.querySelector('.py-state-bar');
     if (st) {
-      const varsHtml = (s.vars || []).map(v => '<span class="var-pill">' + v + '</span>').join('');
-      st.innerHTML = '<span>👣 步驟 ' + (stepIdx + 1) + '/' + steps.length + '：' + (s.note || '') + '</span>' + varsHtml;
+      st.innerHTML = stateHtml;
       st.classList.add('show');
     }
     const con = runner.querySelector('.py-console');
     if (con) {
-      const outLines = [];
-      for (let i = 0; i <= stepIdx; i++) {
-        if (steps[i].out) outLines.push(steps[i].out);
-      }
       if (outLines.length) {
         con.textContent = outLines.join('\n');
         con.classList.add('show');
@@ -163,18 +529,45 @@
   function runFull(runner) {
     const steps = getRunnerSteps(runner);
     const fullOut = runner.getAttribute('data-output') || '';
-    runner.querySelectorAll('.code-line').forEach(l => l.classList.remove('hl'));
+    runner.querySelectorAll('.code-line').forEach(l => l.classList.remove('hl', 'hl-prev'));
+    const lastStep = steps.length ? steps[steps.length - 1] : null;
+    const isRealTrace = lastStep && typeof lastStep.locals === 'object' && lastStep.locals !== null;
+    const consoleText = fullOut || (isRealTrace ? (lastStep.stdout || '') : steps.filter(s => s.out).map(s => s.out).join('\n')) || '(無輸出)';
+    runnerStates.set(runner, steps.length - 1);
+    if (useFloatingOutput) {
+      if (isRealTrace) {
+        showFloatDock(runner, {
+          badge: '▶ 執行結果',
+          noteText: '✅ 執行完成！點「👣 逐步追蹤」可像 IDE 一樣在每行執行前單步檢視變數',
+          localsObj: lastStep.locals,
+          changedList: [],
+          scopeLabel: '（最終狀態）',
+          consoleText,
+          showStepNav: steps.length > 0
+        });
+      } else {
+        const lastVars = lastStep && Array.isArray(lastStep.vars) ? lastStep.vars : [];
+        showFloatDock(runner, {
+          badge: '▶ 執行結果',
+          noteText: '✅ 執行完成！可點「👣 逐步追蹤」逐行觀察變數變化',
+          varsList: lastVars,
+          consoleText,
+          showStepNav: steps.length > 0
+        });
+      }
+      return;
+    }
+    const stateHtml = '<span>✅ 執行完成！可點「👣 逐步追蹤」觀察每一行變數變化</span>';
     const st = runner.querySelector('.py-state-bar');
     if (st) {
-      st.innerHTML = '<span>✅ 執行完成！可點「👣 逐步追蹤」觀察每一行變數變化</span>';
+      st.innerHTML = stateHtml;
       st.classList.add('show');
     }
     const con = runner.querySelector('.py-console');
     if (con) {
-      con.textContent = fullOut || steps.filter(s => s.out).map(s => s.out).join('\n') || '(無輸出)';
+      con.textContent = consoleText;
       con.classList.add('show');
     }
-    runnerStates.set(runner, steps.length - 1);
   }
 
   // 2. Upgraded Interactive Line-by-Line Code Inspector Modal
@@ -321,6 +714,7 @@
   allQuizzes.forEach((q, i) => { q.dataset.iid = 'quiz-' + i; });
   const allVoices = Array.from(document.querySelectorAll('.voice-btn[data-audio-id]'));
   allVoices.forEach((v, i) => { v.dataset.iid = 'voice-' + i; });
+  refreshAllVoiceDoneUI();
   const allYtTriggers = Array.from(document.querySelectorAll('.yt-video-trigger[data-yt-id]'));
   allYtTriggers.forEach((y, i) => { y.dataset.iid = 'yt-' + i; });
 
@@ -336,9 +730,68 @@
   const TOTAL_CHECK_ACTS = allRevealCards.length + allRevealPills.length + allQuizzes.length;
   const TOTAL_INTERACTIVE = TOTAL_SLIDES + TOTAL_CODE_ACTS + TOTAL_YT_ACTS + TOTAL_VOICE_ACTS + TOTAL_CHECK_ACTS;
 
+  const CHAPTER_PROGRESS_KEY = 'nlh_py_chapter_progress_v1';
+  const ACTIVE_TOTAL = TOTAL_CODE_ACTS + TOTAL_YT_ACTS + TOTAL_VOICE_ACTS + TOTAL_CHECK_ACTS;
+
+  function computeChapterMetrics() {
+    const validIds = Array.from(completedInteractions);
+    const doneSlides = Math.min(TOTAL_SLIDES, validIds.filter(x => x.startsWith('slide-')).length);
+    const doneCode = Math.min(TOTAL_CODE_ACTS, validIds.filter(x => x.startsWith('runner-')).length);
+    const doneYt = Math.min(TOTAL_YT_ACTS, validIds.filter(x => x.startsWith('yt-')).length);
+    const doneVoice = Math.min(TOTAL_VOICE_ACTS, validIds.filter(x => x.startsWith('voice-')).length);
+    const doneCheck = Math.min(TOTAL_CHECK_ACTS, validIds.filter(x => x.startsWith('rcard-') || x.startsWith('rpill-') || x.startsWith('quiz-')).length);
+    const doneActive = Math.min(ACTIVE_TOTAL, doneCode + doneYt + doneVoice + doneCheck);
+    const doneTotal = Math.min(TOTAL_INTERACTIVE, doneSlides + doneActive);
+
+    const slidePctExact = TOTAL_SLIDES ? Math.min(100, (doneSlides / TOTAL_SLIDES) * 100) : 100;
+    const activePctExact = ACTIVE_TOTAL ? Math.min(100, (doneActive / ACTIVE_TOTAL) * 100) : slidePctExact;
+    // Weighted progress: 20% page reading + 80% active interactions (code, quiz, reveal, media)
+    const rawPct = ACTIVE_TOTAL > 0
+      ? (slidePctExact * 0.2 + activePctExact * 0.8)
+      : slidePctExact;
+    const rawPctInt = Math.round(rawPct);
+    const score100 = Math.min(100, Math.round((rawPct / 90) * 100));
+    // Dual completion threshold: read >= 80% slides AND complete >= 70% active interactions
+    const completed = slidePctExact >= 80 && activePctExact >= 70;
+    const perfect = completed && score100 >= 100;
+    return {
+      doneSlides, doneCode, doneYt, doneVoice, doneCheck, doneActive, doneTotal,
+      slidePct: Math.round(slidePctExact),
+      activePct: Math.round(activePctExact),
+      rawPct, rawPctInt, score100, completed, perfect
+    };
+  }
+
+  function syncChapterProgressSummary() {
+    if (TOTAL_INTERACTIVE <= 0) return;
+    const m = computeChapterMetrics();
+    try {
+      const all = JSON.parse(localStorage.getItem(CHAPTER_PROGRESS_KEY) || '{}');
+      all[curFileForStats] = {
+        file: curFileForStats,
+        doneSlides: m.doneSlides,
+        totalSlides: TOTAL_SLIDES,
+        doneActive: m.doneActive,
+        totalActive: ACTIVE_TOTAL,
+        doneTotal: m.doneTotal,
+        totalInteractive: TOTAL_INTERACTIVE,
+        slidePct: m.slidePct,
+        activePct: m.activePct,
+        rawPct: m.rawPctInt,
+        score100: m.score100,
+        completed: m.completed,
+        perfect: m.perfect,
+        updatedAt: Date.now()
+      };
+      localStorage.setItem(CHAPTER_PROGRESS_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+
   function saveStats() {
     try { localStorage.setItem(STATS_KEY, JSON.stringify(Array.from(completedInteractions))); } catch (_) {}
+    syncChapterProgressSummary();
   }
+  syncChapterProgressSummary();
 
   function getSlideStatus(idx) {
     const s = slides[idx];
@@ -482,24 +935,14 @@
 
   function renderChapterStats() {
     if (!badgeSlideBody || TOTAL_INTERACTIVE <= 0) return;
-    const validIds = Array.from(completedInteractions);
-    const doneSlides = validIds.filter(x => x.startsWith('slide-')).length;
-    const doneCode = validIds.filter(x => x.startsWith('runner-')).length;
-    const doneYt = validIds.filter(x => x.startsWith('yt-')).length;
-    const doneVoice = validIds.filter(x => x.startsWith('voice-')).length;
-    const doneCheck = validIds.filter(x => x.startsWith('rcard-') || x.startsWith('rpill-') || x.startsWith('quiz-')).length;
-    const doneTotal = Math.min(TOTAL_INTERACTIVE, doneSlides + doneCode + doneYt + doneVoice + doneCheck);
-
-    // 90% overall interaction -> full 100 score!
-    const rawPct = Math.min(100, (doneTotal / TOTAL_INTERACTIVE) * 100);
-    const rawPctInt = Math.round(rawPct);
-    const score100 = Math.min(100, Math.round((rawPct / 90) * 100));
+    const m = computeChapterMetrics();
+    const { doneSlides, doneCode, doneYt, doneVoice, doneCheck, rawPctInt, score100, completed, perfect } = m;
 
     const ytInfo = getYtSummary();
 
     // Build distinct Badges for each interaction type present in this chapter
     const badges = [];
-    const slidePct = TOTAL_SLIDES ? Math.round((doneSlides / TOTAL_SLIDES) * 100) : 100;
+    const slidePct = m.slidePct;
     badges.push({
       icon: '📖',
       cA: '#2dd4bf', cB: '#0f766e',
@@ -521,21 +964,6 @@
       });
     }
 
-    if (TOTAL_YT_ACTS > 0) {
-      const ytUnlocked = ytInfo.doneVideos >= ytInfo.count;
-      const secText = ytInfo.totalDurSec > 0
-        ? `實看 ${ytInfo.totalWatchedSec}s / ${ytInfo.totalDurSec}s（${ytInfo.avgPct}%）`
-        : (ytInfo.totalWatchedSec > 0 ? `實看約 ${ytInfo.totalWatchedSec}s（${ytInfo.avgPct}%）` : '尚未開始觀看（看滿 80% 解鎖）');
-      badges.push({
-        icon: '🎬',
-        cA: '#fb7185', cB: '#dc2626',
-        title: '專注觀影者',
-        unlocked: ytUnlocked,
-        pct: ytInfo.avgPct,
-        desc: secText
-      });
-    }
-
     if (TOTAL_CHECK_ACTS > 0) {
       const checkPct = Math.round((doneCheck / TOTAL_CHECK_ACTS) * 100);
       badges.push({
@@ -548,15 +976,27 @@
       });
     }
 
-    if (TOTAL_VOICE_ACTS > 0) {
-      const voicePct = Math.round((doneVoice / TOTAL_VOICE_ACTS) * 100);
+    // Unified Media Badge: Video & Voice at the exact same tier (each requires 80% playback)
+    const ytCount = allYtTriggers.length;
+    const totalMedia = ytCount + TOTAL_VOICE_ACTS;
+    if (totalMedia > 0) {
+      const doneMedia = ytInfo.doneVideos + doneVoice;
+      const mediaPct = Math.round((doneMedia / totalMedia) * 100);
+      let mediaDesc = '';
+      if (ytCount > 0 && TOTAL_VOICE_ACTS > 0) {
+        mediaDesc = `影音達標 ${doneMedia} / ${totalMedia} 項（影片 ${ytInfo.doneVideos}/${ytCount}、語音 ${doneVoice}/${TOTAL_VOICE_ACTS}，各播滿 80% 計完成，達 80% 解鎖）`;
+      } else if (TOTAL_VOICE_ACTS > 0) {
+        mediaDesc = `語音講解達標 ${doneVoice} / ${TOTAL_VOICE_ACTS} 段（每段播滿 80% 計完成，達 80% 解鎖）`;
+      } else {
+        mediaDesc = `教學影片達標 ${ytInfo.doneVideos} / ${ytCount} 部（每部看滿 80% 計完成，達 80% 解鎖）`;
+      }
       badges.push({
-        icon: '🎙️',
-        cA: '#c084fc', cB: '#7c3aed',
-        title: '聽覺專注學者',
-        unlocked: voicePct >= 50,
-        pct: voicePct,
-        desc: `收聽語音導讀 ${doneVoice} / ${TOTAL_VOICE_ACTS} 段（達 50% 解鎖）`
+        icon: '🎬',
+        cA: '#fb7185', cB: '#7c3aed',
+        title: '影音專注學者',
+        unlocked: mediaPct >= 80,
+        pct: mediaPct,
+        desc: mediaDesc
       });
     }
 
@@ -575,7 +1015,7 @@
     const sName = (cast.studentName || '宇軒').trim();
     const sNo = (cast.studentNo || '').trim().toUpperCase();
     const chCode = getChapterCode();
-    const crestTier = score100 >= 100 ? 'perfect' : (score100 >= 80 ? 'cert' : 'progress');
+    const crestTier = perfect ? 'perfect' : (completed ? 'cert' : 'progress');
     const now = new Date();
     const stampDate = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
     const ytScan = TOTAL_YT_ACTS > 0 ? ` | YT:${ytInfo.avgPct}%(${ytInfo.totalWatchedSec}s)` : '';
@@ -583,14 +1023,23 @@
 
     const CHAPTER_NEXT = {
       'py01_intro.html': { href: 'py02_basics.html', label: '前往 Ch 02：基本元素與檔案讀寫 →' },
-      'py02_basics.html': { href: 'py03_control_flow.html', label: '前往 Ch 03：流程控制與底層慣用法 →' }
+      'py02_basics.html': { href: 'py03_control_flow.html', label: '前往 Ch 03：流程控制與底層慣用法 →' },
+      'py03_control_flow.html': { href: 'py04_containers.html', label: '前往 Ch 04：資料容器（List / Tuple / Dict / Set）→' },
+      'py04_containers.html': { href: 'py05_functions_modules.html', label: '前往 Ch 05：函式與模組化設計 →' },
+      'py05_functions_modules.html': { href: 'py06_problem_solving.html', label: '前往 Ch 06：綜合實戰解題 →' },
+      'py06_problem_solving.html': { href: 'py07_system_decomposition.html', label: '前往 Ch 07：大型系統多層功能分解 →' },
+      'py07_system_decomposition.html': { href: 'py08_oop_basics.html', label: '前往 Ch 08：物件導向設計（OOP）→' },
+      'py08_oop_basics.html': { href: 'py09_oop_cafe_redesign.html', label: '前往 Ch 09：用 OOP 重構咖啡廳系統 →' },
+      'py09_oop_cafe_redesign.html': { href: 'py10_data_api.html', label: '前往 Ch 10：資料持久化與網路 API 串接 →' },
+      'py10_data_api.html': { href: 'py11_data_science.html', label: '前往 Ch 11：科學運算與資料視覺化 →' },
+      'py11_data_science.html': { href: 'py12_ai_app.html', label: '前往 Ch 12：AI 應用開發實戰 →' }
     };
     const nextInfo = CHAPTER_NEXT[curFileForStats];
 
     badgeSlideBody.innerHTML = `
       <div class="badge-split-layout">
         <div class="badge-left-panel">
-          <span class="cert-stamp">${score100 >= 100 ? '🏆 CHAPTER MASTER 100!' : (score100 >= 80 ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖')}</span>
+          <span class="cert-stamp">${perfect ? '🏆 CHAPTER MASTER 100!' : (completed ? 'CERTIFIED! 🎓' : 'IN PROGRESS 📖')}</span>
           <div class="badge-left-crest-row">
             ${renderChapterCrest(chCode, crestTier)}
             <div style="text-align:left;">
@@ -1071,7 +1520,7 @@
             <span id="ytProgStatus" style="color:#b91c1c;">尚未達標（目標 80%）</span>
           </div>
           <div class="yt-prog-bar"><div class="yt-prog-fill" id="ytProgFill" style="width:0%;"></div></div>
-          <div class="yt-prog-note" id="ytProgNote">系統以每 2 秒為單位記錄實際看過的區段（直接拉動進度條不會計分），看滿 80% 自動解鎖 🎬 專注觀影徽章！</div>
+          <div class="yt-prog-note" id="ytProgNote">系統以每 2 秒為單位記錄實際看過的區段（直接拉動進度條不會計分），看滿 80% 計入 🎬 影音專注學者徽章！</div>
         </div>
       </div>
     </div>
@@ -1100,7 +1549,7 @@
     } else if (subEl) {
       const secInfo = dur > 0 ? `（實看 ${watchedSec}s / ${Math.round(dur)}s）` : (watchedSec > 0 ? `（實看約 ${watchedSec}s）` : '');
       subEl.textContent = done
-        ? `✅ 已看 ${pct}% ${secInfo} · 🎬 專注觀影徽章已解鎖！`
+        ? `✅ 已看 ${pct}% ${secInfo} · 已達標（計入 🎬 影音專注學者徽章）`
         : `📊 目前有效觀看 ${pct}% ${secInfo} · 目標 80% 解鎖觀影徽章`;
     } else {
       btn.textContent = done ? `✅ ${base}（已看 ${pct}%）` : `🎬 ${base}（已看 ${pct}%）`;
@@ -1150,7 +1599,7 @@
         : `有效觀看進度：${pct}%`;
       if (progFill) progFill.style.width = pct + '%';
       if (progStatus) {
-        progStatus.textContent = done ? '✅ 已達標！已解鎖 🎬 專注觀影徽章' : `尚未達標（目標 ${goal}%）`;
+        progStatus.textContent = done ? '✅ 已達標！計入 🎬 影音專注學者徽章' : `尚未達標（目標 ${goal}%）`;
         progStatus.style.color = done ? '#15803d' : '#b91c1c';
       }
       updateYtTriggerLabel(btn, pct, done, watchedSec, dur);
@@ -1218,7 +1667,7 @@
         : `有效觀看進度：${pct}%`;
       if (fillEl) fillEl.style.width = pct + '%';
       if (statusEl) {
-        statusEl.textContent = done ? '✅ 已達標！已解鎖 🎬 專注觀影徽章' : `尚未達標（目標 ${goal}% 解鎖 🎬 專注觀影徽章）`;
+        statusEl.textContent = done ? '✅ 已達標！計入 🎬 影音專注學者徽章' : `尚未達標（目標 ${goal}% 計入 🎬 影音專注學者徽章）`;
         statusEl.style.color = done ? '#15803d' : '#b91c1c';
       }
       if (pct >= goal) recordInteraction(iid + '-done');
@@ -1352,10 +1801,15 @@
       openYtModal(ytBtn);
       return;
     }
+    const speedBtn = e.target.closest('.voice-speed-btn');
+    if (speedBtn) {
+      e.stopPropagation();
+      toggleVoiceSpeed();
+      return;
+    }
     const vBtn = e.target.closest('.voice-btn[data-audio-id]');
     if (vBtn) {
       e.stopPropagation();
-      recordInteraction(vBtn.dataset.iid);
       toggleVoice(vBtn);
       return;
     }
@@ -1492,11 +1946,20 @@
   const jumpBtn = document.getElementById('jumpBtn');
   const jumpMenu = document.getElementById('jumpMenu');
 
-  // Chapter navigation (Ch 01 <-> Ch 02 <-> Ch 03)
+  // Chapter navigation (Ch 01 <-> Ch 12)
   const CHAPTERS = [
     { file: 'py01_intro.html', label: 'Ch 01：導論、AI 時代與開發環境' },
     { file: 'py02_basics.html', label: 'Ch 02：基本元素、型態、字串與檔案讀寫' },
-    { file: 'py03_control_flow.html', label: 'Ch 03：流程控制與 Pythonic 底層慣用法' }
+    { file: 'py03_control_flow.html', label: 'Ch 03：流程控制與 Pythonic 底層慣用法' },
+    { file: 'py04_containers.html', label: 'Ch 04：資料容器（List / Tuple / Dict / Set）' },
+    { file: 'py05_functions_modules.html', label: 'Ch 05：函式與模組化設計' },
+    { file: 'py06_problem_solving.html', label: 'Ch 06：綜合實戰 — 拆解並解決複雜問題' },
+    { file: 'py07_system_decomposition.html', label: 'Ch 07：大型系統拆解 — 咖啡廳點餐、庫存與會員系統' },
+    { file: 'py08_oop_basics.html', label: 'Ch 08：物件導向設計（OOP）' },
+    { file: 'py09_oop_cafe_redesign.html', label: 'Ch 09：OOP 系統重構 — 重解 Ch 07 咖啡廳系統' },
+    { file: 'py10_data_api.html', label: 'Ch 10：資料持久化（JSON/CSV）與網路 API 串接' },
+    { file: 'py11_data_science.html', label: 'Ch 11：科學運算與資料視覺化（NumPy / Pandas / Matplotlib）' },
+    { file: 'py12_ai_app.html', label: 'Ch 12：AI 應用開發實戰（Gemini SDK / 驗證防線 / Mock 測試）' }
   ];
   const curFile = (location.pathname.split('/').pop() || '').trim();
   const chIdx = CHAPTERS.findIndex(c => c.file === curFile);
@@ -1535,14 +1998,58 @@
     });
   }
 
+  function autoCompactBubblesOnSlide(slide) {
+    if (!slide) return;
+    const panel = slide.querySelector('.manga-split > .panel');
+    if (!panel) return;
+    const bubble = panel.querySelector('.comic-bubble');
+    const avatar = panel.querySelector('.cast-avatar');
+    if (!bubble || bubble.dataset.userToggled === '1') return;
+
+    // Reset first to measure true natural height with avatar & bubble visible
+    if (avatar) avatar.classList.remove('is-hidden-tight');
+    bubble.classList.remove('is-collapsed');
+    let toggleBtn = panel.querySelector('.bubble-toggle-btn');
+    if (toggleBtn) toggleBtn.style.display = 'none';
+
+    // Step 1: Only if the slide actually overflows, hide the left panel avatar first
+    if (slide.scrollHeight > slide.clientHeight + 8 && avatar) {
+      avatar.classList.add('is-hidden-tight');
+    }
+
+    // Step 2: Only if it STILL overflows after hiding avatar, collapse the bubble into a click pill
+    if (slide.scrollHeight > slide.clientHeight + 8) {
+      const roleEl = bubble.querySelector('.cast-name[data-role]');
+      const role = roleEl ? roleEl.getAttribute('data-role') : 'prof';
+      const who = role === 'ta' ? '助教' : '老師';
+      if (!toggleBtn) {
+        toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'bubble-toggle-btn' + (role === 'ta' ? ' is-ta' : '');
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bubble.dataset.userToggled = '1';
+          const collapsed = bubble.classList.toggle('is-collapsed');
+          toggleBtn.textContent = collapsed ? `💬 點擊看${who}說明 ▾` : `💬 收起${who}說明 ▴`;
+        });
+        bubble.parentNode.insertBefore(toggleBtn, bubble);
+      }
+      bubble.classList.add('is-collapsed');
+      toggleBtn.textContent = `💬 點擊看${who}說明 ▾`;
+      toggleBtn.style.display = 'inline-flex';
+    }
+  }
+
   function goTo(idx) {
     if (idx < 0) idx = 0;
     if (idx >= slides.length) idx = slides.length - 1;
     stopVoice();
+    closeFloatDock();
     pauseAllInlineYt();
     modal.classList.remove('open');
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     current = idx;
+    requestAnimationFrame(() => autoCompactBubblesOnSlide(slides[current]));
     mountInlineYtOnSlide(slides[current]);
     if (counterEl) counterEl.textContent = (current + 1) + ' / ' + slides.length;
     if (progressFill) progressFill.style.width = (((current + 1) / slides.length) * 100) + '%';
@@ -1574,6 +2081,7 @@
     if (e.key === 'Escape') {
       if (ytModal.classList.contains('open')) closeYtModal();
       else if (modal.classList.contains('open')) modal.classList.remove('open');
+      else if (floatDock && floatDock.classList.contains('open')) closeFloatDock();
       else window.location.href = '../index.html';
       return;
     }
