@@ -1806,6 +1806,135 @@
   }
   initRevealDecks();
 
+  // 2.65 Tabbed Quiz Pack Transformer (turns 4-in-1 quiz-pack slides into clean Tabs)
+  function initQuizPackTabs() {
+    document.querySelectorAll('section.slide[data-quiz-pack]').forEach(slide => {
+      const body = slide.querySelector('.slide-body');
+      if (!body || body.dataset.qpTabbed === '1') return;
+      const grid = body.firstElementChild;
+      if (!grid) return;
+      const panels = Array.from(grid.children).filter(el => el.querySelector('.quiz-box'));
+      if (panels.length < 2) return;
+      body.dataset.qpTabbed = '1';
+
+      const tabBar = document.createElement('div');
+      tabBar.className = 'qp-tab-bar';
+      const stageWrap = document.createElement('div');
+      stageWrap.className = 'qp-stage';
+      const navRow = document.createElement('div');
+      navRow.className = 'qp-nav-row';
+      const prevQ = document.createElement('button');
+      prevQ.type = 'button';
+      prevQ.className = 'tb-btn';
+      prevQ.textContent = '← 上一題';
+      const nextQ = document.createElement('button');
+      nextQ.type = 'button';
+      nextQ.className = 'tb-btn primary';
+      nextQ.textContent = '下一題 →';
+      navRow.appendChild(prevQ);
+      navRow.appendChild(nextQ);
+
+      let activeQ = 0;
+      const tabBtns = [];
+
+      function showQ(idx, fromUser) {
+        activeQ = Math.max(0, Math.min(panels.length - 1, idx));
+        panels.forEach((p, i) => p.classList.toggle('active', i === activeQ));
+        tabBtns.forEach((b, i) => b.classList.toggle('active', i === activeQ));
+        prevQ.disabled = activeQ === 0;
+        nextQ.disabled = activeQ === panels.length - 1;
+        if (fromUser) hideQuizToast();
+      }
+
+      panels.forEach((p, i) => {
+        p.classList.add('qp-panel-item');
+        stageWrap.appendChild(p);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qp-tab-btn';
+        btn.textContent = `第 ${i + 1} 題`;
+        btn.dataset.qidx = String(i);
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showQ(i, true);
+        });
+        tabBar.appendChild(btn);
+        tabBtns.push(btn);
+
+        const qbox = p.querySelector('.quiz-box');
+        if (qbox && qbox.dataset.iid) {
+          btn.dataset.quizIid = qbox.dataset.iid;
+        }
+      });
+
+      prevQ.addEventListener('click', (e) => { e.stopPropagation(); showQ(activeQ - 1, true); });
+      nextQ.addEventListener('click', (e) => { e.stopPropagation(); showQ(activeQ + 1, true); });
+
+      grid.remove();
+      body.insertBefore(tabBar, body.firstChild);
+      body.appendChild(stageWrap);
+      body.appendChild(navRow);
+      showQ(0, false);
+    });
+  }
+  initQuizPackTabs();
+
+  function refreshQuizPackTabs() {
+    document.querySelectorAll('.qp-tab-btn[data-quiz-iid]').forEach(btn => {
+      const solved = completedInteractions.has(btn.dataset.quizIid);
+      const idx = parseInt(btn.dataset.qidx || '0', 10) + 1;
+      btn.classList.toggle('is-solved', solved);
+      btn.textContent = solved ? `第 ${idx} 題 ✓` : `第 ${idx} 題`;
+    });
+  }
+  refreshQuizPackTabs();
+
+  // 2.66 Traditional PowerPoint-style Progressive Reveal (clean whitespace, Space / → advances)
+  function getStepItems(slide) {
+    if (!slide) return [];
+    const mode = slide.getAttribute('data-step-reveal');
+    if (mode === 'panels') return Array.from(slide.querySelectorAll('.manga-grid-2 > .panel'));
+    if (mode === 'qa') return Array.from(slide.querySelectorAll('.qa-stack > .qa-card'));
+    return [];
+  }
+
+  function initStepReveals() {
+    slides.forEach(slide => {
+      const items = getStepItems(slide);
+      if (items.length > 1) {
+        items.forEach((el, i) => {
+          if (i === 0) el.classList.add('step-shown');
+          else el.classList.add('step-hidden');
+        });
+      }
+    });
+  }
+  initStepReveals();
+
+  function advanceSlideOrStep() {
+    const curSlide = slides[current];
+    if (curSlide) {
+      const mode = curSlide.getAttribute('data-step-reveal');
+      if (mode === 'panels' || mode === 'qa') {
+        const nextHidden = getStepItems(curSlide).find(el => el.classList.contains('step-hidden'));
+        if (nextHidden) {
+          nextHidden.classList.remove('step-hidden');
+          nextHidden.classList.add('step-shown');
+          return;
+        }
+      } else if (mode === 'pills') {
+        const nextPill = Array.from(curSlide.querySelectorAll('.reveal-pill')).find(p => !p.classList.contains('revealed'));
+        if (nextPill) {
+          nextPill.textContent = nextPill.getAttribute('data-answer') || nextPill.textContent;
+          nextPill.classList.add('revealed');
+          recordInteraction(nextPill.dataset.iid);
+          return;
+        }
+      }
+    }
+    goTo(current + 1);
+  }
+
   // 3. Global click bindings
   document.addEventListener('click', (e) => {
     const ytBtn = e.target.closest('.yt-video-trigger[data-yt-id]');
@@ -1878,6 +2007,7 @@
       if (chosen === ans) {
         opt.classList.add('correct');
         recordInteraction(box.dataset.iid);
+        refreshQuizPackTabs();
         showQuizToast('ok', '✅ <strong>答對了！</strong> ' + explain);
       } else {
         opt.classList.add('wrong');
@@ -1949,8 +2079,8 @@
     sideNextBtn.type = 'button';
     sideNextBtn.className = 'side-nav-btn side-next';
     sideNextBtn.innerHTML = '&#8250;';
-    sideNextBtn.title = '下一頁 (→)';
-    sideNextBtn.addEventListener('click', () => goTo(current + 1));
+    sideNextBtn.title = '下一頁 / 顯示下一項 (→)';
+    sideNextBtn.addEventListener('click', () => advanceSlideOrStep());
     stage.appendChild(sideNextBtn);
   }
 
@@ -2167,7 +2297,7 @@
       return;
     }
     if (modal.classList.contains('open') || ytModal.classList.contains('open') || infoModal.classList.contains('open')) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); advanceSlideOrStep(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
     else if (e.key === 'd' || e.key === 'D') { if (themeBtn) themeBtn.click(); }
     else if (e.key === 'p' || e.key === 'P') {
