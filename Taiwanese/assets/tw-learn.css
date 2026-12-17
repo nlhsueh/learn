@@ -19,12 +19,13 @@
 html, body {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100%;
   background: var(--bg);
   color: var(--ink);
   font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   user-select: none;
   -webkit-user-select: none;
+  overflow-x: hidden;
 }
 
 /* Top Bar */
@@ -453,19 +454,152 @@ body.hide-zhuyin .tw-zhuyin { display: none; }
   gap: 12px;
 }
 
-/* Portrait Tablet / Smaller Screens */
+/* Portrait Tablet (<= 860px) */
 @media (max-width: 860px) {
-  .tw-stage { height: auto; min-height: calc(100vh - 68px - 88px); padding: 14px; }
+  .tw-topbar {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tw-stage {
+    height: auto;
+    min-height: calc(100dvh - 156px);
+    padding: 14px 14px calc(92px + env(safe-area-inset-bottom));
+    align-items: flex-start;
+  }
   .tw-card {
     grid-template-columns: 1fr;
     height: auto;
-    gap: 16px;
+    gap: 14px;
     padding: 16px;
   }
-  .tw-photo-pane { height: 42vh; min-height: 240px; }
-  .tw-actions { grid-template-columns: 1fr; }
-  .tw-nav-btn { min-width: 126px; padding: 0 14px; font-size: 1.12rem; }
+  .tw-photo-pane {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    max-height: 40vh;
+    min-height: 210px;
+  }
+  .tw-info-pane { height: auto; gap: 12px; }
+  .tw-actions { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tw-bottombar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    height: auto;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .tw-nav-btn { flex: 1; min-width: 0; min-height: 54px; padding: 0 14px; font-size: 1.12rem; }
   .tw-dots { display: none; }
-  .tw-quiz-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .tw-q-opt img { width: 88px; height: 88px; }
+  .tw-quiz-wrap { height: auto; padding: 16px; }
+  .tw-quiz-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 12px; }
+  .tw-q-opt img { width: 84px; height: 84px; }
+}
+
+/* Mobile Phones (<= 600px: iPhone / Android) */
+@media (max-width: 600px) {
+  .tw-topbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .tw-top-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tw-top-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tw-unit-title {
+    font-size: 1.02rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tw-chip-btn {
+    min-height: 38px;
+    padding: 0 11px;
+    font-size: 0.88rem;
+    border-radius: 11px;
+  }
+  .tw-counter {
+    font-size: 0.95rem;
+    padding: 4px 10px;
+    min-width: 64px;
+  }
+  .tw-stage {
+    padding: 10px 10px calc(86px + env(safe-area-inset-bottom));
+  }
+  .tw-card {
+    padding: 12px;
+    border-radius: 18px;
+    border-width: 2.5px;
+    gap: 10px;
+  }
+  .tw-photo-pane {
+    aspect-ratio: 4 / 3;
+    max-height: 34vh;
+    min-height: 180px;
+    border-radius: 14px;
+  }
+  .tw-photo-hint {
+    bottom: 8px;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+  }
+  .tw-word-box {
+    padding: 12px 12px;
+    border-radius: 14px;
+  }
+  .tw-zhuyin {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+  .tw-word {
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+    letter-spacing: 0.08em;
+  }
+  .tw-compare-btn {
+    margin-top: 8px;
+    padding: 7px 14px;
+    font-size: 1rem;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tw-sent-box {
+    padding: 12px 14px;
+    border-radius: 14px;
+    gap: 6px;
+  }
+  .tw-sent-label { font-size: 0.86rem; }
+  .tw-sent-text { font-size: 1.32rem; line-height: 1.38; }
+  .tw-sent-tw {
+    padding: 7px 10px;
+    font-size: 1.04rem;
+    border-radius: 10px;
+  }
+  .tw-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tw-act-btn {
+    min-height: 54px;
+    padding: 8px 6px;
+    font-size: 0.96rem;
+    border-radius: 13px;
+  }
+  .tw-nav-btn {
+    min-height: 50px;
+    font-size: 1.05rem;
+    border-radius: 13px;
+  }
+  .tw-quiz-title { font-size: 1.25rem; }
+  .tw-q-opt { padding: 10px 12px; gap: 12px; border-radius: 14px; }
+  .tw-q-opt img { width: 70px; height: 70px; }
+  .tw-q-opt-word { font-size: 1.6rem; }
+  .tw-q-opt-tw { font-size: 0.92rem; }
+  .tw-quiz-fb { font-size: 1.05rem; flex-wrap: wrap; }
 }
