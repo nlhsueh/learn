@@ -305,21 +305,6 @@
       try { prog = JSON.parse(localStorage.getItem('tw_progress_v1') || '{}'); } catch (_) {}
       document.querySelectorAll('.topic-card[data-tw-unit]').forEach((card) => {
         const uid = card.getAttribute('data-tw-unit');
-        const link = card.querySelector('a.start-btn[href]');
-        if (link) {
-          card.setAttribute('role', 'link');
-          card.setAttribute('tabindex', '0');
-          card.addEventListener('click', (e) => {
-            if (e.target.closest('a, button')) return;
-            window.location.href = link.getAttribute('href');
-          });
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              window.location.href = link.getAttribute('href');
-            }
-          });
-        }
         const rec = prog && prog[uid];
         card.classList.toggle('is-read', !!(rec && Number(rec.count || 0) > 0));
       });
