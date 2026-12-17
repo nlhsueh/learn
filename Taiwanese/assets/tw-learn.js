@@ -72,6 +72,7 @@
 
   let showZhuyin = localStorage.getItem('tw_show_zhuyin') !== '0';
   let autoPlay = localStorage.getItem('tw_auto_play') !== '0';
+  let slowZh = localStorage.getItem('tw_slow_zh') === '1';
 
   const stage = document.getElementById('twStage');
   const counterEl = document.getElementById('twCounter');
@@ -81,11 +82,24 @@
   const zhuyinBtn = document.getElementById('twZhuyinBtn');
   const autoBtn = document.getElementById('twAutoBtn');
 
+  let slowBtn = document.getElementById('twSlowBtn');
+  if (!slowBtn && autoBtn && autoBtn.parentElement) {
+    slowBtn = document.createElement('button');
+    slowBtn.type = 'button';
+    slowBtn.className = 'tw-chip-btn';
+    slowBtn.id = 'twSlowBtn';
+    autoBtn.parentElement.insertBefore(slowBtn, autoBtn);
+  }
+
   function syncPrefsUI() {
     document.body.classList.toggle('hide-zhuyin', !showZhuyin);
     if (zhuyinBtn) {
       zhuyinBtn.classList.toggle('active', showZhuyin);
       zhuyinBtn.textContent = showZhuyin ? '注音：開' : '注音：關';
+    }
+    if (slowBtn) {
+      slowBtn.classList.toggle('active', slowZh);
+      slowBtn.textContent = slowZh ? '🐢 更慢速' : '🐇 正常';
     }
     if (autoBtn) {
       autoBtn.classList.toggle('active', autoPlay);
@@ -99,6 +113,16 @@
       showZhuyin = !showZhuyin;
       try { localStorage.setItem('tw_show_zhuyin', showZhuyin ? '1' : '0'); } catch (_) {}
       syncPrefsUI();
+    });
+  }
+  if (slowBtn) {
+    slowBtn.addEventListener('click', () => {
+      slowZh = !slowZh;
+      try { localStorage.setItem('tw_slow_zh', slowZh ? '1' : '0'); } catch (_) {}
+      syncPrefsUI();
+      if (activeAudio && activeAudio.src && activeAudio.src.includes('_zh_')) {
+        activeAudio.playbackRate = activeAudio.src.includes('_zh_sent') ? zhSentRate() : zhWordRate();
+      }
     });
   }
   if (autoBtn) {
@@ -177,8 +201,10 @@
 
   const ZH_DEFAULT_RATE = 0.80; // Slow, clear Mandarin by default for seniors
   const TW_DEFAULT_RATE = 1.05; // Natural brisk Taiwanese Hokkien
+  function zhWordRate() { return slowZh ? 0.62 : ZH_DEFAULT_RATE; }
+  function zhSentRate() { return slowZh ? 0.58 : ZH_DEFAULT_RATE; }
 
-  // Click Chinese word / button: Mandarin word (slow) -> pause 1.0s -> Mandarin sentence (slow)
+  // Click Chinese word / button: Mandarin word -> pause 1.0s -> Mandarin sentence
   function playChineseOnly(item) {
     stopAudio();
     const myToken = playToken;
@@ -188,7 +214,7 @@
 
     if (wordBox) wordBox.classList.add('is-speaking');
 
-    playClip(item.zhWordAudio, item.zhWord, ZH_DEFAULT_RATE, () => {
+    playClip(item.zhWordAudio, item.zhWord, zhWordRate(), () => {
       if (myToken !== playToken) return;
       if (wordBox) wordBox.classList.remove('is-speaking');
       if (sentBox) sentBox.classList.add('is-waiting');
@@ -202,7 +228,7 @@
         }
         if (sentStatus) sentStatus.textContent = '🔊 正在唸中文造句…';
 
-        playClip(item.zhSentAudio, item.zhSent, ZH_DEFAULT_RATE, () => {
+        playClip(item.zhSentAudio, item.zhSent, zhSentRate(), () => {
           if (myToken !== playToken) return;
           clearHighlights();
         });
@@ -224,14 +250,14 @@
     if (photoPane) photoPane.classList.add('is-speaking');
     if (wordBox) wordBox.classList.add('is-speaking');
 
-    // Step 1: Mandarin word (slow)
-    playClip(item.zhWordAudio, item.zhWord, ZH_DEFAULT_RATE, () => {
+    // Step 1: Mandarin word
+    playClip(item.zhWordAudio, item.zhWord, zhWordRate(), () => {
       if (myToken !== playToken) return;
       if (wordBox) wordBox.classList.remove('is-speaking');
       if (sentBox) sentBox.classList.add('is-waiting');
       if (sentStatus) sentStatus.textContent = '⏳ 停頓一下，唸中文造句…';
 
-      // Step 2: Mandarin sentence (slow)
+      // Step 2: Mandarin sentence
       seqTimer = setTimeout(() => {
         if (myToken !== playToken) return;
         if (sentBox) {
@@ -240,7 +266,7 @@
         }
         if (sentStatus) sentStatus.textContent = '🔊 正在唸中文造句…';
 
-        playClip(item.zhSentAudio, item.zhSent, ZH_DEFAULT_RATE, () => {
+        playClip(item.zhSentAudio, item.zhSent, zhSentRate(), () => {
           if (myToken !== playToken) return;
           if (sentBox) sentBox.classList.remove('is-speaking');
           if (sentStatus) sentStatus.textContent = '🗣️ 接著唸台語對照…';
@@ -280,7 +306,7 @@
     const sentStatus = document.getElementById('twSentStatus');
     if (sentBox) sentBox.classList.add('is-speaking');
     if (sentStatus) sentStatus.textContent = '🔊 正在唸中文造句…';
-    playClip(item.zhSentAudio, item.zhSent, ZH_DEFAULT_RATE, () => {
+    playClip(item.zhSentAudio, item.zhSent, zhSentRate(), () => {
       if (myToken !== playToken) return;
       clearHighlights();
     });
@@ -371,7 +397,7 @@
 
     const playPrompt = () => {
       stopAudio();
-      playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
+      playClip(quizTarget.zhWordAudio, quizTarget.zhWord, zhWordRate());
     };
     ruleBtn.addEventListener('click', () => {
       stopAudio();
@@ -380,7 +406,7 @@
         if (myToken !== playToken) return;
         seqTimer = setTimeout(() => {
           if (myToken !== playToken) return;
-          playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
+          playClip(quizTarget.zhWordAudio, quizTarget.zhWord, zhWordRate());
         }, 450);
       });
     });
@@ -408,7 +434,7 @@
             if (myToken !== playToken) return;
             seqTimer = setTimeout(() => {
               if (myToken !== playToken) return;
-              playClip(quizTarget.zhSentAudio, quizTarget.zhSent, ZH_DEFAULT_RATE, () => {
+              playClip(quizTarget.zhSentAudio, quizTarget.zhSent, zhSentRate(), () => {
                 if (myToken !== playToken) return;
                 seqTimer = setTimeout(() => {
                   if (myToken !== playToken) return;
@@ -437,7 +463,7 @@
             if (myToken !== playToken) return;
             seqTimer = setTimeout(() => {
               if (myToken !== playToken) return;
-              playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
+              playClip(quizTarget.zhWordAudio, quizTarget.zhWord, zhWordRate());
             }, 350);
           });
         }
@@ -454,7 +480,7 @@
           if (myToken !== playToken) return;
           seqTimer = setTimeout(() => {
             if (myToken !== playToken) return;
-            playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
+            playClip(quizTarget.zhWordAudio, quizTarget.zhWord, zhWordRate());
           }, 450);
         });
       } else {
@@ -539,7 +565,7 @@
       speakAnsTimer = setTimeout(() => {
         if (myToken !== playToken || !speakRunning) return;
         if (hintEl) hintEl.textContent = `🔊 中文唸作：「${item.zhWord}」`;
-        playClip(item.zhWordAudio, item.zhWord, ZH_DEFAULT_RATE);
+        playClip(item.zhWordAudio, item.zhWord, zhWordRate());
       }, 4200);
 
       // At 6.0s smoothly advance to the next random word
@@ -601,7 +627,7 @@
       speakRunning = false;
       toggleBtn.textContent = '▶ 繼續隨機測驗';
       if (hintEl) hintEl.textContent = `🔊 中文唸作：「${item.zhWord}」`;
-      playClip(item.zhWordAudio, item.zhWord, ZH_DEFAULT_RATE);
+      playClip(item.zhWordAudio, item.zhWord, zhWordRate());
     });
 
     nextQBtn.addEventListener('click', () => {
