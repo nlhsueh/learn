@@ -81,7 +81,20 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+    }
+    .topic-card:not(.soon) {
+      cursor: pointer;
+    }
+    .topic-card:not(.soon):hover {
+      transform: translateY(-3px);
+      box-shadow: 7px 7px 0 rgba(28, 25, 23, 0.2);
+    }
+    .topic-card:not(.soon):hover .start-btn {
+      background: var(--accent-dark);
+    }
+    .topic-card:not(.soon):active {
+      transform: translateY(0);
     }
     .topic-card.is-read {
       border-color: #16a34a;
@@ -259,6 +272,21 @@
       try { prog = JSON.parse(localStorage.getItem('tw_progress_v1') || '{}'); } catch (_) {}
       document.querySelectorAll('.topic-card[data-tw-unit]').forEach((card) => {
         const uid = card.getAttribute('data-tw-unit');
+        const link = card.querySelector('a.start-btn[href]');
+        if (link) {
+          card.setAttribute('role', 'link');
+          card.setAttribute('tabindex', '0');
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            window.location.href = link.getAttribute('href');
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              window.location.href = link.getAttribute('href');
+            }
+          });
+        }
         const rec = prog && prog[uid];
         if (rec && Number(rec.count || 0) > 0) {
           card.classList.add('is-read');
@@ -277,6 +305,21 @@
       try { prog = JSON.parse(localStorage.getItem('tw_progress_v1') || '{}'); } catch (_) {}
       document.querySelectorAll('.topic-card[data-tw-unit]').forEach((card) => {
         const uid = card.getAttribute('data-tw-unit');
+        const link = card.querySelector('a.start-btn[href]');
+        if (link) {
+          card.setAttribute('role', 'link');
+          card.setAttribute('tabindex', '0');
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            window.location.href = link.getAttribute('href');
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              window.location.href = link.getAttribute('href');
+            }
+          });
+        }
         const rec = prog && prog[uid];
         card.classList.toggle('is-read', !!(rec && Number(rec.count || 0) > 0));
       });
