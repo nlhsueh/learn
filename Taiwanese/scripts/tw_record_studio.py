@@ -22,7 +22,8 @@ UNITS = {
     "common": {
         "title": "🎙️ 共用：測驗台語提示音（全章節通用）",
         "items": [
-            {"slug": "quiz_prompt", "zhWord": "測驗提示", "zhSent": "來！看著這個字，請用國語唸出來！", "twWord": "看著這字，請用國語唸出來！", "tailo": "Khuànn-tio̍h tsit jī, tshiánn iōng kok-gí liām tshut-lâi!", "twSent": "來！看著這字，請用國語唸出來！", "twSentTailo": "Lâi! Khuànn-tio̍h tsit jī, tshiánn iōng kok-gí liām tshut-lâi!"},
+            {"slug": "listen_quiz_prompt", "zhWord": "聽音選圖提示", "zhSent": "來！聽看看這個國語是什麼，點出對的圖片！", "twWord": "聽看覓這个國語是啥物，點出對的圖！", "tailo": "Thiann khuànn-māi tsit ê kok-gí sī siánn-mih, tiám tshut tuì ê tôo!", "twSent": "來！聽看覓這个國語是啥物，點出對的圖！", "twSentTailo": "Lâi! Thiann khuànn-māi tsit ê kok-gí sī siánn-mih, tiám tshut tuì ê tôo!"},
+            {"slug": "quiz_prompt", "zhWord": "開口唸測驗提示", "zhSent": "來！看著這個字，請用國語唸出來！", "twWord": "看著這字，請用國語唸出來！", "tailo": "Khuànn-tio̍h tsit jī, tshiánn iōng kok-gí liām tshut-lâi!", "twSent": "來！看著這字，請用國語唸出來！", "twSentTailo": "Lâi! Khuànn-tio̍h tsit jī, tshiánn iōng kok-gí liām tshut-lâi!"},
         ],
     },
     "food": {

@@ -15,6 +15,7 @@
   const unitIdx = TW_UNITS.findIndex(u => u.id === unitId);
   const nextUnit = unitIdx >= 0 && unitIdx < TW_UNITS.length - 1 ? TW_UNITS[unitIdx + 1] : null;
   const totalPages = items.length + 2; // +1 listening review, +1 speaking quiz (6s auto-advance)
+  const COMMON_LISTEN_PROMPT_AUDIO = '../audio/common/listen_quiz_prompt_tw.mp3';
   const COMMON_PROMPT_AUDIO = '../audio/common/quiz_prompt_tw.mp3';
   let current = 0;
 
@@ -314,6 +315,7 @@
   let quizOrder = [];
   let quizPos = 0;
   let quizTarget = null;
+  let listenPromptPlayed = false;
 
   function startQuizRound() {
     if (!quizOrder.length) {
@@ -328,8 +330,9 @@
     stage.innerHTML = `
       <div class="tw-quiz-wrap">
         <div class="tw-quiz-head">
-          <h2 class="tw-quiz-title">🎉 輕鬆小複習：聽聲音，點出對的食物！</h2>
+          <h2 class="tw-quiz-title">🎉 輕鬆小複習：聽聲音，點出對的圖片！</h2>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="tw-chip-btn" id="twQuizRuleBtn">🗣️ 重聽說明</button>
             <button type="button" class="tw-act-btn zh-main" id="twQuizListen" style="min-height:54px;padding:0 22px;">🔊 再聽一次中文</button>
             <button type="button" class="tw-act-btn tw-btn" id="twQuizHint" style="min-height:54px;padding:0 18px;">🗣️ 聽台語提示</button>
           </div>
@@ -349,6 +352,7 @@
       </div>
     `;
 
+    const ruleBtn = document.getElementById('twQuizRuleBtn');
     const listenBtn = document.getElementById('twQuizListen');
     const hintBtn = document.getElementById('twQuizHint');
     const fb = document.getElementById('twQuizFb');
@@ -357,6 +361,17 @@
       stopAudio();
       playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
     };
+    ruleBtn.addEventListener('click', () => {
+      stopAudio();
+      const myToken = playToken;
+      playClip(COMMON_LISTEN_PROMPT_AUDIO, '聽看看這個國語是什麼，點出對的圖', TW_DEFAULT_RATE, () => {
+        if (myToken !== playToken) return;
+        seqTimer = setTimeout(() => {
+          if (myToken !== playToken) return;
+          playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
+        }, 450);
+      });
+    });
     listenBtn.addEventListener('click', playPrompt);
     hintBtn.addEventListener('click', () => {
       stopAudio();
@@ -389,8 +404,23 @@
       });
     });
 
-    // Auto play the prompt audio once
-    setTimeout(playPrompt, 260);
+    // Play Taiwanese instruction on first entry, then play the question Mandarin word
+    setTimeout(() => {
+      if (!listenPromptPlayed) {
+        listenPromptPlayed = true;
+        stopAudio();
+        const myToken = playToken;
+        playClip(COMMON_LISTEN_PROMPT_AUDIO, '聽看看這個國語是什麼，點出對的圖', TW_DEFAULT_RATE, () => {
+          if (myToken !== playToken) return;
+          seqTimer = setTimeout(() => {
+            if (myToken !== playToken) return;
+            playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
+          }, 450);
+        });
+      } else {
+        playPrompt();
+      }
+    }, 260);
   }
 
   // Speaking Quiz (Random Word + Taiwanese Audio -> Learner Speaks Mandarin -> 6s Auto-Next)
@@ -584,6 +614,7 @@
     renderDots();
 
     if (idx === items.length) {
+      listenPromptPlayed = false;
       startQuizRound();
       return;
     }
