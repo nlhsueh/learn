@@ -12,7 +12,8 @@
     { id: 'tw04_places', file: 'tw04_places.html', title: '單元 04：台灣地名與世界國家' },
     { id: 'tw05_jobs', file: 'tw05_jobs.html', title: '單元 05：各行各業' },
     { id: 'tw06_seafood', file: 'tw06_seafood.html', title: '單元 06：各式海鮮' },
-    { id: 'tw07_time', file: 'tw07_time.html', title: '單元 07：日常時間用語' }
+    { id: 'tw07_time', file: 'tw07_time.html', title: '單元 07：日常時間用語' },
+    { id: 'tw08_health', file: 'tw08_health.html', title: '單元 08：看醫生與身體' }
   ];
   const PROGRESS_KEY = 'tw_progress_v1';
 

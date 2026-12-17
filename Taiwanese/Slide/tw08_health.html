@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>🏥 單元 08：看醫生與身體｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">🏥 單元 08：看醫生與身體</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：開</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+  "unitId": "tw08_health",
+  "title": "看醫生與身體",
+  "items": [
+    {
+      "slug": "clinic",
+      "zhWord": "看醫生",
+      "zhuyin": "ㄎㄢˋ ㄧ ㄕㄥ",
+      "twWord": "看醫生",
+      "tailo": "khuànn i-sing",
+      "zhSent": "我今天去看醫生。",
+      "twSent": "我今仔日去看醫生。",
+      "img": "../images/health/clinic.jpg",
+      "zhWordAudio": "../audio/health/clinic_zh_word.mp3",
+      "zhSentAudio": "../audio/health/clinic_zh_sent.mp3",
+      "twAudio": "../audio/health/clinic_tw.mp3",
+      "twSentAudio": "../audio/health/clinic_tw_sent.mp3"
+    },
+    {
+      "slug": "headache",
+      "zhWord": "頭暈",
+      "zhuyin": "ㄊㄡˊ ㄩㄣ",
+      "twWord": "頭眩",
+      "tailo": "thâu-hîn",
+      "zhSent": "我今天有點頭暈。",
+      "twSent": "我今仔日有淡薄頭眩。",
+      "img": "../images/health/headache.jpg",
+      "zhWordAudio": "../audio/health/headache_zh_word.mp3",
+      "zhSentAudio": "../audio/health/headache_zh_sent.mp3",
+      "twAudio": "../audio/health/headache_tw.mp3",
+      "twSentAudio": "../audio/health/headache_tw_sent.mp3"
+    },
+    {
+      "slug": "cold",
+      "zhWord": "感冒",
+      "zhuyin": "ㄍㄢˇ ㄇㄠˋ",
+      "twWord": "感冒",
+      "tailo": "kám-mōo",
+      "zhSent": "天冷小心別感冒。",
+      "twSent": "天冷細膩毋通感冒。",
+      "img": "../images/health/cold.jpg",
+      "zhWordAudio": "../audio/health/cold_zh_word.mp3",
+      "zhSentAudio": "../audio/health/cold_zh_sent.mp3",
+      "twAudio": "../audio/health/cold_tw.mp3",
+      "twSentAudio": "../audio/health/cold_tw_sent.mp3"
+    },
+    {
+      "slug": "cough",
+      "zhWord": "咳嗽",
+      "zhuyin": "ㄎㄜˊ ㄙㄡˋ",
+      "twWord": "咳嗽",
+      "tailo": "ka-sàu",
+      "zhSent": "多喝溫水止咳嗽。",
+      "twSent": "加啉燒水止咳嗽。",
+      "img": "../images/health/cough.jpg",
+      "zhWordAudio": "../audio/health/cough_zh_word.mp3",
+      "zhSentAudio": "../audio/health/cough_zh_sent.mp3",
+      "twAudio": "../audio/health/cough_tw.mp3",
+      "twSentAudio": "../audio/health/cough_tw_sent.mp3"
+    },
+    {
+      "slug": "fever",
+      "zhWord": "發燒",
+      "zhuyin": "ㄈㄚ ㄕㄠ",
+      "twWord": "發燒",
+      "tailo": "huat-sio",
+      "zhSent": "量體溫看有沒有發燒。",
+      "twSent": "量體溫看敢有發燒。",
+      "img": "../images/health/fever.jpg",
+      "zhWordAudio": "../audio/health/fever_zh_word.mp3",
+      "zhSentAudio": "../audio/health/fever_zh_sent.mp3",
+      "twAudio": "../audio/health/fever_tw.mp3",
+      "twSentAudio": "../audio/health/fever_tw_sent.mp3"
+    },
+    {
+      "slug": "blood_pressure",
+      "zhWord": "量血壓",
+      "zhuyin": "ㄌㄧㄤˊ ㄒㄧㄝˇ ㄧㄚ",
+      "twWord": "量血壓",
+      "tailo": "niû hueh-ap",
+      "zhSent": "每天早上要量血壓。",
+      "twSent": "逐工早起愛量血壓。",
+      "img": "../images/health/blood_pressure.jpg",
+      "zhWordAudio": "../audio/health/blood_pressure_zh_word.mp3",
+      "zhSentAudio": "../audio/health/blood_pressure_zh_sent.mp3",
+      "twAudio": "../audio/health/blood_pressure_tw.mp3",
+      "twSentAudio": "../audio/health/blood_pressure_tw_sent.mp3"
+    },
+    {
+      "slug": "take_medicine",
+      "zhWord": "吃藥",
+      "zhuyin": "ㄔ ㄧㄠˋ",
+      "twWord": "食藥仔",
+      "tailo": "tsia̍h io̍h-á",
+      "zhSent": "飯後要記得吃藥。",
+      "twSent": "食飯後愛會記得食藥仔。",
+      "img": "../images/health/take_medicine.jpg",
+      "zhWordAudio": "../audio/health/take_medicine_zh_word.mp3",
+      "zhSentAudio": "../audio/health/take_medicine_zh_sent.mp3",
+      "twAudio": "../audio/health/take_medicine_tw.mp3",
+      "twSentAudio": "../audio/health/take_medicine_tw_sent.mp3"
+    },
+    {
+      "slug": "medicine_bag",
+      "zhWord": "藥袋",
+      "zhuyin": "ㄧㄠˋ ㄉㄞˋ",
+      "twWord": "藥袋仔",
+      "tailo": "io̍h-tē-á",
+      "zhSent": "藥袋上寫著吃法。",
+      "twSent": "藥袋仔頂懸寫食法。",
+      "img": "../images/health/medicine_bag.jpg",
+      "zhWordAudio": "../audio/health/medicine_bag_zh_word.mp3",
+      "zhSentAudio": "../audio/health/medicine_bag_zh_sent.mp3",
+      "twAudio": "../audio/health/medicine_bag_tw.mp3",
+      "twSentAudio": "../audio/health/medicine_bag_tw_sent.mp3"
+    },
+    {
+      "slug": "health_card",
+      "zhWord": "健保卡",
+      "zhuyin": "ㄐㄧㄢˋ ㄅㄠˇ ㄎㄚˇ",
+      "twWord": "健保卡",
+      "tailo": "kiān-pó-khah",
+      "zhSent": "出門記得帶健保卡。",
+      "twSent": "出門會記得紮健保卡。",
+      "img": "../images/health/health_card.jpg",
+      "zhWordAudio": "../audio/health/health_card_zh_word.mp3",
+      "zhSentAudio": "../audio/health/health_card_zh_sent.mp3",
+      "twAudio": "../audio/health/health_card_tw.mp3",
+      "twSentAudio": "../audio/health/health_card_tw_sent.mp3"
+    },
+    {
+      "slug": "stomachache",
+      "zhWord": "肚子痛",
+      "zhuyin": "ㄉㄨˋ ˙ㄗ ㄊㄨㄥˋ",
+      "twWord": "腹肚疼",
+      "tailo": "pak-tóo thiànn",
+      "zhSent": "吃太快容易肚子痛。",
+      "twSent": "食傷緊容易腹肚疼。",
+      "img": "../images/health/stomachache.jpg",
+      "zhWordAudio": "../audio/health/stomachache_zh_word.mp3",
+      "zhSentAudio": "../audio/health/stomachache_zh_sent.mp3",
+      "twAudio": "../audio/health/stomachache_tw.mp3",
+      "twSentAudio": "../audio/health/stomachache_tw_sent.mp3"
+    },
+    {
+      "slug": "rest",
+      "zhWord": "多休息",
+      "zhuyin": "ㄉㄨㄛ ㄒㄧㄡ ㄒㄧˊ",
+      "twWord": "加歇睏",
+      "tailo": "ke hioh-khùn",
+      "zhSent": "生病要在家多休息。",
+      "twSent": "破病愛佇厝加歇睏。",
+      "img": "../images/health/rest.jpg",
+      "zhWordAudio": "../audio/health/rest_zh_word.mp3",
+      "zhSentAudio": "../audio/health/rest_zh_sent.mp3",
+      "twAudio": "../audio/health/rest_tw.mp3",
+      "twSentAudio": "../audio/health/rest_tw_sent.mp3"
+    },
+    {
+      "slug": "follow_up",
+      "zhWord": "回診",
+      "zhuyin": "ㄏㄨㄟˊ ㄓㄣˇ",
+      "twWord": "回診",
+      "tailo": "huê-tsín",
+      "zhSent": "下禮拜要再去回診。",
+      "twSent": "後禮拜愛閣去回診。",
+      "img": "../images/health/follow_up.jpg",
+      "zhWordAudio": "../audio/health/follow_up_zh_word.mp3",
+      "zhSentAudio": "../audio/health/follow_up_zh_sent.mp3",
+      "twAudio": "../audio/health/follow_up_tw.mp3",
+      "twSentAudio": "../audio/health/follow_up_tw_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>
