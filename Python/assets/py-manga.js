@@ -66,13 +66,13 @@
     const voiceBtn = document.createElement('button');
     voiceBtn.type = 'button';
     if (hasPageAudio) {
-      const baseLabel = isTaSlide ? '🎙️ 助教講解' : '🎙️ 老師講解';
+      const baseLabel = isTaSlide ? '🎙️ 助教講解 (P)' : '🎙️ 老師講解 (P)';
       voiceBtn.className = 'head-media-btn voice-page-btn voice-btn' + (isTaSlide ? ' ta-voice' : '');
       voiceBtn.setAttribute('data-audio-id', pageAudioId);
       voiceBtn.setAttribute('data-label', baseLabel);
       voiceBtn.title = isTaSlide
-        ? '點擊收聽助教自然語音講解（播滿 80% 計完成，可暫停／加速 20%）'
-        : '點擊收聽薛教授自然語音講解（播滿 80% 計完成，可暫停／加速 20%）';
+        ? '[快捷鍵 P 播放／暫停] 點擊收聽助教自然語音講解（播滿 80% 計完成，可暫停／加速 20%）'
+        : '[快捷鍵 P 播放／暫停] 點擊收聽薛教授自然語音講解（播滿 80% 計完成，可暫停／加速 20%）';
       voiceBtn.textContent = baseLabel;
       actions.appendChild(voiceBtn);
 
@@ -1006,6 +1006,8 @@
   allRevealPills.forEach((p, i) => { p.dataset.iid = 'rpill-' + i; });
   const allQuizzes = Array.from(document.querySelectorAll('.quiz-box'));
   allQuizzes.forEach((q, i) => { q.dataset.iid = 'quiz-' + i; });
+  const allDiagrams = Array.from(document.querySelectorAll('.py-diag-host[data-diagram]'));
+  allDiagrams.forEach((d, i) => { d.dataset.iid = 'diag-' + i; });
   const allVoices = Array.from(document.querySelectorAll('.voice-btn[data-audio-id]'));
   allVoices.forEach((v, i) => { v.dataset.iid = 'voice-' + i; });
   refreshAllVoiceDoneUI();
@@ -1021,8 +1023,45 @@
   ), 0);
   const TOTAL_YT_ACTS = allYtTriggers.length * 2; // start + watched >= goal%
   const TOTAL_VOICE_ACTS = allVoices.length;
-  const TOTAL_CHECK_ACTS = allRevealCards.length + allRevealPills.length + allQuizzes.length;
+  const TOTAL_VOICE_DUR_SEC = allVoices.reduce((sum, v) => {
+    const aid = v.getAttribute('data-audio-id') || '';
+    const d = (window.PY_AUDIO_DURATIONS && Number(window.PY_AUDIO_DURATIONS[aid])) || 0;
+    return sum + (d > 0 ? d : 0);
+  }, 0);
+  const TOTAL_CHECK_ACTS = allRevealCards.length + allRevealPills.length + allQuizzes.length + allDiagrams.length;
   const TOTAL_INTERACTIVE = TOTAL_SLIDES + TOTAL_CODE_ACTS + TOTAL_YT_ACTS + TOTAL_VOICE_ACTS + TOTAL_CHECK_ACTS;
+
+  function fmtMediaDuration(sec) {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    if (s <= 0) return '';
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    if (m <= 0) return `${r} 秒`;
+    return r > 0 ? `${m} 分 ${r} 秒` : `${m} 分鐘`;
+  }
+
+  // Inject Chapter Interaction Overview strip onto Slide 1 (Cover)
+  const coverSlide = document.querySelector('.slide-cover');
+  if (coverSlide && !coverSlide.querySelector('.cover-interact-summary')) {
+    const pills = [];
+    pills.push(`📄 共 ${TOTAL_SLIDES} 頁`);
+    if (TOTAL_CODE_ACTS > 0) pills.push(`💻 程式實作 ${TOTAL_CODE_ACTS} 項`);
+    if (allQuizzes.length > 0) pills.push(`📝 選擇測驗 ${allQuizzes.length} 題`);
+    if (allDiagrams.length > 0) pills.push(`✨ 互動圖解 ${allDiagrams.length} 組`);
+    if (allRevealPills.length + allRevealCards.length > 0) {
+      pills.push(`🎯 觀念檢核 ${allRevealPills.length + allRevealCards.length} 項`);
+    }
+    if (TOTAL_VOICE_ACTS > 0) {
+      const vDurStr = fmtMediaDuration(TOTAL_VOICE_DUR_SEC);
+      pills.push(`🎙️ 語音講解 ${TOTAL_VOICE_ACTS} 段${vDurStr ? `（約 ${vDurStr}）` : ''}`);
+    }
+    if (allYtTriggers.length > 0) pills.push(`🎬 Demo 影片 ${allYtTriggers.length} 部`);
+
+    const strip = document.createElement('div');
+    strip.className = 'cover-interact-summary';
+    strip.innerHTML = `<span class="cis-title">📊 本章互動總覽</span>` + pills.map(p => `<span class="cis-pill">${p}</span>`).join('');
+    coverSlide.appendChild(strip);
+  }
 
   const CHAPTER_PROGRESS_KEY = 'nlh_py_chapter_progress_v1';
   const DWELL_KEY = 'nlh_py_dwell_v1_' + curFileForStats;
@@ -1128,7 +1167,7 @@
     const doneCode = Math.min(TOTAL_CODE_ACTS, validIds.filter(x => x.startsWith('runner-')).length);
     const doneYt = Math.min(TOTAL_YT_ACTS, validIds.filter(x => x.startsWith('yt-')).length);
     const doneVoice = Math.min(TOTAL_VOICE_ACTS, validIds.filter(x => x.startsWith('voice-')).length);
-    const doneCheck = Math.min(TOTAL_CHECK_ACTS, validIds.filter(x => x.startsWith('rcard-') || x.startsWith('rpill-') || x.startsWith('quiz-')).length);
+    const doneCheck = Math.min(TOTAL_CHECK_ACTS, validIds.filter(x => x.startsWith('rcard-') || x.startsWith('rpill-') || x.startsWith('quiz-') || x.startsWith('diag-')).length);
     const doneActive = Math.min(ACTIVE_TOTAL, doneCode + doneYt + doneVoice + doneCheck);
     const doneTotal = Math.min(TOTAL_INTERACTIVE, doneSlides + doneActive);
 
@@ -1213,7 +1252,7 @@
     s.querySelectorAll('.yt-video-trigger[data-iid]').forEach(el => {
       ids.push(el.dataset.iid + '-start', el.dataset.iid + '-done');
     });
-    s.querySelectorAll('.reveal-card[data-iid], .reveal-pill[data-iid], .quiz-box[data-iid], .voice-btn[data-iid]').forEach(el => {
+    s.querySelectorAll('.reveal-card[data-iid], .reveal-pill[data-iid], .quiz-box[data-iid], .py-diag-host[data-iid], .voice-btn[data-iid]').forEach(el => {
       ids.push(el.dataset.iid);
     });
     const visited = completedInteractions.has('slide-' + idx);
@@ -1387,7 +1426,7 @@
         title: '觀念檢核達人',
         unlocked: checkPct >= 80,
         pct: checkPct,
-        desc: `翻牌／測驗／填空 ${doneCheck} / ${TOTAL_CHECK_ACTS} 項（達 80% 解鎖）`
+        desc: `測驗／互動圖解／檢核 ${doneCheck} / ${TOTAL_CHECK_ACTS} 項（達 80% 解鎖）`
       });
     }
 
@@ -1397,13 +1436,19 @@
     if (totalMedia > 0) {
       const doneMedia = ytInfo.doneVideos + doneVoice;
       const mediaPct = Math.round((doneMedia / totalMedia) * 100);
+      const totalMediaSec = TOTAL_VOICE_DUR_SEC + (ytInfo.totalDurSec || 0);
+      const voiceDurTxt = fmtMediaDuration(TOTAL_VOICE_DUR_SEC);
+      const totalDurTxt = fmtMediaDuration(totalMediaSec);
+      const durHint = ytCount > 0 && TOTAL_VOICE_ACTS > 0
+        ? (ytInfo.totalDurSec > 0 ? `，影音總長約 ${totalDurTxt}` : (voiceDurTxt ? `，語音總長約 ${voiceDurTxt}` : ''))
+        : (TOTAL_VOICE_ACTS > 0 ? (voiceDurTxt ? `，總長約 ${voiceDurTxt}` : '') : (ytInfo.totalDurSec > 0 ? `，總長約 ${fmtMediaDuration(ytInfo.totalDurSec)}` : ''));
       let mediaDesc = '';
       if (ytCount > 0 && TOTAL_VOICE_ACTS > 0) {
-        mediaDesc = `影音達標 ${doneMedia} / ${totalMedia} 項（影片 ${ytInfo.doneVideos}/${ytCount}、語音 ${doneVoice}/${TOTAL_VOICE_ACTS}，各播滿 80% 計完成，達 80% 解鎖）`;
+        mediaDesc = `影音達標 ${doneMedia} / ${totalMedia} 項（影片 ${ytInfo.doneVideos}/${ytCount}、語音 ${doneVoice}/${TOTAL_VOICE_ACTS}${durHint}，各播滿 80% 計完成，達 80% 解鎖）`;
       } else if (TOTAL_VOICE_ACTS > 0) {
-        mediaDesc = `語音講解達標 ${doneVoice} / ${TOTAL_VOICE_ACTS} 段（每段播滿 80% 計完成，達 80% 解鎖）`;
+        mediaDesc = `語音講解達標 ${doneVoice} / ${TOTAL_VOICE_ACTS} 段（${voiceDurTxt ? `總長約 ${voiceDurTxt}，` : ''}每段播滿 80% 計完成，達 80% 解鎖）`;
       } else {
-        mediaDesc = `教學影片達標 ${ytInfo.doneVideos} / ${ytCount} 部（每部看滿 80% 計完成，達 80% 解鎖）`;
+        mediaDesc = `教學影片達標 ${ytInfo.doneVideos} / ${ytCount} 部（${ytInfo.totalDurSec > 0 ? `總長約 ${fmtMediaDuration(ytInfo.totalDurSec)}，` : ''}每部看滿 80% 計完成，達 80% 解鎖）`;
       }
       badges.push({
         icon: '🎬',
@@ -2401,6 +2446,16 @@
       const r = expBtn.closest('.py-runner');
       if (r) { recordInteraction(r.dataset.iid + '-explain'); openCodeExplain(r); }
       return;
+    }
+    const diagCtrl = e.target.closest('.diag-btn, .py-diag-zoom-btn');
+    if (diagCtrl) {
+      const host = diagCtrl.closest('.py-diag-host[data-iid]');
+      if (host) {
+        recordInteraction(host.dataset.iid);
+      } else if (diagCtrl.closest('#diagZoomBody')) {
+        const curDiag = slides[current] && slides[current].querySelector('.py-diag-host[data-iid]');
+        if (curDiag) recordInteraction(curDiag.dataset.iid);
+      }
     }
     const rev = e.target.closest('.reveal-pill');
     if (rev) {

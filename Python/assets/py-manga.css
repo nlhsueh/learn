@@ -2632,3 +2632,45 @@ body.dark-mode .ts-cue.active {
   border-color: #f59e0b;
   color: #fef3c7;
 }
+
+/* Cover Slide Interaction Overview Strip */
+.cover-interact-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.8px solid rgba(15, 23, 42, 0.22);
+}
+.cis-title {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #1e293b;
+  margin-right: 2px;
+}
+.cis-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1.2px solid #cbd5e1;
+}
+body.dark-mode .cover-interact-summary {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+body.dark-mode .cis-title { color: #f1f5f9; }
+body.dark-mode .cis-pill {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
