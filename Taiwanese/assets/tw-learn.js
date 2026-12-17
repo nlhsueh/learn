@@ -17,6 +17,15 @@
   const totalPages = items.length + 2; // +1 listening review, +1 speaking quiz (6s auto-advance)
   const COMMON_LISTEN_PROMPT_AUDIO = '../audio/common/listen_quiz_prompt_tw.mp3';
   const COMMON_PROMPT_AUDIO = '../audio/common/quiz_prompt_tw.mp3';
+  const PRAISE_CLIPS = [
+    { src: '../audio/common/praise_1.mp3', text: '太棒了，答對了！' },
+    { src: '../audio/common/praise_2.mp3', text: '好厲害喔，答對了！' },
+    { src: '../audio/common/praise_3.mp3', text: '真棒，完全正確！' }
+  ];
+  const RETRY_CLIPS = [
+    { src: '../audio/common/retry_1.mp3', text: '哎呀，答錯了，再聽一次試試看！' },
+    { src: '../audio/common/retry_2.mp3', text: '沒關係，不對喔，再試試看！' }
+  ];
   let current = 0;
 
   function loadAllProgress() {
@@ -386,18 +395,25 @@
         if (slug === quizTarget.slug) {
           roundSolved = true;
           btn.classList.add('correct');
+          const praise = PRAISE_CLIPS[Math.floor(Math.random() * PRAISE_CLIPS.length)];
           fb.style.color = '#15803d';
-          fb.innerHTML = `<span>👏 答對了！這就是「${quizTarget.zhWord}」（台語：${quizTarget.twWord}）！</span>
+          fb.innerHTML = `<span>👏 ${praise.text} 這就是「${quizTarget.zhWord}」（台語：${quizTarget.twWord}）！</span>
             <button type="button" class="tw-chip-btn active" id="twQuizNext">下一題 ➡</button>`;
           stopAudio();
           const myToken = playToken;
-          playClip(quizTarget.zhSentAudio, quizTarget.zhSent, ZH_DEFAULT_RATE, () => {
+          playClip(praise.src, praise.text, 0.96, () => {
             if (myToken !== playToken) return;
             seqTimer = setTimeout(() => {
               if (myToken !== playToken) return;
-              quizPos++;
-              startQuizRound();
-            }, 1000);
+              playClip(quizTarget.zhSentAudio, quizTarget.zhSent, ZH_DEFAULT_RATE, () => {
+                if (myToken !== playToken) return;
+                seqTimer = setTimeout(() => {
+                  if (myToken !== playToken) return;
+                  quizPos++;
+                  startQuizRound();
+                }, 1000);
+              });
+            }, 350);
           });
           const nbtn = document.getElementById('twQuizNext');
           if (nbtn) {
@@ -409,9 +425,18 @@
           }
         } else {
           btn.classList.add('wrong');
+          const retry = RETRY_CLIPS[Math.floor(Math.random() * RETRY_CLIPS.length)];
           fb.style.color = '#b45309';
-          fb.textContent = '沒關係，再聽一次聲音試試看！';
-          playPrompt();
+          fb.textContent = retry.text;
+          stopAudio();
+          const myToken = playToken;
+          playClip(retry.src, retry.text, 0.96, () => {
+            if (myToken !== playToken) return;
+            seqTimer = setTimeout(() => {
+              if (myToken !== playToken) return;
+              playClip(quizTarget.zhWordAudio, quizTarget.zhWord, ZH_DEFAULT_RATE);
+            }, 350);
+          });
         }
       });
     });
