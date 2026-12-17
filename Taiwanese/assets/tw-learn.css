@@ -472,6 +472,99 @@ body.hide-zhuyin .tw-zhuyin { display: none; }
   gap: 12px;
 }
 
+/* Speaking Quiz Page (Last Slide: Random Word + Taiwanese Prompt -> 6s Auto-Next) */
+.tw-speak-wrap {
+  width: 100%;
+  max-width: 1020px;
+  height: 100%;
+  background: var(--paper);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 7px 7px 0 rgba(28, 25, 23, 0.14);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tw-speak-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: center;
+  background: #fffaf0;
+  border: 2.5px solid #e7e5e4;
+  border-radius: 18px;
+  padding: 20px;
+  min-height: 0;
+}
+.tw-speak-photo {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--border);
+  background: #f5f0e6;
+}
+.tw-speak-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tw-speak-word-area {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.tw-speak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--tw-light);
+  border: 2px solid var(--tw-accent);
+  color: #78350f;
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+.tw-speak-word {
+  font-size: clamp(4rem, 8vw, 6.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+.tw-speak-hint {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.tw-speak-progress {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #e7e5e4;
+  border: 2px solid var(--border);
+  overflow: hidden;
+}
+.tw-speak-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f59e0b, #16a34a);
+}
+.tw-speak-ctrls {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 12px;
+}
+
 /* Portrait Tablet (<= 860px) */
 @media (max-width: 860px) {
   .tw-topbar {
@@ -514,6 +607,10 @@ body.hide-zhuyin .tw-zhuyin { display: none; }
   .tw-quiz-wrap { height: auto; padding: 16px; }
   .tw-quiz-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 12px; }
   .tw-q-opt img { width: 84px; height: 84px; }
+  .tw-speak-wrap { height: auto; padding: 16px; }
+  .tw-speak-main { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .tw-speak-photo { aspect-ratio: 16 / 10; max-height: 240px; }
+  .tw-speak-ctrls { grid-template-columns: 1fr 1fr; }
 }
 
 /* Mobile Phones (<= 600px: iPhone / Android) */
@@ -638,4 +735,11 @@ body.hide-zhuyin .tw-zhuyin { display: none; }
   .tw-q-opt-word { font-size: 1.6rem; }
   .tw-q-opt-tw { font-size: 0.92rem; }
   .tw-quiz-fb { font-size: 1.05rem; flex-wrap: wrap; }
+  .tw-speak-wrap { padding: 12px; gap: 10px; }
+  .tw-speak-photo { aspect-ratio: 4 / 3; max-height: 200px; }
+  .tw-speak-word { font-size: clamp(3rem, 13vw, 4.2rem); }
+  .tw-speak-badge { font-size: 0.96rem; padding: 5px 12px; }
+  .tw-speak-hint { font-size: 1rem; }
+  .tw-speak-ctrls { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tw-speak-ctrls .zh-main { grid-column: 1 / -1; }
 }

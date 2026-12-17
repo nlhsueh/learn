@@ -19,6 +19,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8765
 
 UNITS = {
+    "common": {
+        "title": "🎙️ 共用：測驗台語提示音（全章節通用）",
+        "items": [
+            {"slug": "quiz_prompt", "zhWord": "測驗提示", "zhSent": "來！看著這個字，請用國語唸出來！", "twWord": "看著這字，請用國語唸出來！", "tailo": "Khuànn-tio̍h tsit jī, tshiánn iōng kok-gí liām tshut-lâi!", "twSent": "來！看著這字，請用國語唸出來！", "twSentTailo": "Lâi! Khuànn-tio̍h tsit jī, tshiánn iōng kok-gí liām tshut-lâi!"},
+        ],
+    },
     "food": {
         "title": "單元 01：日常食物",
         "items": [
@@ -176,8 +182,8 @@ HTML_PAGE = """<!DOCTYPE html>
   <script>
     const UNITS = __UNITS_JSON__;
     const params = new URLSearchParams(location.search);
-    let unitKey = UNITS[params.get('unit')] ? params.get('unit') : 'home';
-    let mode = 'sent';
+    let unitKey = UNITS[params.get('unit')] ? params.get('unit') : 'common';
+    let mode = 'all';
     let tasks = [];
     let idx = 0;
     const savedSet = new Set();
@@ -211,17 +217,18 @@ HTML_PAGE = """<!DOCTYPE html>
       const items = UNITS[unitKey].items;
       tasks = [];
       items.forEach((it) => {
-        if (mode === 'all') {
+        if (mode === 'all' || unitKey === 'common') {
           tasks.push({
             unit: unitKey,
             file: it.slug + '_tw.mp3',
-            kind: '台語單詞',
-            label: it.zhWord + '（詞）',
-            zhRef: '中文詞：' + it.zhWord,
-            prompt: it.twWord,
-            tailo: it.tailo,
-            img: '/images/' + unitKey + '/' + it.slug + '.jpg'
+            kind: unitKey === 'common' ? '共用台語測驗提示音' : '台語單詞',
+            label: it.zhWord + (unitKey === 'common' ? '' : '（詞）'),
+            zhRef: '中文說明：' + it.zhSent,
+            prompt: it.twSent,
+            tailo: it.twSentTailo,
+            img: unitKey === 'common' ? '/images/food/rice.jpg' : ('/images/' + unitKey + '/' + it.slug + '.jpg')
           });
+          if (unitKey === 'common') return;
         }
         tasks.push({
           unit: unitKey,

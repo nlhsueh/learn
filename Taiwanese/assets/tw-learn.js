@@ -14,7 +14,8 @@
   const unitId = deck.unitId || 'tw_unit';
   const unitIdx = TW_UNITS.findIndex(u => u.id === unitId);
   const nextUnit = unitIdx >= 0 && unitIdx < TW_UNITS.length - 1 ? TW_UNITS[unitIdx + 1] : null;
-  const totalPages = items.length + 1; // +1 final listening review page
+  const totalPages = items.length + 2; // +1 listening review, +1 speaking quiz (6s auto-advance)
+  const COMMON_PROMPT_AUDIO = '../audio/common/quiz_prompt_tw.mp3';
   let current = 0;
 
   function loadAllProgress() {
@@ -52,6 +53,8 @@
 
   let activeAudio = null;
   let seqTimer = null;
+  let speakAutoTimer = null;
+  let speakAnsTimer = null;
   let playToken = 0;
 
   let showZhuyin = localStorage.getItem('tw_show_zhuyin') !== '0';
@@ -104,6 +107,8 @@
   function stopAudio() {
     playToken++;
     if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
+    if (speakAutoTimer) { clearTimeout(speakAutoTimer); speakAutoTimer = null; }
+    if (speakAnsTimer) { clearTimeout(speakAnsTimer); speakAnsTimer = null; }
     if (activeAudio) {
       try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
       activeAudio = null;
@@ -388,6 +393,151 @@
     setTimeout(playPrompt, 260);
   }
 
+  // Speaking Quiz (Random Word + Taiwanese Audio -> Learner Speaks Mandarin -> 6s Auto-Next)
+  let speakOrder = [];
+  let speakPos = 0;
+  let speakRunning = false;
+  let speakStartedOnce = false;
+
+  function pickNextSpeakItem() {
+    if (!speakOrder.length || speakPos >= speakOrder.length) {
+      speakOrder = items.map((_, i) => i).sort(() => Math.random() - 0.5);
+      speakPos = 0;
+    }
+    const item = items[speakOrder[speakPos]];
+    speakPos++;
+    return item;
+  }
+
+  function renderSpeakQuiz(autoStart) {
+    stopAudio();
+    speakRunning = !!autoStart;
+    const item = pickNextSpeakItem();
+    const myToken = playToken;
+
+    stage.innerHTML = `
+      <div class="tw-speak-wrap">
+        <div class="tw-quiz-head">
+          <h2 class="tw-quiz-title">🎤 開口唸中文測驗（隨機出題 · 每題 6 秒自動換題）</h2>
+          <button type="button" class="tw-chip-btn" id="twSpeakPromptBtn">🗣️ 重聽台語說明</button>
+        </div>
+        <div class="tw-speak-main">
+          <div class="tw-speak-photo">
+            <img src="${item.img}" alt="${item.zhWord}">
+          </div>
+          <div class="tw-speak-word-area">
+            <span class="tw-speak-badge">🗣️ 台語：${item.twWord}（${item.tailo}）</span>
+            <div class="tw-zhuyin">${item.zhuyin}</div>
+            <div class="tw-speak-word" id="twSpeakWord">${item.zhWord}</div>
+            <div class="tw-speak-hint" id="twSpeakHint">${speakRunning ? '請聽台語，大聲唸出它的中文！' : '按下方「▶ 開始測驗」就會自動隨機出題喔'}</div>
+          </div>
+        </div>
+        <div class="tw-speak-progress" aria-hidden="true">
+          <div class="tw-speak-progress-fill" id="twSpeakBar"></div>
+        </div>
+        <div class="tw-speak-ctrls">
+          <button type="button" class="tw-act-btn zh-main" id="twSpeakToggle">${speakRunning ? '⏸ 暫停自動換題' : '▶ 開始隨機測驗'}</button>
+          <button type="button" class="tw-act-btn tw-btn" id="twSpeakAns">🔊 聽中文答案</button>
+          <button type="button" class="tw-act-btn slow-btn" id="twSpeakNext">下一題 ➡</button>
+        </div>
+      </div>
+    `;
+
+    const barEl = document.getElementById('twSpeakBar');
+    const hintEl = document.getElementById('twSpeakHint');
+    const toggleBtn = document.getElementById('twSpeakToggle');
+    const ansBtn = document.getElementById('twSpeakAns');
+    const nextQBtn = document.getElementById('twSpeakNext');
+    const promptBtn = document.getElementById('twSpeakPromptBtn');
+
+    function startSixSecondCycle() {
+      if (myToken !== playToken || !speakRunning) return;
+      if (barEl) {
+        barEl.style.transition = 'none';
+        barEl.style.width = '0%';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (myToken !== playToken || !speakRunning) return;
+            barEl.style.transition = 'width 6s linear';
+            barEl.style.width = '100%';
+          });
+        });
+      }
+      if (hintEl) hintEl.textContent = '🎤 請大聲唸出這個字的中文…';
+
+      // At 4.2s gently play Mandarin answer so the learner can check their pronunciation
+      speakAnsTimer = setTimeout(() => {
+        if (myToken !== playToken || !speakRunning) return;
+        if (hintEl) hintEl.textContent = `🔊 中文唸作：「${item.zhWord}」`;
+        playClip(item.zhWordAudio, item.zhWord, ZH_DEFAULT_RATE);
+      }, 4200);
+
+      // At 6.0s smoothly advance to the next random word
+      speakAutoTimer = setTimeout(() => {
+        if (myToken !== playToken || !speakRunning) return;
+        renderSpeakQuiz(true);
+      }, 6000);
+    }
+
+    function runRoundAudio() {
+      if (myToken !== playToken) return;
+      if (!speakStartedOnce) {
+        speakStartedOnce = true;
+        if (hintEl) hintEl.textContent = '🗣️ 請聽題目說明…';
+        playClip(COMMON_PROMPT_AUDIO, '看著這字，用國語唸出來', TW_DEFAULT_RATE, () => {
+          if (myToken !== playToken || !speakRunning) return;
+          seqTimer = setTimeout(() => {
+            if (myToken !== playToken || !speakRunning) return;
+            playClip(item.twAudio, item.twWord, TW_DEFAULT_RATE, startSixSecondCycle);
+          }, 450);
+        });
+      } else {
+        playClip(item.twAudio, item.twWord, TW_DEFAULT_RATE, startSixSecondCycle);
+      }
+    }
+
+    if (speakRunning) {
+      setTimeout(runRoundAudio, 180);
+    }
+
+    promptBtn.addEventListener('click', () => {
+      stopAudio();
+      speakRunning = false;
+      toggleBtn.textContent = '▶ 繼續隨機測驗';
+      if (barEl) { barEl.style.transition = 'none'; barEl.style.width = '0%'; }
+      playClip(COMMON_PROMPT_AUDIO, '看著這字，用國語唸出來', TW_DEFAULT_RATE);
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      if (speakRunning) {
+        stopAudio();
+        speakRunning = false;
+        toggleBtn.textContent = '▶ 繼續隨機測驗';
+        if (hintEl) hintEl.textContent = '⏸ 已暫停，準備好再按「繼續隨機測驗」';
+        if (barEl) {
+          const w = barEl.getBoundingClientRect().width;
+          const pw = barEl.parentElement.getBoundingClientRect().width || 1;
+          barEl.style.transition = 'none';
+          barEl.style.width = Math.round((w / pw) * 100) + '%';
+        }
+      } else {
+        renderSpeakQuiz(true);
+      }
+    });
+
+    ansBtn.addEventListener('click', () => {
+      stopAudio();
+      speakRunning = false;
+      toggleBtn.textContent = '▶ 繼續隨機測驗';
+      if (hintEl) hintEl.textContent = `🔊 中文唸作：「${item.zhWord}」`;
+      playClip(item.zhWordAudio, item.zhWord, ZH_DEFAULT_RATE);
+    });
+
+    nextQBtn.addEventListener('click', () => {
+      renderSpeakQuiz(true);
+    });
+  }
+
   function renderDots() {
     if (!dotsWrap) return;
     dotsWrap.innerHTML = '';
@@ -395,7 +545,9 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'tw-dot' + (visited.has(i) ? ' visited' : '') + (i === current ? ' current' : '');
-      b.title = i < items.length ? `${i + 1}. ${items[i].zhWord}` : '輕鬆小複習';
+      b.title = i < items.length
+        ? `${i + 1}. ${items[i].zhWord}`
+        : (i === items.length ? '聽音選圖複習' : '開口唸中文測驗');
       b.addEventListener('click', () => goTo(i));
       dotsWrap.appendChild(b);
     }
@@ -409,7 +561,9 @@
       saveUnitProgress();
     }
     if (counterEl) {
-      counterEl.textContent = idx < items.length ? `${idx + 1} / ${items.length}` : '🎉 複習';
+      counterEl.textContent = idx < items.length
+        ? `${idx + 1} / ${items.length}`
+        : (idx === items.length ? '🎉 聽音' : '🎤 測驗');
     }
     if (prevBtn) prevBtn.disabled = idx === 0;
     if (nextBtn) {
@@ -417,6 +571,10 @@
         nextBtn.disabled = false;
         nextBtn.textContent = nextUnit ? `下一單元 ➡` : '🏠 回主題首頁';
         nextBtn.title = nextUnit ? `前往 ${nextUnit.title}` : '回到主題首頁';
+      } else if (idx === items.length) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = '開口唸測驗 ➡';
+        nextBtn.title = '前往隨機看字唸中文測驗';
       } else {
         nextBtn.disabled = false;
         nextBtn.textContent = idx === items.length - 1 ? '去小複習 ➡' : '下一個 ➡';
@@ -427,6 +585,11 @@
 
     if (idx === items.length) {
       startQuizRound();
+      return;
+    }
+    if (idx === items.length + 1) {
+      speakStartedOnce = false;
+      renderSpeakQuiz(false);
       return;
     }
 
