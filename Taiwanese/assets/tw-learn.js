@@ -3,10 +3,52 @@
   const deck = window.TW_DECK;
   if (!deck || !Array.isArray(deck.items) || !deck.items.length) return;
 
+  const TW_UNITS = [
+    { id: 'tw01_food', file: 'tw01_food.html', title: '單元 01：日常食物' },
+    { id: 'tw02_stocks', file: 'tw02_stocks.html', title: '單元 02：台灣股票與理財' },
+    { id: 'tw03_home', file: 'tw03_home.html', title: '單元 03：家中物品' }
+  ];
+  const PROGRESS_KEY = 'tw_progress_v1';
+
   const items = deck.items;
+  const unitId = deck.unitId || 'tw_unit';
+  const unitIdx = TW_UNITS.findIndex(u => u.id === unitId);
+  const nextUnit = unitIdx >= 0 && unitIdx < TW_UNITS.length - 1 ? TW_UNITS[unitIdx + 1] : null;
   const totalPages = items.length + 1; // +1 final listening review page
   let current = 0;
-  const visited = new Set([0]);
+
+  function loadAllProgress() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function loadUnitVisited() {
+    const all = loadAllProgress();
+    const rec = all[unitId];
+    if (rec && Array.isArray(rec.visited)) {
+      return new Set(rec.visited.filter(n => typeof n === 'number' && n >= 0 && n < items.length));
+    }
+    return new Set();
+  }
+
+  const visited = loadUnitVisited();
+
+  function saveUnitProgress() {
+    const all = loadAllProgress();
+    const arr = Array.from(visited).filter(n => n < items.length).sort((a, b) => a - b);
+    all[unitId] = {
+      visited: arr,
+      count: arr.length,
+      total: items.length,
+      completed: arr.length >= items.length,
+      updatedAt: Date.now()
+    };
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(all)); } catch (_) {}
+  }
 
   let activeAudio = null;
   let seqTimer = null;
@@ -361,14 +403,25 @@
 
   function renderSlide(idx) {
     stopAudio();
-    visited.add(idx);
+    const wasAlreadyRead = idx < items.length && visited.has(idx);
+    if (idx < items.length) {
+      visited.add(idx);
+      saveUnitProgress();
+    }
     if (counterEl) {
       counterEl.textContent = idx < items.length ? `${idx + 1} / ${items.length}` : '🎉 複習';
     }
     if (prevBtn) prevBtn.disabled = idx === 0;
     if (nextBtn) {
-      nextBtn.disabled = idx === totalPages - 1;
-      nextBtn.textContent = idx === items.length - 1 ? '去小複習 ➡' : '下一個 ➡';
+      if (idx === totalPages - 1) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = nextUnit ? `下一單元 ➡` : '🏠 回主題首頁';
+        nextBtn.title = nextUnit ? `前往 ${nextUnit.title}` : '回到主題首頁';
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = idx === items.length - 1 ? '去小複習 ➡' : '下一個 ➡';
+        nextBtn.title = '';
+      }
     }
     renderDots();
 
@@ -379,9 +432,10 @@
 
     const item = items[idx];
     stage.innerHTML = `
-      <div class="tw-card">
+      <div class="tw-card${wasAlreadyRead ? ' is-read' : ''}" id="twCard">
         <div class="tw-photo-pane" id="twPhotoPane" role="button" tabindex="0" aria-label="點照片依序聽中文、中文造句、台語、台語造句">
           <img src="${item.img}" alt="${item.zhWord}">
+          ${wasAlreadyRead ? '<div class="tw-read-pill">✅ 已讀過</div>' : ''}
           <div class="tw-photo-hint">👆 點圖片：唸中文＋台語全套</div>
         </div>
         <div class="tw-info-pane">
@@ -445,7 +499,15 @@
   }
 
   if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (current === totalPages - 1) {
+        location.href = nextUnit ? nextUnit.file : '../index.html';
+        return;
+      }
+      goTo(current + 1);
+    });
+  }
 
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {

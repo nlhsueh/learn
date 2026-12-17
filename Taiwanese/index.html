@@ -81,6 +81,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .topic-card.is-read {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22), 5px 5px 0 rgba(22, 163, 74, 0.18);
     }
     .topic-card.soon { opacity: 0.72; background: #f5f5f4; }
     .topic-badge {
@@ -155,7 +160,7 @@
   </section>
 
   <main class="grid">
-    <article class="topic-card">
+    <article class="topic-card" data-tw-unit="tw01_food">
       <div>
         <span class="topic-badge">✅ 單元 01 · 12 張大圖有聲卡＋小複習</span>
         <h2 class="topic-title">🍚 日常食物</h2>
@@ -164,7 +169,7 @@
       <a class="start-btn" href="./Slide/tw01_food.html">▶ 開始學「日常食物」</a>
     </article>
 
-    <article class="topic-card">
+    <article class="topic-card" data-tw-unit="tw02_stocks">
       <div>
         <span class="topic-badge">✅ 單元 02 · 12 張台灣龍頭股＋小複習</span>
         <h2 class="topic-title">📈 台灣股票與理財</h2>
@@ -173,7 +178,7 @@
       <a class="start-btn" href="./Slide/tw02_stocks.html">▶ 開始學「台灣股票與理財」</a>
     </article>
 
-    <article class="topic-card">
+    <article class="topic-card" data-tw-unit="tw03_home">
       <div>
         <span class="topic-badge">✅ 單元 03 · 12 張溫馨居家卡＋小複習</span>
         <h2 class="topic-title">🪑 家中物品</h2>
@@ -195,6 +200,33 @@
   <script src="../assets/site-nav.js"></script>
   <script>
     window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'taiwanese' });
+    (function syncTwReadState() {
+      let prog = {};
+      try { prog = JSON.parse(localStorage.getItem('tw_progress_v1') || '{}'); } catch (_) {}
+      document.querySelectorAll('.topic-card[data-tw-unit]').forEach((card) => {
+        const uid = card.getAttribute('data-tw-unit');
+        const rec = prog && prog[uid];
+        if (rec && Number(rec.count || 0) > 0) {
+          card.classList.add('is-read');
+          const badge = card.querySelector('.topic-badge');
+          if (badge) {
+            const total = rec.total || 12;
+            badge.textContent = rec.completed
+              ? `🏆 已讀完（${rec.count} / ${total} 張）`
+              : `✅ 已讀過（${rec.count} / ${total} 張）`;
+          }
+        }
+      });
+    })();
+    window.addEventListener('pageshow', () => {
+      let prog = {};
+      try { prog = JSON.parse(localStorage.getItem('tw_progress_v1') || '{}'); } catch (_) {}
+      document.querySelectorAll('.topic-card[data-tw-unit]').forEach((card) => {
+        const uid = card.getAttribute('data-tw-unit');
+        const rec = prog && prog[uid];
+        card.classList.toggle('is-read', !!(rec && Number(rec.count || 0) > 0));
+      });
+    });
   </script>
 </body>
 </html>

@@ -109,6 +109,24 @@ html, body {
   gap: 24px;
   padding: 22px;
   overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tw-card.is-read {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22), 7px 7px 0 rgba(22, 163, 74, 0.18);
+}
+.tw-read-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(22, 163, 74, 0.92);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 900;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
 }
 
 /* Left: Giant Photo */
@@ -534,6 +552,13 @@ body.hide-zhuyin .tw-zhuyin { display: none; }
     font-size: 0.82rem;
     border-radius: 10px;
     box-shadow: 1.5px 1.5px 0 var(--border);
+  }
+  .tw-top-left .tw-chip-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.98rem;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--border);
   }
   .tw-counter {
     justify-self: end;
