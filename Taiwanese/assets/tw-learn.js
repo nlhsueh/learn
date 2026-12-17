@@ -103,9 +103,26 @@
     barsHidden = !!hidden;
     document.body.classList.toggle('bars-hidden', barsHidden);
   }
+  function enterFullScreenMode() {
+    setBarsHidden(true);
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+  function exitFullScreenMode() {
+    setBarsHidden(false);
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && barsHidden) {
+      setBarsHidden(false);
+    }
+  });
   restoreBarsBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    setBarsHidden(false);
+    exitFullScreenMode();
   });
   if (stage) {
     stage.title = '點左右空白處可隱藏或恢復上下工具列';
@@ -966,11 +983,21 @@
 
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'ArrowRight') goTo(current + 1);
     else if (e.key === 'ArrowLeft') goTo(current - 1);
     else if (e.key === ' ' && current < items.length) {
       e.preventDefault();
       playFullSequence(items[current]);
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      if (barsHidden || document.fullscreenElement) exitFullScreenMode();
+      else enterFullScreenMode();
+    } else if (e.key === 'Escape') {
+      if (barsHidden || document.fullscreenElement) {
+        e.preventDefault();
+        exitFullScreenMode();
+      }
     }
   });
 
