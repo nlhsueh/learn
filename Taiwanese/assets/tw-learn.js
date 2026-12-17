@@ -68,7 +68,7 @@
   let playToken = 0;
 
   let showZhuyin = localStorage.getItem('tw_show_zhuyin') !== '0';
-  let autoPlay = localStorage.getItem('tw_auto_play') === '1';
+  let autoPlay = localStorage.getItem('tw_auto_play') !== '0';
 
   const stage = document.getElementById('twStage');
   const counterEl = document.getElementById('twCounter');
@@ -719,7 +719,11 @@
     document.getElementById('twBtnTw').addEventListener('click', () => playTaiwaneseOnly(item));
 
     if (autoPlay) {
-      setTimeout(() => playFullSequence(item), 220);
+      const myToken = playToken;
+      seqTimer = setTimeout(() => {
+        if (myToken !== playToken) return;
+        playFullSequence(item);
+      }, 1000);
     }
   }
 
