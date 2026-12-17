@@ -190,7 +190,13 @@
       </button>`).join('');
 
     inputTaName.value = cfg.taName;
-    if (inputStudentNo) inputStudentNo.value = cfg.studentNo || '';
+    if (inputStudentNo) {
+      inputStudentNo.value = cfg.studentNo || '';
+      const isLocked = !!(cfg.studentIdLocked || (window.OLearnCloud && window.OLearnCloud.isStudentIdLocked()));
+      inputStudentNo.disabled = isLocked;
+      inputStudentNo.title = isLocked ? '🔒 此學號已透過 Google 帳號鎖定，無法自行修改' : '';
+      inputStudentNo.placeholder = isLocked ? '🔒 已由 Google 帳號鎖定' : '例：D1234567';
+    }
     inputStudentName.value = cfg.studentName;
     clearPhotoBtn.style.display = cfg.studentPhoto ? 'inline-flex' : 'none';
   }
@@ -199,6 +205,7 @@
     saveCast(cfg);
     applyCastToDeck(cfg);
     renderPickerUI();
+    if (window.OLearnCloud && window.OLearnCloud.schedulePush) window.OLearnCloud.schedulePush();
   }
 
   pickProf.addEventListener('click', e => {
@@ -234,10 +241,21 @@
 
   if (inputStudentNo) {
     inputStudentNo.addEventListener('input', () => {
+      if (cfg.studentIdLocked || (window.OLearnCloud && window.OLearnCloud.isStudentIdLocked())) {
+        inputStudentNo.value = cfg.studentNo || '';
+        return;
+      }
       cfg.studentNo = inputStudentNo.value.trim().toUpperCase();
       saveCast(cfg);
+      if (window.OLearnCloud && window.OLearnCloud.schedulePush) window.OLearnCloud.schedulePush();
     });
   }
+
+  window.addEventListener('olearn-cloud-synced', () => {
+    cfg = loadCast();
+    applyCastToDeck(cfg);
+    renderPickerUI();
+  });
 
   inputStudentName.addEventListener('input', () => {
     cfg.studentName = inputStudentName.value.trim() || '宇軒';

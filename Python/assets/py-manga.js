@@ -1084,8 +1084,22 @@
   function saveStats() {
     try { localStorage.setItem(STATS_KEY, JSON.stringify(Array.from(completedInteractions))); } catch (_) {}
     syncChapterProgressSummary();
+    if (window.OLearnCloud && window.OLearnCloud.schedulePush) window.OLearnCloud.schedulePush();
   }
   syncChapterProgressSummary();
+
+  window.addEventListener('olearn-cloud-synced', () => {
+    try {
+      const merged = JSON.parse(localStorage.getItem(STATS_KEY) || '[]');
+      if (Array.isArray(merged)) {
+        merged.forEach(x => completedInteractions.add(x));
+      }
+    } catch (_) {}
+    syncChapterProgressSummary();
+    refreshAllVoiceDoneUI();
+    refreshPageStatusIndicators();
+    renderChapterStats();
+  });
 
   function getSlideStatus(idx) {
     const s = slides[idx];
@@ -2429,6 +2443,25 @@
       applyTheme(next);
     });
     topbarRight.insertBefore(themeBtn, counterEl || null);
+
+    // Mount Firebase Cloud Sync button in topbar (loads shared ../../assets/firebase-sync.js lazily)
+    const cloudMount = document.createElement('span');
+    cloudMount.id = 'pyCloudMount';
+    topbarRight.insertBefore(cloudMount, themeBtn);
+    const mountCloudWidget = () => {
+      if (window.OLearnCloud && window.OLearnCloud.mount) {
+        window.OLearnCloud.mount(cloudMount, 'compact');
+      }
+    };
+    if (window.OLearnCloud) {
+      mountCloudWidget();
+    } else if (!document.querySelector('script[data-olearn-cloud]')) {
+      const sc = document.createElement('script');
+      sc.src = '../../assets/firebase-sync.js';
+      sc.setAttribute('data-olearn-cloud', '1');
+      sc.onload = mountCloudWidget;
+      document.body.appendChild(sc);
+    }
     let savedDark = false;
     try { savedDark = localStorage.getItem('nlh_lang_theme') === 'dark'; } catch (_) {}
     applyTheme(savedDark);

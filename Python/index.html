@@ -105,6 +105,7 @@
   </section>
 
   <main class="container">
+    <div id="cloudSyncBanner"></div>
     <div class="st-dash" data-study-dash="python"></div>
 
     <div class="unit-grid">
@@ -405,9 +406,11 @@
   </footer>
   <script src="../assets/site-nav.js"></script>
   <script src="../assets/study-tracker.js"></script>
+  <script src="../assets/firebase-sync.js"></script>
   <script>
     window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'python' });
     window.NLearnStudy && window.NLearnStudy.init({ base: '../', course: 'python' });
+    window.OLearnCloud && window.OLearnCloud.mount('#cloudSyncBanner', 'banner');
   </script>
 </body>
 </html>
