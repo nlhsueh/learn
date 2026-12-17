@@ -863,7 +863,6 @@
       <div class="tw-card${wasAlreadyRead ? ' is-read' : ''}" id="twCard">
         <div class="tw-photo-pane" id="twPhotoPane" role="button" tabindex="0" aria-label="點照片依序聽台語、國語、台語造句、國語造句">
           <img src="${item.img}" alt="${item.zhWord}">
-          ${wasAlreadyRead ? '<div class="tw-read-pill">✅ 已讀過</div>' : ''}
           <div class="tw-photo-hint">🔊 點大圖朗讀（先台語→再國語）</div>
         </div>
         <div class="tw-info-pane">

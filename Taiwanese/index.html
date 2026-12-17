@@ -290,13 +290,6 @@
         const rec = prog && prog[uid];
         if (rec && Number(rec.count || 0) > 0) {
           card.classList.add('is-read');
-          const badge = card.querySelector('.topic-badge');
-          if (badge) {
-            const total = rec.total || 12;
-            badge.textContent = rec.completed
-              ? `🏆 已讀完（${rec.count} / ${total} 張）`
-              : `✅ 已讀過（${rec.count} / ${total} 張）`;
-          }
         }
       });
     })();
