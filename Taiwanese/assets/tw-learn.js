@@ -4,6 +4,8 @@
   if (!deck || !Array.isArray(deck.items) || !deck.items.length) return;
 
   const TW_UNITS = [
+    { id: 'tw00_daily_phrases', file: 'tw00_daily_phrases.html', title: '入門 01：日常短句開口說' },
+    { id: 'tw00b_life_signs', file: 'tw00b_life_signs.html', title: '入門 02：生活看圖認字' },
     { id: 'tw01_food', file: 'tw01_food.html', title: '單元 01：日常食物' },
     { id: 'tw02_stocks', file: 'tw02_stocks.html', title: '單元 02：台灣股票與理財' },
     { id: 'tw03_home', file: 'tw03_home.html', title: '單元 03：家中物品' },
@@ -67,11 +69,13 @@
 
   let activeAudio = null;
   let seqTimer = null;
+  let repeatTimer = null;
   let nextCardTimer = null;
   let speakAutoTimer = null;
   let speakAnsTimer = null;
   let playToken = 0;
 
+  let elderMode = localStorage.getItem('tw_elder_mode') !== '0'; // 預設開啟長輩友善模式
   let showZhuyin = localStorage.getItem('tw_show_zhuyin') !== '0';
   let autoPlay = localStorage.getItem('tw_auto_play') !== '0';
   let unitAutoPlay = false; // 單元自動播放（預設關閉）
@@ -115,6 +119,17 @@
     });
   }
 
+  // Inject Senior Mode button (default ON: hides Zhuyin/Tailo, Taiwanese -> Mandarin -> 3s repeat pause)
+  let elderBtn = document.getElementById('twElderBtn');
+  if (!elderBtn && zhuyinBtn && zhuyinBtn.parentElement) {
+    elderBtn = document.createElement('button');
+    elderBtn.type = 'button';
+    elderBtn.className = 'tw-chip-btn tw-elder-btn';
+    elderBtn.id = 'twElderBtn';
+    elderBtn.title = '長輩模式：隱藏注音與拼音、放大按鈕、先聽台語再聽國語並留 3 秒跟讀時間';
+    zhuyinBtn.parentElement.insertBefore(elderBtn, zhuyinBtn);
+  }
+
   let slowBtn = document.getElementById('twSlowBtn');
   if (!slowBtn && autoBtn && autoBtn.parentElement) {
     slowBtn = document.createElement('button');
@@ -146,8 +161,14 @@
   }
 
   function syncPrefsUI() {
-    document.body.classList.toggle('hide-zhuyin', !showZhuyin);
+    document.body.classList.toggle('elder-mode', elderMode);
+    document.body.classList.toggle('hide-zhuyin', elderMode || !showZhuyin);
+    if (elderBtn) {
+      elderBtn.classList.toggle('active', elderMode);
+      elderBtn.textContent = elderMode ? '👵 長輩模式：開' : '👵 長輩模式：關';
+    }
     if (zhuyinBtn) {
+      zhuyinBtn.style.display = elderMode ? 'none' : '';
       zhuyinBtn.classList.toggle('active', showZhuyin);
       zhuyinBtn.textContent = showZhuyin ? '注音：開' : '注音：關';
     }
@@ -161,6 +182,14 @@
     }
   }
   syncPrefsUI();
+
+  if (elderBtn) {
+    elderBtn.addEventListener('click', () => {
+      elderMode = !elderMode;
+      try { localStorage.setItem('tw_elder_mode', elderMode ? '1' : '0'); } catch (_) {}
+      syncPrefsUI();
+    });
+  }
 
   if (zhuyinBtn) {
     zhuyinBtn.addEventListener('click', () => {
@@ -199,16 +228,17 @@
   }
 
   function clearHighlights() {
-    document.querySelectorAll('.is-speaking, .is-waiting').forEach((el) => {
-      el.classList.remove('is-speaking', 'is-waiting');
+    document.querySelectorAll('.is-speaking, .is-waiting, .is-repeating').forEach((el) => {
+      el.classList.remove('is-speaking', 'is-waiting', 'is-repeating');
     });
     const statusEl = document.getElementById('twSentStatus');
-    if (statusEl) statusEl.textContent = '👆 點這裡聽造句';
+    if (statusEl) statusEl.textContent = elderMode ? '👆 點大圖聽朗讀，跟著慢慢唸' : '👆 點這裡聽造句';
   }
 
   function stopAudio() {
     playToken++;
     if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
+    if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = null; }
     if (nextCardTimer) { clearTimeout(nextCardTimer); nextCardTimer = null; }
     if (speakAutoTimer) { clearTimeout(speakAutoTimer); speakAutoTimer = null; }
     if (speakAnsTimer) { clearTimeout(speakAnsTimer); speakAnsTimer = null; }
@@ -302,7 +332,33 @@
     });
   }
 
-  // Click Left Photo: Full 4-step sequence -> 中文詞 -> 中文造句 -> 台語詞 -> 台語造句
+  function runRepeatPause(myToken, onComplete) {
+    const sentBox = document.getElementById('twSentBox');
+    const sentStatus = document.getElementById('twSentStatus');
+    let sec = 3;
+    if (sentBox) sentBox.classList.add('is-repeating');
+    if (sentStatus) sentStatus.textContent = `🎤 換你跟著唸唸看！（${sec}）`;
+    repeatTimer = setInterval(() => {
+      if (myToken !== playToken) {
+        clearInterval(repeatTimer);
+        repeatTimer = null;
+        return;
+      }
+      sec--;
+      if (sec > 0) {
+        if (sentStatus) sentStatus.textContent = `🎤 換你跟著唸唸看！（${sec}）`;
+      } else {
+        clearInterval(repeatTimer);
+        repeatTimer = null;
+        clearHighlights();
+        if (typeof onComplete === 'function') onComplete();
+      }
+    }, 1000);
+  }
+
+  // Click Left Photo:
+  // - Senior Mode (default): 台語詞（若有錄音）-> 慢速中文詞 -> 慢速中文短句 -> 3 秒「換你唸唸看」跟讀停頓
+  // - Standard Mode: 中文詞 -> 中文造句 -> 台語詞 -> 台語造句
   function playFullSequence(item, onComplete) {
     stopAudio();
     const myToken = playToken;
@@ -312,6 +368,52 @@
     const cmpBtn = document.getElementById('twCompareBtn');
     const twSentEl = document.getElementById('twSentTw');
     const sentStatus = document.getElementById('twSentStatus');
+
+    if (elderMode) {
+      const playMandarinPart = () => {
+        if (myToken !== playToken) return;
+        if (cmpBtn) cmpBtn.classList.remove('is-speaking');
+        if (wordBox) wordBox.classList.add('is-speaking');
+        if (sentStatus) sentStatus.textContent = '🔊 聽國語怎麼說…';
+
+        playClip(item.zhWordAudio, item.zhWord, zhWordRate(), () => {
+          if (myToken !== playToken) return;
+          if (wordBox) wordBox.classList.remove('is-speaking');
+          if (sentBox) sentBox.classList.add('is-waiting');
+          if (sentStatus) sentStatus.textContent = '⏳ 停一下，聽國語短句…';
+
+          seqTimer = setTimeout(() => {
+            if (myToken !== playToken) return;
+            if (sentBox) {
+              sentBox.classList.remove('is-waiting');
+              sentBox.classList.add('is-speaking');
+            }
+            if (sentStatus) sentStatus.textContent = '🔊 正在唸國語短句…';
+
+            playClip(item.zhSentAudio, item.zhSent, zhSentRate(), () => {
+              if (myToken !== playToken) return;
+              if (photoPane) photoPane.classList.remove('is-speaking');
+              if (sentBox) sentBox.classList.remove('is-speaking');
+              runRepeatPause(myToken, onComplete);
+            });
+          }, 850);
+        });
+      };
+
+      if (photoPane) photoPane.classList.add('is-speaking');
+      if (item.twAudio) {
+        if (cmpBtn) cmpBtn.classList.add('is-speaking');
+        if (sentStatus) sentStatus.textContent = '🗣️ 先聽熟悉的台語…';
+        playClip(item.twAudio, '', TW_DEFAULT_RATE, () => {
+          if (myToken !== playToken) return;
+          if (cmpBtn) cmpBtn.classList.remove('is-speaking');
+          seqTimer = setTimeout(playMandarinPart, 750);
+        });
+      } else {
+        playMandarinPart();
+      }
+      return;
+    }
 
     if (photoPane) photoPane.classList.add('is-speaking');
     if (wordBox) wordBox.classList.add('is-speaking');

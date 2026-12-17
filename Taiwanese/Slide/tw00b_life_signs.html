@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>👀 入門 02：生活看圖認字｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">👀 入門 02：生活看圖認字</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：開</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+  "unitId": "tw00b_life_signs",
+  "title": "生活看圖認字",
+  "items": [
+    {
+      "slug": "restroom",
+      "zhWord": "男・女",
+      "zhuyin": "ㄋㄢˊ ・ ㄋㄩˇ",
+      "twWord": "查埔・查某",
+      "tailo": "tsa-poo / tsa-bóo",
+      "zhSent": "廁所分男生女生。",
+      "twSent": "便所有分查埔查某。",
+      "img": "../images/life_signs/restroom.svg",
+      "zhWordAudio": "../audio/life_signs/restroom_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/restroom_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "entrance",
+      "zhWord": "入口",
+      "zhuyin": "ㄖㄨˋ ㄎㄡˇ",
+      "twWord": "入口",
+      "tailo": "ji̍p-kháu",
+      "zhSent": "從入口走進去。",
+      "twSent": "對入口行入去。",
+      "img": "../images/life_signs/entrance.svg",
+      "zhWordAudio": "../audio/life_signs/entrance_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/entrance_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "exit",
+      "zhWord": "出口",
+      "zhuyin": "ㄔㄨ ㄎㄡˇ",
+      "twWord": "出口",
+      "tailo": "tshut-kháu",
+      "zhSent": "往出口走出去。",
+      "twSent": "向出口行出去。",
+      "img": "../images/life_signs/exit.svg",
+      "zhWordAudio": "../audio/life_signs/exit_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/exit_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "push_pull",
+      "zhWord": "推・拉",
+      "zhuyin": "ㄊㄨㄟ ・ ㄌㄚ",
+      "twWord": "捒・搝",
+      "tailo": "sak / giú",
+      "zhSent": "門上寫推就往前推。",
+      "twSent": "門頂寫推就向前捒。",
+      "img": "../images/life_signs/push_pull.svg",
+      "zhWordAudio": "../audio/life_signs/push_pull_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/push_pull_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "register",
+      "zhWord": "掛號",
+      "zhuyin": "ㄍㄨㄚˋ ㄏㄠˋ",
+      "twWord": "掛號",
+      "tailo": "kuà-hō",
+      "zhSent": "看醫生先去掛號。",
+      "twSent": "看醫生先去掛號。",
+      "img": "../images/life_signs/register.svg",
+      "zhWordAudio": "../audio/life_signs/register_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/register_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "pharmacy",
+      "zhWord": "藥局",
+      "zhuyin": "ㄧㄠˋ ㄐㄩˊ",
+      "twWord": "藥局",
+      "tailo": "io̍h-kio̍k",
+      "zhSent": "拿單子去藥局領藥。",
+      "twSent": "提單仔去藥局領藥。",
+      "img": "../images/life_signs/pharmacy.svg",
+      "zhWordAudio": "../audio/life_signs/pharmacy_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/pharmacy_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "after_meal",
+      "zhWord": "飯後",
+      "zhuyin": "ㄈㄢˋ ㄏㄡˋ",
+      "twWord": "食飯後",
+      "tailo": "tsia̍h-pn̄g-āu",
+      "zhSent": "這包藥要飯後吃。",
+      "twSent": "這包藥仔愛食飯後食。",
+      "img": "../images/life_signs/after_meal.svg",
+      "zhWordAudio": "../audio/life_signs/after_meal_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/after_meal_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "morning_night",
+      "zhWord": "早・晚",
+      "zhuyin": "ㄗㄠˇ ・ ㄨㄢˇ",
+      "twWord": "早起・暗時",
+      "tailo": "tsá-khí / àm-sî",
+      "zhSent": "早上晚上各吃一次。",
+      "twSent": "早起暗時逐擺食一改。",
+      "img": "../images/life_signs/morning_night.svg",
+      "zhWordAudio": "../audio/life_signs/morning_night_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/morning_night_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "on_off",
+      "zhWord": "開・關",
+      "zhuyin": "ㄎㄞ ・ ㄍㄨㄢ",
+      "twWord": "開・關",
+      "tailo": "khui / kuainn",
+      "zhSent": "按開啟動，按關停止。",
+      "twSent": "揤開啟動，揤關停止。",
+      "img": "../images/life_signs/on_off.svg",
+      "zhWordAudio": "../audio/life_signs/on_off_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/on_off_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "danger",
+      "zhWord": "危險",
+      "zhuyin": "ㄨㄟˊ ㄒㄧㄢˇ",
+      "twWord": "危險",
+      "tailo": "guî-hiám",
+      "zhSent": "看到危險要走開。",
+      "twSent": "看著危險愛行開。",
+      "img": "../images/life_signs/danger.svg",
+      "zhWordAudio": "../audio/life_signs/danger_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/danger_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "free",
+      "zhWord": "免費",
+      "zhuyin": "ㄇㄧㄢˇ ㄈㄟˋ",
+      "twWord": "免錢",
+      "tailo": "bián-tsînn",
+      "zhSent": "這裡免費不用錢。",
+      "twSent": "遮免錢毋免付錢。",
+      "img": "../images/life_signs/free.svg",
+      "zhWordAudio": "../audio/life_signs/free_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/free_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    },
+    {
+      "slug": "taiwan",
+      "zhWord": "台灣",
+      "zhuyin": "ㄊㄞˊ ㄨㄢ",
+      "twWord": "台灣",
+      "tailo": "Tâi-uân",
+      "zhSent": "新聞每天都寫台灣。",
+      "twSent": "新聞逐工攏寫台灣。",
+      "img": "../images/life_signs/taiwan.svg",
+      "zhWordAudio": "../audio/life_signs/taiwan_zh_word.mp3",
+      "zhSentAudio": "../audio/life_signs/taiwan_zh_sent.mp3",
+      "twAudio": "",
+      "twSentAudio": ""
+    }
+  ]
+};
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>
