@@ -1,4 +1,4 @@
-/* nlh-learn Japanese Manga Interactive Deck Runtime (Pre-generated Kyoko MP3 + Chapter Nav + Grammar Modal + Quiz) */
+/* nlh-learn Japanese Interactive Deck Runtime (Mobile-First Responsive + Kyoko MP3 + Swipe + Container Tables + Grammar Modal) */
 (function () {
   const slides = Array.from(document.querySelectorAll('.slide'));
   if (!slides.length) return;
@@ -108,45 +108,107 @@
     next();
   }
 
-  // ===== 1. Inject Previous / Next Chapter buttons in bottom bar =====
+  // ===== 0. Responsive Table Wrapping & Column Labels (for @container stacked cards) =====
+  document.querySelectorAll('.jp-table').forEach((table) => {
+    const headers = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+    if (headers.length) {
+      table.querySelectorAll('tbody tr').forEach((tr) => {
+        Array.from(tr.children).forEach((cell, colIdx) => {
+          if (cell.tagName === 'TD' && headers[colIdx]) {
+            cell.setAttribute('data-label', headers[colIdx]);
+          }
+        });
+      });
+    }
+    if (!table.parentElement || !table.parentElement.classList.contains('table-wrapper')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrapper';
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      const slideTitle = table.closest('.slide')?.getAttribute('data-title') || '對照表';
+      wrap.setAttribute('aria-label', slideTitle);
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    }
+  });
+
+  // Mark final slide footer link row for clean mobile wrapping
+  const lastSlide = slides[slides.length - 1];
+  if (lastSlide) {
+    const endLink = lastSlide.querySelector('a.tb-btn[href="../index.html"]');
+    if (endLink && endLink.parentElement && endLink.parentElement.parentElement === lastSlide) {
+      endLink.parentElement.classList.add('slide-end-nav');
+      endLink.parentElement.removeAttribute('style');
+    }
+  }
+
+  // ===== 1. Mobile-First Bottom Bar Structure (Progress on top, thumb controls below) =====
   const bottomBar = document.querySelector('.deck-bottombar');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
+  const progressTrack = document.getElementById('progressTrack');
   const curFile = (location.pathname.split('/').pop() || '').trim();
   const chIdx = CHAPTERS.findIndex(c => c.file === curFile);
 
-  if (bottomBar && prevBtn && nextBtn && chIdx !== -1) {
+  if (prevBtn) {
+    prevBtn.innerHTML = '<span class="tb-label-short">‹ 上頁</span><span class="tb-label-full">← 上一頁</span>';
+    prevBtn.setAttribute('aria-label', '上一頁');
+  }
+  if (nextBtn) {
+    nextBtn.innerHTML = '<span class="tb-label-short">下頁 ›</span><span class="tb-label-full">下一頁 →</span>';
+    nextBtn.setAttribute('aria-label', '下一頁');
+  }
+
+  if (bottomBar && prevBtn && nextBtn) {
+    const controlsWrap = document.createElement('div');
+    controlsWrap.className = 'bottom-controls';
+
     const leftGroup = document.createElement('div');
-    leftGroup.className = 'bottom-nav-group';
-    const prevCh = document.createElement('a');
-    prevCh.className = 'tb-btn ch-btn' + (chIdx === 0 ? ' disabled' : '');
-    prevCh.textContent = '« 上一章';
-    if (chIdx > 0) {
-      prevCh.href = CHAPTERS[chIdx - 1].file;
-      prevCh.title = '前往 ' + CHAPTERS[chIdx - 1].label;
-    } else {
-      prevCh.href = '#';
-      prevCh.title = '已經是第一章';
-    }
-    prevBtn.parentNode.insertBefore(leftGroup, prevBtn);
-    leftGroup.appendChild(prevCh);
-    leftGroup.appendChild(prevBtn);
+    leftGroup.className = 'bottom-nav-group nav-left';
 
     const rightGroup = document.createElement('div');
-    rightGroup.className = 'bottom-nav-group';
-    const nextCh = document.createElement('a');
-    nextCh.className = 'tb-btn ch-btn' + (chIdx === CHAPTERS.length - 1 ? ' disabled' : '');
-    nextCh.textContent = '下一章 »';
-    if (chIdx < CHAPTERS.length - 1) {
-      nextCh.href = CHAPTERS[chIdx + 1].file;
-      nextCh.title = '前往 ' + CHAPTERS[chIdx + 1].label;
-    } else {
-      nextCh.href = '#';
-      nextCh.title = '已經是最後一章';
+    rightGroup.className = 'bottom-nav-group nav-right';
+
+    if (chIdx !== -1) {
+      const prevCh = document.createElement('a');
+      prevCh.className = 'tb-btn ch-btn' + (chIdx === 0 ? ' disabled' : '');
+      prevCh.innerHTML = '<span class="tb-label-short">« 上章</span><span class="tb-label-full">« 上一章</span>';
+      if (chIdx > 0) {
+        prevCh.href = CHAPTERS[chIdx - 1].file;
+        prevCh.title = '前往 ' + CHAPTERS[chIdx - 1].label;
+      } else {
+        prevCh.href = '#';
+        prevCh.title = '已經是第一章';
+        prevCh.setAttribute('aria-disabled', 'true');
+      }
+      leftGroup.appendChild(prevCh);
     }
-    nextBtn.parentNode.insertBefore(rightGroup, nextBtn);
+    leftGroup.appendChild(prevBtn);
+
     rightGroup.appendChild(nextBtn);
-    rightGroup.appendChild(nextCh);
+    if (chIdx !== -1) {
+      const nextCh = document.createElement('a');
+      nextCh.className = 'tb-btn ch-btn' + (chIdx === CHAPTERS.length - 1 ? ' disabled' : '');
+      nextCh.innerHTML = '<span class="tb-label-short">下章 »</span><span class="tb-label-full">下一章 »</span>';
+      if (chIdx < CHAPTERS.length - 1) {
+        nextCh.href = CHAPTERS[chIdx + 1].file;
+        nextCh.title = '前往 ' + CHAPTERS[chIdx + 1].label;
+      } else {
+        nextCh.href = '#';
+        nextCh.title = '已經是最後一章';
+        nextCh.setAttribute('aria-disabled', 'true');
+      }
+      rightGroup.appendChild(nextCh);
+    }
+
+    controlsWrap.appendChild(leftGroup);
+    controlsWrap.appendChild(rightGroup);
+
+    // Put progressTrack first for mobile thumb ergonomics; desktop CSS uses order: 1/2/3
+    if (progressTrack) {
+      bottomBar.insertBefore(progressTrack, bottomBar.firstChild);
+    }
+    bottomBar.appendChild(controlsWrap);
   }
 
   // ===== 2. Inject "📖 解析" button on every speak-bubble & speak-card =====
@@ -166,7 +228,7 @@
     wrap.appendChild(expBtn);
   });
 
-  // ===== 3. Grammar Explanation Modal =====
+  // ===== 3. Grammar Explanation Modal (Mobile Bottom Sheet) =====
   const modalBackdrop = document.createElement('div');
   modalBackdrop.className = 'jp-modal-backdrop';
   modalBackdrop.innerHTML = `
@@ -178,7 +240,7 @@
       <div class="jp-modal-body">
         <div class="jp-modal-sentence">
           <div>
-            <div class="jp-main" id="mJpMain" style="font-size:1.22rem;"></div>
+            <div class="jp-main" id="mJpMain"></div>
             <div class="romaji" id="mRomaji" style="display:block;"></div>
             <div class="zh-meaning" id="mZh"></div>
           </div>
@@ -212,6 +274,8 @@
   let modalSayText = '';
 
   function openExplainModal(card) {
+    closeToolsPanel();
+    if (jumpMenu) jumpMenu.classList.remove('open');
     const sayText = card.getAttribute('data-say') || '';
     modalSayText = sayText;
     const jpEl = card.querySelector('.jp-main');
@@ -318,19 +382,38 @@
     }
   });
 
-  // UI controls
+  // ===== 5. Topbar Controls, Mobile Tools Panel & Shared Scripts =====
   const counterEl = document.getElementById('slideCounter');
   const progressFill = document.getElementById('progressFill');
-  const progressTrack = document.getElementById('progressTrack');
   const speedBtn = document.getElementById('speedBtn');
   const romajiBtn = document.getElementById('romajiBtn');
   const speakSlideBtn = document.getElementById('speakSlideBtn');
   const jumpBtn = document.getElementById('jumpBtn');
   const jumpMenu = document.getElementById('jumpMenu');
+  const homeLink = document.querySelector('.topbar-left > a.tb-btn');
 
-  // Dark / Light mode toggle (persisted across Japanese & Korean courses)
+  if (homeLink) {
+    homeLink.classList.add('tb-home-btn');
+    homeLink.innerHTML = '←<span class="tb-label-full"> 日語首頁</span>';
+    homeLink.setAttribute('aria-label', '返回日語課程首頁');
+  }
+
+  let jumpCounterInline = null;
+  if (jumpBtn) {
+    jumpBtn.innerHTML = '📑 <span class="tb-label-full">章節跳頁</span><span class="jump-counter-inline" id="jumpCounterInline">1 / ' + slides.length + '</span> ▾';
+    jumpBtn.setAttribute('aria-haspopup', 'true');
+    jumpBtn.setAttribute('aria-expanded', 'false');
+    jumpCounterInline = document.getElementById('jumpCounterInline');
+  }
+
+  if (speakSlideBtn) {
+    speakSlideBtn.innerHTML = '🔊 <span class="tb-label-short">朗讀</span><span class="tb-label-full">朗讀本頁</span>';
+  }
+
   const topbarRight = document.querySelector('.topbar-right');
   let themeBtn = null;
+  let charBtn = null;
+
   function applyTheme(isDark) {
     document.body.classList.toggle('dark-mode', isDark);
     if (themeBtn) {
@@ -338,6 +421,7 @@
       themeBtn.classList.toggle('active', isDark);
     }
   }
+
   if (topbarRight) {
     themeBtn = document.createElement('button');
     themeBtn.type = 'button';
@@ -348,17 +432,22 @@
       try { localStorage.setItem('nlh_lang_theme', next ? 'dark' : 'light'); } catch (_) {}
       applyTheme(next);
     });
+
     const counterRef = document.getElementById('slideCounter');
     if (window.NLearnCustomizer) {
-      const charBtn = document.createElement('button');
+      charBtn = document.createElement('button');
       charBtn.type = 'button';
       charBtn.className = 'tb-btn';
       charBtn.textContent = '🎨 角色';
       charBtn.title = '自訂老師、朋友與本人的頭像與名字';
-      charBtn.addEventListener('click', () => window.NLearnCustomizer.open('jp'));
+      charBtn.addEventListener('click', () => {
+        closeToolsPanel();
+        window.NLearnCustomizer.open('jp');
+      });
       topbarRight.insertBefore(charBtn, counterRef || null);
     }
     topbarRight.insertBefore(themeBtn, counterRef || null);
+
     let savedDark = false;
     try { savedDark = localStorage.getItem('nlh_lang_theme') === 'dark'; } catch (_) {}
     applyTheme(savedDark);
@@ -376,7 +465,73 @@
     window.NLearnStudy.init({ base: '../../', course: 'japanese' });
   }
 
-  // Inject large side < and > arrows flanking the slide card
+  // Group secondary toolbar buttons into a mobile-first popover panel
+  let toolsToggleBtn = null;
+  let toolsPanel = null;
+
+  function closeToolsPanel() {
+    if (toolsPanel) toolsPanel.classList.remove('open');
+    if (toolsToggleBtn) toolsToggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function updateToolsDot() {
+    if (!toolsToggleBtn) return;
+    const active = slowMode || document.body.classList.contains('hide-romaji');
+    toolsToggleBtn.classList.toggle('has-active-setting', active);
+  }
+
+  if (topbarRight) {
+    toolsToggleBtn = document.createElement('button');
+    toolsToggleBtn.type = 'button';
+    toolsToggleBtn.id = 'toolsToggleBtn';
+    toolsToggleBtn.className = 'tb-btn topbar-tools-toggle';
+    toolsToggleBtn.setAttribute('aria-expanded', 'false');
+    toolsToggleBtn.setAttribute('aria-controls', 'topbarToolsPanel');
+    toolsToggleBtn.setAttribute('aria-label', '開啟學習設定與工具');
+    toolsToggleBtn.innerHTML = '⚙️<span class="tb-label-short"> 設定</span><span class="tools-dot" aria-hidden="true"></span>';
+
+    toolsPanel = document.createElement('div');
+    toolsPanel.id = 'topbarToolsPanel';
+    toolsPanel.className = 'topbar-tools-panel';
+    toolsPanel.innerHTML = '<div class="topbar-tools-title"><span>⚙️ 學習設定與工具</span><span>點選即可即時切換</span></div><div class="topbar-tools-grid"></div>';
+    const toolsGrid = toolsPanel.querySelector('.topbar-tools-grid');
+
+    const secondaryBtns = [
+      speedBtn,
+      romajiBtn,
+      charBtn,
+      themeBtn,
+      document.getElementById('stSlideBtn')
+    ].filter(Boolean);
+
+    secondaryBtns.forEach((btn) => toolsGrid.appendChild(btn));
+
+    const stBtn = document.getElementById('stSlideBtn');
+    if (stBtn) {
+      stBtn.addEventListener('click', () => closeToolsPanel());
+    }
+
+    const counterRef = document.getElementById('slideCounter');
+    topbarRight.insertBefore(toolsToggleBtn, counterRef || null);
+    topbarRight.insertBefore(toolsPanel, counterRef || null);
+
+    toolsToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !toolsPanel.classList.contains('open');
+      if (jumpMenu) {
+        jumpMenu.classList.remove('open');
+        if (jumpBtn) jumpBtn.setAttribute('aria-expanded', 'false');
+      }
+      toolsPanel.classList.toggle('open', willOpen);
+      toolsToggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    toolsPanel.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  }
+
+  // ===== 6. Side Navigation Arrows (Desktop only via CSS) =====
   const stage = document.querySelector('.deck-stage');
   let sidePrevBtn = null;
   let sideNextBtn = null;
@@ -404,11 +559,13 @@
     slides.forEach((s, i) => {
       const title = s.getAttribute('data-title') || ('第 ' + (i + 1) + ' 頁');
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'jump-item';
       btn.innerHTML = '<span class="jump-num">' + (i + 1) + '</span><span>' + title + '</span>';
       btn.addEventListener('click', () => {
         goTo(i);
         jumpMenu.classList.remove('open');
+        if (jumpBtn) jumpBtn.setAttribute('aria-expanded', 'false');
       });
       jumpMenu.appendChild(btn);
     });
@@ -420,9 +577,14 @@
     seqCancelled = true;
     stopAudio();
     closeExplainModal();
+    closeToolsPanel();
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     current = idx;
-    if (counterEl) counterEl.textContent = (current + 1) + ' / ' + slides.length;
+    slides[current].scrollTop = 0;
+
+    const label = (current + 1) + ' / ' + slides.length;
+    if (counterEl) counterEl.textContent = label;
+    if (jumpCounterInline) jumpCounterInline.textContent = label;
     if (progressFill) progressFill.style.width = (((current + 1) / slides.length) * 100) + '%';
     if (prevBtn) prevBtn.disabled = current === 0;
     if (nextBtn) nextBtn.disabled = current === slides.length - 1;
@@ -453,6 +615,7 @@
       speedBtn.textContent = slowMode ? '🐢 慢速 (0.7x)' : '🐇 標準語速';
       speedBtn.classList.toggle('active', slowMode);
       if (currentAudio) currentAudio.playbackRate = slowMode ? 0.72 : 1.0;
+      updateToolsDot();
     });
   }
 
@@ -462,6 +625,7 @@
       const hidden = document.body.classList.contains('hide-romaji');
       romajiBtn.textContent = hidden ? 'Aa 顯示拼音' : 'Aa 隱藏拼音';
       romajiBtn.classList.toggle('active', hidden);
+      updateToolsDot();
     });
   }
 
@@ -475,17 +639,102 @@
   if (jumpBtn && jumpMenu) {
     jumpBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      jumpMenu.classList.toggle('open');
+      closeToolsPanel();
+      const willOpen = !jumpMenu.classList.contains('open');
+      jumpMenu.classList.toggle('open', willOpen);
+      jumpBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
-    document.addEventListener('click', () => jumpMenu.classList.remove('open'));
   }
 
-  // Keyboard shortcuts
+  document.addEventListener('click', () => {
+    if (jumpMenu) {
+      jumpMenu.classList.remove('open');
+      if (jumpBtn) jumpBtn.setAttribute('aria-expanded', 'false');
+    }
+    closeToolsPanel();
+  });
+
+  // ===== 7. Mobile Touch Swipe Navigation =====
+  if (stage) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let swipeIgnored = false;
+
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) {
+        swipeIgnored = true;
+        return;
+      }
+      const isAnyModalOpen =
+        modalBackdrop.classList.contains('open') ||
+        (toolsPanel && toolsPanel.classList.contains('open')) ||
+        (jumpMenu && jumpMenu.classList.contains('open')) ||
+        (window.NLearnCustomizer && window.NLearnCustomizer.isOpen()) ||
+        (window.NLearnStudy && window.NLearnStudy.isOpen());
+
+      if (isAnyModalOpen) {
+        swipeIgnored = true;
+        return;
+      }
+
+      // Allow native horizontal scroll if inside an actually-scrollable table wrapper
+      const tblWrap = e.target.closest('.table-wrapper');
+      if (tblWrap && tblWrap.scrollWidth > tblWrap.clientWidth + 4) {
+        swipeIgnored = true;
+        return;
+      }
+
+      swipeIgnored = false;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      if (swipeIgnored || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dt = Date.now() - touchStartTime;
+
+      if (dt < 650 && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+        if (dx < 0 && current < slides.length - 1) {
+          goTo(current + 1);
+        } else if (dx > 0 && current > 0) {
+          goTo(current - 1);
+        }
+      }
+    }, { passive: true });
+
+    // One-time subtle swipe hint on touch screens
+    try {
+      const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (isCoarse && !sessionStorage.getItem('jp_swipe_hint_shown')) {
+        sessionStorage.setItem('jp_swipe_hint_shown', '1');
+        const hint = document.createElement('div');
+        hint.className = 'swipe-hint-pill';
+        hint.textContent = '👈 左右滑動或點下方按鈕翻頁 👉';
+        document.body.appendChild(hint);
+        requestAnimationFrame(() => hint.classList.add('show'));
+        setTimeout(() => {
+          hint.classList.remove('show');
+          setTimeout(() => hint.remove(), 400);
+        }, 2600);
+      }
+    } catch (_) {}
+  }
+
+  // ===== 8. Keyboard shortcuts (Desktop) =====
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'Escape') {
       if (modalBackdrop.classList.contains('open')) {
         closeExplainModal();
+      } else if (toolsPanel && toolsPanel.classList.contains('open')) {
+        closeToolsPanel();
+      } else if (jumpMenu && jumpMenu.classList.contains('open')) {
+        jumpMenu.classList.remove('open');
+        if (jumpBtn) jumpBtn.setAttribute('aria-expanded', 'false');
       } else {
         window.location.href = '../index.html';
       }
