@@ -90,6 +90,32 @@
   const zhuyinBtn = document.getElementById('twZhuyinBtn');
   const autoBtn = document.getElementById('twAutoBtn');
 
+  // Tap left/right blank side margins of stage to hide/restore top & bottom bars for maximum readability
+  let barsHidden = false;
+  const restoreBarsBtn = document.createElement('button');
+  restoreBarsBtn.type = 'button';
+  restoreBarsBtn.className = 'tw-bars-restore-btn';
+  restoreBarsBtn.textContent = '↕ 顯示工具列';
+  restoreBarsBtn.title = '恢復上下工具列（或再點左右空白處）';
+  document.body.appendChild(restoreBarsBtn);
+
+  function setBarsHidden(hidden) {
+    barsHidden = !!hidden;
+    document.body.classList.toggle('bars-hidden', barsHidden);
+  }
+  restoreBarsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setBarsHidden(false);
+  });
+  if (stage) {
+    stage.title = '點左右空白處可隱藏或恢復上下工具列';
+    stage.addEventListener('click', (e) => {
+      if (e.target === stage) {
+        setBarsHidden(!barsHidden);
+      }
+    });
+  }
+
   // Desktop/tablet quick-switch buttons to Japanese & Korean matching topic
   const twSuffix = unitId.replace(/^tw/, ''); // e.g. '01_food'
   let langLinks = [];
