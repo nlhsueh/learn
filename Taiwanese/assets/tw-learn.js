@@ -357,7 +357,7 @@
   }
 
   // Click Left Photo:
-  // - Senior Mode (default): 台語詞（若有錄音）-> 慢速中文詞 -> 慢速中文短句 -> 3 秒「換你唸唸看」跟讀停頓
+  // - Senior Mode (default): 台語詞 -> 慢速中文詞 -> 台語造句 -> 慢速中文造句 -> 3 秒「換你唸唸看」跟讀停頓
   // - Standard Mode: 中文詞 -> 中文造句 -> 台語詞 -> 台語造句
   function playFullSequence(item, onComplete) {
     stopAudio();
@@ -370,7 +370,42 @@
     const sentStatus = document.getElementById('twSentStatus');
 
     if (elderMode) {
-      const playMandarinPart = () => {
+      const playMandarinSent = () => {
+        if (myToken !== playToken) return;
+        if (twSentEl) twSentEl.classList.remove('is-speaking');
+        if (sentBox) {
+          sentBox.classList.remove('is-waiting');
+          sentBox.classList.add('is-speaking');
+        }
+        if (sentStatus) sentStatus.textContent = '🔊 正在唸國語造句…';
+
+        playClip(item.zhSentAudio, item.zhSent, zhSentRate(), () => {
+          if (myToken !== playToken) return;
+          if (photoPane) photoPane.classList.remove('is-speaking');
+          if (sentBox) sentBox.classList.remove('is-speaking');
+          runRepeatPause(myToken, onComplete);
+        });
+      };
+
+      const playSentPair = () => {
+        if (myToken !== playToken) return;
+        if (item.twSentAudio) {
+          if (sentBox) sentBox.classList.remove('is-waiting');
+          if (twSentEl) twSentEl.classList.add('is-speaking');
+          if (sentStatus) sentStatus.textContent = '🗣️ 先聽台語造句…';
+          playClip(item.twSentAudio, '', TW_DEFAULT_RATE, () => {
+            if (myToken !== playToken) return;
+            if (twSentEl) twSentEl.classList.remove('is-speaking');
+            if (sentBox) sentBox.classList.add('is-waiting');
+            if (sentStatus) sentStatus.textContent = '⏳ 停一下，聽國語造句…';
+            seqTimer = setTimeout(playMandarinSent, 750);
+          });
+        } else {
+          playMandarinSent();
+        }
+      };
+
+      const playMandarinWord = () => {
         if (myToken !== playToken) return;
         if (cmpBtn) cmpBtn.classList.remove('is-speaking');
         if (wordBox) wordBox.classList.add('is-speaking');
@@ -380,23 +415,8 @@
           if (myToken !== playToken) return;
           if (wordBox) wordBox.classList.remove('is-speaking');
           if (sentBox) sentBox.classList.add('is-waiting');
-          if (sentStatus) sentStatus.textContent = '⏳ 停一下，聽國語短句…';
-
-          seqTimer = setTimeout(() => {
-            if (myToken !== playToken) return;
-            if (sentBox) {
-              sentBox.classList.remove('is-waiting');
-              sentBox.classList.add('is-speaking');
-            }
-            if (sentStatus) sentStatus.textContent = '🔊 正在唸國語短句…';
-
-            playClip(item.zhSentAudio, item.zhSent, zhSentRate(), () => {
-              if (myToken !== playToken) return;
-              if (photoPane) photoPane.classList.remove('is-speaking');
-              if (sentBox) sentBox.classList.remove('is-speaking');
-              runRepeatPause(myToken, onComplete);
-            });
-          }, 850);
+          if (sentStatus) sentStatus.textContent = item.twSentAudio ? '⏳ 停一下，先聽台語造句…' : '⏳ 停一下，聽國語造句…';
+          seqTimer = setTimeout(playSentPair, 850);
         });
       };
 
@@ -407,10 +427,10 @@
         playClip(item.twAudio, '', TW_DEFAULT_RATE, () => {
           if (myToken !== playToken) return;
           if (cmpBtn) cmpBtn.classList.remove('is-speaking');
-          seqTimer = setTimeout(playMandarinPart, 750);
+          seqTimer = setTimeout(playMandarinWord, 750);
         });
       } else {
-        playMandarinPart();
+        playMandarinWord();
       }
       return;
     }
