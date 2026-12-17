@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>單元 05：各行各業｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">👷 單元 05：各行各業</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：開</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+      unitId: 'tw05_jobs',
+      title: '各行各業',
+      items: [
+        {
+          slug: 'doctor',
+          zhWord: '醫生',
+          zhuyin: 'ㄧ ㄕㄥ',
+          twWord: '醫生',
+          tailo: 'i-sing',
+          zhSent: '醫生親切又細心，照顧大家的健康。',
+          twSent: '醫生親切閣細膩，照顧逐家的健康。',
+          img: '../images/jobs/doctor.jpg',
+          zhWordAudio: '../audio/jobs/doctor_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/doctor_zh_sent.mp3',
+          twAudio: '../audio/jobs/doctor_tw.mp3',
+          twSentAudio: '../audio/jobs/doctor_tw_sent.mp3'
+        },
+        {
+          slug: 'nurse',
+          zhWord: '護士',
+          zhuyin: 'ㄏㄨˋ ㄕˋ',
+          twWord: '護士',
+          tailo: 'hōo-sū',
+          zhSent: '護士小姐溫柔有耐心，讓人好安心。',
+          twSent: '護士小姐溫柔有耐心，予人足安心。',
+          img: '../images/jobs/nurse.jpg',
+          zhWordAudio: '../audio/jobs/nurse_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/nurse_zh_sent.mp3',
+          twAudio: '../audio/jobs/nurse_tw.mp3',
+          twSentAudio: '../audio/jobs/nurse_tw_sent.mp3'
+        },
+        {
+          slug: 'teacher',
+          zhWord: '老師',
+          zhuyin: 'ㄌㄠˇ ㄕ',
+          twWord: '老師',
+          tailo: 'lāu-su',
+          zhSent: '老師用心教學生，是最令人敬佩的工作。',
+          twSent: '老師用心教學生，是上予人敬佩的頭路。',
+          img: '../images/jobs/teacher.jpg',
+          zhWordAudio: '../audio/jobs/teacher_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/teacher_zh_sent.mp3',
+          twAudio: '../audio/jobs/teacher_tw.mp3',
+          twSentAudio: '../audio/jobs/teacher_tw_sent.mp3'
+        },
+        {
+          slug: 'police',
+          zhWord: '警察',
+          zhuyin: 'ㄐㄧㄥˇ ㄔㄚˊ',
+          twWord: '警察',
+          tailo: 'kíng-tshat',
+          zhSent: '警察每天保護大家，讓社會平平安安。',
+          twSent: '警察逐工保護逐家，予社會平平安安。',
+          img: '../images/jobs/police.jpg',
+          zhWordAudio: '../audio/jobs/police_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/police_zh_sent.mp3',
+          twAudio: '../audio/jobs/police_tw.mp3',
+          twSentAudio: '../audio/jobs/police_tw_sent.mp3'
+        },
+        {
+          slug: 'chef',
+          zhWord: '廚師',
+          zhuyin: 'ㄔㄨˊ ㄕ',
+          twWord: '總舖師',
+          tailo: 'tsóng-phòo-sai',
+          zhSent: '廚師手藝真好，煮出來的菜色香味俱全。',
+          twSent: '總舖師手藝足好，煮出來的菜芳閣好食。',
+          img: '../images/jobs/chef.jpg',
+          zhWordAudio: '../audio/jobs/chef_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/chef_zh_sent.mp3',
+          twAudio: '../audio/jobs/chef_tw.mp3',
+          twSentAudio: '../audio/jobs/chef_tw_sent.mp3'
+        },
+        {
+          slug: 'driver',
+          zhWord: '司機',
+          zhuyin: 'ㄙ ㄐㄧ',
+          twWord: '運將',
+          tailo: 'ùn-tsiàng',
+          zhSent: '公車司機穩穩開車，平安送大家回家。',
+          twSent: '公車運將穩穩駛車，平安送逐家轉去厝。',
+          img: '../images/jobs/driver.jpg',
+          zhWordAudio: '../audio/jobs/driver_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/driver_zh_sent.mp3',
+          twAudio: '../audio/jobs/driver_tw.mp3',
+          twSentAudio: '../audio/jobs/driver_tw_sent.mp3'
+        },
+        {
+          slug: 'farmer',
+          zhWord: '農夫',
+          zhuyin: 'ㄋㄨㄥˊ ㄈㄨ',
+          twWord: '作穡人',
+          tailo: 'tsoh-sit-lâng',
+          zhSent: '農夫辛苦種出香甜的稻米和蔬果，真感謝。',
+          twSent: '作穡人辛苦種出芳甜的米參菜，足感謝。',
+          img: '../images/jobs/farmer.jpg',
+          zhWordAudio: '../audio/jobs/farmer_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/farmer_zh_sent.mp3',
+          twAudio: '../audio/jobs/farmer_tw.mp3',
+          twSentAudio: '../audio/jobs/farmer_tw_sent.mp3'
+        },
+        {
+          slug: 'postman',
+          zhWord: '郵差',
+          zhuyin: 'ㄧㄡˊ ㄔㄞ',
+          twWord: '郵差',
+          tailo: 'iû-tshe',
+          zhSent: '郵差風雨無阻送信來，帶來家人的好消息。',
+          twSent: '郵差風雨無阻送信來，帶來家人的好消息。',
+          img: '../images/jobs/postman.jpg',
+          zhWordAudio: '../audio/jobs/postman_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/postman_zh_sent.mp3',
+          twAudio: '../audio/jobs/postman_tw.mp3',
+          twSentAudio: '../audio/jobs/postman_tw_sent.mp3'
+        },
+        {
+          slug: 'barber',
+          zhWord: '理髮師',
+          zhuyin: 'ㄌㄧˇ ㄈㄚˇ ㄕ',
+          twWord: '剃頭師傅',
+          tailo: 'thì-thâu sai-hū',
+          zhSent: '理髮師幫我剪了清爽的新髮型，看起來好年輕。',
+          twSent: '剃頭師傅替我剪清爽的新頭毛，看起來足少年。',
+          img: '../images/jobs/barber.jpg',
+          zhWordAudio: '../audio/jobs/barber_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/barber_zh_sent.mp3',
+          twAudio: '../audio/jobs/barber_tw.mp3',
+          twSentAudio: '../audio/jobs/barber_tw_sent.mp3'
+        },
+        {
+          slug: 'firefighter',
+          zhWord: '消防員',
+          zhuyin: 'ㄒㄧㄠ ㄈㄤˊ ㄩㄢˊ',
+          twWord: '消防員',
+          tailo: 'siau-hông-uân',
+          zhSent: '消防員勇敢又熱心，總是第一時間幫忙救難。',
+          twSent: '消防員勇敢閣熱心，攏第一時間來鬥相共。',
+          img: '../images/jobs/firefighter.jpg',
+          zhWordAudio: '../audio/jobs/firefighter_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/firefighter_zh_sent.mp3',
+          twAudio: '../audio/jobs/firefighter_tw.mp3',
+          twSentAudio: '../audio/jobs/firefighter_tw_sent.mp3'
+        },
+        {
+          slug: 'boss',
+          zhWord: '老闆',
+          zhuyin: 'ㄌㄠˇ ㄅㄢˇ',
+          twWord: '頭家',
+          tailo: 'thâu-ke',
+          zhSent: '市場的老闆總是笑臉迎人，做生意很實在。',
+          twSent: '菜市的頭家攏笑咪咪，做生理足實在。',
+          img: '../images/jobs/boss.jpg',
+          zhWordAudio: '../audio/jobs/boss_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/boss_zh_sent.mp3',
+          twAudio: '../audio/jobs/boss_tw.mp3',
+          twSentAudio: '../audio/jobs/boss_tw_sent.mp3'
+        },
+        {
+          slug: 'engineer',
+          zhWord: '工程師',
+          zhuyin: 'ㄍㄨㄥ ㄔㄥˊ ㄕ',
+          twWord: '工程師',
+          tailo: 'kang-tîng-su',
+          zhSent: '工程師設計好用的科技產品，讓生活越來越方便。',
+          twSent: '工程師設計好用的科技，予生活愈來愈方便。',
+          img: '../images/jobs/engineer.jpg',
+          zhWordAudio: '../audio/jobs/engineer_zh_word.mp3',
+          zhSentAudio: '../audio/jobs/engineer_zh_sent.mp3',
+          twAudio: '../audio/jobs/engineer_tw.mp3',
+          twSentAudio: '../audio/jobs/engineer_tw_sent.mp3'
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>

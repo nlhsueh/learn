@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>單元 06：各式海鮮｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">🦐 單元 06：各式海鮮</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：開</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+      unitId: 'tw06_seafood',
+      title: '各式海鮮',
+      items: [
+        {
+          slug: 'shrimp',
+          zhWord: '蝦子',
+          zhuyin: 'ㄒㄧㄚ ㄗ˙',
+          twWord: '蝦仔',
+          tailo: 'hê-á',
+          zhSent: '川燙白蝦鮮甜又彈牙，大家都愛吃。',
+          twSent: '煠白蝦仔鮮甜閣脆口，逐家攏愛食。',
+          img: '../images/seafood/shrimp.jpg',
+          zhWordAudio: '../audio/seafood/shrimp_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/shrimp_zh_sent.mp3',
+          twAudio: '../audio/seafood/shrimp_tw.mp3',
+          twSentAudio: '../audio/seafood/shrimp_tw_sent.mp3'
+        },
+        {
+          slug: 'crab',
+          zhWord: '螃蟹',
+          zhuyin: 'ㄆㄤˊ ㄒㄧㄝˋ',
+          twWord: '紅蟳',
+          tailo: 'âng-tsîm',
+          zhSent: '秋天的螃蟹肥美鮮甜，吃起來真享受。',
+          twSent: '秋天的紅蟳肥美鮮甜，食起來足享受。',
+          img: '../images/seafood/crab.jpg',
+          zhWordAudio: '../audio/seafood/crab_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/crab_zh_sent.mp3',
+          twAudio: '../audio/seafood/crab_tw.mp3',
+          twSentAudio: '../audio/seafood/crab_tw_sent.mp3'
+        },
+        {
+          slug: 'clam',
+          zhWord: '蛤蜊',
+          zhuyin: 'ㄍㄜˊ ㄌㄧˊ',
+          twWord: '蜊仔',
+          tailo: 'lâ-á',
+          zhSent: '薑絲蛤蜊湯清甜好喝，暖胃又舒服。',
+          twSent: '薑絲蜊仔湯清甜好啉，暖胃閣四序。',
+          img: '../images/seafood/clam.jpg',
+          zhWordAudio: '../audio/seafood/clam_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/clam_zh_sent.mp3',
+          twAudio: '../audio/seafood/clam_tw.mp3',
+          twSentAudio: '../audio/seafood/clam_tw_sent.mp3'
+        },
+        {
+          slug: 'oyster',
+          zhWord: '蚵仔',
+          zhuyin: 'ㄜˊ ㄗˇ',
+          twWord: '蚵仔',
+          tailo: 'ô-á',
+          zhSent: '台灣夜市熱騰騰的蚵仔煎，真是人間美味。',
+          twSent: '臺灣夜市燒滾滾的蚵仔煎，實在足好食。',
+          img: '../images/seafood/oyster.jpg',
+          zhWordAudio: '../audio/seafood/oyster_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/oyster_zh_sent.mp3',
+          twAudio: '../audio/seafood/oyster_tw.mp3',
+          twSentAudio: '../audio/seafood/oyster_tw_sent.mp3'
+        },
+        {
+          slug: 'squid',
+          zhWord: '透抽',
+          zhuyin: 'ㄊㄡˋ ㄔㄡ',
+          twWord: '透抽',
+          tailo: 'thàu-thiu',
+          zhSent: '新鮮透抽清脆爽口，簡單川燙就很好吃。',
+          twSent: '新鮮透抽脆口閣鮮甜，簡單煠就足好食。',
+          img: '../images/seafood/squid.jpg',
+          zhWordAudio: '../audio/seafood/squid_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/squid_zh_sent.mp3',
+          twAudio: '../audio/seafood/squid_tw.mp3',
+          twSentAudio: '../audio/seafood/squid_tw_sent.mp3'
+        },
+        {
+          slug: 'salmon',
+          zhWord: '鮭魚',
+          zhuyin: 'ㄍㄨㄟ ㄩˊ',
+          twWord: '鮭魚',
+          tailo: 'kui-hî',
+          zhSent: '香煎鮭魚營養又豐富，對身體很好喔。',
+          twSent: '芳煎鮭魚營養閣豐富，對身軀足好喔。',
+          img: '../images/seafood/salmon.jpg',
+          zhWordAudio: '../audio/seafood/salmon_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/salmon_zh_sent.mp3',
+          twAudio: '../audio/seafood/salmon_tw.mp3',
+          twSentAudio: '../audio/seafood/salmon_tw_sent.mp3'
+        },
+        {
+          slug: 'milkfish',
+          zhWord: '虱目魚',
+          zhuyin: 'ㄕ ㄇㄨˋ ㄩˊ',
+          twWord: '虱目魚',
+          tailo: 'sat-ba̍k-hî',
+          zhSent: '台南的虱目魚肚粥鮮美暖心，百吃不膩。',
+          twSent: '台南的虱目魚肚糜鮮美暖心，食袂厭。',
+          img: '../images/seafood/milkfish.jpg',
+          zhWordAudio: '../audio/seafood/milkfish_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/milkfish_zh_sent.mp3',
+          twAudio: '../audio/seafood/milkfish_tw.mp3',
+          twSentAudio: '../audio/seafood/milkfish_tw_sent.mp3'
+        },
+        {
+          slug: 'tilapia',
+          zhWord: '吳郭魚',
+          zhuyin: 'ㄨˊ ㄍㄨㄛ ㄩˊ',
+          twWord: '吳郭魚',
+          tailo: 'gôo-kueh-hî',
+          zhSent: '紅燒吳郭魚肉質鮮嫩，配白飯可以吃兩碗。',
+          twSent: '紅燒吳郭魚肉足幼，配白飯會當食兩碗。',
+          img: '../images/seafood/tilapia.jpg',
+          zhWordAudio: '../audio/seafood/tilapia_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/tilapia_zh_sent.mp3',
+          twAudio: '../audio/seafood/tilapia_tw.mp3',
+          twSentAudio: '../audio/seafood/tilapia_tw_sent.mp3'
+        },
+        {
+          slug: 'scallop',
+          zhWord: '干貝',
+          zhuyin: 'ㄍㄢ ㄅㄟˋ',
+          twWord: '干貝',
+          tailo: 'kan-puè',
+          zhSent: '香煎大干貝鮮甜多汁，過年圍爐最受歡迎。',
+          twSent: '芳煎大干貝鮮甜多汁，過年圍爐上受歡迎。',
+          img: '../images/seafood/scallop.jpg',
+          zhWordAudio: '../audio/seafood/scallop_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/scallop_zh_sent.mp3',
+          twAudio: '../audio/seafood/scallop_tw.mp3',
+          twSentAudio: '../audio/seafood/scallop_tw_sent.mp3'
+        },
+        {
+          slug: 'lobster',
+          zhWord: '龍蝦',
+          zhuyin: 'ㄌㄨㄥˊ ㄒㄧㄚ',
+          twWord: '龍蝦',
+          tailo: 'lîng-hê',
+          zhSent: '辦桌端出大龍蝦，全家看了都開心歡呼。',
+          twSent: '辦桌端出大龍蝦，規家伙仔看了攏足歡喜。',
+          img: '../images/seafood/lobster.jpg',
+          zhWordAudio: '../audio/seafood/lobster_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/lobster_zh_sent.mp3',
+          twAudio: '../audio/seafood/lobster_tw.mp3',
+          twSentAudio: '../audio/seafood/lobster_tw_sent.mp3'
+        },
+        {
+          slug: 'eel',
+          zhWord: '鰻魚',
+          zhuyin: 'ㄇㄢˊ ㄩˊ',
+          twWord: '鰻魚',
+          tailo: 'muâ-hî',
+          zhSent: '烤得金黃香嫩的鰻魚飯，吃了元氣滿滿。',
+          twSent: '烘甲金黃芳幼的鰻魚飯，食了元氣滿滿。',
+          img: '../images/seafood/eel.jpg',
+          zhWordAudio: '../audio/seafood/eel_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/eel_zh_sent.mp3',
+          twAudio: '../audio/seafood/eel_tw.mp3',
+          twSentAudio: '../audio/seafood/eel_tw_sent.mp3'
+        },
+        {
+          slug: 'kelp',
+          zhWord: '海帶',
+          zhuyin: 'ㄏㄞˇ ㄉㄞˋ',
+          twWord: '海帶',
+          tailo: 'hái-tuà',
+          zhSent: '海帶排骨湯清爽營養，每天喝都很健康。',
+          twSent: '海帶排骨湯清爽營養，逐工啉攏足健康。',
+          img: '../images/seafood/kelp.jpg',
+          zhWordAudio: '../audio/seafood/kelp_zh_word.mp3',
+          zhSentAudio: '../audio/seafood/kelp_zh_sent.mp3',
+          twAudio: '../audio/seafood/kelp_tw.mp3',
+          twSentAudio: '../audio/seafood/kelp_tw_sent.mp3'
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>

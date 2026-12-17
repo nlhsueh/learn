@@ -6,7 +6,10 @@
   const TW_UNITS = [
     { id: 'tw01_food', file: 'tw01_food.html', title: '單元 01：日常食物' },
     { id: 'tw02_stocks', file: 'tw02_stocks.html', title: '單元 02：台灣股票與理財' },
-    { id: 'tw03_home', file: 'tw03_home.html', title: '單元 03：家中物品' }
+    { id: 'tw03_home', file: 'tw03_home.html', title: '單元 03：家中物品' },
+    { id: 'tw04_places', file: 'tw04_places.html', title: '單元 04：台灣地名與世界國家' },
+    { id: 'tw05_jobs', file: 'tw05_jobs.html', title: '單元 05：各行各業' },
+    { id: 'tw06_seafood', file: 'tw06_seafood.html', title: '單元 06：各式海鮮' }
   ];
   const PROGRESS_KEY = 'tw_progress_v1';
 

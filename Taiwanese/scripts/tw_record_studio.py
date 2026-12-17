@@ -77,6 +77,57 @@ UNITS = {
             {"slug": "plant", "zhWord": "盆栽", "zhSent": "早上幫盆栽澆水，看到綠葉好有朝氣。", "twWord": "盆栽", "tailo": "phûn-tsai", "twSent": "透早替盆栽沃水，看著青葉足有精神。", "twSentTailo": "Thàu-tsá thè phûn-tsai ak-tsuí, khuànn-tio̍h tshenn-hio̍h tsiok ū tsing-sîn."},
         ],
     },
+    "places": {
+        "title": "單元 04：台灣地名與世界國家",
+        "items": [
+            {"slug": "taichung", "zhWord": "台中", "zhSent": "台中天氣溫暖，太陽餅香酥又好吃。", "twWord": "台中", "tailo": "Tâi-tiong", "twSent": "台中天氣足溫暖，太陽餅芳酥閣好食。", "twSentTailo": "Tâi-tiong thinn-khì tsiok un-luán, thài-iông-piánn phang-soo koh hó-tsia̍h."},
+            {"slug": "kaohsiung", "zhWord": "高雄", "zhSent": "高雄港灣風景很美，大家熱情又親切。", "twWord": "高雄", "tailo": "Ko-hiông", "twSent": "高雄海港風景足媠，逐家熱情閣親切。", "twSentTailo": "Ko-hiông hái-káng hong-kíng tsiok suí, ta̍k-ke jia̍t-tsîng koh tshin-tshiat."},
+            {"slug": "hsinchu", "zhWord": "新竹", "zhSent": "新竹的米粉和貢丸湯，吃了真滿足。", "twWord": "新竹", "tailo": "Sin-tik", "twSent": "新竹的米粉參貢丸湯，食了足滿足。", "twSentTailo": "Sin-tik ê bí-hún tsham kòng-uân-thng, tsia̍h liáu tsiok buán-tsiok."},
+            {"slug": "tainan", "zhWord": "台南", "zhSent": "台南古蹟多、美食也多，逛起來好快樂。", "twWord": "台南", "tailo": "Tâi-lâm", "twSent": "台南古蹟濟、好食的嘛濟，踅起來足歡喜。", "twSentTailo": "Tâi-lâm kóo-tsik tsē, hó-tsia̍h ê mā tsē, se̍h khí-lâi tsiok huann-hí."},
+            {"slug": "gangshan", "zhWord": "岡山", "zhSent": "去岡山吃一鍋熱騰騰的羊肉爐，身體好暖和。", "twWord": "岡山", "tailo": "Kong-san", "twSent": "去岡山食一鍋燒滾滾的羊肉爐，身軀足溫暖。", "twSentTailo": "Khì Kong-san tsia̍h tsi̍t ko sio-kún-kún ê iûnn-bah-lôo, sin-khu tsiok un-luán."},
+            {"slug": "taipei", "zhWord": "台北", "zhSent": "去台北看台北一零一，城市好熱鬧。", "twWord": "台北", "tailo": "Tâi-pak", "twSent": "去台北看台北一零一，城市足鬧熱。", "twSentTailo": "Khì Tâi-pak khuànn Tâi-pak it-lîng-it, siânn-tshī tsiok lāu-jia̍t."},
+            {"slug": "hualien", "zhWord": "花蓮", "zhSent": "花蓮好山好水，去走走心情最放鬆。", "twWord": "花蓮", "tailo": "Hua-liân", "twSent": "花蓮好山好水，去行行心情上輕鬆。", "twSentTailo": "Hua-liân hó-suann hó-tsuí, khì kiânn-kiânn sim-tsîng siōng khin-sang."},
+            {"slug": "japan", "zhWord": "日本", "zhSent": "春天去日本賞櫻花，風景真是美極了。", "twWord": "日本", "tailo": "Ji̍t-pún", "twSent": "春天去日本看櫻花，風景實在媠甲無話講。", "twSentTailo": "Tshun-thinn khì Ji̍t-pún khuànn ing-hue, hong-kíng si̍t-tsāi suí kah bô uē kóng."},
+            {"slug": "korea", "zhWord": "韓國", "zhSent": "去韓國逛街吃美食，每天都玩得好開心。", "twWord": "韓國", "tailo": "Hân-kok", "twSent": "去韓國踅街食好料，逐工攏耍甲足歡喜。", "twSentTailo": "Khì Hân-kok se̍h-ke tsia̍h hó-liāu, ta̍k-kang lóng sńg kah tsiok huann-hí."},
+            {"slug": "usa", "zhWord": "美國", "zhSent": "美國有好多壯觀的國家公園，令人大開眼界。", "twWord": "美國", "tailo": "Bí-kok", "twSent": "美國有足濟壯觀的風景，予人足開眼界。", "twSentTailo": "Bí-kok ū tsiok tsē tsòng-kuan ê hong-kíng, hōo lâng tsiok khui gán-kài."},
+            {"slug": "france", "zhWord": "法國", "zhSent": "法國的巴黎鐵塔好浪漫，真想去看看。", "twWord": "法國", "tailo": "Huat-kok", "twSent": "法國的巴黎鐵塔足浪漫，真想欲去看看咧。", "twSentTailo": "Huat-kok ê Pa-lê thih-thah tsiok lōng-bān, tsin siūnn-beh khì khuànn-khuànn leh."},
+            {"slug": "taiwan", "zhWord": "台灣", "zhSent": "台灣是我們最溫暖的家，處處充滿人情味。", "twWord": "台灣", "tailo": "Tâi-uân", "twSent": "臺灣是咱上溫暖的厝，逐位攏滿滿人情味。", "twSentTailo": "Tâi-uân sī lán siōng un-luán ê tshù, ta̍k uī lóng muá-muá jîn-tsîng-bī."},
+        ],
+    },
+    "jobs": {
+        "title": "單元 05：各行各業",
+        "items": [
+            {"slug": "doctor", "zhWord": "醫生", "zhSent": "醫生親切又細心，照顧大家的健康。", "twWord": "醫生", "tailo": "i-sing", "twSent": "醫生親切閣細膩，照顧逐家的健康。", "twSentTailo": "I-sing tshin-tshiat koh sè-jī, tsiàu-kòo ta̍k-ke ê kiān-khong."},
+            {"slug": "nurse", "zhWord": "護士", "zhSent": "護士小姐溫柔有耐心，讓人好安心。", "twWord": "護士", "tailo": "hōo-sū", "twSent": "護士小姐溫柔有耐心，予人足安心。", "twSentTailo": "Hōo-sū sió-tsiá un-jiû ū nāi-sim, hōo lâng tsiok an-sim."},
+            {"slug": "teacher", "zhWord": "老師", "zhSent": "老師用心教學生，是最令人敬佩的工作。", "twWord": "老師", "tailo": "lāu-su", "twSent": "老師用心教學生，是上予人敬佩的頭路。", "twSentTailo": "Lāu-su iōng-sim kà ha̍k-sing, sī siōng hōo lâng kìng-puē ê thâu-lōo."},
+            {"slug": "police", "zhWord": "警察", "zhSent": "警察每天保護大家，讓社會平平安安。", "twWord": "警察", "tailo": "kíng-tshat", "twSent": "警察逐工保護逐家，予社會平平安安。", "twSentTailo": "Kíng-tshat ta̍k-kang pó-hōo ta̍k-ke, hōo siā-huē pîng-pîng-an-an."},
+            {"slug": "chef", "zhWord": "廚師", "zhSent": "廚師手藝真好，煮出來的菜色香味俱全。", "twWord": "總舖師", "tailo": "tsóng-phòo-sai", "twSent": "總舖師手藝足好，煮出來的菜芳閣好食。", "twSentTailo": "Tsóng-phòo-sai tshiú-gē tsiok hó, tsú tshut-lâi ê tshài phang koh hó-tsia̍h."},
+            {"slug": "driver", "zhWord": "司機", "zhSent": "公車司機穩穩開車，平安送大家回家。", "twWord": "運將", "tailo": "ùn-tsiàng", "twSent": "公車運將穩穩駛車，平安送逐家轉去厝。", "twSentTailo": "Kong-tshia ùn-tsiàng ún-ún sái-tshia, pîng-an sàng ta̍k-ke tńg-khì tshù."},
+            {"slug": "farmer", "zhWord": "農夫", "zhSent": "農夫辛苦種出香甜的稻米和蔬果，真感謝。", "twWord": "作穡人", "tailo": "tsoh-sit-lâng", "twSent": "作穡人辛苦種出芳甜的米參菜，足感謝。", "twSentTailo": "Tsoh-sit-lâng sin-khóo tsìng tshut phang-tinn ê bí tsham tshài, tsiok kám-siā."},
+            {"slug": "postman", "zhWord": "郵差", "zhSent": "郵差風雨無阻送信來，帶來家人的好消息。", "twWord": "郵差", "tailo": "iû-tshe", "twSent": "郵差風雨無阻送信來，帶來家人的好消息。", "twSentTailo": "Iû-tshe hong-ú bû-tsóo sàng-sìn lâi, tuà-lâi ke-lâng ê hó siau-sit."},
+            {"slug": "barber", "zhWord": "理髮師", "zhSent": "理髮師幫我剪了清爽的新髮型，看起來好年輕。", "twWord": "剃頭師傅", "tailo": "thì-thâu sai-hū", "twSent": "剃頭師傅替我剪清爽的新頭毛，看起來足少年。", "twSentTailo": "Thì-thâu sai-hū thè guá tsián tshing-sóng ê sin thâu-mn̂g, khuànn khí-lâi tsiok siàu-liân."},
+            {"slug": "firefighter", "zhWord": "消防員", "zhSent": "消防員勇敢又熱心，總是第一時間幫忙救難。", "twWord": "消防員", "tailo": "siau-hông-uân", "twSent": "消防員勇敢閣熱心，攏第一時間來鬥相共。", "twSentTailo": "Siau-hông-uân ióng-kám koh jia̍t-sim, lóng tē-it sî-kan lâi tàu-sann-kāng."},
+            {"slug": "boss", "zhWord": "老闆", "zhSent": "市場的老闆總是笑臉迎人，做生意很實在。", "twWord": "頭家", "tailo": "thâu-ke", "twSent": "菜市的頭家攏笑咪咪，做生理足實在。", "twSentTailo": "Tshài-tshī ê thâu-ke lóng tshiò-bi-bi, tsò-sing-lí tsiok si̍t-tsāi."},
+            {"slug": "engineer", "zhWord": "工程師", "zhSent": "工程師設計好用的科技產品，讓生活越來越方便。", "twWord": "工程師", "tailo": "kang-tîng-su", "twSent": "工程師設計好用的科技，予生活愈來愈方便。", "twSentTailo": "Kang-tîng-su siat-kè hó-iōng ê kho-ki, hōo sing-ua̍h jú-lâi-jú hong-piān."},
+        ],
+    },
+    "seafood": {
+        "title": "單元 06：各式海鮮",
+        "items": [
+            {"slug": "shrimp", "zhWord": "蝦子", "zhSent": "川燙白蝦鮮甜又彈牙，大家都愛吃。", "twWord": "蝦仔", "tailo": "hê-á", "twSent": "煠白蝦仔鮮甜閣脆口，逐家攏愛食。", "twSentTailo": "Sa̍h pe̍h-hê-á tshinn-tinn koh tshè-kháu, ta̍k-ke lóng ài tsia̍h."},
+            {"slug": "crab", "zhWord": "螃蟹", "zhSent": "秋天的螃蟹肥美鮮甜，吃起來真享受。", "twWord": "紅蟳", "tailo": "âng-tsîm", "twSent": "秋天的紅蟳肥美鮮甜，食起來足享受。", "twSentTailo": "Tshiu-thinn ê âng-tsîm puî-bí tshinn-tinn, tsia̍h khí-lâi tsiok hiáng-siū."},
+            {"slug": "clam", "zhWord": "蛤蜊", "zhSent": "薑絲蛤蜊湯清甜好喝，暖胃又舒服。", "twWord": "蜊仔", "tailo": "lâ-á", "twSent": "薑絲蜊仔湯清甜好啉，暖胃閣四序。", "twSentTailo": "Kiunn-si lâ-á thng tshing-tinn hó-lim, luán-uī koh sù-sī."},
+            {"slug": "oyster", "zhWord": "蚵仔", "zhSent": "台灣夜市熱騰騰的蚵仔煎，真是人間美味。", "twWord": "蚵仔", "tailo": "ô-á", "twSent": "臺灣夜市燒滾滾的蚵仔煎，實在足好食。", "twSentTailo": "Tâi-uân iā-tshī sio-kún-kún ê ô-á-tsian, si̍t-tsāi tsiok hó-tsia̍h."},
+            {"slug": "squid", "zhWord": "透抽", "zhSent": "新鮮透抽清脆爽口，簡單川燙就很好吃。", "twWord": "透抽", "tailo": "thàu-thiu", "twSent": "新鮮透抽脆口閣鮮甜，簡單煠就足好食。", "twSentTailo": "Sin-sian thàu-thiu tshè-kháu koh tshinn-tinn, kán-tan sa̍h tiō tsiok hó-tsia̍h."},
+            {"slug": "salmon", "zhWord": "鮭魚", "zhSent": "香煎鮭魚營養又豐富，對身體很好喔。", "twWord": "鮭魚", "tailo": "kui-hî", "twSent": "芳煎鮭魚營養閣豐富，對身軀足好喔。", "twSentTailo": "Phang-tsian kui-hî îng-ióng koh hong-hù, tuì sin-khu tsiok hó ooh."},
+            {"slug": "milkfish", "zhWord": "虱目魚", "zhSent": "台南的虱目魚肚粥鮮美暖心，百吃不膩。", "twWord": "虱目魚", "tailo": "sat-ba̍k-hî", "twSent": "台南的虱目魚肚糜鮮美暖心，食袂厭。", "twSentTailo": "Tâi-lâm ê sat-ba̍k-hî-tōo muê tshinn-bí luán-sim, tsia̍h bē ià."},
+            {"slug": "tilapia", "zhWord": "吳郭魚", "zhSent": "紅燒吳郭魚肉質鮮嫩，配白飯可以吃兩碗。", "twWord": "吳郭魚", "tailo": "gôo-kueh-hî", "twSent": "紅燒吳郭魚肉足幼，配白飯會當食兩碗。", "twSentTailo": "Âng-sio gôo-kueh-hî bah tsiok iù, phuè pe̍h-pn̄g ē-tàng tsia̍h nn̄g uánn."},
+            {"slug": "scallop", "zhWord": "干貝", "zhSent": "香煎大干貝鮮甜多汁，過年圍爐最受歡迎。", "twWord": "干貝", "tailo": "kan-puè", "twSent": "芳煎大干貝鮮甜多汁，過年圍爐上受歡迎。", "twSentTailo": "Phang-tsian tuā kan-puè tshinn-tinn to-tsiap, kuè-nî uî-lôo siōng siū huan-gîng."},
+            {"slug": "lobster", "zhWord": "龍蝦", "zhSent": "辦桌端出大龍蝦，全家看了都開心歡呼。", "twWord": "龍蝦", "tailo": "lîng-hê", "twSent": "辦桌端出大龍蝦，規家伙仔看了攏足歡喜。", "twSentTailo": "Pān-toh tuan tshut tuā lîng-hê, kui-ke-hué-á khuànn liáu lóng tsiok huann-hí."},
+            {"slug": "eel", "zhWord": "鰻魚", "zhSent": "烤得金黃香嫩的鰻魚飯，吃了元氣滿滿。", "twWord": "鰻魚", "tailo": "muâ-hî", "twSent": "烘甲金黃芳幼的鰻魚飯，食了元氣滿滿。", "twSentTailo": "Hang kah kim-n̂g phang-iù ê muâ-hî pn̄g, tsia̍h liáu guân-khì muá-muá."},
+            {"slug": "kelp", "zhWord": "海帶", "zhSent": "海帶排骨湯清爽營養，每天喝都很健康。", "twWord": "海帶", "tailo": "hái-tuà", "twSent": "海帶排骨湯清爽營養，逐工啉攏足健康。", "twSentTailo": "Hái-tuà pâi-kut thng tshing-sóng îng-ióng, ta̍k-kang lim lóng tsiok kiān-khong."},
+        ],
+    },
 }
 
 HTML_PAGE = """<!DOCTYPE html>
@@ -183,7 +234,7 @@ HTML_PAGE = """<!DOCTYPE html>
   <script>
     const UNITS = __UNITS_JSON__;
     const params = new URLSearchParams(location.search);
-    let unitKey = UNITS[params.get('unit')] ? params.get('unit') : 'common';
+    let unitKey = UNITS[params.get('unit')] ? params.get('unit') : 'places';
     let mode = 'all';
     let tasks = [];
     let idx = 0;

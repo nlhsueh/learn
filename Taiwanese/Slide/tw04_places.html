@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>單元 04：台灣地名與世界國家｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">🗺️ 單元 04：地名與國家</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：開</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+      unitId: 'tw04_places',
+      title: '台灣地名與世界國家',
+      items: [
+        {
+          slug: 'taichung',
+          zhWord: '台中',
+          zhuyin: 'ㄊㄞˊ ㄓㄨㄥ',
+          twWord: '台中',
+          tailo: 'Tâi-tiong',
+          zhSent: '台中天氣溫暖，太陽餅香酥又好吃。',
+          twSent: '台中天氣足溫暖，太陽餅芳酥閣好食。',
+          img: '../images/places/taichung.jpg',
+          zhWordAudio: '../audio/places/taichung_zh_word.mp3',
+          zhSentAudio: '../audio/places/taichung_zh_sent.mp3',
+          twAudio: '../audio/places/taichung_tw.mp3',
+          twSentAudio: '../audio/places/taichung_tw_sent.mp3'
+        },
+        {
+          slug: 'kaohsiung',
+          zhWord: '高雄',
+          zhuyin: 'ㄍㄠ ㄒㄩㄥˊ',
+          twWord: '高雄',
+          tailo: 'Ko-hiông',
+          zhSent: '高雄港灣風景很美，大家熱情又親切。',
+          twSent: '高雄海港風景足媠，逐家熱情閣親切。',
+          img: '../images/places/kaohsiung.jpg',
+          zhWordAudio: '../audio/places/kaohsiung_zh_word.mp3',
+          zhSentAudio: '../audio/places/kaohsiung_zh_sent.mp3',
+          twAudio: '../audio/places/kaohsiung_tw.mp3',
+          twSentAudio: '../audio/places/kaohsiung_tw_sent.mp3'
+        },
+        {
+          slug: 'hsinchu',
+          zhWord: '新竹',
+          zhuyin: 'ㄒㄧㄣ ㄓㄨˊ',
+          twWord: '新竹',
+          tailo: 'Sin-tik',
+          zhSent: '新竹的米粉和貢丸湯，吃了真滿足。',
+          twSent: '新竹的米粉參貢丸湯，食了足滿足。',
+          img: '../images/places/hsinchu.jpg',
+          zhWordAudio: '../audio/places/hsinchu_zh_word.mp3',
+          zhSentAudio: '../audio/places/hsinchu_zh_sent.mp3',
+          twAudio: '../audio/places/hsinchu_tw.mp3',
+          twSentAudio: '../audio/places/hsinchu_tw_sent.mp3'
+        },
+        {
+          slug: 'tainan',
+          zhWord: '台南',
+          zhuyin: 'ㄊㄞˊ ㄋㄢˊ',
+          twWord: '台南',
+          tailo: 'Tâi-lâm',
+          zhSent: '台南古蹟多、美食也多，逛起來好快樂。',
+          twSent: '台南古蹟濟、好食的嘛濟，踅起來足歡喜。',
+          img: '../images/places/tainan.jpg',
+          zhWordAudio: '../audio/places/tainan_zh_word.mp3',
+          zhSentAudio: '../audio/places/tainan_zh_sent.mp3',
+          twAudio: '../audio/places/tainan_tw.mp3',
+          twSentAudio: '../audio/places/tainan_tw_sent.mp3'
+        },
+        {
+          slug: 'gangshan',
+          zhWord: '岡山',
+          zhuyin: 'ㄍㄤ ㄕㄢ',
+          twWord: '岡山',
+          tailo: 'Kong-san',
+          zhSent: '去岡山吃一鍋熱騰騰的羊肉爐，身體好暖和。',
+          twSent: '去岡山食一鍋燒滾滾的羊肉爐，身軀足溫暖。',
+          img: '../images/places/gangshan.jpg',
+          zhWordAudio: '../audio/places/gangshan_zh_word.mp3',
+          zhSentAudio: '../audio/places/gangshan_zh_sent.mp3',
+          twAudio: '../audio/places/gangshan_tw.mp3',
+          twSentAudio: '../audio/places/gangshan_tw_sent.mp3'
+        },
+        {
+          slug: 'taipei',
+          zhWord: '台北',
+          zhuyin: 'ㄊㄞˊ ㄅㄟˇ',
+          twWord: '台北',
+          tailo: 'Tâi-pak',
+          zhSent: '去台北看台北一零一，城市好熱鬧。',
+          twSent: '去台北看台北一零一，城市足鬧熱。',
+          img: '../images/places/taipei.jpg',
+          zhWordAudio: '../audio/places/taipei_zh_word.mp3',
+          zhSentAudio: '../audio/places/taipei_zh_sent.mp3',
+          twAudio: '../audio/places/taipei_tw.mp3',
+          twSentAudio: '../audio/places/taipei_tw_sent.mp3'
+        },
+        {
+          slug: 'hualien',
+          zhWord: '花蓮',
+          zhuyin: 'ㄏㄨㄚ ㄌㄧㄢˊ',
+          twWord: '花蓮',
+          tailo: 'Hua-liân',
+          zhSent: '花蓮好山好水，去走走心情最放鬆。',
+          twSent: '花蓮好山好水，去行行心情上輕鬆。',
+          img: '../images/places/hualien.jpg',
+          zhWordAudio: '../audio/places/hualien_zh_word.mp3',
+          zhSentAudio: '../audio/places/hualien_zh_sent.mp3',
+          twAudio: '../audio/places/hualien_tw.mp3',
+          twSentAudio: '../audio/places/hualien_tw_sent.mp3'
+        },
+        {
+          slug: 'japan',
+          zhWord: '日本',
+          zhuyin: 'ㄖˋ ㄅㄣˇ',
+          twWord: '日本',
+          tailo: 'Ji̍t-pún',
+          zhSent: '春天去日本賞櫻花，風景真是美極了。',
+          twSent: '春天去日本看櫻花，風景實在媠甲無話講。',
+          img: '../images/places/japan.jpg',
+          zhWordAudio: '../audio/places/japan_zh_word.mp3',
+          zhSentAudio: '../audio/places/japan_zh_sent.mp3',
+          twAudio: '../audio/places/japan_tw.mp3',
+          twSentAudio: '../audio/places/japan_tw_sent.mp3'
+        },
+        {
+          slug: 'korea',
+          zhWord: '韓國',
+          zhuyin: 'ㄏㄢˊ ㄍㄨㄛˊ',
+          twWord: '韓國',
+          tailo: 'Hân-kok',
+          zhSent: '去韓國逛街吃美食，每天都玩得好開心。',
+          twSent: '去韓國踅街食好料，逐工攏耍甲足歡喜。',
+          img: '../images/places/korea.jpg',
+          zhWordAudio: '../audio/places/korea_zh_word.mp3',
+          zhSentAudio: '../audio/places/korea_zh_sent.mp3',
+          twAudio: '../audio/places/korea_tw.mp3',
+          twSentAudio: '../audio/places/korea_tw_sent.mp3'
+        },
+        {
+          slug: 'usa',
+          zhWord: '美國',
+          zhuyin: 'ㄇㄟˇ ㄍㄨㄛˊ',
+          twWord: '美國',
+          tailo: 'Bí-kok',
+          zhSent: '美國有好多壯觀的國家公園，令人大開眼界。',
+          twSent: '美國有足濟壯觀的風景，予人足開眼界。',
+          img: '../images/places/usa.jpg',
+          zhWordAudio: '../audio/places/usa_zh_word.mp3',
+          zhSentAudio: '../audio/places/usa_zh_sent.mp3',
+          twAudio: '../audio/places/usa_tw.mp3',
+          twSentAudio: '../audio/places/usa_tw_sent.mp3'
+        },
+        {
+          slug: 'france',
+          zhWord: '法國',
+          zhuyin: 'ㄈㄚˇ ㄍㄨㄛˊ',
+          twWord: '法國',
+          tailo: 'Huat-kok',
+          zhSent: '法國的巴黎鐵塔好浪漫，真想去看看。',
+          twSent: '法國的巴黎鐵塔足浪漫，真想欲去看看咧。',
+          img: '../images/places/france.jpg',
+          zhWordAudio: '../audio/places/france_zh_word.mp3',
+          zhSentAudio: '../audio/places/france_zh_sent.mp3',
+          twAudio: '../audio/places/france_tw.mp3',
+          twSentAudio: '../audio/places/france_tw_sent.mp3'
+        },
+        {
+          slug: 'taiwan',
+          zhWord: '台灣',
+          zhuyin: 'ㄊㄞˊ ㄨㄢ',
+          twWord: '台灣',
+          tailo: 'Tâi-uân',
+          zhSent: '台灣是我們最溫暖的家，處處充滿人情味。',
+          twSent: '臺灣是咱上溫暖的厝，逐位攏滿滿人情味。',
+          img: '../images/places/taiwan.jpg',
+          zhWordAudio: '../audio/places/taiwan_zh_word.mp3',
+          zhSentAudio: '../audio/places/taiwan_zh_sent.mp3',
+          twAudio: '../audio/places/taiwan_tw.mp3',
+          twSentAudio: '../audio/places/taiwan_tw_sent.mp3'
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>
