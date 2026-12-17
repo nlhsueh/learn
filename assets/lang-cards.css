@@ -88,6 +88,34 @@ html, body {
   color: var(--accent);
 }
 
+.lc-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+}
+.lc-lang-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--border);
+  white-space: nowrap;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+.lc-lang-link:hover { background: #fef08a; transform: translate(-1px, -1px); }
+@media (max-width: 900px) {
+  .lc-lang-switch { display: none !important; }
+}
+
 .lc-counter {
   font-size: 1.08rem;
   font-weight: 900;

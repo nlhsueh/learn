@@ -75,6 +75,34 @@ html, body {
   color: var(--accent);
 }
 
+.tw-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+}
+.tw-lang-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #fff7ed;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--border);
+  white-space: nowrap;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+.tw-lang-link:hover { background: #fef08a; transform: translate(-1px, -1px); }
+@media (max-width: 900px) {
+  .tw-lang-switch { display: none !important; }
+}
+
 .tw-counter {
   font-size: 1.2rem;
   font-weight: 900;

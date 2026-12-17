@@ -12,14 +12,16 @@
     { id: 'kr_card_03_home', file: 'kr_card_03_home.html', title: '圖卡 03：家中物品' },
     { id: 'kr_card_04_places', file: 'kr_card_04_places.html', title: '圖卡 04：台灣地名與世界國家' },
     { id: 'kr_card_05_jobs', file: 'kr_card_05_jobs.html', title: '圖卡 05：各行各業' },
-    { id: 'kr_card_06_seafood', file: 'kr_card_06_seafood.html', title: '圖卡 06：各式海鮮' }
+    { id: 'kr_card_06_seafood', file: 'kr_card_06_seafood.html', title: '圖卡 06：各式海鮮' },
+    { id: 'kr_card_07_time', file: 'kr_card_07_time.html', title: '圖卡 07：日常時間用語' }
   ] : [
     { id: 'jp_card_01_food', file: 'jp_card_01_food.html', title: '圖卡 01：日常食物' },
     { id: 'jp_card_02_stocks', file: 'jp_card_02_stocks.html', title: '圖卡 02：台灣企業與理財' },
     { id: 'jp_card_03_home', file: 'jp_card_03_home.html', title: '圖卡 03：家中物品' },
     { id: 'jp_card_04_places', file: 'jp_card_04_places.html', title: '圖卡 04：台灣地名與世界國家' },
     { id: 'jp_card_05_jobs', file: 'jp_card_05_jobs.html', title: '圖卡 05：各行各業' },
-    { id: 'jp_card_06_seafood', file: 'jp_card_06_seafood.html', title: '圖卡 06：各式海鮮' }
+    { id: 'jp_card_06_seafood', file: 'jp_card_06_seafood.html', title: '圖卡 06：各式海鮮' },
+    { id: 'jp_card_07_time', file: 'jp_card_07_time.html', title: '圖卡 07：日常時間用語' }
   ];
 
   const LANG_META = lang === 'kr' ? {
@@ -83,6 +85,41 @@
   const romajiBtn = document.getElementById('lcRomajiBtn');
   const speedBtn = document.getElementById('lcSpeedBtn');
   const autoBtn = document.getElementById('lcAutoBtn');
+
+  // Desktop/tablet quick-switch buttons to the other two languages' matching topic
+  const topicSuffix = unitId.replace(/^(jp|kr)_card_/, ''); // e.g. '01_food'
+  let langLinks = [];
+  const topLeft = document.querySelector('.lc-top-left');
+  if (topLeft && /^\d{2}_[a-z]+$/.test(topicSuffix)) {
+    const sw = document.createElement('div');
+    sw.className = 'lc-lang-switch';
+    const targets = lang === 'jp'
+      ? [
+          { label: '🇹🇼 台語學中文', base: `../../Taiwanese/Slide/tw${topicSuffix}.html` },
+          { label: '🇰🇷 韓語版', base: `../../Korean/Slide/kr_card_${topicSuffix}.html` }
+        ]
+      : [
+          { label: '🇹🇼 台語學中文', base: `../../Taiwanese/Slide/tw${topicSuffix}.html` },
+          { label: '🇯🇵 日語版', base: `../../Japanese/Slide/jp_card_${topicSuffix}.html` }
+        ];
+    targets.forEach((t) => {
+      const a = document.createElement('a');
+      a.className = 'lc-lang-link';
+      a.href = t.base;
+      a.dataset.base = t.base;
+      a.textContent = t.label;
+      sw.appendChild(a);
+      langLinks.push(a);
+    });
+    topLeft.appendChild(sw);
+  }
+  function syncLangSwitchLinks(idx) {
+    if (!langLinks.length) return;
+    const slug = idx < items.length ? items[idx].slug : '';
+    langLinks.forEach((a) => {
+      a.href = slug ? `${a.dataset.base}?card=${encodeURIComponent(slug)}` : a.dataset.base;
+    });
+  }
 
   function loadAllProgress() {
     try {
@@ -504,6 +541,7 @@
     const clamped = Math.max(0, Math.min(totalPages - 1, idx));
     stopAllTimersAndAudio();
     current = clamped;
+    syncLangSwitchLinks(current);
 
     if (counterEl) {
       if (current < items.length) {
@@ -592,5 +630,7 @@
     }
   });
 
-  goTo(0);
+  const initSlug = new URLSearchParams(window.location.search).get('card');
+  const initIdx = initSlug ? items.findIndex((it) => it.slug === initSlug) : -1;
+  goTo(initIdx >= 0 ? initIdx : 0);
 })();

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 07：日常時間用語（毎日の時間）｜輕鬆學日語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="jp">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學日語</a>
+      <span class="lc-unit-title">⏰ 圖卡 07：日常時間用語（毎日の時間）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">🐇 正常</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "jp",
+  "unitId": "jp_card_07_time",
+  "title": "日常時間用語（毎日の時間）",
+  "items": [
+    {
+      "slug": "today",
+      "word": "今日",
+      "reading": "きょう",
+      "romaji": "kyou",
+      "sent": "今日はとてもいい天気で気持ちがいいです。",
+      "sentReading": "きょうはとてもいいてんきできもちがいいです。",
+      "sentRomaji": "Kyou wa totemo ii tenki de kimochi ga ii desu.",
+      "zhWord": "今天",
+      "zhSent": "今天天氣真好，心情很愉快。",
+      "img": "../../Taiwanese/images/time/today.jpg",
+      "wordAudio": "../audio/cards/time/today_word.mp3",
+      "sentAudio": "../audio/cards/time/today_sent.mp3"
+    },
+    {
+      "slug": "tomorrow",
+      "word": "明日",
+      "reading": "あした",
+      "romaji": "ashita",
+      "sent": "明日は一緒に公園へ散歩に行きましょう。",
+      "sentReading": "あしたはいっしょにこうえんへさんぽにいきましょう。",
+      "sentRomaji": "Ashita wa issho ni kouen e sanpo ni ikimashou.",
+      "zhWord": "明天",
+      "zhSent": "明天我們一起去公園散步吧。",
+      "img": "../../Taiwanese/images/time/tomorrow.jpg",
+      "wordAudio": "../audio/cards/time/tomorrow_word.mp3",
+      "sentAudio": "../audio/cards/time/tomorrow_sent.mp3"
+    },
+    {
+      "slug": "yesterday",
+      "word": "昨日",
+      "reading": "きのう",
+      "romaji": "kinou",
+      "sent": "昨日、友達とお茶を飲んで楽しく話しました。",
+      "sentReading": "きのう、ともだちとおちゃをのんでたのしくはなしました。",
+      "sentRomaji": "Kinou, tomodachi to ocha o nonde tanoshiku hanashimashita.",
+      "zhWord": "昨天",
+      "zhSent": "昨天我和好朋友喝茶聊天很開心。",
+      "img": "../../Taiwanese/images/time/yesterday.jpg",
+      "wordAudio": "../audio/cards/time/yesterday_word.mp3",
+      "sentAudio": "../audio/cards/time/yesterday_sent.mp3"
+    },
+    {
+      "slug": "morning",
+      "word": "朝",
+      "reading": "あさ",
+      "romaji": "asa",
+      "sent": "朝に美味しい朝ごはんを食べると元気が出ます。",
+      "sentReading": "あさにおいしいあさごはんをたべるとげんきがでます。",
+      "sentRomaji": "Asa ni oishii asagohan o taberu to genki ga demasu.",
+      "zhWord": "早上",
+      "zhSent": "早上吃頓營養的早餐最有精神。",
+      "img": "../../Taiwanese/images/time/morning.jpg",
+      "wordAudio": "../audio/cards/time/morning_word.mp3",
+      "sentAudio": "../audio/cards/time/morning_sent.mp3"
+    },
+    {
+      "slug": "noon",
+      "word": "昼",
+      "reading": "ひる",
+      "romaji": "hiru",
+      "sent": "お昼は太陽が暖かくて、お弁当が美味しいです。",
+      "sentReading": "おひるはたいようがあたたかくて、おべんとうがおいしいです。",
+      "sentRomaji": "Ohiru wa taiyou ga atatakakute, obentou ga oishii desu.",
+      "zhWord": "中午",
+      "zhSent": "中午陽光暖洋洋的，吃飽真滿足。",
+      "img": "../../Taiwanese/images/time/noon.jpg",
+      "wordAudio": "../audio/cards/time/noon_word.mp3",
+      "sentAudio": "../audio/cards/time/noon_sent.mp3"
+    },
+    {
+      "slug": "evening",
+      "word": "夜",
+      "reading": "よる",
+      "romaji": "yoru",
+      "sent": "夜は家族みんなでゆっくり過ごせて幸せです。",
+      "sentReading": "よるはかぞくみんなでゆっくりすごせてしあわせです。",
+      "sentRomaji": "Yoru wa kazoku minna de yukkuri sugosete shiawase desu.",
+      "zhWord": "晚上",
+      "zhSent": "晚上全家團圓聊天最幸福。",
+      "img": "../../Taiwanese/images/time/evening.jpg",
+      "wordAudio": "../audio/cards/time/evening_word.mp3",
+      "sentAudio": "../audio/cards/time/evening_sent.mp3"
+    },
+    {
+      "slug": "week",
+      "word": "一週間",
+      "reading": "いっしゅうかん",
+      "romaji": "isshuukan",
+      "sent": "一週間は七日あって、毎日が楽しいです。",
+      "sentReading": "いっしゅうかんはなのかあって、まいにちがたのしいです。",
+      "sentRomaji": "Isshuukan wa nanoka atte, mainichi ga tanoshii desu.",
+      "zhWord": "星期",
+      "zhSent": "一個星期有七天，天天都平安。",
+      "img": "../../Taiwanese/images/time/week.jpg",
+      "wordAudio": "../audio/cards/time/week_word.mp3",
+      "sentAudio": "../audio/cards/time/week_sent.mp3"
+    },
+    {
+      "slug": "weekend",
+      "word": "週末",
+      "reading": "しゅうまつ",
+      "romaji": "shuumatsu",
+      "sent": "週末に家族とピクニックをしてとても楽しいです。",
+      "sentReading": "しゅうまつにかぞくとぴくにっくをしてとてもたのしいです。",
+      "sentRomaji": "Shuumatsu ni kazoku to pikunikku o shite totemo tanoshii desu.",
+      "zhWord": "週末",
+      "zhSent": "週末和家人去郊外踏青真快樂。",
+      "img": "../../Taiwanese/images/time/weekend.jpg",
+      "wordAudio": "../audio/cards/time/weekend_word.mp3",
+      "sentAudio": "../audio/cards/time/weekend_sent.mp3"
+    },
+    {
+      "slug": "month",
+      "word": "一か月",
+      "reading": "いっかげつ",
+      "romaji": "ikkagetsu",
+      "sent": "一か月はあっという間で、満月がとても綺麗です。",
+      "sentReading": "いっかげつはあっというまで、まんげつがとてもきれいです。",
+      "sentRomaji": "Ikkagetsu wa atto iu ma de, mangetsu ga totemo kirei desu.",
+      "zhWord": "一個月",
+      "zhSent": "一個月過得很快，月亮又圓了。",
+      "img": "../../Taiwanese/images/time/month.jpg",
+      "wordAudio": "../audio/cards/time/month_word.mp3",
+      "sentAudio": "../audio/cards/time/month_sent.mp3"
+    },
+    {
+      "slug": "year",
+      "word": "一年",
+      "reading": "いちねん",
+      "romaji": "ichinen",
+      "sent": "新しい一年が健康で幸せでありますように。",
+      "sentReading": "あたらしいいちねんがけんこうでしあわせでありますように。",
+      "sentRomaji": "Atarashii ichinen ga kenkou de shiawase de arimasu you ni.",
+      "zhWord": "一年",
+      "zhSent": "祝大家新的一年健康又平安。",
+      "img": "../../Taiwanese/images/time/year.jpg",
+      "wordAudio": "../audio/cards/time/year_word.mp3",
+      "sentAudio": "../audio/cards/time/year_sent.mp3"
+    },
+    {
+      "slug": "now",
+      "word": "今",
+      "reading": "いま",
+      "romaji": "ima",
+      "sent": "今の時間を大切にすると毎日が輝きます。",
+      "sentReading": "いまのじかんをたいせつにするとまいにちがかがやきます。",
+      "sentRomaji": "Ima no jikan o taisetsu ni suru to mainichi ga kagayakimasu.",
+      "zhWord": "現在",
+      "zhSent": "把握現在，每一刻都很珍貴。",
+      "img": "../../Taiwanese/images/time/now.jpg",
+      "wordAudio": "../audio/cards/time/now_word.mp3",
+      "sentAudio": "../audio/cards/time/now_sent.mp3"
+    },
+    {
+      "slug": "everyday",
+      "word": "毎日",
+      "reading": "まいにち",
+      "romaji": "mainichi",
+      "sent": "毎日朝の散歩をすると体がとても元気になります。",
+      "sentReading": "まいにちあさのさんぽをするとからだがとてもげんきになります。",
+      "sentRomaji": "Mainichi asa no sanpo o suru to karada ga totemo genki ni narimasu.",
+      "zhWord": "每天",
+      "zhSent": "每天早起散步，身體越來越硬朗。",
+      "img": "../../Taiwanese/images/time/everyday.jpg",
+      "wordAudio": "../audio/cards/time/everyday_word.mp3",
+      "sentAudio": "../audio/cards/time/everyday_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

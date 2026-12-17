@@ -9,7 +9,8 @@
     { id: 'tw03_home', file: 'tw03_home.html', title: '單元 03：家中物品' },
     { id: 'tw04_places', file: 'tw04_places.html', title: '單元 04：台灣地名與世界國家' },
     { id: 'tw05_jobs', file: 'tw05_jobs.html', title: '單元 05：各行各業' },
-    { id: 'tw06_seafood', file: 'tw06_seafood.html', title: '單元 06：各式海鮮' }
+    { id: 'tw06_seafood', file: 'tw06_seafood.html', title: '單元 06：各式海鮮' },
+    { id: 'tw07_time', file: 'tw07_time.html', title: '單元 07：日常時間用語' }
   ];
   const PROGRESS_KEY = 'tw_progress_v1';
 
@@ -81,6 +82,36 @@
   const dotsWrap = document.getElementById('twDots');
   const zhuyinBtn = document.getElementById('twZhuyinBtn');
   const autoBtn = document.getElementById('twAutoBtn');
+
+  // Desktop/tablet quick-switch buttons to Japanese & Korean matching topic
+  const twSuffix = unitId.replace(/^tw/, ''); // e.g. '01_food'
+  let langLinks = [];
+  const topLeft = document.querySelector('.tw-top-left');
+  if (topLeft && /^\d{2}_[a-z]+$/.test(twSuffix)) {
+    const sw = document.createElement('div');
+    sw.className = 'tw-lang-switch';
+    const targets = [
+      { label: '🇯🇵 日語版', base: `../../Japanese/Slide/jp_card_${twSuffix}.html` },
+      { label: '🇰🇷 韓語版', base: `../../Korean/Slide/kr_card_${twSuffix}.html` }
+    ];
+    targets.forEach((t) => {
+      const a = document.createElement('a');
+      a.className = 'tw-lang-link';
+      a.href = t.base;
+      a.dataset.base = t.base;
+      a.textContent = t.label;
+      sw.appendChild(a);
+      langLinks.push(a);
+    });
+    topLeft.appendChild(sw);
+  }
+  function syncLangSwitchLinks(idx) {
+    if (!langLinks.length) return;
+    const slug = idx < items.length ? items[idx].slug : '';
+    langLinks.forEach((a) => {
+      a.href = slug ? `${a.dataset.base}?card=${encodeURIComponent(slug)}` : a.dataset.base;
+    });
+  }
 
   let slowBtn = document.getElementById('twSlowBtn');
   if (!slowBtn && autoBtn && autoBtn.parentElement) {
@@ -760,6 +791,7 @@
     if (idx < 0) idx = 0;
     if (idx >= totalPages) idx = totalPages - 1;
     current = idx;
+    syncLangSwitchLinks(current);
     renderSlide(current);
   }
 
@@ -802,5 +834,7 @@
     }
   }, { passive: true });
 
-  goTo(0);
+  const initSlug = new URLSearchParams(window.location.search).get('card');
+  const initIdx = initSlug ? items.findIndex((it) => it.slug === initSlug) : -1;
+  goTo(initIdx >= 0 ? initIdx : 0);
 })();

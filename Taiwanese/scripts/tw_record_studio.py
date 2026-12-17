@@ -128,6 +128,23 @@ UNITS = {
             {"slug": "kelp", "zhWord": "海帶", "zhSent": "海帶排骨湯清爽營養，每天喝都很健康。", "twWord": "海帶", "tailo": "hái-tuà", "twSent": "海帶排骨湯清爽營養，逐工啉攏足健康。", "twSentTailo": "Hái-tuà pâi-kut thng tshing-sóng îng-ióng, ta̍k-kang lim lóng tsiok kiān-khong."},
         ],
     },
+    "time": {
+        "title": "單元 07：日常時間用語",
+        "items": [
+            {"slug": "today", "zhWord": "今天", "zhSent": "今天天氣真好，心情很愉快。", "twWord": "今仔日", "tailo": "kin-á-ji̍t", "twSent": "今仔日天氣足好，心情足輕鬆。", "twSentTailo": "Kin-á-ji̍t thinn-khì tsiok hó, sim-tsîng tsiok khin-sang."},
+            {"slug": "tomorrow", "zhWord": "明天", "zhSent": "明天我們一起去公園散步吧。", "twWord": "明仔載", "tailo": "bîn-á-tsài", "twSent": "明仔載咱做伙去公園散步喔。", "twSentTailo": "Bîn-á-tsài lán tsò-hué khì kong-hn̂g sàn-pōo ooh."},
+            {"slug": "yesterday", "zhWord": "昨天", "zhSent": "昨天我和好朋友喝茶聊天很開心。", "twWord": "昨昏", "tailo": "tsa-hng", "twSent": "昨昏我參好朋友啉茶開講足歡喜。", "twSentTailo": "Tsa-hng guá tsham hó-pîng-iú lim-tê khai-káng tsiok huann-hí."},
+            {"slug": "morning", "zhWord": "早上", "zhSent": "早上吃頓營養的早餐最有精神。", "twWord": "透早", "tailo": "thàu-tsá", "twSent": "透早食一頓營養的早頓上好精神。", "twSentTailo": "Thàu-tsá tsia̍h tsi̍t tǹg îng-ióng ê tsá-tǹg siōng hó tsing-sîn."},
+            {"slug": "noon", "zhWord": "中午", "zhSent": "中午陽光暖洋洋的，吃飽真滿足。", "twWord": "中晝", "tailo": "tiong-tàu", "twSent": "中晝日頭燒暖暖，食飽足滿足。", "twSentTailo": "Tiong-tàu ji̍t-thâu sio-luán-luán, tsia̍h-pá tsiok buán-tsiok."},
+            {"slug": "evening", "zhWord": "晚上", "zhSent": "晚上全家團圓聊天最幸福。", "twWord": "暗時", "tailo": "àm-sî", "twSent": "暗時規家伙仔做伙開講上幸福。", "twSentTailo": "Àm-sî kui-ke-hué-á tsò-hué khai-káng siōng hīng-hok."},
+            {"slug": "week", "zhWord": "星期", "zhSent": "一個星期有七天，天天都平安。", "twWord": "禮拜", "tailo": "lé-pài", "twSent": "一個禮拜有七工，工工攏平安。", "twSentTailo": "Tsi̍t ê lé-pài ū tshit kang, kang-kang lóng pîng-an."},
+            {"slug": "weekend", "zhWord": "週末", "zhSent": "週末和家人去郊外踏青真快樂。", "twWord": "週末", "tailo": "tsiu-bua̍t", "twSent": "週末參家伙仔去郊外𨑨迌足歡喜。", "twSentTailo": "Tsiu-bua̍t tsham ke-hué-á khì kau-guā tshit-thô tsiok huann-hí."},
+            {"slug": "month", "zhWord": "一個月", "zhSent": "一個月過得很快，月亮又圓了。", "twWord": "一個月", "tailo": "tsi̍t kò gue̍h", "twSent": "一個月過甲足緊，月娘閣圓矣。", "twSentTailo": "Tsi̍t kò gue̍h kuè kah tsiok kín, gue̍h-niû koh înn ah."},
+            {"slug": "year", "zhWord": "一年", "zhSent": "祝大家新的一年健康又平安。", "twWord": "一年", "tailo": "tsi̍t nî", "twSent": "祝福逐家新的一年健康閣平安。", "twSentTailo": "Tsiok-hok ta̍k-ke sin ê tsi̍t nî kiān-khong koh pîng-an."},
+            {"slug": "now", "zhWord": "現在", "zhSent": "把握現在，每一刻都很珍貴。", "twWord": "這馬", "tailo": "tsit-má", "twSent": "把握這馬，每一分鐘攏足寶貴。", "twSentTailo": "Pá-ak tsit-má, muí tsi̍t hun-tsing lóng tsiok pó-kuì."},
+            {"slug": "everyday", "zhWord": "每天", "zhSent": "每天早起散步，身體越來越硬朗。", "twWord": "逐工", "tailo": "ta̍k-kang", "twSent": "逐工早起散步，身軀愈來愈勇健。", "twSentTailo": "Ta̍k-kang tsá-khí sàn-pōo, sin-khu jú-lâi-jú ióng-kiānn."},
+        ],
+    },
 }
 
 HTML_PAGE = """<!DOCTYPE html>
