@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>單元 02：台灣股票與理財｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">📈 單元 02：台灣股票與理財</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">翻頁自動唸：關</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+      unitId: 'tw02_stocks',
+      title: '台灣股票與理財',
+      items: [
+        {
+          slug: 'tsmc',
+          zhWord: '台積電',
+          zhuyin: 'ㄊㄞˊ ㄐㄧ ㄉㄧㄢˋ（代號 2330）',
+          twWord: '台積電',
+          tailo: 'Tâi-tsik-tiān',
+          zhSent: '台積電是台灣最重要的半導體公司。',
+          twSent: '台積電是臺灣上重要的晶片公司。',
+          img: '../images/stocks/tsmc.jpg',
+          zhWordAudio: '../audio/stocks/tsmc_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/tsmc_zh_sent.mp3',
+          twAudio: '../audio/stocks/tsmc_tw.mp3',
+          twSentAudio: '../audio/stocks/tsmc_tw_sent.mp3'
+        },
+        {
+          slug: 'honhai',
+          zhWord: '鴻海',
+          zhuyin: 'ㄏㄨㄥˊ ㄏㄞˇ（代號 2317）',
+          twWord: '鴻海',
+          tailo: 'Hông-hái',
+          zhSent: '鴻海幫很多大品牌做手機和伺服器。',
+          twSent: '鴻海替足濟大品牌做手機仔。',
+          img: '../images/stocks/honhai.jpg',
+          zhWordAudio: '../audio/stocks/honhai_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/honhai_zh_sent.mp3',
+          twAudio: '../audio/stocks/honhai_tw.mp3',
+          twSentAudio: '../audio/stocks/honhai_tw_sent.mp3'
+        },
+        {
+          slug: 'mediatek',
+          zhWord: '聯發科',
+          zhuyin: 'ㄌㄧㄢˊ ㄈㄚ ㄎㄜ（代號 2454）',
+          twWord: '聯發科',
+          tailo: 'Liân-huat-kho',
+          zhSent: '聯發科專門設計手機晶片。',
+          twSent: '聯發科專門設計手機晶片。',
+          img: '../images/stocks/mediatek.jpg',
+          zhWordAudio: '../audio/stocks/mediatek_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/mediatek_zh_sent.mp3',
+          twAudio: '../audio/stocks/mediatek_tw.mp3',
+          twSentAudio: '../audio/stocks/mediatek_tw_sent.mp3'
+        },
+        {
+          slug: 'cht',
+          zhWord: '中華電',
+          zhuyin: 'ㄓㄨㄥ ㄏㄨㄚˊ ㄉㄧㄢˋ（代號 2412）',
+          twWord: '中華電信',
+          tailo: 'Tiong-huâ-tiān-sìn',
+          zhSent: '很多人存中華電的股票領股息。',
+          twSent: '足濟人囥中華電信的股票領股息。',
+          img: '../images/stocks/cht.jpg',
+          zhWordAudio: '../audio/stocks/cht_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/cht_zh_sent.mp3',
+          twAudio: '../audio/stocks/cht_tw.mp3',
+          twSentAudio: '../audio/stocks/cht_tw_sent.mp3'
+        },
+        {
+          slug: 'evergreen',
+          zhWord: '長榮',
+          zhuyin: 'ㄔㄤˊ ㄖㄨㄥˊ（代號 2603）',
+          twWord: '長榮海運',
+          tailo: 'Tióng-îng hái-ūn',
+          zhSent: '長榮的大貨櫃船跑遍全世界。',
+          twSent: '長榮的大貨櫃船走透全世界。',
+          img: '../images/stocks/evergreen.jpg',
+          zhWordAudio: '../audio/stocks/evergreen_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/evergreen_zh_sent.mp3',
+          twAudio: '../audio/stocks/evergreen_tw.mp3',
+          twSentAudio: '../audio/stocks/evergreen_tw_sent.mp3'
+        },
+        {
+          slug: 'fpc',
+          zhWord: '台塑',
+          zhuyin: 'ㄊㄞˊ ㄙㄨˋ（代號 1301）',
+          twWord: '台塑',
+          tailo: 'Tâi-sok',
+          zhSent: '台塑是台灣老牌的塑膠和石化公司。',
+          twSent: '台塑是臺灣老字號的塑膠公司。',
+          img: '../images/stocks/fpc.jpg',
+          zhWordAudio: '../audio/stocks/fpc_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/fpc_zh_sent.mp3',
+          twAudio: '../audio/stocks/fpc_tw.mp3',
+          twSentAudio: '../audio/stocks/fpc_tw_sent.mp3'
+        },
+        {
+          slug: 'csc',
+          zhWord: '中鋼',
+          zhuyin: 'ㄓㄨㄥ ㄍㄤ（代號 2002）',
+          twWord: '中鋼',
+          tailo: 'Tiong-kng',
+          zhSent: '中鋼每年都會送實用的股東會紀念品。',
+          twSent: '中鋼逐年攏會送好用的股東紀念品。',
+          img: '../images/stocks/csc.jpg',
+          zhWordAudio: '../audio/stocks/csc_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/csc_zh_sent.mp3',
+          twAudio: '../audio/stocks/csc_tw.mp3',
+          twSentAudio: '../audio/stocks/csc_tw_sent.mp3'
+        },
+        {
+          slug: 'uni',
+          zhWord: '統一',
+          zhuyin: 'ㄊㄨㄥˇ ㄧ（代號 1216）',
+          twWord: '統一',
+          tailo: 'Thóng-it',
+          zhSent: '我們每天逛的超商和飲料很多是統一的。',
+          twSent: '咱逐工去買的飲料足濟是統一的。',
+          img: '../images/stocks/uni.jpg',
+          zhWordAudio: '../audio/stocks/uni_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/uni_zh_sent.mp3',
+          twAudio: '../audio/stocks/uni_tw.mp3',
+          twSentAudio: '../audio/stocks/uni_tw_sent.mp3'
+        },
+        {
+          slug: 'cathay',
+          zhWord: '國泰金',
+          zhuyin: 'ㄍㄨㄛˊ ㄊㄞˋ ㄐㄧㄣ（代號 2882）',
+          twWord: '國泰金',
+          tailo: 'Kok-thài-kim',
+          zhSent: '國泰金是台灣很大的銀行和保險公司。',
+          twSent: '國泰金是臺灣足大間的銀行參保險公司。',
+          img: '../images/stocks/cathay.jpg',
+          zhWordAudio: '../audio/stocks/cathay_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/cathay_zh_sent.mp3',
+          twAudio: '../audio/stocks/cathay_tw.mp3',
+          twSentAudio: '../audio/stocks/cathay_tw_sent.mp3'
+        },
+        {
+          slug: 'fubon',
+          zhWord: '富邦金',
+          zhuyin: 'ㄈㄨˋ ㄅㄤ ㄐㄧㄣ（代號 2881）',
+          twWord: '富邦金',
+          tailo: 'Hù-pang-kim',
+          zhSent: '富邦金也是大家常聽到的金融股。',
+          twSent: '富邦金嘛是逐家定定聽著的金融股。',
+          img: '../images/stocks/fubon.jpg',
+          zhWordAudio: '../audio/stocks/fubon_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/fubon_zh_sent.mp3',
+          twAudio: '../audio/stocks/fubon_tw.mp3',
+          twSentAudio: '../audio/stocks/fubon_tw_sent.mp3'
+        },
+        {
+          slug: 'limitup',
+          zhWord: '漲停',
+          zhuyin: 'ㄓㄤˇ ㄊㄧㄥˊ',
+          twWord: '漲停',
+          tailo: 'tiòng-thîng',
+          zhSent: '今天大盤很好，好多股票都漲停了。',
+          twSent: '今仔日大盤足好，足濟股票攏漲停矣。',
+          img: '../images/stocks/limitup.jpg',
+          zhWordAudio: '../audio/stocks/limitup_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/limitup_zh_sent.mp3',
+          twAudio: '../audio/stocks/limitup_tw.mp3',
+          twSentAudio: '../audio/stocks/limitup_tw_sent.mp3'
+        },
+        {
+          slug: 'dividend',
+          zhWord: '配息',
+          zhuyin: 'ㄆㄟˋ ㄒㄧˊ',
+          twWord: '配息',
+          tailo: 'phuè-sik',
+          zhSent: '長期存好股票，每年都可以安心領配息。',
+          twSent: '長期囥好股票，逐年攏會當安心領配息。',
+          img: '../images/stocks/dividend.jpg',
+          zhWordAudio: '../audio/stocks/dividend_zh_word.mp3',
+          zhSentAudio: '../audio/stocks/dividend_zh_sent.mp3',
+          twAudio: '../audio/stocks/dividend_tw.mp3',
+          twSentAudio: '../audio/stocks/dividend_tw_sent.mp3'
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>
