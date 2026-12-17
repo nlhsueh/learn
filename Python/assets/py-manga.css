@@ -107,6 +107,7 @@ html, body {
   gap: 16px;
   padding: 12px 18px;
   position: relative;
+  transition: padding-right 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.2s ease;
 }
 
 .side-nav-btn {
@@ -2445,6 +2446,32 @@ body.dark-mode .head-media-btn.voice-transcript-btn {
 }
 .py-transcript-sidebar.open {
   transform: translateX(0);
+}
+
+/* Wide-viewport Docked Split Mode (>= 1380px): shift main stage left, full-height persistent sidebar */
+body.transcript-docked {
+  --ts-dock-width: clamp(300px, 24vw, 360px);
+}
+body.transcript-docked .deck-stage {
+  padding-right: calc(var(--ts-dock-width) + 26px);
+  gap: 10px;
+}
+body.transcript-docked .side-nav-btn {
+  width: 40px;
+}
+body.transcript-docked .py-transcript-sidebar {
+  top: 64px !important;
+  bottom: 60px;
+  width: var(--ts-dock-width);
+  background: rgba(255, 253, 247, 0.96);
+  box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.14);
+}
+body.dark-mode.transcript-docked .py-transcript-sidebar {
+  background: rgba(15, 23, 42, 0.96);
+}
+body.transcript-docked .py-subtitle-bar {
+  left: calc(50% - var(--ts-dock-width) / 2);
+  max-width: min(760px, calc(100vw - var(--ts-dock-width) - 48px));
 }
 .ts-head {
   display: flex;

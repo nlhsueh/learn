@@ -204,7 +204,37 @@
   });
   tsCloseBtn.addEventListener('click', () => closeTranscriptSidebar());
 
+  const TRANSCRIPT_DOCK_MIN_W = 1380;
+  function isTranscriptDockable() {
+    return window.innerWidth >= TRANSCRIPT_DOCK_MIN_W;
+  }
+
+  let tsLayoutTimer = null;
+  function syncTranscriptLayout() {
+    const isOpen = tsSidebar.classList.contains('open');
+    const shouldDock = isOpen && isTranscriptDockable();
+    document.body.classList.toggle('transcript-docked', shouldDock);
+    if (isOpen) {
+      if (shouldDock) {
+        tsSidebar.style.top = '';
+      } else {
+        positionTranscriptSidebar();
+      }
+    }
+    if (tsLayoutTimer) clearTimeout(tsLayoutTimer);
+    tsLayoutTimer = setTimeout(() => {
+      if (typeof realignFloatDock === 'function') realignFloatDock();
+      if (typeof autoCompactBubblesOnSlide === 'function' && slides[current]) {
+        autoCompactBubblesOnSlide(slides[current]);
+      }
+    }, 260);
+  }
+
   function positionTranscriptSidebar() {
+    if (document.body.classList.contains('transcript-docked')) {
+      tsSidebar.style.top = '';
+      return;
+    }
     const curHead = slides[current] && slides[current].querySelector('.slide-head');
     if (curHead) {
       const rect = curHead.getBoundingClientRect();
@@ -217,13 +247,14 @@
     tsSidebar.style.top = '136px';
   }
   window.addEventListener('resize', () => {
-    if (tsSidebar.classList.contains('open')) positionTranscriptSidebar();
+    if (tsSidebar.classList.contains('open')) syncTranscriptLayout();
   });
 
-  // Clicking anywhere on the main window outside the transcript sidebar auto-closes it
-  // (use capture phase so clicks on inner slide controls also close it, while keeping voice/speed/transcript buttons exempt)
+  // In narrow overlay mode, clicking outside auto-closes the transcript sidebar;
+  // in wide docked split mode (>= 1380px), keep it open until the user explicitly closes it!
   document.addEventListener('click', (e) => {
     if (!tsSidebar.classList.contains('open')) return;
+    if (document.body.classList.contains('transcript-docked')) return;
     if (tsSidebar.contains(e.target)) return;
     if (e.target.closest('.voice-transcript-btn, .voice-btn, .voice-speed-btn')) return;
     closeTranscriptSidebar();
@@ -308,14 +339,15 @@
   }
 
   function openTranscriptSidebar(audioId) {
-    positionTranscriptSidebar();
     renderTranscriptSidebar(audioId);
     tsSidebar.classList.add('open');
+    syncTranscriptLayout();
     document.querySelectorAll('.voice-transcript-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-transcript-id') === audioId));
   }
 
   function closeTranscriptSidebar() {
     tsSidebar.classList.remove('open');
+    syncTranscriptLayout();
     document.querySelectorAll('.voice-transcript-btn').forEach(b => b.classList.remove('active'));
   }
 
@@ -650,6 +682,41 @@
     }
     floatActiveRunner = runner;
     el.classList.add('open');
+  }
+
+  function realignFloatDock() {
+    if (!floatDock || !floatDock.classList.contains('open') || !floatActiveRunner || floatDragged) return;
+    const el = floatDock;
+    const runner = floatActiveRunner;
+    el.style.left = '';
+    el.style.top = '';
+    el.style.right = '';
+    el.style.bottom = '';
+    el.style.width = '';
+    el.classList.remove('dock-left', 'dock-right');
+
+    const split = runner.closest('.manga-split');
+    const sibling = split
+      ? Array.from(split.children).find(ch => !ch.contains(runner))
+      : null;
+
+    if (sibling && window.innerWidth > 900) {
+      const sr = sibling.getBoundingClientRect();
+      const bottomGap = Math.max(58, window.innerHeight - sr.bottom);
+      el.style.left = Math.round(sr.left) + 'px';
+      el.style.width = Math.round(sr.width) + 'px';
+      el.style.bottom = Math.round(bottomGap) + 'px';
+      el.style.maxHeight = Math.max(180, Math.round(sr.height)) + 'px';
+      el.style.right = 'auto';
+      el.style.top = 'auto';
+    } else {
+      el.style.maxHeight = '52vh';
+      const rect = runner.getBoundingClientRect();
+      const runnerCenterX = rect.left + rect.width / 2;
+      const dockOnLeft = runnerCenterX > window.innerWidth * 0.48;
+      el.classList.toggle('dock-left', dockOnLeft);
+      el.classList.toggle('dock-right', !dockOnLeft);
+    }
   }
 
   function getRunnerSteps(runner) {
@@ -2496,9 +2563,11 @@
     recordInteraction('slide-' + current);
     refreshPageStatusIndicators();
     if (tsSidebar.classList.contains('open')) {
-      positionTranscriptSidebar();
+      syncTranscriptLayout();
       const nextTsBtn = slides[current] && slides[current].querySelector('.voice-transcript-btn[data-transcript-id]');
-      renderTranscriptSidebar(nextTsBtn ? nextTsBtn.getAttribute('data-transcript-id') : '');
+      const nextTid = nextTsBtn ? nextTsBtn.getAttribute('data-transcript-id') : '';
+      renderTranscriptSidebar(nextTid);
+      document.querySelectorAll('.voice-transcript-btn').forEach(b => b.classList.toggle('active', !!nextTid && b.getAttribute('data-transcript-id') === nextTid));
     }
     history.replaceState(null, '', '#' + (current + 1));
   }
