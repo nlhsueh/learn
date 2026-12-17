@@ -378,19 +378,31 @@
       playClip(quizTarget.twAudio, quizTarget.twWord, TW_DEFAULT_RATE);
     });
 
+    let roundSolved = false;
     stage.querySelectorAll('.tw-q-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (roundSolved) return;
         const slug = btn.getAttribute('data-slug');
         if (slug === quizTarget.slug) {
+          roundSolved = true;
           btn.classList.add('correct');
           fb.style.color = '#15803d';
           fb.innerHTML = `<span>👏 答對了！這就是「${quizTarget.zhWord}」（台語：${quizTarget.twWord}）！</span>
             <button type="button" class="tw-chip-btn active" id="twQuizNext">下一題 ➡</button>`;
           stopAudio();
-          playClip(quizTarget.zhSentAudio, quizTarget.zhSent, ZH_DEFAULT_RATE);
+          const myToken = playToken;
+          playClip(quizTarget.zhSentAudio, quizTarget.zhSent, ZH_DEFAULT_RATE, () => {
+            if (myToken !== playToken) return;
+            seqTimer = setTimeout(() => {
+              if (myToken !== playToken) return;
+              quizPos++;
+              startQuizRound();
+            }, 1000);
+          });
           const nbtn = document.getElementById('twQuizNext');
           if (nbtn) {
             nbtn.addEventListener('click', () => {
+              stopAudio();
               quizPos++;
               startQuizRound();
             });
@@ -516,10 +528,11 @@
         if (hintEl) hintEl.textContent = '🗣️ 請聽題目說明…';
         playClip(COMMON_PROMPT_AUDIO, '看著這字，用國語唸出來', TW_DEFAULT_RATE, () => {
           if (myToken !== playToken || !speakRunning) return;
+          if (hintEl) hintEl.textContent = '⏳ 準備開始…';
           seqTimer = setTimeout(() => {
             if (myToken !== playToken || !speakRunning) return;
             playClip(item.twAudio, item.twWord, TW_DEFAULT_RATE, startSixSecondCycle);
-          }, 450);
+          }, 1000);
         });
       } else {
         playClip(item.twAudio, item.twWord, TW_DEFAULT_RATE, startSixSecondCycle);
@@ -620,7 +633,7 @@
     }
     if (idx === items.length + 1) {
       speakStartedOnce = false;
-      renderSpeakQuiz(false);
+      renderSpeakQuiz(true);
       return;
     }
 
