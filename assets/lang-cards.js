@@ -167,7 +167,7 @@
       el.classList.remove('is-speaking', 'is-waiting');
     });
     const status = document.getElementById('lcSentStatus');
-    if (status) status.textContent = `👆 點擊照片或字卡朗讀${LANG_META.name}單字與例句`;
+    if (status) status.textContent = `👆 點例句看逐詞與文法解析`;
   }
 
   function playClip(src, fallbackText, rate, onEnd) {
@@ -303,8 +303,11 @@
             <div class="lc-romaji">${item.romaji || ''}</div>
             <div class="lc-zh-meaning">${item.zhWord}</div>
           </div>
-          <div class="lc-sent-box" id="lcSentBox" role="button" tabindex="0">
-            <div class="lc-sent-status" id="lcSentStatus">👆 點擊照片或字卡朗讀${LANG_META.name}單字與例句</div>
+          <div class="lc-sent-box" id="lcSentBox" role="button" tabindex="0" aria-label="點擊查看例句解析說明">
+            <div class="lc-sent-top">
+              <div class="lc-sent-status" id="lcSentStatus">👆 點例句看逐詞與文法解析</div>
+              <span class="lc-explain-pill">📖 點擊看解析</span>
+            </div>
             <div class="lc-sent-target">${item.sent}</div>
             ${item.sentReading ? `<div class="lc-sent-reading">${item.sentReading}</div>` : ''}
             <div class="lc-sent-romaji">${item.sentRomaji || ''}</div>
@@ -320,7 +323,14 @@
 
     document.getElementById('lcPhotoPane').addEventListener('click', () => playWordAndSentence(item));
     document.getElementById('lcWordBox').addEventListener('click', () => playWordAndSentence(item));
-    document.getElementById('lcSentBox').addEventListener('click', () => playSentenceOnly(item));
+    const sentBoxEl = document.getElementById('lcSentBox');
+    sentBoxEl.addEventListener('click', () => openExplainModal(item));
+    sentBoxEl.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        openExplainModal(item);
+      }
+    });
     document.getElementById('lcPlayFullBtn').addEventListener('click', () => playWordAndSentence(item));
     document.getElementById('lcPlaySentBtn').addEventListener('click', () => playSentenceOnly(item));
 
@@ -539,6 +549,7 @@
 
   function goTo(idx) {
     const clamped = Math.max(0, Math.min(totalPages - 1, idx));
+    if (typeof closeExplainModal === 'function') closeExplainModal();
     stopAllTimersAndAudio();
     current = clamped;
     syncLangSwitchLinks(current);
@@ -614,7 +625,110 @@
     });
   }
 
+  // Sentence Explanation Modal
+  const expBackdrop = document.createElement('div');
+  expBackdrop.className = 'lc-exp-backdrop';
+  expBackdrop.setAttribute('aria-hidden', 'true');
+  expBackdrop.innerHTML = `
+    <div class="lc-exp-modal" role="dialog" aria-modal="true" aria-labelledby="lcExpTitle">
+      <div class="lc-exp-head">
+        <h3 id="lcExpTitle">📖 ${LANG_META.name}例句解析</h3>
+        <button type="button" class="lc-exp-close" id="lcExpClose" aria-label="關閉">✕</button>
+      </div>
+      <div class="lc-exp-body">
+        <div class="lc-exp-hero">
+          <div class="lc-exp-hero-top">
+            <div class="lc-exp-sent" id="lcExpSent"></div>
+            <button type="button" class="lc-exp-speak-btn" id="lcExpSpeakBtn">🔊 聽例句</button>
+          </div>
+          <div class="lc-exp-reading" id="lcExpReading"></div>
+          <div class="lc-exp-romaji" id="lcExpRomaji"></div>
+          <div class="lc-exp-zh" id="lcExpZh"></div>
+        </div>
+        <div class="lc-exp-section">
+          <div class="lc-exp-section-title">🔍 逐詞拆解</div>
+          <div class="lc-exp-section-text" id="lcExpBreakdown"></div>
+        </div>
+        <div class="lc-exp-section">
+          <div class="lc-exp-section-title">📘 文法重點</div>
+          <div class="lc-exp-section-text" id="lcExpGrammar"></div>
+        </div>
+        <div class="lc-exp-section">
+          <div class="lc-exp-section-title">💡 生活應用與替換</div>
+          <div class="lc-exp-section-text" id="lcExpUsage"></div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(expBackdrop);
+
+  let modalItem = null;
+  const expSentEl = expBackdrop.querySelector('#lcExpSent');
+  const expReadingEl = expBackdrop.querySelector('#lcExpReading');
+  const expRomajiEl = expBackdrop.querySelector('#lcExpRomaji');
+  const expZhEl = expBackdrop.querySelector('#lcExpZh');
+  const expBreakdownEl = expBackdrop.querySelector('#lcExpBreakdown');
+  const expGrammarEl = expBackdrop.querySelector('#lcExpGrammar');
+  const expUsageEl = expBackdrop.querySelector('#lcExpUsage');
+  const expSpeakBtn = expBackdrop.querySelector('#lcExpSpeakBtn');
+  const expCloseBtn = expBackdrop.querySelector('#lcExpClose');
+
+  function lookupExplain(item) {
+    const db = (window.LANG_CARDS_EXPLAIN && window.LANG_CARDS_EXPLAIN[lang]) || {};
+    const key = `${unitId}:${item.slug}`;
+    return db[key] || db[item.sent] || null;
+  }
+
+  function openExplainModal(item) {
+    if (!item) return;
+    modalItem = item;
+    expSentEl.textContent = item.sent || '';
+    if (item.sentReading) {
+      expReadingEl.textContent = item.sentReading;
+      expReadingEl.style.display = '';
+    } else {
+      expReadingEl.textContent = '';
+      expReadingEl.style.display = 'none';
+    }
+    expRomajiEl.textContent = item.sentRomaji || '';
+    expZhEl.textContent = `中文：${item.zhSent || ''}`;
+
+    const info = lookupExplain(item);
+    if (info) {
+      expBreakdownEl.textContent = info.breakdown || '—';
+      expGrammarEl.textContent = info.grammar || '—';
+      expUsageEl.textContent = info.usage || '—';
+    } else {
+      expBreakdownEl.textContent = `${item.word}（${item.zhWord}）— ${item.sent}`;
+      expGrammarEl.textContent = `此句圍繞核心單字「${item.word}（${item.zhWord}）」構成，建議搭配上方朗讀按鈕反覆跟讀語調。`;
+      expUsageEl.textContent = `可嘗試將句中的「${item.word}」替換成本單元其他單字，練習造出屬於自己的生活例句。`;
+    }
+
+    expBackdrop.classList.add('open');
+    expBackdrop.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeExplainModal() {
+    expBackdrop.classList.remove('open');
+    expBackdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  expCloseBtn.addEventListener('click', closeExplainModal);
+  expBackdrop.addEventListener('click', (e) => {
+    if (e.target === expBackdrop) closeExplainModal();
+  });
+  expSpeakBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (modalItem) playSentenceOnly(modalItem);
+  });
+
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && expBackdrop.classList.contains('open')) {
+      e.preventDefault();
+      closeExplainModal();
+      return;
+    }
+    if (expBackdrop.classList.contains('open')) return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
       if (current < totalPages - 1) goTo(current + 1);
