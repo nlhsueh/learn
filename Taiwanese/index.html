@@ -74,13 +74,13 @@
     .topic-card {
       background: var(--paper);
       border: 3px solid var(--ink);
-      border-radius: 20px;
+      border-radius: 22px;
       box-shadow: 5px 5px 0 rgba(28, 25, 23, 0.14);
-      padding: 22px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
     }
     .topic-card:not(.soon) {
@@ -89,6 +89,9 @@
     .topic-card:not(.soon):hover {
       transform: translateY(-3px);
       box-shadow: 7px 7px 0 rgba(28, 25, 23, 0.2);
+    }
+    .topic-card:not(.soon):hover .topic-thumb img {
+      transform: scale(1.04);
     }
     .topic-card:not(.soon):hover .start-btn {
       background: var(--accent-dark);
@@ -101,32 +104,11 @@
       box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22), 5px 5px 0 rgba(22, 163, 74, 0.18);
     }
     .topic-card.soon { opacity: 0.72; background: #f5f5f4; }
-    .topic-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 900;
-      background: #dcfce7;
-      color: #166534;
-      border: 1.8px solid #15803d;
-    }
-    .topic-card.soon .topic-badge {
-      background: #e7e5e4;
-      color: #57534e;
-      border-color: #a8a29e;
-    }
-    .topic-title {
-      margin: 8px 0 10px;
-      font-size: 1.75rem;
-      font-weight: 900;
-    }
     .topic-thumb {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      border-radius: 15px;
       overflow: hidden;
-      border: 2.5px solid var(--ink);
       background: #f5f0e6;
       display: flex;
       align-items: center;
@@ -137,11 +119,45 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.28s ease;
     }
     .topic-thumb.soon-thumb {
-      background: #e7e5e4;
-      border-style: dashed;
-      font-size: 4rem;
+      background: linear-gradient(135deg, #f5f5f4, #e7e5e4);
+      font-size: 4.2rem;
+    }
+    .topic-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #166534;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .topic-card.soon .topic-badge {
+      background: rgba(245, 245, 244, 0.92);
+      color: #57534e;
+    }
+    .topic-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .topic-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.25;
     }
     .start-btn {
       display: block;
@@ -170,7 +186,8 @@
       .hero h1 { font-size: 1.55rem; }
       .hero p { font-size: 1rem; }
       .grid { padding: 0 12px; gap: 14px; grid-template-columns: 1fr; }
-      .topic-card { padding: 16px; border-radius: 16px; }
+      .topic-card { border-radius: 18px; }
+      .topic-body { padding: 14px 16px 16px; }
       .topic-title { font-size: 1.45rem; }
       .topic-desc { font-size: 1rem; }
       .start-btn { padding: 13px 14px; font-size: 1.12rem; }
@@ -190,93 +207,113 @@
 
   <main class="grid">
     <article class="topic-card" data-tw-unit="tw00_daily_phrases">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">🌟 入門 01</span>
-        <h2 class="topic-title">🗣️ 日常短句開口說</h2>
-        <div class="topic-thumb"><img src="./images/daily_phrases/eat_yet.jpg" alt="日常短句開口說" loading="lazy"></div>
+        <img src="./images/daily_phrases/eat_yet.jpg" alt="日常短句開口說" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw00_daily_phrases.html">▶ 開始學「日常短句開口說」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">🗣️ 日常短句開口說</h2>
+        <a class="start-btn" href="./Slide/tw00_daily_phrases.html">▶ 開始學「日常短句開口說」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw00b_life_signs">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">🌟 入門 02</span>
-        <h2 class="topic-title">👀 生活看圖認字</h2>
-        <div class="topic-thumb"><img src="./images/life_signs/restroom.jpg" alt="生活看圖認字" loading="lazy"></div>
+        <img src="./images/life_signs/restroom.jpg" alt="生活看圖認字" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw00b_life_signs.html">▶ 開始學「生活看圖認字」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">👀 生活看圖認字</h2>
+        <a class="start-btn" href="./Slide/tw00b_life_signs.html">▶ 開始學「生活看圖認字」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw01_food">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">✅ 單元 01</span>
-        <h2 class="topic-title">🍚 日常食物</h2>
-        <div class="topic-thumb"><img src="./images/food/rice.jpg" alt="日常食物" loading="lazy"></div>
+        <img src="./images/food/rice.jpg" alt="日常食物" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw01_food.html">▶ 開始學「日常食物」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">🍚 日常食物</h2>
+        <a class="start-btn" href="./Slide/tw01_food.html">▶ 開始學「日常食物」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw02_stocks">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">✅ 單元 02</span>
-        <h2 class="topic-title">📈 台灣股票與理財</h2>
-        <div class="topic-thumb"><img src="./images/stocks/tsmc.jpg" alt="台灣股票與理財" loading="lazy"></div>
+        <img src="./images/stocks/tsmc.jpg" alt="台灣股票與理財" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw02_stocks.html">▶ 開始學「台灣股票與理財」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">📈 台灣股票與理財</h2>
+        <a class="start-btn" href="./Slide/tw02_stocks.html">▶ 開始學「台灣股票與理財」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw03_home">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">✅ 單元 03</span>
-        <h2 class="topic-title">🪑 家中物品</h2>
-        <div class="topic-thumb"><img src="./images/home/tv.jpg" alt="家中物品" loading="lazy"></div>
+        <img src="./images/home/tv.jpg" alt="家中物品" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw03_home.html">▶ 開始學「家中物品」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">🪑 家中物品</h2>
+        <a class="start-btn" href="./Slide/tw03_home.html">▶ 開始學「家中物品」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw04_places">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">✅ 單元 04</span>
-        <h2 class="topic-title">🗺️ 台灣地名與世界國家</h2>
-        <div class="topic-thumb"><img src="./images/places/taichung.jpg" alt="台灣地名與世界國家" loading="lazy"></div>
+        <img src="./images/places/taichung.jpg" alt="台灣地名與世界國家" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw04_places.html">▶ 開始學「地名與國家」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">🗺️ 台灣地名與世界國家</h2>
+        <a class="start-btn" href="./Slide/tw04_places.html">▶ 開始學「地名與國家」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw05_jobs">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">✅ 單元 05</span>
-        <h2 class="topic-title">👷 各行各業</h2>
-        <div class="topic-thumb"><img src="./images/jobs/doctor.jpg" alt="各行各業" loading="lazy"></div>
+        <img src="./images/jobs/doctor.jpg" alt="各行各業" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw05_jobs.html">▶ 開始學「各行各業」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">👷 各行各業</h2>
+        <a class="start-btn" href="./Slide/tw05_jobs.html">▶ 開始學「各行各業」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw06_seafood">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">✅ 單元 06</span>
-        <h2 class="topic-title">🦐 各式海鮮</h2>
-        <div class="topic-thumb"><img src="./images/seafood/shrimp.jpg" alt="各式海鮮" loading="lazy"></div>
+        <img src="./images/seafood/shrimp.jpg" alt="各式海鮮" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw06_seafood.html">▶ 開始學「各式海鮮」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">🦐 各式海鮮</h2>
+        <a class="start-btn" href="./Slide/tw06_seafood.html">▶ 開始學「各式海鮮」</a>
+      </div>
     </article>
 
     <article class="topic-card" data-tw-unit="tw07_time">
-      <div>
+      <div class="topic-thumb">
         <span class="topic-badge">✅ 單元 07</span>
-        <h2 class="topic-title">⏰ 日常時間用語</h2>
-        <div class="topic-thumb"><img src="./images/time/today.jpg" alt="日常時間用語" loading="lazy"></div>
+        <img src="./images/time/today.jpg" alt="日常時間用語" loading="lazy">
       </div>
-      <a class="start-btn" href="./Slide/tw07_time.html">▶ 開始學「日常時間用語」</a>
+      <div class="topic-body">
+        <h2 class="topic-title">⏰ 日常時間用語</h2>
+        <a class="start-btn" href="./Slide/tw07_time.html">▶ 開始學「日常時間用語」</a>
+      </div>
     </article>
 
     <article class="topic-card soon">
-      <div>
+      <div class="topic-thumb soon-thumb">
         <span class="topic-badge">🛠️ 單元 08 · 籌備中</span>
-        <h2 class="topic-title">🏥 看醫生與身體</h2>
-        <div class="topic-thumb soon-thumb" aria-hidden="true">🏥</div>
+        <span aria-hidden="true">🏥</span>
       </div>
-      <span class="start-btn disabled">即將推出</span>
+      <div class="topic-body">
+        <h2 class="topic-title">🏥 看醫生與身體</h2>
+        <span class="start-btn disabled">即將推出</span>
+      </div>
     </article>
   </main>
 
