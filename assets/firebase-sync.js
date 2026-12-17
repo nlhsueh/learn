@@ -202,8 +202,12 @@
         const lScore = lRec ? Number(lRec.score100 || 0) : -1;
         const cDone = Number(cRec.doneTotal || 0);
         const lDone = lRec ? Number(lRec.doneTotal || 0) : -1;
+        const maxStudySec = Math.max(Number(cRec.totalStudySec || 0), Number((lRec && lRec.totalStudySec) || 0));
         if (!lRec || cDone > lDone || (cDone === lDone && cScore > lScore)) {
-          localMap[fname] = cRec;
+          localMap[fname] = Object.assign({}, cRec, { totalStudySec: maxStudySec });
+          changed = true;
+        } else if (lRec && maxStudySec > Number(lRec.totalStudySec || 0)) {
+          localMap[fname] = Object.assign({}, lRec, { totalStudySec: maxStudySec });
           changed = true;
         }
       });

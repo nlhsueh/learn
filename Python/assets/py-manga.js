@@ -1025,7 +1025,102 @@
   const TOTAL_INTERACTIVE = TOTAL_SLIDES + TOTAL_CODE_ACTS + TOTAL_YT_ACTS + TOTAL_VOICE_ACTS + TOTAL_CHECK_ACTS;
 
   const CHAPTER_PROGRESS_KEY = 'nlh_py_chapter_progress_v1';
+  const DWELL_KEY = 'nlh_py_dwell_v1_' + curFileForStats;
+  const MIN_READ_SEC = 5;
+  const FAST_SKIP_SEC = 3;
+  const MAX_STAY_SEC = 180;
   const ACTIVE_TOTAL = TOTAL_CODE_ACTS + TOTAL_YT_ACTS + TOTAL_VOICE_ACTS + TOTAL_CHECK_ACTS;
+
+  let dwellState = { sec: {}, fastSkips: [] };
+  try {
+    const rawDwell = JSON.parse(localStorage.getItem(DWELL_KEY) || '{}');
+    if (rawDwell && typeof rawDwell === 'object') {
+      dwellState = {
+        sec: rawDwell.sec && typeof rawDwell.sec === 'object' ? rawDwell.sec : {},
+        fastSkips: Array.isArray(rawDwell.fastSkips) ? rawDwell.fastSkips : []
+      };
+    }
+  } catch (_) {}
+
+  let activeTrackedSlide = -1;
+  let slideEnterTs = null;
+  let dwellTimer = null;
+
+  function saveDwellState() {
+    try { localStorage.setItem(DWELL_KEY, JSON.stringify(dwellState)); } catch (_) {}
+  }
+
+  function getDwellMetrics() {
+    const vals = Object.values(dwellState.sec).map(v => Math.max(0, Math.round(Number(v) || 0)));
+    const totalStudySec = vals.reduce((a, b) => a + b, 0);
+    const trackedCount = vals.filter(v => v > 0).length;
+    const avgSecPerSlide = trackedCount ? Math.round(totalStudySec / trackedCount) : 0;
+    const fastSkipCount = Array.isArray(dwellState.fastSkips) ? dwellState.fastSkips.length : 0;
+    const slideDwellSec = slides.map((_, i) => Math.max(0, Math.round(Number(dwellState.sec[i] || 0))));
+    return { totalStudySec, avgSecPerSlide, fastSkipCount, slideDwellSec };
+  }
+
+  function flushSlideDwell(isLeavingSlide) {
+    if (activeTrackedSlide < 0 || slideEnterTs === null) return;
+    const now = Date.now();
+    const elapsed = Math.min(MAX_STAY_SEC, Math.max(0, Math.round((now - slideEnterTs) / 1000)));
+    const prev = Number(dwellState.sec[activeTrackedSlide] || 0);
+    const total = prev + elapsed;
+    if (elapsed > 0) dwellState.sec[activeTrackedSlide] = total;
+    slideEnterTs = isLeavingSlide ? null : now;
+
+    if (isLeavingSlide) {
+      const sEl = slides[activeTrackedSlide];
+      const isSpecial = !!(sEl && (sEl.classList.contains('slide-cover') || sEl.classList.contains('slide-badges')));
+      if (!isSpecial && total < FAST_SKIP_SEC && !completedInteractions.has('slide-' + activeTrackedSlide)) {
+        if (!dwellState.fastSkips.includes(activeTrackedSlide)) {
+          dwellState.fastSkips.push(activeTrackedSlide);
+        }
+      }
+    }
+    saveDwellState();
+    syncChapterProgressSummary();
+  }
+
+  function startSlideDwell(idx) {
+    if (dwellTimer) { clearTimeout(dwellTimer); dwellTimer = null; }
+    activeTrackedSlide = idx;
+    slideEnterTs = document.visibilityState === 'hidden' ? null : Date.now();
+    const sEl = slides[idx];
+    const isSpecial = !!(sEl && (sEl.classList.contains('slide-cover') || sEl.classList.contains('slide-badges')));
+    if (isSpecial || completedInteractions.has('slide-' + idx)) {
+      recordInteraction('slide-' + idx);
+      return;
+    }
+    const prevSec = Number(dwellState.sec[idx] || 0);
+    if (prevSec >= MIN_READ_SEC) {
+      recordInteraction('slide-' + idx);
+      return;
+    }
+    if (document.visibilityState === 'hidden') return;
+    const remMs = Math.max(200, (MIN_READ_SEC - prevSec) * 1000);
+    dwellTimer = setTimeout(() => {
+      dwellTimer = null;
+      if (document.visibilityState === 'visible' && current === idx) {
+        flushSlideDwell(false);
+        recordInteraction('slide-' + idx);
+      }
+    }, remMs);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (dwellTimer) { clearTimeout(dwellTimer); dwellTimer = null; }
+      flushSlideDwell(false);
+      slideEnterTs = null;
+    } else if (activeTrackedSlide >= 0) {
+      startSlideDwell(current);
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    if (dwellTimer) { clearTimeout(dwellTimer); dwellTimer = null; }
+    flushSlideDwell(false);
+  });
 
   function computeChapterMetrics() {
     const validIds = Array.from(completedInteractions);
@@ -1059,6 +1154,7 @@
   function syncChapterProgressSummary() {
     if (TOTAL_INTERACTIVE <= 0) return;
     const m = computeChapterMetrics();
+    const dm = getDwellMetrics();
     try {
       const all = JSON.parse(localStorage.getItem(CHAPTER_PROGRESS_KEY) || '{}');
       all[curFileForStats] = {
@@ -1075,6 +1171,10 @@
         score100: m.score100,
         completed: m.completed,
         perfect: m.perfect,
+        totalStudySec: dm.totalStudySec,
+        avgSecPerSlide: dm.avgSecPerSlide,
+        fastSkipCount: dm.fastSkipCount,
+        slideDwellSec: dm.slideDwellSec,
         updatedAt: Date.now()
       };
       localStorage.setItem(CHAPTER_PROGRESS_KEY, JSON.stringify(all));
@@ -1159,10 +1259,17 @@
 
   function recordInteraction(id) {
     if (!id) return;
+    let added = false;
     if (!completedInteractions.has(id)) {
       completedInteractions.add(id);
-      saveStats();
+      added = true;
     }
+    // Active engagement on the current slide immediately credits the slide as read
+    if (!id.startsWith('slide-') && !completedInteractions.has('slide-' + current)) {
+      completedInteractions.add('slide-' + current);
+      added = true;
+    }
+    if (added) saveStats();
     renderChapterStats();
     refreshPageStatusIndicators();
   }
@@ -1425,6 +1532,8 @@
       rbtn.addEventListener('click', (e) => {
         e.stopPropagation();
         completedInteractions.clear();
+        dwellState = { sec: {}, fastSkips: [] };
+        try { localStorage.removeItem(DWELL_KEY); } catch (_) {}
         allYtTriggers.forEach((btn) => {
           const ytId = btn.getAttribute('data-yt-id');
           try {
@@ -2576,6 +2685,9 @@
   function goTo(idx) {
     if (idx < 0) idx = 0;
     if (idx >= slides.length) idx = slides.length - 1;
+    if (activeTrackedSlide >= 0 && activeTrackedSlide !== idx) {
+      flushSlideDwell(true);
+    }
     stopVoice();
     hideQuizToast();
     closeFloatDock();
@@ -2593,7 +2705,7 @@
     if (sidePrevBtn) sidePrevBtn.disabled = current === 0;
     if (sideNextBtn) sideNextBtn.disabled = current === slides.length - 1;
     if (jumpMenu) jumpMenu.querySelectorAll('.jump-item').forEach((it, i) => it.classList.toggle('current', i === current));
-    recordInteraction('slide-' + current);
+    startSlideDwell(current);
     refreshPageStatusIndicators();
     if (tsSidebar.classList.contains('open')) {
       syncTranscriptLayout();
