@@ -68,29 +68,16 @@ html, body {
 }
 .tw-chip-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--border); }
 .tw-chip-btn.active { background: #fef08a; }
-.tw-elder-btn {
+.tw-guide-btn {
   border-color: #0f766e;
-  color: #0f766e;
-}
-.tw-elder-btn.active {
-  background: #ccfbf1;
+  background: #f0fdfa;
   color: #115e59;
-  border-color: #0f766e;
 }
-body.elder-mode .tw-tailo,
-body.elder-mode .tw-zhuyin,
-body.elder-mode .tw-sent-zhuyin {
+.tw-guide-btn:hover {
+  background: #ccfbf1;
+}
+body.hide-zhuyin .tw-tailo {
   display: none !important;
-}
-body.elder-mode .tw-word-main {
-  font-size: clamp(3rem, 5.4vw, 4.6rem);
-}
-body.elder-mode .tw-sent-zh {
-  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
-}
-body.elder-mode .tw-nav-btn {
-  min-height: 60px;
-  font-size: 1.28rem;
 }
 .tw-sent-box.is-repeating {
   background: #ecfdf5 !important;
