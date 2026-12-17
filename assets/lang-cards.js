@@ -171,7 +171,7 @@
   }
 
   function currentRate() {
-    return slowMode ? 0.76 : 1.0;
+    return slowMode ? 0.58 : 0.76;
   }
 
   function playWordAndSentence(item) {
@@ -370,7 +370,7 @@
           feedbackEl.textContent = `⭕ 答對了！${target.word}（${target.zhWord}）— ${target.sent}`;
           const praise = LANG_META.praise[Math.floor(Math.random() * LANG_META.praise.length)];
           const myToken = playToken;
-          playClip(praise.src, praise.text, 1.0, () => {
+          playClip(praise.src, praise.text, 0.85, () => {
             if (myToken !== playToken) return;
             seqTimer = setTimeout(() => {
               if (myToken !== playToken) return;
@@ -390,7 +390,7 @@
           feedbackEl.textContent = '❌ 不太對喔，再聽一次試試看！';
           const retry = LANG_META.retry[Math.floor(Math.random() * LANG_META.retry.length)];
           const myToken = playToken;
-          playClip(retry.src, retry.text, 1.0, () => {
+          playClip(retry.src, retry.text, 0.85, () => {
             if (myToken !== playToken) return;
             seqTimer = setTimeout(() => {
               if (myToken !== playToken && !listenLocked) return;
@@ -558,10 +558,12 @@
   }
 
   if (speedBtn) {
+    speedBtn.textContent = '🐇 正常';
     speedBtn.addEventListener('click', () => {
       slowMode = !slowMode;
-      speedBtn.textContent = slowMode ? '🐢 慢速' : '⚡ 標準';
+      speedBtn.textContent = slowMode ? '🐢 更慢速' : '🐇 正常';
       speedBtn.classList.toggle('active', slowMode);
+      if (activeAudio) activeAudio.playbackRate = currentRate();
     });
   }
 

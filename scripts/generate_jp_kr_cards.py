@@ -526,7 +526,7 @@ def build_html(lang: str, topic: dict) -> str:
     </div>
     <div class="lc-top-right">
       <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
-      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">🐇 正常</button>
       <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
       <span class="lc-counter" id="lcCounter">1 / 12</span>
     </div>

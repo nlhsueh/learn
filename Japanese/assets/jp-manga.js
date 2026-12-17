@@ -43,7 +43,7 @@
 
     if (fname) {
       const audio = new Audio('../audio/' + fname);
-      audio.playbackRate = slowMode ? 0.72 : 1.0;
+      audio.playbackRate = slowMode ? 0.58 : 0.75;
       currentAudio = audio;
       if (el) {
         activeEl = el;
@@ -77,7 +77,7 @@
       const utt = new SpeechSynthesisUtterance(text);
       utt.lang = 'ja-JP';
       if (kyoko) utt.voice = kyoko;
-      utt.rate = slowMode ? 0.72 : 0.96;
+      utt.rate = slowMode ? 0.58 : 0.75;
       if (el) {
         activeEl = el;
         el.classList.add('speaking');
@@ -614,9 +614,9 @@
   if (speedBtn) {
     speedBtn.addEventListener('click', () => {
       slowMode = !slowMode;
-      speedBtn.textContent = slowMode ? '🐢 慢速 (0.7x)' : '🐇 標準語速';
+      speedBtn.textContent = slowMode ? '🐢 更慢速 (0.58x)' : '🐇 標準語速';
       speedBtn.classList.toggle('active', slowMode);
-      if (currentAudio) currentAudio.playbackRate = slowMode ? 0.72 : 1.0;
+      if (currentAudio) currentAudio.playbackRate = slowMode ? 0.58 : 0.75;
       updateToolsDot();
     });
   }
