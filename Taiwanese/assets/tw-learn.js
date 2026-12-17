@@ -31,7 +31,7 @@
     }
     if (autoBtn) {
       autoBtn.classList.toggle('active', autoPlay);
-      autoBtn.textContent = autoPlay ? '翻頁自動唸：開' : '翻頁自動唸：關';
+      autoBtn.textContent = autoPlay ? '自動唸：開' : '自動唸：關';
     }
   }
   syncPrefsUI();
