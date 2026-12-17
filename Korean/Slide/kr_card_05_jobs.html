@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 05：各行各業（다양한 직업）｜輕鬆學韓語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="kr">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學韓語</a>
+      <span class="lc-unit-title">👩‍⚕️ 圖卡 05：各行各業（다양한 직업）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "kr",
+  "unitId": "kr_card_05_jobs",
+  "title": "各行各業（다양한 직업）",
+  "items": [
+    {
+      "slug": "doctor",
+      "word": "의사",
+      "reading": "",
+      "romaji": "uisa",
+      "sent": "의사 선생님이 친절하게 건강을 지켜 주세요.",
+      "sentReading": "",
+      "sentRomaji": "Uisa seonsaengnimi chinjeolhage geongangeul jikyeo juseyo.",
+      "zhWord": "醫生",
+      "zhSent": "醫生親切地守護大家的健康。",
+      "img": "../../Taiwanese/images/jobs/doctor.jpg",
+      "wordAudio": "../audio/cards/jobs/doctor_word.mp3",
+      "sentAudio": "../audio/cards/jobs/doctor_sent.mp3"
+    },
+    {
+      "slug": "nurse",
+      "word": "간호사",
+      "reading": "",
+      "romaji": "ganhosa",
+      "sent": "간호사 선생님은 따뜻하고 세심해요.",
+      "sentReading": "",
+      "sentRomaji": "Ganhosa seonsaengnimeun ttatteuthago sesimhaeyo.",
+      "zhWord": "護士",
+      "zhSent": "護士溫柔細心地照顧病人。",
+      "img": "../../Taiwanese/images/jobs/nurse.jpg",
+      "wordAudio": "../audio/cards/jobs/nurse_word.mp3",
+      "sentAudio": "../audio/cards/jobs/nurse_sent.mp3"
+    },
+    {
+      "slug": "teacher",
+      "word": "선생님",
+      "reading": "",
+      "romaji": "seonsaengnim",
+      "sent": "선생님은 늘 재미있게 가르쳐 주세요.",
+      "sentReading": "",
+      "sentRomaji": "Seonsaengnimeun neul jaemiitge gareuchyeo juseyo.",
+      "zhWord": "老師",
+      "zhSent": "老師用心教導每一位學生。",
+      "img": "../../Taiwanese/images/jobs/teacher.jpg",
+      "wordAudio": "../audio/cards/jobs/teacher_word.mp3",
+      "sentAudio": "../audio/cards/jobs/teacher_sent.mp3"
+    },
+    {
+      "slug": "police",
+      "word": "경찰",
+      "reading": "",
+      "romaji": "gyeongchal",
+      "sent": "경찰관 덕분에 거리가 아주 안전해요.",
+      "sentReading": "",
+      "sentRomaji": "Gyeongchalgwan deokbune georiga aju anjeonhaeyo.",
+      "zhWord": "警察",
+      "zhSent": "警察維護大家的交通安全。",
+      "img": "../../Taiwanese/images/jobs/police.jpg",
+      "wordAudio": "../audio/cards/jobs/police_word.mp3",
+      "sentAudio": "../audio/cards/jobs/police_sent.mp3"
+    },
+    {
+      "slug": "chef",
+      "word": "요리사",
+      "reading": "",
+      "romaji": "yorisa",
+      "sent": "요리사가 정성껏 맛있는 음식을 만들어요.",
+      "sentReading": "",
+      "sentRomaji": "Yorisaga jeongseongkkeot masinneun eumsigeul mandeureoyo.",
+      "zhWord": "廚師",
+      "zhSent": "廚師煮出滿桌幸福的料理。",
+      "img": "../../Taiwanese/images/jobs/chef.jpg",
+      "wordAudio": "../audio/cards/jobs/chef_word.mp3",
+      "sentAudio": "../audio/cards/jobs/chef_sent.mp3"
+    },
+    {
+      "slug": "driver",
+      "word": "운전기사",
+      "reading": "",
+      "romaji": "unjeongisa",
+      "sent": "운전기사님이 안전하게 운전해 주세요.",
+      "sentReading": "",
+      "sentRomaji": "Unjeongisanimi anjeonhage unjeonhae juseyo.",
+      "zhWord": "司機",
+      "zhSent": "司機平穩地載大家到達目的地。",
+      "img": "../../Taiwanese/images/jobs/driver.jpg",
+      "wordAudio": "../audio/cards/jobs/driver_word.mp3",
+      "sentAudio": "../audio/cards/jobs/driver_sent.mp3"
+    },
+    {
+      "slug": "farmer",
+      "word": "농부",
+      "reading": "",
+      "romaji": "nongbu",
+      "sent": "신선한 채소를 길러 주시는 농부님께 감사해요.",
+      "sentReading": "",
+      "sentRomaji": "Sinseonhan chaesoreul gilleo jusineun nongbunimkke gamsahaeyo.",
+      "zhWord": "農夫",
+      "zhSent": "感謝農夫種出香甜的蔬果。",
+      "img": "../../Taiwanese/images/jobs/farmer.jpg",
+      "wordAudio": "../audio/cards/jobs/farmer_word.mp3",
+      "sentAudio": "../audio/cards/jobs/farmer_sent.mp3"
+    },
+    {
+      "slug": "postman",
+      "word": "우체부",
+      "reading": "",
+      "romaji": "uchebu",
+      "sent": "우체부 아저씨가 매일 반가운 편지를 전해 줘요.",
+      "sentReading": "",
+      "sentRomaji": "Uchebu ajeossiga maeil bangaun pyeonjireul jeonhae jwoyo.",
+      "zhWord": "郵差",
+      "zhSent": "郵差每天準時送來信件與包裹。",
+      "img": "../../Taiwanese/images/jobs/postman.jpg",
+      "wordAudio": "../audio/cards/jobs/postman_word.mp3",
+      "sentAudio": "../audio/cards/jobs/postman_sent.mp3"
+    },
+    {
+      "slug": "barber",
+      "word": "미용사",
+      "reading": "",
+      "romaji": "miyongsa",
+      "sent": "미용사님이 산뜻한 머리 스타일로 잘라 줬어요.",
+      "sentReading": "",
+      "sentRomaji": "Miyongsanim-i santteuthan meori seutairro jalla jwosseoyo.",
+      "zhWord": "理髮師",
+      "zhSent": "理髮師幫我剪了清爽的新髮型。",
+      "img": "../../Taiwanese/images/jobs/barber.jpg",
+      "wordAudio": "../audio/cards/jobs/barber_word.mp3",
+      "sentAudio": "../audio/cards/jobs/barber_sent.mp3"
+    },
+    {
+      "slug": "firefighter",
+      "word": "소방관",
+      "reading": "",
+      "romaji": "sobanggwan",
+      "sent": "용감한 소방관님들이 우리를 지켜 주세요.",
+      "sentReading": "",
+      "sentRomaji": "Yonggamhan sobanggwannimdeuri urireul jikyeo juseyo.",
+      "zhWord": "消防員",
+      "zhSent": "勇敢的消防員保護大家的家園。",
+      "img": "../../Taiwanese/images/jobs/firefighter.jpg",
+      "wordAudio": "../audio/cards/jobs/firefighter_word.mp3",
+      "sentAudio": "../audio/cards/jobs/firefighter_sent.mp3"
+    },
+    {
+      "slug": "boss",
+      "word": "사장님",
+      "reading": "",
+      "romaji": "sajangnim",
+      "sent": "과일 가게 사장님은 언제나 환하게 웃어 주세요.",
+      "sentReading": "",
+      "sentRomaji": "Gwail gage sajangnimeun eonjena hwanhage useo juseyo.",
+      "zhWord": "老闆",
+      "zhSent": "水果攤老闆總是笑臉迎人。",
+      "img": "../../Taiwanese/images/jobs/boss.jpg",
+      "wordAudio": "../audio/cards/jobs/boss_word.mp3",
+      "sentAudio": "../audio/cards/jobs/boss_sent.mp3"
+    },
+    {
+      "slug": "engineer",
+      "word": "엔지니어",
+      "reading": "",
+      "romaji": "enjinieo",
+      "sent": "엔지니어는 생활을 편리하게 만드는 기술을 개발해요.",
+      "sentReading": "",
+      "sentRomaji": "Enjinieoneun saenghwareul pyeollihage mandeuneun gisureul gaebalhaeyo.",
+      "zhWord": "工程師",
+      "zhSent": "工程師設計出好用的科技產品。",
+      "img": "../../Taiwanese/images/jobs/engineer.jpg",
+      "wordAudio": "../audio/cards/jobs/engineer_word.mp3",
+      "sentAudio": "../audio/cards/jobs/engineer_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

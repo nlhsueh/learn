@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 01：日常食物（일상 음식）｜輕鬆學韓語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="kr">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學韓語</a>
+      <span class="lc-unit-title">🍚 圖卡 01：日常食物（일상 음식）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "kr",
+  "unitId": "kr_card_01_food",
+  "title": "日常食物（일상 음식）",
+  "items": [
+    {
+      "slug": "rice",
+      "word": "밥",
+      "reading": "",
+      "romaji": "bap",
+      "sent": "이 밥은 정말 맛있어요.",
+      "sentReading": "",
+      "sentRomaji": "I babeun jeongmal masisseoyo.",
+      "zhWord": "白飯",
+      "zhSent": "這碗白飯很香。",
+      "img": "../../Taiwanese/images/food/rice.jpg",
+      "wordAudio": "../audio/cards/food/rice_word.mp3",
+      "sentAudio": "../audio/cards/food/rice_sent.mp3"
+    },
+    {
+      "slug": "noodles",
+      "word": "국수",
+      "reading": "",
+      "romaji": "guksu",
+      "sent": "오늘 점심에 따뜻한 국수를 먹어요.",
+      "sentReading": "",
+      "sentRomaji": "Oneul jeomsime ttatteuthan guksureul meogeoyo.",
+      "zhWord": "麵條",
+      "zhSent": "我今天中午吃湯麵。",
+      "img": "../../Taiwanese/images/food/noodles.jpg",
+      "wordAudio": "../audio/cards/food/noodles_word.mp3",
+      "sentAudio": "../audio/cards/food/noodles_sent.mp3"
+    },
+    {
+      "slug": "egg",
+      "word": "달걀",
+      "reading": "",
+      "romaji": "dalgyal",
+      "sent": "아침에 달걀프라이를 하나 먹어요.",
+      "sentReading": "",
+      "sentRomaji": "Achime dalgyalpeuraireul hana meogeoyo.",
+      "zhWord": "雞蛋",
+      "zhSent": "早上吃一顆荷包蛋。",
+      "img": "../../Taiwanese/images/food/egg.jpg",
+      "wordAudio": "../audio/cards/food/egg_word.mp3",
+      "sentAudio": "../audio/cards/food/egg_sent.mp3"
+    },
+    {
+      "slug": "vegetables",
+      "word": "채소",
+      "reading": "",
+      "romaji": "chaeso",
+      "sent": "매일 채소를 많이 먹어야 해요.",
+      "sentReading": "",
+      "sentRomaji": "Maeil chaesoreul mani meogeoya haeyo.",
+      "zhWord": "青菜",
+      "zhSent": "每天都要多吃青菜。",
+      "img": "../../Taiwanese/images/food/vegetables.jpg",
+      "wordAudio": "../audio/cards/food/vegetables_word.mp3",
+      "sentAudio": "../audio/cards/food/vegetables_sent.mp3"
+    },
+    {
+      "slug": "fish",
+      "word": "생선",
+      "reading": "",
+      "romaji": "saengseon",
+      "sent": "이 생선은 아주 신선해요.",
+      "sentReading": "",
+      "sentRomaji": "I saengseoneun aju sinseonhaeyo.",
+      "zhWord": "魚肉",
+      "zhSent": "這條魚很新鮮。",
+      "img": "../../Taiwanese/images/food/fish.jpg",
+      "wordAudio": "../audio/cards/food/fish_word.mp3",
+      "sentAudio": "../audio/cards/food/fish_sent.mp3"
+    },
+    {
+      "slug": "pork",
+      "word": "돼지고기",
+      "reading": "",
+      "romaji": "dwaejigogi",
+      "sent": "이 돼지고기 요리는 정말 맛있어요.",
+      "sentReading": "",
+      "sentRomaji": "I dwaejigogi yorineun jeongmal masisseoyo.",
+      "zhWord": "豬肉",
+      "zhSent": "這盤滷豬肉很好吃。",
+      "img": "../../Taiwanese/images/food/pork.jpg",
+      "wordAudio": "../audio/cards/food/pork_word.mp3",
+      "sentAudio": "../audio/cards/food/pork_sent.mp3"
+    },
+    {
+      "slug": "soup",
+      "word": "국",
+      "reading": "",
+      "romaji": "guk",
+      "sent": "따뜻한 국을 마시면 정말 좋아요.",
+      "sentReading": "",
+      "sentRomaji": "Ttatteuthan gugeul masimyeon jeongmal joayo.",
+      "zhWord": "熱湯",
+      "zhSent": "喝一碗熱湯真舒服。",
+      "img": "../../Taiwanese/images/food/soup.jpg",
+      "wordAudio": "../audio/cards/food/soup_word.mp3",
+      "sentAudio": "../audio/cards/food/soup_sent.mp3"
+    },
+    {
+      "slug": "tea",
+      "word": "차",
+      "reading": "",
+      "romaji": "cha",
+      "sent": "향기로운 차를 마시며 친구와 이야기해요.",
+      "sentReading": "",
+      "sentRomaji": "Hyanggiroun chareul masimyeo chinguwa iyagihaeyo.",
+      "zhWord": "熱茶",
+      "zhSent": "泡一壺好茶和朋友聊天。",
+      "img": "../../Taiwanese/images/food/tea.jpg",
+      "wordAudio": "../audio/cards/food/tea_word.mp3",
+      "sentAudio": "../audio/cards/food/tea_sent.mp3"
+    },
+    {
+      "slug": "water",
+      "word": "물",
+      "reading": "",
+      "romaji": "mul",
+      "sent": "물을 많이 마시면 건강해져요.",
+      "sentReading": "",
+      "sentRomaji": "Mureul mani masimyeon geonganghaejyeoyo.",
+      "zhWord": "開水",
+      "zhSent": "多喝溫開水身體健康。",
+      "img": "../../Taiwanese/images/food/water.jpg",
+      "wordAudio": "../audio/cards/food/water_word.mp3",
+      "sentAudio": "../audio/cards/food/water_sent.mp3"
+    },
+    {
+      "slug": "apple",
+      "word": "사과",
+      "reading": "",
+      "romaji": "sagwa",
+      "sent": "이 사과는 달콤하고 아삭아삭해요.",
+      "sentReading": "",
+      "sentRomaji": "I sagwaneun dalkomhago asagasakhaeyo.",
+      "zhWord": "蘋果",
+      "zhSent": "這顆蘋果又甜又脆。",
+      "img": "../../Taiwanese/images/food/apple.jpg",
+      "wordAudio": "../audio/cards/food/apple_word.mp3",
+      "sentAudio": "../audio/cards/food/apple_sent.mp3"
+    },
+    {
+      "slug": "banana",
+      "word": "바나나",
+      "reading": "",
+      "romaji": "banana",
+      "sent": "대만 바나나는 달콤하고 맛있어요.",
+      "sentReading": "",
+      "sentRomaji": "Daeman banananeun dalkomhago masisseoyo.",
+      "zhWord": "香蕉",
+      "zhSent": "台灣的香蕉香甜好吃。",
+      "img": "../../Taiwanese/images/food/banana.jpg",
+      "wordAudio": "../audio/cards/food/banana_word.mp3",
+      "sentAudio": "../audio/cards/food/banana_sent.mp3"
+    },
+    {
+      "slug": "watermelon",
+      "word": "수박",
+      "reading": "",
+      "romaji": "subak",
+      "sent": "여름에 시원한 수박을 먹으면 최고예요.",
+      "sentReading": "",
+      "sentRomaji": "Yeoreume siwonhan subageul meogeumyeon choegoyeyo.",
+      "zhWord": "西瓜",
+      "zhSent": "夏天吃冰西瓜最消暑。",
+      "img": "../../Taiwanese/images/food/watermelon.jpg",
+      "wordAudio": "../audio/cards/food/watermelon_word.mp3",
+      "sentAudio": "../audio/cards/food/watermelon_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

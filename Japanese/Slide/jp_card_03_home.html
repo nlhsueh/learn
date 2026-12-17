@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 03：家中物品（家の中の物）｜輕鬆學日語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="jp">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學日語</a>
+      <span class="lc-unit-title">🛋️ 圖卡 03：家中物品（家の中の物）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "jp",
+  "unitId": "jp_card_03_home",
+  "title": "家中物品（家の中の物）",
+  "items": [
+    {
+      "slug": "phone",
+      "word": "スマホ",
+      "reading": "すまほ",
+      "romaji": "sumaho",
+      "sent": "スマホで家族とビデオ通話して楽しいです。",
+      "sentReading": "すまほでかぞくとびでおつうわしてたのしいです。",
+      "sentRomaji": "Sumaho de kazoku to bideo tsuuwa shite tanoshii desu.",
+      "zhWord": "手機",
+      "zhSent": "用手機和家人視訊真開心。",
+      "img": "../../Taiwanese/images/home/phone.jpg",
+      "wordAudio": "../audio/cards/home/phone_word.mp3",
+      "sentAudio": "../audio/cards/home/phone_sent.mp3"
+    },
+    {
+      "slug": "tv",
+      "word": "テレビ",
+      "reading": "てれび",
+      "romaji": "terebi",
+      "sent": "夜に家族とテレビを見てリラックスします。",
+      "sentReading": "よるにかぞくとてれびをみてりらっくすします。",
+      "sentRomaji": "Yoru ni kazoku to terebi o mite rirakkusu shimasu.",
+      "zhWord": "電視",
+      "zhSent": "晚上和家人一起看電視真輕鬆。",
+      "img": "../../Taiwanese/images/home/tv.jpg",
+      "wordAudio": "../audio/cards/home/tv_word.mp3",
+      "sentAudio": "../audio/cards/home/tv_sent.mp3"
+    },
+    {
+      "slug": "fridge",
+      "word": "冷蔵庫",
+      "reading": "れいぞうこ",
+      "romaji": "reizouko",
+      "sent": "冷蔵庫に新鮮なフルーツが入っています。",
+      "sentReading": "れいぞうこにしんせんなふるーつがはいっています。",
+      "sentRomaji": "Reizouko ni shinsen na furuutsu ga haitte imasu.",
+      "zhWord": "冰箱",
+      "zhSent": "冰箱裡冰著新鮮水果。",
+      "img": "../../Taiwanese/images/home/fridge.jpg",
+      "wordAudio": "../audio/cards/home/fridge_word.mp3",
+      "sentAudio": "../audio/cards/home/fridge_sent.mp3"
+    },
+    {
+      "slug": "ac",
+      "word": "エアコン",
+      "reading": "えあこん",
+      "romaji": "eakon",
+      "sent": "夏にエアコンをつけると涼しくて快適です。",
+      "sentReading": "なつにえあこんをつけるとすずしくてかいてきです。",
+      "sentRomaji": "Natsu ni eakon o tsukeru to suzushikute kaiteki desu.",
+      "zhWord": "冷氣",
+      "zhSent": "夏天吹冷氣真涼快。",
+      "img": "../../Taiwanese/images/home/ac.jpg",
+      "wordAudio": "../audio/cards/home/ac_word.mp3",
+      "sentAudio": "../audio/cards/home/ac_sent.mp3"
+    },
+    {
+      "slug": "fan",
+      "word": "扇風機",
+      "reading": "せんぷうき",
+      "romaji": "senpuuki",
+      "sent": "扇風機のやさしい風がとても気持ちいいです。",
+      "sentReading": "せんぷうきのやさしいかぜがとてもきもちいいです。",
+      "sentRomaji": "Senpuuki no yasashii kaze ga totemo kimochi ii desu.",
+      "zhWord": "電風扇",
+      "zhSent": "微風吹來好舒服。",
+      "img": "../../Taiwanese/images/home/fan.jpg",
+      "wordAudio": "../audio/cards/home/fan_word.mp3",
+      "sentAudio": "../audio/cards/home/fan_sent.mp3"
+    },
+    {
+      "slug": "glasses",
+      "word": "めがね",
+      "reading": "",
+      "romaji": "megane",
+      "sent": "めがねをかけると本がよく見えます。",
+      "sentReading": "めがねをかけるとほんがよくみえます。",
+      "sentRomaji": "Megane o kakeru to hon ga yoku miemasu.",
+      "zhWord": "眼鏡",
+      "zhSent": "戴上眼鏡看書好清楚。",
+      "img": "../../Taiwanese/images/home/glasses.jpg",
+      "wordAudio": "../audio/cards/home/glasses_word.mp3",
+      "sentAudio": "../audio/cards/home/glasses_sent.mp3"
+    },
+    {
+      "slug": "keys",
+      "word": "鍵",
+      "reading": "かぎ",
+      "romaji": "kagi",
+      "sent": "出かける前に鍵をポケットに入れます。",
+      "sentReading": "でかけるまえにかぎをぽけっとにいれます。",
+      "sentRomaji": "Dekakeru mae ni kagi o poketto ni iremasu.",
+      "zhWord": "鑰匙",
+      "zhSent": "出門前把鑰匙放進口袋。",
+      "img": "../../Taiwanese/images/home/keys.jpg",
+      "wordAudio": "../audio/cards/home/keys_word.mp3",
+      "sentAudio": "../audio/cards/home/keys_sent.mp3"
+    },
+    {
+      "slug": "clock",
+      "word": "時計",
+      "reading": "とけい",
+      "romaji": "tokei",
+      "sent": "リビングの時計はとても正確です。",
+      "sentReading": "りびんぐのとけいはとてもせいかくです。",
+      "sentRomaji": "Ribingu no tokei wa totemo seikaku desu.",
+      "zhWord": "時鐘",
+      "zhSent": "客廳的時鐘走得很準時。",
+      "img": "../../Taiwanese/images/home/clock.jpg",
+      "wordAudio": "../audio/cards/home/clock_word.mp3",
+      "sentAudio": "../audio/cards/home/clock_sent.mp3"
+    },
+    {
+      "slug": "plant",
+      "word": "観葉植物",
+      "reading": "かんようしょくぶつ",
+      "romaji": "kanyou shokubutsu",
+      "sent": "ベランダの緑の植物を見ると元気が出ます。",
+      "sentReading": "べらんだのみどりのしょくぶつをみるとげんきがでます。",
+      "sentRomaji": "Beranda no midori no shokubutsu o miru to genki ga demasu.",
+      "zhWord": "盆栽",
+      "zhSent": "陽台的綠色盆栽充滿朝氣。",
+      "img": "../../Taiwanese/images/home/plant.jpg",
+      "wordAudio": "../audio/cards/home/plant_word.mp3",
+      "sentAudio": "../audio/cards/home/plant_sent.mp3"
+    },
+    {
+      "slug": "umbrella",
+      "word": "傘",
+      "reading": "かさ",
+      "romaji": "kasa",
+      "sent": "傘を持って出かけると安心です。",
+      "sentReading": "かさをもってでかけるとあんしんです。",
+      "sentRomaji": "Kasa o motte dekakeru to anshin desu.",
+      "zhWord": "雨傘",
+      "zhSent": "出門帶把雨傘好安心。",
+      "img": "../../Taiwanese/images/home/umbrella.jpg",
+      "wordAudio": "../audio/cards/home/umbrella_word.mp3",
+      "sentAudio": "../audio/cards/home/umbrella_sent.mp3"
+    },
+    {
+      "slug": "sofa",
+      "word": "ソファ",
+      "reading": "そふぁ",
+      "romaji": "sofa",
+      "sent": "やわらかいソファで休むと幸せです。",
+      "sentReading": "やわらかいそふぁでやすむとしあわせです。",
+      "sentRomaji": "Yawarakai sofa de yasumu to shiawase desu.",
+      "zhWord": "沙發",
+      "zhSent": "坐在軟軟的沙發上休息真好。",
+      "img": "../../Taiwanese/images/home/sofa.jpg",
+      "wordAudio": "../audio/cards/home/sofa_word.mp3",
+      "sentAudio": "../audio/cards/home/sofa_sent.mp3"
+    },
+    {
+      "slug": "pillow",
+      "word": "枕",
+      "reading": "まくら",
+      "romaji": "makura",
+      "sent": "この枕のおかげでぐっすり眠れます。",
+      "sentReading": "このまくらのおかげでぐっすりねむれます。",
+      "sentRomaji": "Kono makura no okage de gussuri nemuremasu.",
+      "zhWord": "枕頭",
+      "zhSent": "這顆枕頭讓我睡得很香甜。",
+      "img": "../../Taiwanese/images/home/pillow.jpg",
+      "wordAudio": "../audio/cards/home/pillow_word.mp3",
+      "sentAudio": "../audio/cards/home/pillow_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

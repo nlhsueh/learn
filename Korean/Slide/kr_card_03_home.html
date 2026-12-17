@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 03：家中物品（집 안의 물건）｜輕鬆學韓語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="kr">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學韓語</a>
+      <span class="lc-unit-title">🛋️ 圖卡 03：家中物品（집 안의 물건）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "kr",
+  "unitId": "kr_card_03_home",
+  "title": "家中物品（집 안의 물건）",
+  "items": [
+    {
+      "slug": "phone",
+      "word": "휴대폰",
+      "reading": "",
+      "romaji": "hyudaepon",
+      "sent": "휴대폰으로 가족과 영상 통화해서 기뻐요.",
+      "sentReading": "",
+      "sentRomaji": "Hyudaepeuneuro gajokgwa yeongsang tonghwahaeseo gippeoyo.",
+      "zhWord": "手機",
+      "zhSent": "用手機和家人視訊真開心。",
+      "img": "../../Taiwanese/images/home/phone.jpg",
+      "wordAudio": "../audio/cards/home/phone_word.mp3",
+      "sentAudio": "../audio/cards/home/phone_sent.mp3"
+    },
+    {
+      "slug": "tv",
+      "word": "텔레비전",
+      "reading": "",
+      "romaji": "tellebijeon",
+      "sent": "저녁에 가족과 함께 텔레비전을 봐요.",
+      "sentReading": "",
+      "sentRomaji": "Jeonyeoge gajokgwa hamkke tellebijeoneul bwayo.",
+      "zhWord": "電視",
+      "zhSent": "晚上和家人一起看電視真輕鬆。",
+      "img": "../../Taiwanese/images/home/tv.jpg",
+      "wordAudio": "../audio/cards/home/tv_word.mp3",
+      "sentAudio": "../audio/cards/home/tv_sent.mp3"
+    },
+    {
+      "slug": "fridge",
+      "word": "냉장고",
+      "reading": "",
+      "romaji": "naengjanggo",
+      "sent": "냉장고에 신선한 과일이 가득해요.",
+      "sentReading": "",
+      "sentRomaji": "Naengjanggoe sinseonhan gwairi gadeukhaeyo.",
+      "zhWord": "冰箱",
+      "zhSent": "冰箱裡冰著新鮮水果。",
+      "img": "../../Taiwanese/images/home/fridge.jpg",
+      "wordAudio": "../audio/cards/home/fridge_word.mp3",
+      "sentAudio": "../audio/cards/home/fridge_sent.mp3"
+    },
+    {
+      "slug": "ac",
+      "word": "에어컨",
+      "reading": "",
+      "romaji": "eeokeon",
+      "sent": "여름에 에어컨을 켜면 아주 시원해요.",
+      "sentReading": "",
+      "sentRomaji": "Yeoreume eeokeoneul kyeomyeon aju siwonhaeyo.",
+      "zhWord": "冷氣",
+      "zhSent": "夏天吹冷氣真涼快。",
+      "img": "../../Taiwanese/images/home/ac.jpg",
+      "wordAudio": "../audio/cards/home/ac_word.mp3",
+      "sentAudio": "../audio/cards/home/ac_sent.mp3"
+    },
+    {
+      "slug": "fan",
+      "word": "선풍기",
+      "reading": "",
+      "romaji": "seonpunggi",
+      "sent": "선풍기 바람이 살랑살랑 참 시원해요.",
+      "sentReading": "",
+      "sentRomaji": "Seonpunggi barami sallangsallang cham siwonhaeyo.",
+      "zhWord": "電風扇",
+      "zhSent": "微風吹來好舒服。",
+      "img": "../../Taiwanese/images/home/fan.jpg",
+      "wordAudio": "../audio/cards/home/fan_word.mp3",
+      "sentAudio": "../audio/cards/home/fan_sent.mp3"
+    },
+    {
+      "slug": "glasses",
+      "word": "안경",
+      "reading": "",
+      "romaji": "angyeong",
+      "sent": "안경을 쓰면 책이 아주 잘 보여요.",
+      "sentReading": "",
+      "sentRomaji": "Angyeongeul sseumyeon chaegi aju jal boyeoyo.",
+      "zhWord": "眼鏡",
+      "zhSent": "戴上眼鏡看書好清楚。",
+      "img": "../../Taiwanese/images/home/glasses.jpg",
+      "wordAudio": "../audio/cards/home/glasses_word.mp3",
+      "sentAudio": "../audio/cards/home/glasses_sent.mp3"
+    },
+    {
+      "slug": "keys",
+      "word": "열쇠",
+      "reading": "",
+      "romaji": "yeolsoe",
+      "sent": "나가기 전에 열쇠를 꼭 챙겨요.",
+      "sentReading": "",
+      "sentRomaji": "Nagagi jeone yeolsoereul kkok chaenggyeoyo.",
+      "zhWord": "鑰匙",
+      "zhSent": "出門前把鑰匙放進口袋。",
+      "img": "../../Taiwanese/images/home/keys.jpg",
+      "wordAudio": "../audio/cards/home/keys_word.mp3",
+      "sentAudio": "../audio/cards/home/keys_sent.mp3"
+    },
+    {
+      "slug": "clock",
+      "word": "시계",
+      "reading": "",
+      "romaji": "sigye",
+      "sent": "거실 시계가 아주 정확하게 잘 가요.",
+      "sentReading": "",
+      "sentRomaji": "Geosil sigyega aju jeonghwakhage jal gayo.",
+      "zhWord": "時鐘",
+      "zhSent": "客廳的時鐘走得很準時。",
+      "img": "../../Taiwanese/images/home/clock.jpg",
+      "wordAudio": "../audio/cards/home/clock_word.mp3",
+      "sentAudio": "../audio/cards/home/clock_sent.mp3"
+    },
+    {
+      "slug": "plant",
+      "word": "화분",
+      "reading": "",
+      "romaji": "hwabun",
+      "sent": "베란다의 초록 화분을 보면 기분이 좋아요.",
+      "sentReading": "",
+      "sentRomaji": "Berandaui chorok hwabuneul bomyeon gibuni joayo.",
+      "zhWord": "盆栽",
+      "zhSent": "陽台的綠色盆栽充滿朝氣。",
+      "img": "../../Taiwanese/images/home/plant.jpg",
+      "wordAudio": "../audio/cards/home/plant_word.mp3",
+      "sentAudio": "../audio/cards/home/plant_sent.mp3"
+    },
+    {
+      "slug": "umbrella",
+      "word": "우산",
+      "reading": "",
+      "romaji": "usan",
+      "sent": "우산을 챙겨 나가면 마음이 든든해요.",
+      "sentReading": "",
+      "sentRomaji": "Usaneul chaenggyeo nagamyeon maeumi deundeunhaeyo.",
+      "zhWord": "雨傘",
+      "zhSent": "出門帶把雨傘好安心。",
+      "img": "../../Taiwanese/images/home/umbrella.jpg",
+      "wordAudio": "../audio/cards/home/umbrella_word.mp3",
+      "sentAudio": "../audio/cards/home/umbrella_sent.mp3"
+    },
+    {
+      "slug": "sofa",
+      "word": "소파",
+      "reading": "",
+      "romaji": "sopa",
+      "sent": "푹신한 소파에 앉아 쉬니 참 좋아요.",
+      "sentReading": "",
+      "sentRomaji": "Puksinhan sopae anja swini cham joayo.",
+      "zhWord": "沙發",
+      "zhSent": "坐在軟軟的沙發上休息真好。",
+      "img": "../../Taiwanese/images/home/sofa.jpg",
+      "wordAudio": "../audio/cards/home/sofa_word.mp3",
+      "sentAudio": "../audio/cards/home/sofa_sent.mp3"
+    },
+    {
+      "slug": "pillow",
+      "word": "베개",
+      "reading": "",
+      "romaji": "begae",
+      "sent": "이 베개 덕분에 매일 푹 잘 자요.",
+      "sentReading": "",
+      "sentRomaji": "I begae deokbune maeil puk jal jayo.",
+      "zhWord": "枕頭",
+      "zhSent": "這顆枕頭讓我睡得很香甜。",
+      "img": "../../Taiwanese/images/home/pillow.jpg",
+      "wordAudio": "../audio/cards/home/pillow_word.mp3",
+      "sentAudio": "../audio/cards/home/pillow_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

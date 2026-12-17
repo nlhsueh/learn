@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 06：各式海鮮（맛있는 해산물）｜輕鬆學韓語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="kr">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學韓語</a>
+      <span class="lc-unit-title">🦐 圖卡 06：各式海鮮（맛있는 해산물）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "kr",
+  "unitId": "kr_card_06_seafood",
+  "title": "各式海鮮（맛있는 해산물）",
+  "items": [
+    {
+      "slug": "shrimp",
+      "word": "새우",
+      "reading": "",
+      "romaji": "saeu",
+      "sent": "이 삶은 새우는 탱글탱글하고 달콤해요.",
+      "sentReading": "",
+      "sentRomaji": "I salmeun saeuneun taenggeultaenggeulhago dalkomhaeyo.",
+      "zhWord": "蝦子",
+      "zhSent": "這盤川燙白蝦鮮甜彈牙。",
+      "img": "../../Taiwanese/images/seafood/shrimp.jpg",
+      "wordAudio": "../audio/cards/seafood/shrimp_word.mp3",
+      "sentAudio": "../audio/cards/seafood/shrimp_sent.mp3"
+    },
+    {
+      "slug": "crab",
+      "word": "게",
+      "reading": "",
+      "romaji": "ge",
+      "sent": "찜 게는 살이 꽉 차서 정말 맛있어요.",
+      "sentReading": "",
+      "sentRomaji": "Jjim geneun sari kkwak chaseo jeongmal masisseoyo.",
+      "zhWord": "螃蟹",
+      "zhSent": "清蒸紅蟳肉質飽滿真美味。",
+      "img": "../../Taiwanese/images/seafood/crab.jpg",
+      "wordAudio": "../audio/cards/seafood/crab_word.mp3",
+      "sentAudio": "../audio/cards/seafood/crab_sent.mp3"
+    },
+    {
+      "slug": "clam",
+      "word": "조개",
+      "reading": "",
+      "romaji": "jogae",
+      "sent": "생강을 넣은 조개탕은 국물이 아주 시원해요.",
+      "sentReading": "",
+      "sentRomaji": "Saenggangeul neoeun jogaetangeun gungmuri aju siwonhaeyo.",
+      "zhWord": "蛤蜊",
+      "zhSent": "薑絲蛤蜊湯清甜暖胃。",
+      "img": "../../Taiwanese/images/seafood/clam.jpg",
+      "wordAudio": "../audio/cards/seafood/clam_word.mp3",
+      "sentAudio": "../audio/cards/seafood/clam_sent.mp3"
+    },
+    {
+      "slug": "oyster",
+      "word": "굴",
+      "reading": "",
+      "romaji": "gul",
+      "sent": "갓 부친 굴전은 바삭하고 고소해요.",
+      "sentReading": "",
+      "sentRomaji": "Gat buchin guljeoneun basakhago gosohaeyo.",
+      "zhWord": "蚵仔",
+      "zhSent": "剛煎好的蚵仔煎香脆好吃。",
+      "img": "../../Taiwanese/images/seafood/oyster.jpg",
+      "wordAudio": "../audio/cards/seafood/oyster_word.mp3",
+      "sentAudio": "../audio/cards/seafood/oyster_sent.mp3"
+    },
+    {
+      "slug": "squid",
+      "word": "오징어",
+      "reading": "",
+      "romaji": "ojingeo",
+      "sent": "신선한 오징어는 쫄깃쫄깃하고 맛있어요.",
+      "sentReading": "",
+      "sentRomaji": "Sinseonhan ojingeoneun jjolgitjjolgithago masisseoyo.",
+      "zhWord": "透抽",
+      "zhSent": "川燙透抽清脆又鮮甜。",
+      "img": "../../Taiwanese/images/seafood/squid.jpg",
+      "wordAudio": "../audio/cards/seafood/squid_word.mp3",
+      "sentAudio": "../audio/cards/seafood/squid_sent.mp3"
+    },
+    {
+      "slug": "salmon",
+      "word": "연어",
+      "reading": "",
+      "romaji": "yeoneo",
+      "sent": "구운 연어는 겉은 바삭하고 속은 부드러워요.",
+      "sentReading": "",
+      "sentRomaji": "Guun yeoneoneun geoteun basakhago sogeun budeureowoyo.",
+      "zhWord": "鮭魚",
+      "zhSent": "香煎鮭魚外酥內嫩營養滿分。",
+      "img": "../../Taiwanese/images/seafood/salmon.jpg",
+      "wordAudio": "../audio/cards/seafood/salmon_word.mp3",
+      "sentAudio": "../audio/cards/seafood/salmon_sent.mp3"
+    },
+    {
+      "slug": "milkfish",
+      "word": "밀크피시",
+      "reading": "",
+      "romaji": "milkeupisi",
+      "sent": "타이난 밀크피시 죽은 정말 별미예요.",
+      "sentReading": "",
+      "sentRomaji": "Tainan milkeupisi jugeun jeongmal byeolmiyeyo.",
+      "zhWord": "虱目魚",
+      "zhSent": "台南虱目魚肚粥是人間美味。",
+      "img": "../../Taiwanese/images/seafood/milkfish.jpg",
+      "wordAudio": "../audio/cards/seafood/milkfish_word.mp3",
+      "sentAudio": "../audio/cards/seafood/milkfish_sent.mp3"
+    },
+    {
+      "slug": "tilapia",
+      "word": "틸라피아",
+      "reading": "",
+      "romaji": "tillapia",
+      "sent": "간장 생선 조림은 따뜻한 밥과 잘 어울려요.",
+      "sentReading": "",
+      "sentRomaji": "Ganjang saengseon jorimeun ttatteuthan bapgwa jal eoullyeoyo.",
+      "zhWord": "吳郭魚",
+      "zhSent": "紅燒吳郭魚配白飯最對味。",
+      "img": "../../Taiwanese/images/seafood/tilapia.jpg",
+      "wordAudio": "../audio/cards/seafood/tilapia_word.mp3",
+      "sentAudio": "../audio/cards/seafood/tilapia_sent.mp3"
+    },
+    {
+      "slug": "scallop",
+      "word": "가리비",
+      "reading": "",
+      "romaji": "garibi",
+      "sent": "노릇하게 구운 가리비는 부드럽고 달콤해요.",
+      "sentReading": "",
+      "sentRomaji": "Noreuthage guun garibineun budeureopgo dalkomhaeyo.",
+      "zhWord": "干貝",
+      "zhSent": "香煎大干貝鮮嫩多汁。",
+      "img": "../../Taiwanese/images/seafood/scallop.jpg",
+      "wordAudio": "../audio/cards/seafood/scallop_word.mp3",
+      "sentAudio": "../audio/cards/seafood/scallop_sent.mp3"
+    },
+    {
+      "slug": "lobster",
+      "word": "랍스터",
+      "reading": "",
+      "romaji": "rapseuteo",
+      "sent": "잔칫상의 커다란 랍스터가 정말 푸짐해요.",
+      "sentReading": "",
+      "sentRomaji": "Janchissangui keodaran rapseuteoga jeongmal pujimhaeyo.",
+      "zhWord": "龍蝦",
+      "zhSent": "喜慶辦桌的大龍蝦好澎湃。",
+      "img": "../../Taiwanese/images/seafood/lobster.jpg",
+      "wordAudio": "../audio/cards/seafood/lobster_word.mp3",
+      "sentAudio": "../audio/cards/seafood/lobster_sent.mp3"
+    },
+    {
+      "slug": "eel",
+      "word": "장어",
+      "reading": "",
+      "romaji": "jangeo",
+      "sent": "노릇한 장어구이 덮밥을 먹으면 힘이 나요.",
+      "sentReading": "",
+      "sentRomaji": "Noreuthan jangeogui deopbabeul meogeumyeon himi nayo.",
+      "zhWord": "鰻魚",
+      "zhSent": "香噴噴的烤鰻魚飯真補元氣。",
+      "img": "../../Taiwanese/images/seafood/eel.jpg",
+      "wordAudio": "../audio/cards/seafood/eel_word.mp3",
+      "sentAudio": "../audio/cards/seafood/eel_sent.mp3"
+    },
+    {
+      "slug": "kelp",
+      "word": "다시마",
+      "reading": "",
+      "romaji": "dasima",
+      "sent": "다시마 갈비탕은 담백하고 건강에 좋아요.",
+      "sentReading": "",
+      "sentRomaji": "Dasima galbitangeun dambaekhago geongange joayo.",
+      "zhWord": "海帶",
+      "zhSent": "海帶排骨湯清爽又健康。",
+      "img": "../../Taiwanese/images/seafood/kelp.jpg",
+      "wordAudio": "../audio/cards/seafood/kelp_word.mp3",
+      "sentAudio": "../audio/cards/seafood/kelp_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

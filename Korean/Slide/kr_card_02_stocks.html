@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 02：台灣企業與理財（대만 기업과 재테크）｜輕鬆學韓語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="kr">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學韓語</a>
+      <span class="lc-unit-title">📈 圖卡 02：台灣企業與理財（대만 기업과 재테크）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "kr",
+  "unitId": "kr_card_02_stocks",
+  "title": "台灣企業與理財（대만 기업과 재테크）",
+  "items": [
+    {
+      "slug": "tsmc",
+      "word": "TSMC",
+      "reading": "",
+      "romaji": "TSMC (대만반도체)",
+      "sent": "TSMC는 대만의 자랑이에요.",
+      "sentReading": "",
+      "sentRomaji": "TSMCneun Daemanui jarangieyo.",
+      "zhWord": "台積電",
+      "zhSent": "台積電是台灣之光。",
+      "img": "../../Taiwanese/images/stocks/tsmc.jpg",
+      "wordAudio": "../audio/cards/stocks/tsmc_word.mp3",
+      "sentAudio": "../audio/cards/stocks/tsmc_sent.mp3"
+    },
+    {
+      "slug": "honhai",
+      "word": "훙하이",
+      "reading": "",
+      "romaji": "Hunghai (폭스콘)",
+      "sent": "훙하이는 스마트폰과 전기차를 만들어요.",
+      "sentReading": "",
+      "sentRomaji": "Hunghaineun seumateupongwa jeongichareul mandeureoyo.",
+      "zhWord": "鴻海",
+      "zhSent": "鴻海製造很多手機與電動車。",
+      "img": "../../Taiwanese/images/stocks/honhai.jpg",
+      "wordAudio": "../audio/cards/stocks/honhai_word.mp3",
+      "sentAudio": "../audio/cards/stocks/honhai_sent.mp3"
+    },
+    {
+      "slug": "mediatek",
+      "word": "미디어텍",
+      "reading": "",
+      "romaji": "Midieotek",
+      "sent": "미디어텍은 뛰어난 반도체를 설계해요.",
+      "sentReading": "",
+      "sentRomaji": "Midieotegeun ttwieonan bandocheleul seolgyehaeyo.",
+      "zhWord": "聯發科",
+      "zhSent": "聯發科設計很厲害的晶片。",
+      "img": "../../Taiwanese/images/stocks/mediatek.jpg",
+      "wordAudio": "../audio/cards/stocks/mediatek_word.mp3",
+      "sentAudio": "../audio/cards/stocks/mediatek_sent.mp3"
+    },
+    {
+      "slug": "cht",
+      "word": "중화전신",
+      "reading": "",
+      "romaji": "Junghwa Jeonsin",
+      "sent": "중화전신 덕분에 인터넷이 빨라요.",
+      "sentReading": "",
+      "sentRomaji": "Junghwa Jeonsin deokbune inteonesi ppallayo.",
+      "zhWord": "中華電信",
+      "zhSent": "中華電信讓大家網路順暢。",
+      "img": "../../Taiwanese/images/stocks/cht.jpg",
+      "wordAudio": "../audio/cards/stocks/cht_word.mp3",
+      "sentAudio": "../audio/cards/stocks/cht_sent.mp3"
+    },
+    {
+      "slug": "fubon",
+      "word": "푸방금융",
+      "reading": "",
+      "romaji": "Pubang Geumyung",
+      "sent": "푸방금융은 친절한 금융 서비스를 제공해요.",
+      "sentReading": "",
+      "sentRomaji": "Pubang Geumyungeun chinjeolhan geumyung seobiseureul jegonghaeyo.",
+      "zhWord": "富邦金",
+      "zhSent": "富邦金提供親切的理財服務。",
+      "img": "../../Taiwanese/images/stocks/fubon.jpg",
+      "wordAudio": "../audio/cards/stocks/fubon_word.mp3",
+      "sentAudio": "../audio/cards/stocks/fubon_sent.mp3"
+    },
+    {
+      "slug": "cathay",
+      "word": "캐세이금융",
+      "reading": "",
+      "romaji": "Kaesei Geumyung",
+      "sent": "초록색 큰 나무 로고가 아주 눈에 띄어요.",
+      "sentReading": "",
+      "sentRomaji": "Choroksaek keun namu rogoga aju nune ttuieoyo.",
+      "zhWord": "國泰金",
+      "zhSent": "國泰金的綠色大樹標誌很好認。",
+      "img": "../../Taiwanese/images/stocks/cathay.jpg",
+      "wordAudio": "../audio/cards/stocks/cathay_word.mp3",
+      "sentAudio": "../audio/cards/stocks/cathay_sent.mp3"
+    },
+    {
+      "slug": "evergreen",
+      "word": "에버그린 해운",
+      "reading": "",
+      "romaji": "Ebeogeurin Haeun",
+      "sent": "에버그린 선박은 전 세계로 항해해요.",
+      "sentReading": "",
+      "sentRomaji": "Ebeogeurin seonbageun jeon segyero hanghaehaeyo.",
+      "zhWord": "長榮海運",
+      "zhSent": "長榮貨櫃輪航向全世界。",
+      "img": "../../Taiwanese/images/stocks/evergreen.jpg",
+      "wordAudio": "../audio/cards/stocks/evergreen_word.mp3",
+      "sentAudio": "../audio/cards/stocks/evergreen_sent.mp3"
+    },
+    {
+      "slug": "fpc",
+      "word": "대만플라스틱",
+      "reading": "",
+      "romaji": "Daeman Peullaseutik",
+      "sent": "오랜 역사를 가진 유명한 기업이에요.",
+      "sentReading": "",
+      "sentRomaji": "Oraen yeoksareul gajin yumyeonghan gieobieyo.",
+      "zhWord": "台塑",
+      "zhSent": "台塑是歷史悠久的工業集團。",
+      "img": "../../Taiwanese/images/stocks/fpc.jpg",
+      "wordAudio": "../audio/cards/stocks/fpc_word.mp3",
+      "sentAudio": "../audio/cards/stocks/fpc_sent.mp3"
+    },
+    {
+      "slug": "csc",
+      "word": "중강철강",
+      "reading": "",
+      "romaji": "Junggang Cheolgang",
+      "sent": "튼튼하고 믿을 수 있는 철강을 만들어요.",
+      "sentReading": "",
+      "sentRomaji": "Teunteunhago mideul su inneun cheolgangeul mandeureoyo.",
+      "zhWord": "中鋼",
+      "zhSent": "中鋼的鋼鐵品質很可靠。",
+      "img": "../../Taiwanese/images/stocks/csc.jpg",
+      "wordAudio": "../audio/cards/stocks/csc_word.mp3",
+      "sentAudio": "../audio/cards/stocks/csc_sent.mp3"
+    },
+    {
+      "slug": "uni",
+      "word": "통일기업",
+      "reading": "",
+      "romaji": "Tongil Gieop",
+      "sent": "집 근처에 편의점이 있어서 정말 편해요.",
+      "sentReading": "",
+      "sentRomaji": "Jip geuncheoe pyeonuijeomi isseoseo jeongmal pyeonhaeyo.",
+      "zhWord": "統一企業",
+      "zhSent": "統一超商就在家附近真方便。",
+      "img": "../../Taiwanese/images/stocks/uni.jpg",
+      "wordAudio": "../audio/cards/stocks/uni_word.mp3",
+      "sentAudio": "../audio/cards/stocks/uni_sent.mp3"
+    },
+    {
+      "slug": "dividend",
+      "word": "배당금",
+      "reading": "",
+      "romaji": "baedanggeum",
+      "sent": "배당금을 받으면 기분이 정말 좋아요.",
+      "sentReading": "",
+      "sentRomaji": "Baedanggeumeul badeumyeon gibuni jeongmal joayo.",
+      "zhWord": "配息",
+      "zhSent": "領到股息感覺很開心。",
+      "img": "../../Taiwanese/images/stocks/dividend.jpg",
+      "wordAudio": "../audio/cards/stocks/dividend_word.mp3",
+      "sentAudio": "../audio/cards/stocks/dividend_sent.mp3"
+    },
+    {
+      "slug": "limitup",
+      "word": "상한가",
+      "reading": "",
+      "romaji": "sanghanga",
+      "sent": "주가가 오르면 기분이 참 상쾌해요.",
+      "sentReading": "",
+      "sentRomaji": "Jukgaga oreumyeon gibuni cham sangkwaehaeyo.",
+      "zhWord": "漲停板",
+      "zhSent": "股票上漲讓人心情愉快。",
+      "img": "../../Taiwanese/images/stocks/limitup.jpg",
+      "wordAudio": "../audio/cards/stocks/limitup_word.mp3",
+      "sentAudio": "../audio/cards/stocks/limitup_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

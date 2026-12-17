@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 01：日常食物（毎日の食べ物）｜輕鬆學日語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="jp">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學日語</a>
+      <span class="lc-unit-title">🍚 圖卡 01：日常食物（毎日の食べ物）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "jp",
+  "unitId": "jp_card_01_food",
+  "title": "日常食物（毎日の食べ物）",
+  "items": [
+    {
+      "slug": "rice",
+      "word": "ご飯",
+      "reading": "ごはん",
+      "romaji": "gohan",
+      "sent": "このご飯はとてもいい香りです。",
+      "sentReading": "このごはんはとてもいいかおりです。",
+      "sentRomaji": "Kono gohan wa totemo ii kaori desu.",
+      "zhWord": "白飯",
+      "zhSent": "這碗白飯很香。",
+      "img": "../../Taiwanese/images/food/rice.jpg",
+      "wordAudio": "../audio/cards/food/rice_word.mp3",
+      "sentAudio": "../audio/cards/food/rice_sent.mp3"
+    },
+    {
+      "slug": "noodles",
+      "word": "麺",
+      "reading": "めん",
+      "romaji": "men",
+      "sent": "今日のお昼は温かい麺を食べます。",
+      "sentReading": "きょうのおひるはあたたかいめんをたべます。",
+      "sentRomaji": "Kyou no ohiru wa atatakai men o tabemasu.",
+      "zhWord": "麵條",
+      "zhSent": "我今天中午吃湯麵。",
+      "img": "../../Taiwanese/images/food/noodles.jpg",
+      "wordAudio": "../audio/cards/food/noodles_word.mp3",
+      "sentAudio": "../audio/cards/food/noodles_sent.mp3"
+    },
+    {
+      "slug": "egg",
+      "word": "卵",
+      "reading": "たまご",
+      "romaji": "tamago",
+      "sent": "朝ごはんに目玉焼きを一つ食べます。",
+      "sentReading": "あさごはんにめだまやきをひとつたべます。",
+      "sentRomaji": "Asagohan ni medamayaki o hitotsu tabemasu.",
+      "zhWord": "雞蛋",
+      "zhSent": "早上吃一顆荷包蛋。",
+      "img": "../../Taiwanese/images/food/egg.jpg",
+      "wordAudio": "../audio/cards/food/egg_word.mp3",
+      "sentAudio": "../audio/cards/food/egg_sent.mp3"
+    },
+    {
+      "slug": "vegetables",
+      "word": "野菜",
+      "reading": "やさい",
+      "romaji": "yasai",
+      "sent": "毎日たくさん野菜を食べましょう。",
+      "sentReading": "まいにちたくさんやさいをたべましょう。",
+      "sentRomaji": "Mainichi takusan yasai o tabemashou.",
+      "zhWord": "青菜",
+      "zhSent": "每天都要多吃青菜。",
+      "img": "../../Taiwanese/images/food/vegetables.jpg",
+      "wordAudio": "../audio/cards/food/vegetables_word.mp3",
+      "sentAudio": "../audio/cards/food/vegetables_sent.mp3"
+    },
+    {
+      "slug": "fish",
+      "word": "魚",
+      "reading": "さかな",
+      "romaji": "sakana",
+      "sent": "この魚はとても新鮮です。",
+      "sentReading": "このさかなはとてもしんせんです。",
+      "sentRomaji": "Kono sakana wa totemo shinsen desu.",
+      "zhWord": "魚肉",
+      "zhSent": "這條魚很新鮮。",
+      "img": "../../Taiwanese/images/food/fish.jpg",
+      "wordAudio": "../audio/cards/food/fish_word.mp3",
+      "sentAudio": "../audio/cards/food/fish_sent.mp3"
+    },
+    {
+      "slug": "pork",
+      "word": "豚肉",
+      "reading": "ぶたにく",
+      "romaji": "butaniku",
+      "sent": "この角煮はとても美味しいです。",
+      "sentReading": "このかくにはとてもおいしいです。",
+      "sentRomaji": "Kono kakuni wa totemo oishii desu.",
+      "zhWord": "豬肉",
+      "zhSent": "這盤滷豬肉很好吃。",
+      "img": "../../Taiwanese/images/food/pork.jpg",
+      "wordAudio": "../audio/cards/food/pork_word.mp3",
+      "sentAudio": "../audio/cards/food/pork_sent.mp3"
+    },
+    {
+      "slug": "soup",
+      "word": "スープ",
+      "reading": "すーぷ",
+      "romaji": "suupu",
+      "sent": "温かいスープを飲むとほっとします。",
+      "sentReading": "あたたかいすーぷをのむとほっとします。",
+      "sentRomaji": "Atatakai suupu o nomu to hotto shimasu.",
+      "zhWord": "熱湯",
+      "zhSent": "喝一碗熱湯真舒服。",
+      "img": "../../Taiwanese/images/food/soup.jpg",
+      "wordAudio": "../audio/cards/food/soup_word.mp3",
+      "sentAudio": "../audio/cards/food/soup_sent.mp3"
+    },
+    {
+      "slug": "tea",
+      "word": "お茶",
+      "reading": "おちゃ",
+      "romaji": "ocha",
+      "sent": "美味しいお茶を淹れて友達と話します。",
+      "sentReading": "おいしいおちゃをいれてともだちとはなします。",
+      "sentRomaji": "Oishii ocha o irete tomodachi to hanashimasu.",
+      "zhWord": "熱茶",
+      "zhSent": "泡一壺好茶和朋友聊天。",
+      "img": "../../Taiwanese/images/food/tea.jpg",
+      "wordAudio": "../audio/cards/food/tea_word.mp3",
+      "sentAudio": "../audio/cards/food/tea_sent.mp3"
+    },
+    {
+      "slug": "water",
+      "word": "お水",
+      "reading": "おみず",
+      "romaji": "omizu",
+      "sent": "お水をたくさん飲むと元気になります。",
+      "sentReading": "おみずをたくさんのむとげんきになります。",
+      "sentRomaji": "Omizu o takusan nomu to genki ni narimasu.",
+      "zhWord": "開水",
+      "zhSent": "多喝溫開水身體健康。",
+      "img": "../../Taiwanese/images/food/water.jpg",
+      "wordAudio": "../audio/cards/food/water_word.mp3",
+      "sentAudio": "../audio/cards/food/water_sent.mp3"
+    },
+    {
+      "slug": "apple",
+      "word": "りんご",
+      "reading": "",
+      "romaji": "ringo",
+      "sent": "このりんごは甘くてシャキシャキです。",
+      "sentReading": "このりんごはあまくてしゃきしゃきです。",
+      "sentRomaji": "Kono ringo wa amakute shakishaki desu.",
+      "zhWord": "蘋果",
+      "zhSent": "這顆蘋果又甜又脆。",
+      "img": "../../Taiwanese/images/food/apple.jpg",
+      "wordAudio": "../audio/cards/food/apple_word.mp3",
+      "sentAudio": "../audio/cards/food/apple_sent.mp3"
+    },
+    {
+      "slug": "banana",
+      "word": "バナナ",
+      "reading": "ばなな",
+      "romaji": "banana",
+      "sent": "台湾のバナナは甘くて美味しいです。",
+      "sentReading": "たいわんのばななはあまくておいしいです。",
+      "sentRomaji": "Taiwan no banana wa amakute oishii desu.",
+      "zhWord": "香蕉",
+      "zhSent": "台灣的香蕉香甜好吃。",
+      "img": "../../Taiwanese/images/food/banana.jpg",
+      "wordAudio": "../audio/cards/food/banana_word.mp3",
+      "sentAudio": "../audio/cards/food/banana_sent.mp3"
+    },
+    {
+      "slug": "watermelon",
+      "word": "スイカ",
+      "reading": "すいか",
+      "romaji": "suika",
+      "sent": "夏に冷たいスイカを食べると最高です。",
+      "sentReading": "なつにつめたいすいかをたべるとさいこうです。",
+      "sentRomaji": "Natsu ni tsumetai suika o taberu to saikou desu.",
+      "zhWord": "西瓜",
+      "zhSent": "夏天吃冰西瓜最消暑。",
+      "img": "../../Taiwanese/images/food/watermelon.jpg",
+      "wordAudio": "../audio/cards/food/watermelon_word.mp3",
+      "sentAudio": "../audio/cards/food/watermelon_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

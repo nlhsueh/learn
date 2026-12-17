@@ -1,0 +1,594 @@
+/* oLearn Japanese & Korean Visual Flashcard Runtime */
+(function () {
+  const deck = window.LANG_DECK;
+  if (!deck || !Array.isArray(deck.items) || !deck.items.length) return;
+
+  const lang = deck.lang === 'kr' ? 'kr' : 'jp';
+  document.body.dataset.lang = lang;
+
+  const UNITS = lang === 'kr' ? [
+    { id: 'kr_card_01_food', file: 'kr_card_01_food.html', title: '圖卡 01：日常食物' },
+    { id: 'kr_card_02_stocks', file: 'kr_card_02_stocks.html', title: '圖卡 02：台灣企業與理財' },
+    { id: 'kr_card_03_home', file: 'kr_card_03_home.html', title: '圖卡 03：家中物品' },
+    { id: 'kr_card_04_places', file: 'kr_card_04_places.html', title: '圖卡 04：台灣地名與世界國家' },
+    { id: 'kr_card_05_jobs', file: 'kr_card_05_jobs.html', title: '圖卡 05：各行各業' },
+    { id: 'kr_card_06_seafood', file: 'kr_card_06_seafood.html', title: '圖卡 06：各式海鮮' }
+  ] : [
+    { id: 'jp_card_01_food', file: 'jp_card_01_food.html', title: '圖卡 01：日常食物' },
+    { id: 'jp_card_02_stocks', file: 'jp_card_02_stocks.html', title: '圖卡 02：台灣企業與理財' },
+    { id: 'jp_card_03_home', file: 'jp_card_03_home.html', title: '圖卡 03：家中物品' },
+    { id: 'jp_card_04_places', file: 'jp_card_04_places.html', title: '圖卡 04：台灣地名與世界國家' },
+    { id: 'jp_card_05_jobs', file: 'jp_card_05_jobs.html', title: '圖卡 05：各行各業' },
+    { id: 'jp_card_06_seafood', file: 'jp_card_06_seafood.html', title: '圖卡 06：各式海鮮' }
+  ];
+
+  const LANG_META = lang === 'kr' ? {
+    name: '韓語',
+    speechLang: 'ko-KR',
+    progressKey: 'kr_cards_progress_v1',
+    praise: [
+      { src: '../audio/cards/common/praise_1.mp3', text: '정답이에요! 정말 잘했어요!' },
+      { src: '../audio/cards/common/praise_2.mp3', text: '와, 대단해요! 맞았어요!' },
+      { src: '../audio/cards/common/praise_3.mp3', text: '최고예요! 아주 정확해요!' }
+    ],
+    retry: [
+      { src: '../audio/cards/common/retry_1.mp3', text: '아쉬워요, 다시 한 번 들어 보세요!' },
+      { src: '../audio/cards/common/retry_2.mp3', text: '괜찮아요, 다시 골라 보세요!' }
+    ]
+  } : {
+    name: '日語',
+    speechLang: 'ja-JP',
+    progressKey: 'jp_cards_progress_v1',
+    praise: [
+      { src: '../audio/cards/common/praise_1.mp3', text: 'せいかい！とてもじょうずです！' },
+      { src: '../audio/cards/common/praise_2.mp3', text: 'すごいですね！そのとおりです！' },
+      { src: '../audio/cards/common/praise_3.mp3', text: 'バッチリです！よくできました！' }
+    ],
+    retry: [
+      { src: '../audio/cards/common/retry_1.mp3', text: 'おしい！もういちどきいてみましょう！' },
+      { src: '../audio/cards/common/retry_2.mp3', text: 'だいじょうぶ、もういっかいやってみましょう！' }
+    ]
+  };
+
+  const items = deck.items;
+  const unitId = deck.unitId || UNITS[0].id;
+  const unitIdx = UNITS.findIndex(u => u.id === unitId);
+  const nextUnit = unitIdx >= 0 && unitIdx < UNITS.length - 1 ? UNITS[unitIdx + 1] : null;
+  const totalPages = items.length + 2; // 12 flashcards + 1 listening quiz + 1 speaking quiz
+
+  let current = 0;
+  let autoPlay = true;
+  let slowMode = false;
+  let showRomaji = true;
+  let activeAudio = null;
+  let seqTimer = null;
+  let autoTimer = null;
+  let speakTimer = null;
+  let playToken = 0;
+
+  // Quiz states
+  let listenOrder = [];
+  let listenIdx = 0;
+  let listenLocked = false;
+  let speakOrder = [];
+  let speakIdx = 0;
+  let speakSec = 6;
+  let speakRevealed = false;
+
+  const stage = document.getElementById('lcStage');
+  const dotsEl = document.getElementById('lcDots');
+  const counterEl = document.getElementById('lcCounter');
+  const prevBtn = document.getElementById('lcPrevBtn');
+  const nextBtn = document.getElementById('lcNextBtn');
+  const romajiBtn = document.getElementById('lcRomajiBtn');
+  const speedBtn = document.getElementById('lcSpeedBtn');
+  const autoBtn = document.getElementById('lcAutoBtn');
+
+  function loadAllProgress() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LANG_META.progressKey) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function getUnitReadSet() {
+    const all = loadAllProgress();
+    const u = all[unitId];
+    return new Set(Array.isArray(u && u.read) ? u.read : []);
+  }
+
+  function markCardRead(slug) {
+    if (!slug) return;
+    const all = loadAllProgress();
+    const u = all[unitId] || { read: [], total: items.length };
+    const set = new Set(Array.isArray(u.read) ? u.read : []);
+    set.add(slug);
+    all[unitId] = { read: Array.from(set), total: items.length, updatedAt: Date.now() };
+    try { localStorage.setItem(LANG_META.progressKey, JSON.stringify(all)); } catch (_) {}
+    renderDots();
+  }
+
+  function stopAllTimersAndAudio() {
+    playToken++;
+    if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    if (speakTimer) { clearInterval(speakTimer); speakTimer = null; }
+    if (activeAudio) {
+      try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+      activeAudio = null;
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    clearHighlights();
+  }
+
+  function clearHighlights() {
+    document.querySelectorAll('.is-speaking, .is-waiting').forEach(el => {
+      el.classList.remove('is-speaking', 'is-waiting');
+    });
+    const status = document.getElementById('lcSentStatus');
+    if (status) status.textContent = `👆 點擊照片或字卡朗讀${LANG_META.name}單字與例句`;
+  }
+
+  function playClip(src, fallbackText, rate, onEnd) {
+    const myToken = playToken;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (myToken === playToken && typeof onEnd === 'function') onEnd();
+    };
+
+    if (src) {
+      const audio = new Audio(src);
+      audio.playbackRate = rate || 1.0;
+      activeAudio = audio;
+      audio.onended = finish;
+      audio.onerror = () => speakFallback(fallbackText, rate, finish);
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => speakFallback(fallbackText, rate, finish));
+      }
+    } else {
+      speakFallback(fallbackText, rate, finish);
+    }
+  }
+
+  function speakFallback(text, rate, onEnd) {
+    if (!text || !window.speechSynthesis) {
+      if (typeof onEnd === 'function') onEnd();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LANG_META.speechLang;
+    u.rate = rate || 1.0;
+    u.onend = () => { if (typeof onEnd === 'function') onEnd(); };
+    u.onerror = () => { if (typeof onEnd === 'function') onEnd(); };
+    window.speechSynthesis.speak(u);
+  }
+
+  function currentRate() {
+    return slowMode ? 0.76 : 1.0;
+  }
+
+  function playWordAndSentence(item) {
+    stopAllTimersAndAudio();
+    const myToken = playToken;
+    const photoPane = document.getElementById('lcPhotoPane');
+    const wordBox = document.getElementById('lcWordBox');
+    const sentBox = document.getElementById('lcSentBox');
+    const status = document.getElementById('lcSentStatus');
+
+    if (photoPane) photoPane.classList.add('is-speaking');
+    if (wordBox) wordBox.classList.add('is-speaking');
+    if (status) status.textContent = `🔊 正在朗讀${LANG_META.name}單字…`;
+
+    playClip(item.wordAudio, item.word, currentRate(), () => {
+      if (myToken !== playToken) return;
+      if (wordBox) wordBox.classList.remove('is-speaking');
+      if (sentBox) sentBox.classList.add('is-waiting');
+      if (status) status.textContent = `⏳ 停頓一下，朗讀${LANG_META.name}例句…`;
+
+      seqTimer = setTimeout(() => {
+        if (myToken !== playToken) return;
+        if (sentBox) {
+          sentBox.classList.remove('is-waiting');
+          sentBox.classList.add('is-speaking');
+        }
+        if (status) status.textContent = `🔊 正在朗讀${LANG_META.name}例句…`;
+
+        playClip(item.sentAudio, item.sent, currentRate(), () => {
+          if (myToken !== playToken) return;
+          clearHighlights();
+        });
+      }, 750);
+    });
+  }
+
+  function playSentenceOnly(item) {
+    stopAllTimersAndAudio();
+    const myToken = playToken;
+    const sentBox = document.getElementById('lcSentBox');
+    const status = document.getElementById('lcSentStatus');
+    if (sentBox) sentBox.classList.add('is-speaking');
+    if (status) status.textContent = `🔊 正在朗讀${LANG_META.name}例句…`;
+    playClip(item.sentAudio, item.sent, currentRate(), () => {
+      if (myToken !== playToken) return;
+      clearHighlights();
+    });
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderDots() {
+    if (!dotsEl) return;
+    const readSet = getUnitReadSet();
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < totalPages; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lc-dot';
+      if (i < items.length && readSet.has(items[i].slug)) btn.classList.add('read');
+      if (i === current) btn.classList.add('active');
+      btn.title = i < items.length ? items[i].zhWord : (i === items.length ? '聽音找圖測驗' : '看圖開口說測驗');
+      btn.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(btn);
+    }
+  }
+
+  function renderCard(idx) {
+    const item = items[idx];
+    markCardRead(item.slug);
+    const readSet = getUnitReadSet();
+    const isRead = readSet.has(item.slug);
+
+    stage.innerHTML = `
+      <article class="lc-card ${isRead ? 'is-read' : ''}">
+        <div class="lc-photo-pane" id="lcPhotoPane" role="button" tabindex="0" aria-label="點擊朗讀${item.zhWord}">
+          <img src="${item.img}" alt="${item.zhWord}">
+          ${isRead ? '<span class="lc-read-pill">✓ 已學習</span>' : ''}
+          <span class="lc-photo-hint">🔊 點照片聽${LANG_META.name}＋例句</span>
+        </div>
+        <div class="lc-text-pane">
+          <div class="lc-word-box" id="lcWordBox" role="button" tabindex="0">
+            ${item.reading ? `<div class="lc-reading">${item.reading}</div>` : ''}
+            <div class="lc-word-main">${item.word}</div>
+            <div class="lc-romaji">${item.romaji || ''}</div>
+            <div class="lc-zh-meaning">${item.zhWord}</div>
+          </div>
+          <div class="lc-sent-box" id="lcSentBox" role="button" tabindex="0">
+            <div class="lc-sent-status" id="lcSentStatus">👆 點擊照片或字卡朗讀${LANG_META.name}單字與例句</div>
+            <div class="lc-sent-target">${item.sent}</div>
+            ${item.sentReading ? `<div class="lc-sent-reading">${item.sentReading}</div>` : ''}
+            <div class="lc-sent-romaji">${item.sentRomaji || ''}</div>
+            <div class="lc-sent-zh">中文：${item.zhSent}</div>
+          </div>
+          <div class="lc-actions">
+            <button type="button" class="lc-action-btn primary" id="lcPlayFullBtn">🔊 再聽一次（詞＋句）</button>
+            <button type="button" class="lc-action-btn" id="lcPlaySentBtn">💬 只聽例句</button>
+          </div>
+        </div>
+      </article>
+    `;
+
+    document.getElementById('lcPhotoPane').addEventListener('click', () => playWordAndSentence(item));
+    document.getElementById('lcWordBox').addEventListener('click', () => playWordAndSentence(item));
+    document.getElementById('lcSentBox').addEventListener('click', () => playSentenceOnly(item));
+    document.getElementById('lcPlayFullBtn').addEventListener('click', () => playWordAndSentence(item));
+    document.getElementById('lcPlaySentBtn').addEventListener('click', () => playSentenceOnly(item));
+
+    if (autoPlay) {
+      const myToken = playToken;
+      autoTimer = setTimeout(() => {
+        if (myToken === playToken && current === idx) {
+          playWordAndSentence(item);
+        }
+      }, 900);
+    }
+  }
+
+  function renderListenQuiz() {
+    listenOrder = shuffle(items).slice(0, Math.min(6, items.length));
+    listenIdx = 0;
+    renderListenQuestion();
+  }
+
+  function renderListenQuestion() {
+    stopAllTimersAndAudio();
+    listenLocked = false;
+    if (listenIdx >= listenOrder.length) {
+      stage.innerHTML = `
+        <section class="lc-quiz-card">
+          <div class="lc-done-box">
+            <h2>🎉 聽音找圖小測驗全部答對！</h2>
+            <p class="lc-quiz-prompt">太厲害了！點下方繼續挑戰「看圖開口說」測驗，或再玩一次。</p>
+            <div class="lc-done-actions">
+              <button type="button" class="lc-action-btn" id="lcReplayListen">🔄 再測驗一次</button>
+              <button type="button" class="lc-action-btn primary" id="lcGoSpeak">🗣️ 進入看圖開口說 ➡</button>
+            </div>
+          </div>
+        </section>
+      `;
+      document.getElementById('lcReplayListen').addEventListener('click', renderListenQuiz);
+      document.getElementById('lcGoSpeak').addEventListener('click', () => goTo(items.length + 1));
+      return;
+    }
+
+    const target = listenOrder[listenIdx];
+    const distractors = shuffle(items.filter(x => x.slug !== target.slug)).slice(0, 3);
+    const options = shuffle([target, ...distractors]);
+
+    stage.innerHTML = `
+      <section class="lc-quiz-card">
+        <div class="lc-quiz-head">
+          <div>
+            <div class="lc-quiz-title">👂 聽音找圖小測驗（第 ${listenIdx + 1} / ${listenOrder.length} 題）</div>
+            <div class="lc-quiz-prompt">聽聽看${LANG_META.name}唸的是哪一張照片，直接點選圖片！</div>
+          </div>
+          <button type="button" class="lc-chip-btn active" id="lcListenReplay">🔊 再聽一次題目</button>
+        </div>
+        <div class="lc-quiz-grid" id="lcQuizGrid">
+          ${options.map(opt => `
+            <button type="button" class="lc-quiz-opt" data-slug="${opt.slug}">
+              <img src="${opt.img}" alt="選項">
+            </button>
+          `).join('')}
+        </div>
+        <div class="lc-quiz-feedback" id="lcQuizFeedback">🔊 正在播放題目…</div>
+      </section>
+    `;
+
+    const feedbackEl = document.getElementById('lcQuizFeedback');
+    const playTarget = () => {
+      playClip(target.wordAudio, target.word, currentRate(), () => {
+        if (feedbackEl && !listenLocked) feedbackEl.textContent = '👆 請點選正確的照片！';
+      });
+    };
+
+    document.getElementById('lcListenReplay').addEventListener('click', () => {
+      if (!listenLocked) playTarget();
+    });
+
+    document.querySelectorAll('.lc-quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (listenLocked) return;
+        const slug = btn.dataset.slug;
+        if (slug === target.slug) {
+          listenLocked = true;
+          btn.classList.add('is-correct');
+          feedbackEl.className = 'lc-quiz-feedback ok';
+          feedbackEl.textContent = `⭕ 答對了！${target.word}（${target.zhWord}）— ${target.sent}`;
+          const praise = LANG_META.praise[Math.floor(Math.random() * LANG_META.praise.length)];
+          const myToken = playToken;
+          playClip(praise.src, praise.text, 1.0, () => {
+            if (myToken !== playToken) return;
+            seqTimer = setTimeout(() => {
+              if (myToken !== playToken) return;
+              playClip(target.sentAudio, target.sent, currentRate(), () => {
+                if (myToken !== playToken) return;
+                seqTimer = setTimeout(() => {
+                  if (myToken !== playToken) return;
+                  listenIdx++;
+                  renderListenQuestion();
+                }, 1000);
+              });
+            }, 350);
+          });
+        } else {
+          btn.classList.add('is-wrong');
+          feedbackEl.className = 'lc-quiz-feedback';
+          feedbackEl.textContent = '❌ 不太對喔，再聽一次試試看！';
+          const retry = LANG_META.retry[Math.floor(Math.random() * LANG_META.retry.length)];
+          const myToken = playToken;
+          playClip(retry.src, retry.text, 1.0, () => {
+            if (myToken !== playToken) return;
+            seqTimer = setTimeout(() => {
+              if (myToken !== playToken && !listenLocked) return;
+              playTarget();
+            }, 400);
+          });
+        }
+      });
+    });
+
+    const myToken = playToken;
+    autoTimer = setTimeout(() => {
+      if (myToken === playToken) playTarget();
+    }, 500);
+  }
+
+  function renderSpeakQuiz() {
+    speakOrder = shuffle(items).slice(0, Math.min(6, items.length));
+    speakIdx = 0;
+    renderSpeakQuestion();
+  }
+
+  function renderSpeakQuestion() {
+    stopAllTimersAndAudio();
+    if (speakIdx >= speakOrder.length) {
+      stage.innerHTML = `
+        <section class="lc-quiz-card">
+          <div class="lc-done-box">
+            <h2>🏆 本單元全部完成！</h2>
+            <p class="lc-quiz-prompt">恭喜您完成了「${deck.title}」全部 ${items.length} 張寫真圖卡與兩項互動測驗！</p>
+            <div class="lc-done-actions">
+              <button type="button" class="lc-action-btn" id="lcReplaySpeak">🔄 再練一次口說</button>
+              <a class="lc-action-btn" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none;">🏠 回課程首頁</a>
+              ${nextUnit ? `<a class="lc-action-btn primary" href="./${nextUnit.file}" style="display:inline-flex;align-items:center;text-decoration:none;">➡ ${nextUnit.title}</a>` : ''}
+            </div>
+          </div>
+        </section>
+      `;
+      document.getElementById('lcReplaySpeak').addEventListener('click', renderSpeakQuiz);
+      return;
+    }
+
+    const item = speakOrder[speakIdx];
+    speakSec = 6;
+    speakRevealed = false;
+
+    stage.innerHTML = `
+      <section class="lc-quiz-card">
+        <div class="lc-quiz-head">
+          <div>
+            <div class="lc-quiz-title">🗣️ 看圖開口說${LANG_META.name}（第 ${speakIdx + 1} / ${speakOrder.length} 題）</div>
+            <div class="lc-quiz-prompt">看著照片與中文，大聲唸出${LANG_META.name}！6 秒後自動公布答案並播音。</div>
+          </div>
+          <button type="button" class="lc-chip-btn" id="lcRevealNowBtn">👀 立即看答案</button>
+        </div>
+        <div class="lc-speak-body">
+          <div class="lc-speak-photo">
+            <img src="${item.img}" alt="${item.zhWord}">
+          </div>
+          <div class="lc-speak-panel">
+            <div class="lc-speak-zh">${item.zhWord}</div>
+            <div class="lc-speak-timer" id="lcSpeakTimer">⏱️ 剩餘 6 秒…</div>
+            <div class="lc-speak-answer is-hidden" id="lcSpeakAnswer">
+              想一想，用${LANG_META.name}怎麼說？
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const timerEl = document.getElementById('lcSpeakTimer');
+    const ansEl = document.getElementById('lcSpeakAnswer');
+
+    const revealAnswer = () => {
+      if (speakRevealed) return;
+      speakRevealed = true;
+      if (speakTimer) { clearInterval(speakTimer); speakTimer = null; }
+      if (timerEl) timerEl.textContent = `🔊 ${LANG_META.name}解答`;
+      if (ansEl) {
+        ansEl.classList.remove('is-hidden');
+        ansEl.innerHTML = `
+          ${item.reading ? `<div class="lc-reading" style="font-size:1.05rem;">${item.reading}</div>` : ''}
+          <div style="font-size:2rem;font-weight:900;color:var(--ink);">${item.word}</div>
+          <div class="lc-romaji" style="margin-top:2px;">${item.romaji || ''}</div>
+        `;
+      }
+      const myToken = playToken;
+      playClip(item.wordAudio, item.word, currentRate(), () => {
+        if (myToken !== playToken) return;
+        seqTimer = setTimeout(() => {
+          if (myToken !== playToken) return;
+          speakIdx++;
+          renderSpeakQuestion();
+        }, 1800);
+      });
+    };
+
+    document.getElementById('lcRevealNowBtn').addEventListener('click', revealAnswer);
+
+    speakTimer = setInterval(() => {
+      speakSec--;
+      if (speakSec <= 0) {
+        revealAnswer();
+      } else if (timerEl) {
+        timerEl.textContent = `⏱️ 剩餘 ${speakSec} 秒…`;
+      }
+    }, 1000);
+  }
+
+  function goTo(idx) {
+    const clamped = Math.max(0, Math.min(totalPages - 1, idx));
+    stopAllTimersAndAudio();
+    current = clamped;
+
+    if (counterEl) {
+      if (current < items.length) {
+        counterEl.textContent = `${current + 1} / ${items.length}`;
+      } else if (current === items.length) {
+        counterEl.textContent = '聽力測驗';
+      } else {
+        counterEl.textContent = '口說測驗';
+      }
+    }
+
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) {
+      if (current === totalPages - 1) {
+        nextBtn.textContent = nextUnit ? '下一單元 ➡' : '回首頁 🏠';
+      } else if (current === items.length - 1) {
+        nextBtn.textContent = '聽力測驗 ➡';
+      } else if (current === items.length) {
+        nextBtn.textContent = '口說測驗 ➡';
+      } else {
+        nextBtn.textContent = '下一個 ➡';
+      }
+    }
+
+    renderDots();
+    if (current < items.length) {
+      renderCard(current);
+    } else if (current === items.length) {
+      renderListenQuiz();
+    } else {
+      renderSpeakQuiz();
+    }
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    if (current === totalPages - 1) {
+      window.location.href = nextUnit ? `./${nextUnit.file}` : '../index.html';
+    } else {
+      goTo(current + 1);
+    }
+  });
+
+  if (romajiBtn) {
+    romajiBtn.classList.add('active');
+    romajiBtn.addEventListener('click', () => {
+      showRomaji = !showRomaji;
+      document.body.classList.toggle('hide-romaji', !showRomaji);
+      romajiBtn.textContent = showRomaji ? '拼音：開' : '拼音：關';
+      romajiBtn.classList.toggle('active', showRomaji);
+    });
+  }
+
+  if (speedBtn) {
+    speedBtn.addEventListener('click', () => {
+      slowMode = !slowMode;
+      speedBtn.textContent = slowMode ? '🐢 慢速' : '⚡ 標準';
+      speedBtn.classList.toggle('active', slowMode);
+    });
+  }
+
+  if (autoBtn) {
+    autoBtn.classList.add('active');
+    autoBtn.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      autoBtn.textContent = autoPlay ? '自動唸：開' : '自動唸：關';
+      autoBtn.classList.toggle('active', autoPlay);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (current < totalPages - 1) goTo(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (current > 0) goTo(current - 1);
+    } else if (e.key === ' ' && current < items.length) {
+      e.preventDefault();
+      playWordAndSentence(items[current]);
+    } else if ((e.key === 'r' || e.key === 'R') && romajiBtn) {
+      e.preventDefault();
+      romajiBtn.click();
+    }
+  });
+
+  goTo(0);
+})();

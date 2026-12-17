@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 05：各行各業（いろいろな仕事）｜輕鬆學日語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="jp">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學日語</a>
+      <span class="lc-unit-title">👩‍⚕️ 圖卡 05：各行各業（いろいろな仕事）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "jp",
+  "unitId": "jp_card_05_jobs",
+  "title": "各行各業（いろいろな仕事）",
+  "items": [
+    {
+      "slug": "doctor",
+      "word": "医者",
+      "reading": "いしゃ",
+      "romaji": "isha",
+      "sent": "お医者さんは親切にみんなの健康を守ります。",
+      "sentReading": "おいしゃさんはしんせつにみんなのけんこうをまもります。",
+      "sentRomaji": "Oisha-san wa shinsetsu ni minna no kenkou o mamorimasu.",
+      "zhWord": "醫生",
+      "zhSent": "醫生親切地守護大家的健康。",
+      "img": "../../Taiwanese/images/jobs/doctor.jpg",
+      "wordAudio": "../audio/cards/jobs/doctor_word.mp3",
+      "sentAudio": "../audio/cards/jobs/doctor_sent.mp3"
+    },
+    {
+      "slug": "nurse",
+      "word": "看護師",
+      "reading": "かんごし",
+      "romaji": "kangoshi",
+      "sent": "看護師さんは優しく患者さんをケアします。",
+      "sentReading": "かんごしさんはやさしくかんじゃさんをけあします。",
+      "sentRomaji": "Kangoshi-san wa yasashiku kanja-san o kea shimasu.",
+      "zhWord": "護士",
+      "zhSent": "護士溫柔細心地照顧病人。",
+      "img": "../../Taiwanese/images/jobs/nurse.jpg",
+      "wordAudio": "../audio/cards/jobs/nurse_word.mp3",
+      "sentAudio": "../audio/cards/jobs/nurse_sent.mp3"
+    },
+    {
+      "slug": "teacher",
+      "word": "先生",
+      "reading": "せんせい",
+      "romaji": "sensei",
+      "sent": "先生は毎日楽しく教えてくれます。",
+      "sentReading": "せんせいはまいにちたのしくおしえてくれます。",
+      "sentRomaji": "Sensei wa mainichi tanoshiku oshiete kuremasu.",
+      "zhWord": "老師",
+      "zhSent": "老師用心教導每一位學生。",
+      "img": "../../Taiwanese/images/jobs/teacher.jpg",
+      "wordAudio": "../audio/cards/jobs/teacher_word.mp3",
+      "sentAudio": "../audio/cards/jobs/teacher_sent.mp3"
+    },
+    {
+      "slug": "police",
+      "word": "警察官",
+      "reading": "けいさつかん",
+      "romaji": "keisatsukan",
+      "sent": "警察官は街の安全を守ってくれます。",
+      "sentReading": "けいさつかんはまちのあんぜんをまもってくれます。",
+      "sentRomaji": "Keisatsukan wa machi no anzen o mamotte kuremasu.",
+      "zhWord": "警察",
+      "zhSent": "警察維護大家的交通安全。",
+      "img": "../../Taiwanese/images/jobs/police.jpg",
+      "wordAudio": "../audio/cards/jobs/police_word.mp3",
+      "sentAudio": "../audio/cards/jobs/police_sent.mp3"
+    },
+    {
+      "slug": "chef",
+      "word": "シェフ",
+      "reading": "しぇふ",
+      "romaji": "shefu",
+      "sent": "シェフは美味しくて幸せな料理を作ります。",
+      "sentReading": "しぇふはおいしくてしあわせなりょうりをつくります。",
+      "sentRomaji": "Shefu wa oishikute shiawase na ryouri o tsukurimasu.",
+      "zhWord": "廚師",
+      "zhSent": "廚師煮出滿桌幸福的料理。",
+      "img": "../../Taiwanese/images/jobs/chef.jpg",
+      "wordAudio": "../audio/cards/jobs/chef_word.mp3",
+      "sentAudio": "../audio/cards/jobs/chef_sent.mp3"
+    },
+    {
+      "slug": "driver",
+      "word": "運転手",
+      "reading": "うんてんしゅ",
+      "romaji": "untenshu",
+      "sent": "運転手さんは安全に目的地まで運びます。",
+      "sentReading": "うんてんしゅさんはあんぜんにもくてきちまではこびます。",
+      "sentRomaji": "Untenshu-san wa anzen ni mokutekichi made hakobimasu.",
+      "zhWord": "司機",
+      "zhSent": "司機平穩地載大家到達目的地。",
+      "img": "../../Taiwanese/images/jobs/driver.jpg",
+      "wordAudio": "../audio/cards/jobs/driver_word.mp3",
+      "sentAudio": "../audio/cards/jobs/driver_sent.mp3"
+    },
+    {
+      "slug": "farmer",
+      "word": "農家",
+      "reading": "のうか",
+      "romaji": "nouka",
+      "sent": "農家さんが美味しい野菜を育ててくれます。",
+      "sentReading": "のうかさんがおいしいやさいをそだててくれます。",
+      "sentRomaji": "Nouka-san ga oishii yasai o sodatete kuremasu.",
+      "zhWord": "農夫",
+      "zhSent": "感謝農夫種出香甜的蔬果。",
+      "img": "../../Taiwanese/images/jobs/farmer.jpg",
+      "wordAudio": "../audio/cards/jobs/farmer_word.mp3",
+      "sentAudio": "../audio/cards/jobs/farmer_sent.mp3"
+    },
+    {
+      "slug": "postman",
+      "word": "郵便配達員",
+      "reading": "ゆうびんはいたついん",
+      "romaji": "yuubin haitatsuin",
+      "sent": "郵便配達員さんは毎日手紙を届けてくれます。",
+      "sentReading": "ゆうびんはいたついんさんはまいにちてがみをとどけてくれます。",
+      "sentRomaji": "Yuubin haitatsuin-san wa mainichi tegami o todokete kuremasu.",
+      "zhWord": "郵差",
+      "zhSent": "郵差每天準時送來信件與包裹。",
+      "img": "../../Taiwanese/images/jobs/postman.jpg",
+      "wordAudio": "../audio/cards/jobs/postman_word.mp3",
+      "sentAudio": "../audio/cards/jobs/postman_sent.mp3"
+    },
+    {
+      "slug": "barber",
+      "word": "美容師",
+      "reading": "びようし",
+      "romaji": "biyoushi",
+      "sent": "美容師さんが素敵な髪型にしてくれました。",
+      "sentReading": "びようしさんがすてきなかみがたにしてくれました。",
+      "sentRomaji": "Biyoushi-san ga suteki na kamigata ni shite kuremashita.",
+      "zhWord": "理髮師",
+      "zhSent": "理髮師幫我剪了清爽的新髮型。",
+      "img": "../../Taiwanese/images/jobs/barber.jpg",
+      "wordAudio": "../audio/cards/jobs/barber_word.mp3",
+      "sentAudio": "../audio/cards/jobs/barber_sent.mp3"
+    },
+    {
+      "slug": "firefighter",
+      "word": "消防士",
+      "reading": "しょうぼうし",
+      "romaji": "shouboushi",
+      "sent": "勇敢な消防士さんはみんなを助けてくれます。",
+      "sentReading": "ゆうかんなしょうぼうしさんはみんなをたすけてくれます。",
+      "sentRomaji": "Yuukan na shouboushi-san wa minna o tasukete kuremasu.",
+      "zhWord": "消防員",
+      "zhSent": "勇敢的消防員保護大家的家園。",
+      "img": "../../Taiwanese/images/jobs/firefighter.jpg",
+      "wordAudio": "../audio/cards/jobs/firefighter_word.mp3",
+      "sentAudio": "../audio/cards/jobs/firefighter_sent.mp3"
+    },
+    {
+      "slug": "boss",
+      "word": "店主",
+      "reading": "てんしゅ",
+      "romaji": "tenshu",
+      "sent": "果物屋さんの店主はいつも笑顔で親切です。",
+      "sentReading": "くだものやさんのてんしゅはいつもえがおでしんせつです。",
+      "sentRomaji": "Kudamonoya-san no tenshu wa itsumo egao de shinsetsu desu.",
+      "zhWord": "老闆",
+      "zhSent": "水果攤老闆總是笑臉迎人。",
+      "img": "../../Taiwanese/images/jobs/boss.jpg",
+      "wordAudio": "../audio/cards/jobs/boss_word.mp3",
+      "sentAudio": "../audio/cards/jobs/boss_sent.mp3"
+    },
+    {
+      "slug": "engineer",
+      "word": "エンジニア",
+      "reading": "えんじにあ",
+      "romaji": "enjinia",
+      "sent": "エンジニアは便利な技術を生み出します。",
+      "sentReading": "えんじにあはべんりなぎじゅつをうみだします。",
+      "sentRomaji": "Enjinia wa benri na gijutsu o umidashimasu.",
+      "zhWord": "工程師",
+      "zhSent": "工程師設計出好用的科技產品。",
+      "img": "../../Taiwanese/images/jobs/engineer.jpg",
+      "wordAudio": "../audio/cards/jobs/engineer_word.mp3",
+      "sentAudio": "../audio/cards/jobs/engineer_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

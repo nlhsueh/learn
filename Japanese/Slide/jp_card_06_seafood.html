@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 06：各式海鮮（おいしい海鮮料理）｜輕鬆學日語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="jp">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學日語</a>
+      <span class="lc-unit-title">🦐 圖卡 06：各式海鮮（おいしい海鮮料理）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "jp",
+  "unitId": "jp_card_06_seafood",
+  "title": "各式海鮮（おいしい海鮮料理）",
+  "items": [
+    {
+      "slug": "shrimp",
+      "word": "えび",
+      "reading": "",
+      "romaji": "ebi",
+      "sent": "このゆでえびはプリプリで甘いです。",
+      "sentReading": "このゆでえびはぷりぷりであまいです。",
+      "sentRomaji": "Kono yude-ebi wa puripuri de amai desu.",
+      "zhWord": "蝦子",
+      "zhSent": "這盤川燙白蝦鮮甜彈牙。",
+      "img": "../../Taiwanese/images/seafood/shrimp.jpg",
+      "wordAudio": "../audio/cards/seafood/shrimp_word.mp3",
+      "sentAudio": "../audio/cards/seafood/shrimp_sent.mp3"
+    },
+    {
+      "slug": "crab",
+      "word": "かに",
+      "reading": "",
+      "romaji": "kani",
+      "sent": "蒸しガニは身がぎっしりで美味しいです。",
+      "sentReading": "むしがにはみがぎっしりでおいしいです。",
+      "sentRomaji": "Mushigani wa mi ga gisshiri de oishii desu.",
+      "zhWord": "螃蟹",
+      "zhSent": "清蒸紅蟳肉質飽滿真美味。",
+      "img": "../../Taiwanese/images/seafood/crab.jpg",
+      "wordAudio": "../audio/cards/seafood/crab_word.mp3",
+      "sentAudio": "../audio/cards/seafood/crab_sent.mp3"
+    },
+    {
+      "slug": "clam",
+      "word": "はまぐり",
+      "reading": "",
+      "romaji": "hamaguri",
+      "sent": "生姜入りの貝スープは体が温まります。",
+      "sentReading": "しょうがいりのかいすーぷはからだがあたたまります。",
+      "sentRomaji": "Shouga-iri no kai suupu wa karada ga atatamarimasu.",
+      "zhWord": "蛤蜊",
+      "zhSent": "薑絲蛤蜊湯清甜暖胃。",
+      "img": "../../Taiwanese/images/seafood/clam.jpg",
+      "wordAudio": "../audio/cards/seafood/clam_word.mp3",
+      "sentAudio": "../audio/cards/seafood/clam_sent.mp3"
+    },
+    {
+      "slug": "oyster",
+      "word": "かき",
+      "reading": "",
+      "romaji": "kaki",
+      "sent": "できたての牡蠣オムレツは香ばしくて最高です。",
+      "sentReading": "できたてのかきおむれつはこうばしくてさいこうです。",
+      "sentRomaji": "Dekitate no kaki omuretsu wa koubashikute saikou desu.",
+      "zhWord": "蚵仔",
+      "zhSent": "剛煎好的蚵仔煎香脆好吃。",
+      "img": "../../Taiwanese/images/seafood/oyster.jpg",
+      "wordAudio": "../audio/cards/seafood/oyster_word.mp3",
+      "sentAudio": "../audio/cards/seafood/oyster_sent.mp3"
+    },
+    {
+      "slug": "squid",
+      "word": "いか",
+      "reading": "",
+      "romaji": "ika",
+      "sent": "新鮮ないかはコリコリして甘みがあります。",
+      "sentReading": "しんせんないかはこりこりしてあまみがあります。",
+      "sentRomaji": "Shinsen na ika wa korikori shite amami ga arimasu.",
+      "zhWord": "透抽",
+      "zhSent": "川燙透抽清脆又鮮甜。",
+      "img": "../../Taiwanese/images/seafood/squid.jpg",
+      "wordAudio": "../audio/cards/seafood/squid_word.mp3",
+      "sentAudio": "../audio/cards/seafood/squid_sent.mp3"
+    },
+    {
+      "slug": "salmon",
+      "word": "サーモン",
+      "reading": "さーもん",
+      "romaji": "saamon",
+      "sent": "焼いたサーモンは外がカリッと中はふんわりです。",
+      "sentReading": "やいたさーもんはそとがかりっとなかはふんわりです。",
+      "sentRomaji": "Yaita saamon wa soto ga karitto naka wa funwari desu.",
+      "zhWord": "鮭魚",
+      "zhSent": "香煎鮭魚外酥內嫩營養滿分。",
+      "img": "../../Taiwanese/images/seafood/salmon.jpg",
+      "wordAudio": "../audio/cards/seafood/salmon_word.mp3",
+      "sentAudio": "../audio/cards/seafood/salmon_sent.mp3"
+    },
+    {
+      "slug": "milkfish",
+      "word": "サバヒー",
+      "reading": "さばひー",
+      "romaji": "sabahii",
+      "sent": "台南のサバヒーお粥は忘れられない味です。",
+      "sentReading": "たいなんのさばひーおかゆはわすれられないあじです。",
+      "sentRomaji": "Tainan no sabahii okayu wa wasurerarenai aji desu.",
+      "zhWord": "虱目魚",
+      "zhSent": "台南虱目魚肚粥是人間美味。",
+      "img": "../../Taiwanese/images/seafood/milkfish.jpg",
+      "wordAudio": "../audio/cards/seafood/milkfish_word.mp3",
+      "sentAudio": "../audio/cards/seafood/milkfish_sent.mp3"
+    },
+    {
+      "slug": "tilapia",
+      "word": "ティラピア",
+      "reading": "てぃらぴあ",
+      "romaji": "tirapia",
+      "sent": "甘辛い煮魚は白いご飯によく合います。",
+      "sentReading": "あまからいにざかなはしろいごはんによくあいます。",
+      "sentRomaji": "Amakarai nizakana wa shiroi gohan ni yoku aimasu.",
+      "zhWord": "吳郭魚",
+      "zhSent": "紅燒吳郭魚配白飯最對味。",
+      "img": "../../Taiwanese/images/seafood/tilapia.jpg",
+      "wordAudio": "../audio/cards/seafood/tilapia_word.mp3",
+      "sentAudio": "../audio/cards/seafood/tilapia_sent.mp3"
+    },
+    {
+      "slug": "scallop",
+      "word": "ほたて",
+      "reading": "",
+      "romaji": "hotate",
+      "sent": "大きなほたてのソテーはジューシーで甘いです。",
+      "sentReading": "おおきなほたてのそてーはじゅーしーであまいです。",
+      "sentRomaji": "Ookina hotate no sotee wa juushii de amai desu.",
+      "zhWord": "干貝",
+      "zhSent": "香煎大干貝鮮嫩多汁。",
+      "img": "../../Taiwanese/images/seafood/scallop.jpg",
+      "wordAudio": "../audio/cards/seafood/scallop_word.mp3",
+      "sentAudio": "../audio/cards/seafood/scallop_sent.mp3"
+    },
+    {
+      "slug": "lobster",
+      "word": "ロブスター",
+      "reading": "ろぶすたー",
+      "romaji": "robusutaa",
+      "sent": "お祝いの席のロブスターはとても豪華です。",
+      "sentReading": "おいわいのせきのろぶすたーはとてもごうかです。",
+      "sentRomaji": "Oiwai no seki no robusutaa wa totemo gouka desu.",
+      "zhWord": "龍蝦",
+      "zhSent": "喜慶辦桌的大龍蝦好澎湃。",
+      "img": "../../Taiwanese/images/seafood/lobster.jpg",
+      "wordAudio": "../audio/cards/seafood/lobster_word.mp3",
+      "sentAudio": "../audio/cards/seafood/lobster_sent.mp3"
+    },
+    {
+      "slug": "eel",
+      "word": "うなぎ",
+      "reading": "",
+      "romaji": "unagi",
+      "sent": "香ばしいうな丼を食べると元気が出ます。",
+      "sentReading": "こうばしいうなどんをたべるとげんきがでます。",
+      "sentRomaji": "Koubashii unadon o taberu to genki ga demasu.",
+      "zhWord": "鰻魚",
+      "zhSent": "香噴噴的烤鰻魚飯真補元氣。",
+      "img": "../../Taiwanese/images/seafood/eel.jpg",
+      "wordAudio": "../audio/cards/seafood/eel_word.mp3",
+      "sentAudio": "../audio/cards/seafood/eel_sent.mp3"
+    },
+    {
+      "slug": "kelp",
+      "word": "昆布",
+      "reading": "こんぶ",
+      "romaji": "konbu",
+      "sent": "昆布と豚スペアリブのスープは体に優しいです。",
+      "sentReading": "こんぶとぶたすぺありぶのすーぷはからだにやさしいです。",
+      "sentRomaji": "Konbu to buta supearibu no suupu wa karada ni yasashii desu.",
+      "zhWord": "海帶",
+      "zhSent": "海帶排骨湯清爽又健康。",
+      "img": "../../Taiwanese/images/seafood/kelp.jpg",
+      "wordAudio": "../audio/cards/seafood/kelp_word.mp3",
+      "sentAudio": "../audio/cards/seafood/kelp_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>
