@@ -81,6 +81,16 @@ html, body {
 }
 .lc-chip-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--border); }
 .lc-chip-btn.active { background: #fef08a; }
+.lc-unit-auto-btn {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+.lc-unit-auto-btn.is-playing {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--border);
+  box-shadow: 0 0 0 4px var(--accent-glow), 2px 2px 0 var(--border);
+}
 
 .lc-unit-title {
   font-size: 1.18rem;

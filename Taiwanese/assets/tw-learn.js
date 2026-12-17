@@ -67,12 +67,14 @@
 
   let activeAudio = null;
   let seqTimer = null;
+  let nextCardTimer = null;
   let speakAutoTimer = null;
   let speakAnsTimer = null;
   let playToken = 0;
 
   let showZhuyin = localStorage.getItem('tw_show_zhuyin') !== '0';
   let autoPlay = localStorage.getItem('tw_auto_play') !== '0';
+  let unitAutoPlay = false; // 單元自動播放（預設關閉）
   let slowZh = localStorage.getItem('tw_slow_zh') === '1';
 
   const stage = document.getElementById('twStage');
@@ -122,6 +124,27 @@
     autoBtn.parentElement.insertBefore(slowBtn, autoBtn);
   }
 
+  // Inject Unit Auto-Play button (default OFF; plays from page 1 to last card)
+  let unitAutoBtn = document.getElementById('twUnitAutoBtn');
+  if (!unitAutoBtn && autoBtn && autoBtn.parentElement) {
+    unitAutoBtn = document.createElement('button');
+    unitAutoBtn.type = 'button';
+    unitAutoBtn.className = 'tw-chip-btn tw-unit-auto-btn';
+    unitAutoBtn.id = 'twUnitAutoBtn';
+    unitAutoBtn.textContent = '▶ 自動播放';
+    unitAutoBtn.title = '從第 1 頁自動連續播放至最後一頁（預設關閉）';
+    autoBtn.parentElement.insertBefore(unitAutoBtn, autoBtn.nextSibling);
+  }
+
+  function setUnitAutoPlay(on) {
+    unitAutoPlay = !!on;
+    if (unitAutoBtn) {
+      unitAutoBtn.textContent = unitAutoPlay ? '⏹ 停止播放' : '▶ 自動播放';
+      unitAutoBtn.classList.toggle('is-playing', unitAutoPlay);
+      unitAutoBtn.setAttribute('aria-pressed', unitAutoPlay ? 'true' : 'false');
+    }
+  }
+
   function syncPrefsUI() {
     document.body.classList.toggle('hide-zhuyin', !showZhuyin);
     if (zhuyinBtn) {
@@ -163,6 +186,17 @@
       syncPrefsUI();
     });
   }
+  if (unitAutoBtn) {
+    unitAutoBtn.addEventListener('click', () => {
+      if (unitAutoPlay) {
+        setUnitAutoPlay(false);
+        stopAudio();
+      } else {
+        setUnitAutoPlay(true);
+        goTo(0, { keepUnitAutoPlay: true });
+      }
+    });
+  }
 
   function clearHighlights() {
     document.querySelectorAll('.is-speaking, .is-waiting').forEach((el) => {
@@ -175,6 +209,7 @@
   function stopAudio() {
     playToken++;
     if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
+    if (nextCardTimer) { clearTimeout(nextCardTimer); nextCardTimer = null; }
     if (speakAutoTimer) { clearTimeout(speakAutoTimer); speakAutoTimer = null; }
     if (speakAnsTimer) { clearTimeout(speakAnsTimer); speakAnsTimer = null; }
     if (activeAudio) {
@@ -268,7 +303,7 @@
   }
 
   // Click Left Photo: Full 4-step sequence -> 中文詞 -> 中文造句 -> 台語詞 -> 台語造句
-  function playFullSequence(item) {
+  function playFullSequence(item, onComplete) {
     stopAudio();
     const myToken = playToken;
     const photoPane = document.getElementById('twPhotoPane');
@@ -310,7 +345,11 @@
             playClip(item.twAudio, item.twWord, TW_DEFAULT_RATE, () => {
               if (myToken !== playToken) return;
               if (cmpBtn) cmpBtn.classList.remove('is-speaking');
-              if (!item.twSentAudio) { clearHighlights(); return; }
+              if (!item.twSentAudio) {
+                clearHighlights();
+                if (typeof onComplete === 'function') onComplete();
+                return;
+              }
 
               // Step 4: Taiwanese sentence (normal/brisk)
               seqTimer = setTimeout(() => {
@@ -321,6 +360,7 @@
                 playClip(item.twSentAudio, item.twSent, TW_DEFAULT_RATE, () => {
                   if (myToken !== playToken) return;
                   clearHighlights();
+                  if (typeof onComplete === 'function') onComplete();
                 });
               }, 650);
             });
@@ -778,7 +818,27 @@
     document.getElementById('twBtnZh').addEventListener('click', () => playChineseOnly(item));
     document.getElementById('twBtnTw').addEventListener('click', () => playTaiwaneseOnly(item));
 
-    if (autoPlay) {
+    if (unitAutoPlay) {
+      const myToken = playToken;
+      seqTimer = setTimeout(() => {
+        if (!unitAutoPlay || myToken !== playToken || current !== idx) return;
+        playFullSequence(item, () => {
+          if (!unitAutoPlay || current !== idx) return;
+          const statusEl = document.getElementById('twSentStatus');
+          if (idx < items.length - 1) {
+            if (statusEl) statusEl.textContent = `⏭️ 即將自動前往第 ${idx + 2} / ${items.length} 頁…`;
+            nextCardTimer = setTimeout(() => {
+              if (unitAutoPlay && current === idx) {
+                goTo(idx + 1, { keepUnitAutoPlay: true });
+              }
+            }, 1200);
+          } else {
+            setUnitAutoPlay(false);
+            if (statusEl) statusEl.textContent = `✅ 本單元 ${items.length} 頁已自動播放完成！`;
+          }
+        });
+      }, 600);
+    } else if (autoPlay) {
       const myToken = playToken;
       seqTimer = setTimeout(() => {
         if (myToken !== playToken) return;
@@ -787,9 +847,12 @@
     }
   }
 
-  function goTo(idx) {
+  function goTo(idx, opts) {
     if (idx < 0) idx = 0;
     if (idx >= totalPages) idx = totalPages - 1;
+    if (!(opts && opts.keepUnitAutoPlay) && unitAutoPlay) {
+      setUnitAutoPlay(false);
+    }
     current = idx;
     syncLangSwitchLinks(current);
     renderSlide(current);

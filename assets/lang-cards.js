@@ -60,11 +60,13 @@
 
   let current = 0;
   let autoPlay = true;
+  let unitAutoPlay = false; // 單元自動播放（預設關閉）
   let slowMode = false;
   let showRomaji = true;
   let activeAudio = null;
   let seqTimer = null;
   let autoTimer = null;
+  let nextCardTimer = null;
   let speakTimer = null;
   let playToken = 0;
 
@@ -85,6 +87,34 @@
   const romajiBtn = document.getElementById('lcRomajiBtn');
   const speedBtn = document.getElementById('lcSpeedBtn');
   const autoBtn = document.getElementById('lcAutoBtn');
+
+  // Inject Unit Auto-Play button (default OFF; plays from page 1 to last card)
+  let unitAutoBtn = null;
+  const topRight = document.querySelector('.lc-top-right');
+  if (topRight) {
+    unitAutoBtn = document.createElement('button');
+    unitAutoBtn.type = 'button';
+    unitAutoBtn.id = 'lcUnitAutoBtn';
+    unitAutoBtn.className = 'lc-chip-btn lc-unit-auto-btn';
+    unitAutoBtn.textContent = '▶ 自動播放';
+    unitAutoBtn.title = '從第 1 頁自動連續播放至最後一頁（預設關閉）';
+    if (autoBtn && autoBtn.parentNode === topRight) {
+      topRight.insertBefore(unitAutoBtn, autoBtn.nextSibling);
+    } else if (counterEl && counterEl.parentNode === topRight) {
+      topRight.insertBefore(unitAutoBtn, counterEl);
+    } else {
+      topRight.appendChild(unitAutoBtn);
+    }
+  }
+
+  function setUnitAutoPlay(on) {
+    unitAutoPlay = !!on;
+    if (unitAutoBtn) {
+      unitAutoBtn.textContent = unitAutoPlay ? '⏹ 停止播放' : '▶ 自動播放';
+      unitAutoBtn.classList.toggle('is-playing', unitAutoPlay);
+      unitAutoBtn.setAttribute('aria-pressed', unitAutoPlay ? 'true' : 'false');
+    }
+  }
 
   // Desktop/tablet quick-switch buttons to the other two languages' matching topic
   const topicSuffix = unitId.replace(/^(jp|kr)_card_/, ''); // e.g. '01_food'
@@ -151,6 +181,7 @@
     playToken++;
     if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
     if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    if (nextCardTimer) { clearTimeout(nextCardTimer); nextCardTimer = null; }
     if (speakTimer) { clearInterval(speakTimer); speakTimer = null; }
     if (activeAudio) {
       try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
@@ -211,7 +242,7 @@
     return slowMode ? 0.58 : 0.76;
   }
 
-  function playWordAndSentence(item) {
+  function playWordAndSentence(item, onComplete) {
     stopAllTimersAndAudio();
     const myToken = playToken;
     const photoPane = document.getElementById('lcPhotoPane');
@@ -240,6 +271,7 @@
         playClip(item.sentAudio, item.sent, currentRate(), () => {
           if (myToken !== playToken) return;
           clearHighlights();
+          if (typeof onComplete === 'function') onComplete();
         });
       }, 750);
     });
@@ -334,7 +366,27 @@
     document.getElementById('lcPlayFullBtn').addEventListener('click', () => playWordAndSentence(item));
     document.getElementById('lcPlaySentBtn').addEventListener('click', () => playSentenceOnly(item));
 
-    if (autoPlay) {
+    if (unitAutoPlay) {
+      const myToken = playToken;
+      autoTimer = setTimeout(() => {
+        if (!unitAutoPlay || myToken !== playToken || current !== idx) return;
+        playWordAndSentence(item, () => {
+          if (!unitAutoPlay || current !== idx) return;
+          const statusEl = document.getElementById('lcSentStatus');
+          if (idx < items.length - 1) {
+            if (statusEl) statusEl.textContent = `⏭️ 即將自動前往第 ${idx + 2} / ${items.length} 頁…`;
+            nextCardTimer = setTimeout(() => {
+              if (unitAutoPlay && current === idx) {
+                goTo(idx + 1, { keepUnitAutoPlay: true });
+              }
+            }, 1100);
+          } else {
+            setUnitAutoPlay(false);
+            if (statusEl) statusEl.textContent = `✅ 本單元 ${items.length} 頁已自動播放完成！`;
+          }
+        });
+      }, 500);
+    } else if (autoPlay) {
       const myToken = playToken;
       autoTimer = setTimeout(() => {
         if (myToken === playToken && current === idx) {
@@ -547,8 +599,11 @@
     }, 1000);
   }
 
-  function goTo(idx) {
+  function goTo(idx, opts) {
     const clamped = Math.max(0, Math.min(totalPages - 1, idx));
+    if (!(opts && opts.keepUnitAutoPlay) && unitAutoPlay) {
+      setUnitAutoPlay(false);
+    }
     if (typeof closeExplainModal === 'function') closeExplainModal();
     stopAllTimersAndAudio();
     current = clamped;
@@ -625,6 +680,18 @@
     });
   }
 
+  if (unitAutoBtn) {
+    unitAutoBtn.addEventListener('click', () => {
+      if (unitAutoPlay) {
+        setUnitAutoPlay(false);
+        stopAllTimersAndAudio();
+      } else {
+        setUnitAutoPlay(true);
+        goTo(0, { keepUnitAutoPlay: true });
+      }
+    });
+  }
+
   // Sentence Explanation Modal
   const expBackdrop = document.createElement('div');
   expBackdrop.className = 'lc-exp-backdrop';
@@ -681,6 +748,10 @@
 
   function openExplainModal(item) {
     if (!item) return;
+    if (unitAutoPlay) {
+      setUnitAutoPlay(false);
+      stopAllTimersAndAudio();
+    }
     modalItem = item;
     expSentEl.textContent = item.sent || '';
     if (item.sentReading) {
