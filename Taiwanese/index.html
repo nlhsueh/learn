@@ -117,15 +117,31 @@
       border-color: #a8a29e;
     }
     .topic-title {
-      margin: 8px 0 6px;
+      margin: 8px 0 10px;
       font-size: 1.75rem;
       font-weight: 900;
     }
-    .topic-desc {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--muted);
+    .topic-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 2.5px solid var(--ink);
+      background: #f5f0e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .topic-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .topic-thumb.soon-thumb {
+      background: #e7e5e4;
+      border-style: dashed;
+      font-size: 4rem;
     }
     .start-btn {
       display: block;
@@ -175,81 +191,81 @@
   <main class="grid">
     <article class="topic-card" data-tw-unit="tw00_daily_phrases">
       <div>
-        <span class="topic-badge">🌟 入門 01 · 12 句生活高頻短句＋跟讀</span>
+        <span class="topic-badge">🌟 入門 01</span>
         <h2 class="topic-title">🗣️ 日常短句開口說</h2>
-        <p class="topic-desc">最容易開口的 4～6 字生活短句：吃飽了沒、很好吃、我要這個、多少錢、謝謝你、不客氣、不好意思、說慢一點、今天好熱、小心慢走、頭有點暈、早點休息。</p>
+        <div class="topic-thumb"><img src="./images/daily_phrases/eat_yet.jpg" alt="日常短句開口說" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw00_daily_phrases.html">▶ 開始學「日常短句開口說」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw00b_life_signs">
       <div>
-        <span class="topic-badge">🌟 入門 02 · 12 個生活招牌看圖認字</span>
+        <span class="topic-badge">🌟 入門 02</span>
         <h2 class="topic-title">👀 生活看圖認字</h2>
-        <p class="topic-desc">不靠注音、直接看招牌記字形！出門看病、逛街、看電視最常見的 12 組關鍵字：男／女、入口、出口、推／拉、掛號、藥局、飯後、早／晚、開／關、危險、免費、台灣。</p>
+        <div class="topic-thumb"><img src="./images/life_signs/restroom.jpg" alt="生活看圖認字" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw00b_life_signs.html">▶ 開始學「生活看圖認字」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw01_food">
       <div>
-        <span class="topic-badge">✅ 單元 01 · 12 張大圖有聲卡＋小複習</span>
+        <span class="topic-badge">✅ 單元 01</span>
         <h2 class="topic-title">🍚 日常食物</h2>
-        <p class="topic-desc">每天吃飯一定會遇到的 12 個常見食物：白飯、麵條、雞蛋、青菜、魚肉、豬肉、熱湯、蘋果、香蕉、西瓜、茶、開水。</p>
+        <div class="topic-thumb"><img src="./images/food/rice.jpg" alt="日常食物" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw01_food.html">▶ 開始學「日常食物」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw02_stocks">
       <div>
-        <span class="topic-badge">✅ 單元 02 · 12 張台灣龍頭股＋小複習</span>
+        <span class="topic-badge">✅ 單元 02</span>
         <h2 class="topic-title">📈 台灣股票與理財</h2>
-        <p class="topic-desc">電視財經新聞每天都看得到的台灣代表公司：台積電、鴻海、聯發科、中華電、長榮、台塑、中鋼、統一、國泰金、富邦金，以及漲停、配息。</p>
+        <div class="topic-thumb"><img src="./images/stocks/tsmc.jpg" alt="台灣股票與理財" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw02_stocks.html">▶ 開始學「台灣股票與理財」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw03_home">
       <div>
-        <span class="topic-badge">✅ 單元 03 · 12 張溫馨居家卡＋小複習</span>
+        <span class="topic-badge">✅ 單元 03</span>
         <h2 class="topic-title">🪑 家中物品</h2>
-        <p class="topic-desc">溫暖快樂的居家生活字詞：電視、手機、眼鏡、冷氣、電風扇、冰箱、沙發、枕頭、鑰匙、雨傘、時鐘、盆栽。</p>
+        <div class="topic-thumb"><img src="./images/home/tv.jpg" alt="家中物品" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw03_home.html">▶ 開始學「家中物品」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw04_places">
       <div>
-        <span class="topic-badge">✅ 單元 04 · 12 張名勝特產卡＋雙測驗</span>
+        <span class="topic-badge">✅ 單元 04</span>
         <h2 class="topic-title">🗺️ 台灣地名與世界國家</h2>
-        <p class="topic-desc">遊覽台灣名勝特產與世界各國：台中、高雄、新竹、台南、岡山、台北、花蓮、日本、韓國、美國、法國、台灣。</p>
+        <div class="topic-thumb"><img src="./images/places/taichung.jpg" alt="台灣地名與世界國家" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw04_places.html">▶ 開始學「地名與國家」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw05_jobs">
       <div>
-        <span class="topic-badge">✅ 單元 05 · 12 張職業大圖卡＋雙測驗</span>
+        <span class="topic-badge">✅ 單元 05</span>
         <h2 class="topic-title">👷 各行各業</h2>
-        <p class="topic-desc">生活中常遇到、令人感謝的職業：醫生、護士、老師、警察、廚師、司機、農夫、郵差、理髮師、消防員、老闆、工程師。</p>
+        <div class="topic-thumb"><img src="./images/jobs/doctor.jpg" alt="各行各業" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw05_jobs.html">▶ 開始學「各行各業」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw06_seafood">
       <div>
-        <span class="topic-badge">✅ 單元 06 · 12 張鮮美海鮮卡＋雙測驗</span>
+        <span class="topic-badge">✅ 單元 06</span>
         <h2 class="topic-title">🦐 各式海鮮</h2>
-        <p class="topic-desc">台灣菜市場與辦桌最愛的海味：蝦子、螃蟹、蛤蜊、蚵仔、透抽、鮭魚、虱目魚、吳郭魚、干貝、龍蝦、鰻魚、海帶。</p>
+        <div class="topic-thumb"><img src="./images/seafood/shrimp.jpg" alt="各式海鮮" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw06_seafood.html">▶ 開始學「各式海鮮」</a>
     </article>
 
     <article class="topic-card" data-tw-unit="tw07_time">
       <div>
-        <span class="topic-badge">✅ 單元 07 · 12 張時間大圖卡＋雙測驗</span>
+        <span class="topic-badge">✅ 單元 07</span>
         <h2 class="topic-title">⏰ 日常時間用語</h2>
-        <p class="topic-desc">每天約時間、聊天必用的生活用語：今天、明天、昨天、早上、中午、晚上、星期、週末、一個月、一年、現在、每天。</p>
+        <div class="topic-thumb"><img src="./images/time/today.jpg" alt="日常時間用語" loading="lazy"></div>
       </div>
       <a class="start-btn" href="./Slide/tw07_time.html">▶ 開始學「日常時間用語」</a>
     </article>
@@ -258,7 +274,7 @@
       <div>
         <span class="topic-badge">🛠️ 單元 08 · 籌備中</span>
         <h2 class="topic-title">🏥 看醫生與身體</h2>
-        <p class="topic-desc">看診與保健實用字詞：掛號、藥袋、血壓、頭暈、感冒、回診、多休息、記得吃藥。</p>
+        <div class="topic-thumb soon-thumb" aria-hidden="true">🏥</div>
       </div>
       <span class="start-btn disabled">即將推出</span>
     </article>
