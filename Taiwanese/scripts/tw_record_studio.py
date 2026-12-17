@@ -53,6 +53,23 @@ UNITS = {
             {"slug": "dividend", "zhWord": "配息", "zhSent": "長期存好股票，每年都可以安心領配息。", "twWord": "配息", "tailo": "phuè-sik", "twSent": "長期囥好股票，逐年攏會當安心領配息。", "twSentTailo": "Tn̂g-kî khǹg hó kóo-phiò, ta̍k-nî lóng ē-tàng an-sim niá phuè-sik."},
         ],
     },
+    "home": {
+        "title": "單元 03：家中物品",
+        "items": [
+            {"slug": "tv", "zhWord": "電視", "zhSent": "全家一起看電視，笑得好開心。", "twWord": "電視", "tailo": "tiān-sī", "twSent": "規家伙仔做伙看電視，笑甲足歡喜。", "twSentTailo": "Kui-ke-hué-á tsò-hué khuànn tiān-sī, tshiò kah tsiok huann-hí."},
+            {"slug": "phone", "zhWord": "手機", "zhSent": "用手機跟家人視訊，心裡好溫暖。", "twWord": "手機仔", "tailo": "tshiú-ki-á", "twSent": "用手機仔參家人講話，心內足溫暖。", "twSentTailo": "Iōng tshiú-ki-á tsham ke-lâng kóng-uē, sim-lāi tsiok un-luán."},
+            {"slug": "glasses", "zhWord": "眼鏡", "zhSent": "戴上眼鏡看書看報，世界好清楚。", "twWord": "目鏡", "tailo": "ba̍k-kiànn", "twSent": "掛目鏡看冊看報，世界足清楚。", "twSentTailo": "Kuà ba̍k-kiànn khuànn-tsheh khuànn-pò, sè-kài tsiok tshing-tshó."},
+            {"slug": "ac", "zhWord": "冷氣", "zhSent": "夏天吹冷氣休息，真是太舒服了。", "twWord": "冷氣", "tailo": "líng-khì", "twSent": "熱天吹冷氣歇睏，實在足四序。", "twSentTailo": "Jua̍h-thinn tshue líng-khì hioh-khùn, si̍t-tsāi tsiok sù-sī."},
+            {"slug": "fan", "zhWord": "電風扇", "zhSent": "開著電風扇吹微風，心情真輕鬆。", "twWord": "電風", "tailo": "tiān-hong", "twSent": "開電風吹涼風，心情足輕鬆。", "twSentTailo": "Khui tiān-hong tshue liâng-hong, sim-tsîng tsiok khin-sang."},
+            {"slug": "fridge", "zhWord": "冰箱", "zhSent": "打開冰箱滿滿的水果，生活真幸福。", "twWord": "冰箱", "tailo": "ping-siunn", "twSent": "拍開冰箱滿滿的水果，生活足幸福。", "twSentTailo": "Phah-khui ping-siunn muá-muá ê tsuí-kó, sing-ua̍h tsiok hīng-hok."},
+            {"slug": "sofa", "zhWord": "沙發", "zhSent": "坐在軟軟的沙發上喝茶，好享受喔。", "twWord": "沙發", "tailo": "sa-huat", "twSent": "坐佇軟軟的沙發頂啉茶，足享受喔。", "twSentTailo": "Tsē tī nńg-nńg ê sa-huat tíng lim-tê, tsiok hiáng-siū ooh."},
+            {"slug": "pillow", "zhWord": "枕頭", "zhSent": "抱著乾淨的枕頭睡覺，每天都好眠。", "twWord": "枕頭", "tailo": "tsím-thâu", "twSent": "靠清氣的枕頭睏覺，逐工攏好睏。", "twSentTailo": "Khò tshing-khì ê tsím-thâu khùn-kàu, ta̍k-kang lóng hó-khùn."},
+            {"slug": "keys", "zhWord": "鑰匙", "zhSent": "帶好鑰匙出門散步，平安又快樂。", "twWord": "鎖匙", "tailo": "só-sî", "twSent": "紮好鎖匙出門散步，平安閣快樂。", "twSentTailo": "Tsah hó só-sî tshut-mn̂g sàn-pōo, pîng-an koh khuài-lo̍k."},
+            {"slug": "umbrella", "zhWord": "雨傘", "zhSent": "撐著漂亮的雨傘出門，下雨天也很開心。", "twWord": "雨傘", "tailo": "hōo-suànn", "twSent": "夯媠媠的雨傘出門，落雨天嘛足歡喜。", "twSentTailo": "Gia̍h suí-suí ê hōo-suànn tshut-mn̂g, lo̍h-hōo-thinn mā tsiok huann-hí."},
+            {"slug": "clock", "zhWord": "時鐘", "zhSent": "看著時鐘過著規律的生活，每天都充實。", "twWord": "時鐘", "tailo": "sî-tsing", "twSent": "看時鐘過規律的生活，逐工攏足充實。", "twSentTailo": "Khuànn sî-tsing kuè kui-lu̍t ê sing-ua̍h, ta̍k-kang lóng tsiok tshiong-si̍t."},
+            {"slug": "plant", "zhWord": "盆栽", "zhSent": "早上幫盆栽澆水，看到綠葉好有朝氣。", "twWord": "盆栽", "tailo": "phûn-tsai", "twSent": "透早替盆栽沃水，看著青葉足有精神。", "twSentTailo": "Thàu-tsá thè phûn-tsai ak-tsuí, khuànn-tio̍h tshenn-hio̍h tsiok ū tsing-sîn."},
+        ],
+    },
 }
 
 HTML_PAGE = """<!DOCTYPE html>
@@ -131,8 +148,8 @@ HTML_PAGE = """<!DOCTYPE html>
       <h1>🎙️ 台語一鍵錄音室</h1>
       <div class="mode-bar">
         <select class="pill" id="unitSelect"></select>
-        <button class="pill active" id="modeAll">台語單詞＋造句（24 段）</button>
-        <button class="pill" id="modeSent">只錄台語造句（12 句）</button>
+        <button class="pill" id="modeAll">台語單詞＋造句（24 段）</button>
+        <button class="pill active" id="modeSent">只錄台語造句（12 句）</button>
       </div>
     </div>
 
@@ -159,8 +176,8 @@ HTML_PAGE = """<!DOCTYPE html>
   <script>
     const UNITS = __UNITS_JSON__;
     const params = new URLSearchParams(location.search);
-    let unitKey = UNITS[params.get('unit')] ? params.get('unit') : 'stocks';
-    let mode = 'all';
+    let unitKey = UNITS[params.get('unit')] ? params.get('unit') : 'home';
+    let mode = 'sent';
     let tasks = [];
     let idx = 0;
     const savedSet = new Set();
@@ -258,7 +275,9 @@ HTML_PAGE = """<!DOCTYPE html>
         return;
       }
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
+        });
         chunks = [];
         const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
           ? 'audio/webm;codecs=opus'
@@ -275,19 +294,26 @@ HTML_PAGE = """<!DOCTYPE html>
           recordedUrl = URL.createObjectURL(recordedBlob);
           playNewBtn.disabled = false;
           saveBtn.disabled = false;
-          statusEl.textContent = '錄音完成！可按「試聽」確認，滿意就按「存檔，下一句」';
+          statusEl.textContent = '錄音完成！（存檔時會自動濾除頭尾滑鼠點擊聲）';
         };
-        mediaRecorder.start();
-        isRecording = true;
-        recStartTs = Date.now();
-        recBtn.classList.add('recording');
-        recBtn.textContent = '⏹ 停止錄音（0.0s）';
-        statusEl.textContent = '🎙️ 錄音中…請自然唸出畫面上的台語！';
-        recTimer = setInterval(() => {
-          const sec = ((Date.now() - recStartTs) / 1000).toFixed(1);
-          recBtn.textContent = `⏹ 停止錄音（${sec}s）`;
-        }, 100);
+        recBtn.disabled = true;
+        statusEl.textContent = '⏳ 避開滑鼠點擊聲…';
+        // Wait 240ms after mouse/key press before starting capture so click sound is never recorded
+        setTimeout(() => {
+          recBtn.disabled = false;
+          mediaRecorder.start();
+          isRecording = true;
+          recStartTs = Date.now();
+          recBtn.classList.add('recording');
+          recBtn.textContent = '⏹ 停止錄音（0.0s）';
+          statusEl.textContent = '🎙️ 錄音中…請自然唸出！唸完停半秒再按停止';
+          recTimer = setInterval(() => {
+            const sec = ((Date.now() - recStartTs) / 1000).toFixed(1);
+            recBtn.textContent = `⏹ 停止錄音（${sec}s）`;
+          }, 100);
+        }, 240);
       } catch (err) {
+        recBtn.disabled = false;
         statusEl.textContent = '❌ 無法存取麥克風：請允許瀏覽器使用麥克風權限。';
       }
     }
@@ -410,12 +436,24 @@ class StudioHandler(http.server.BaseHTTPRequestHandler):
         with tempfile.TemporaryDirectory() as td:
             in_file = pathlib.Path(td) / "rec.webm"
             in_file.write_bytes(raw_bytes)
+            # Probe raw duration so we can cleanly trim the last 0.18s (stop mouse-click) before silence trim
+            try:
+                raw_dur = float(subprocess.check_output(
+                    ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(in_file)],
+                    text=True,
+                ).strip())
+            except Exception:
+                raw_dur = 0.0
+            trim_end = f"atrim=end={max(0.4, raw_dur - 0.18):.2f},asetpts=PTS-STARTPTS," if raw_dur > 0.7 else ""
             af = (
-                "highpass=f=75,"
-                "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-42dB,"
+                f"{trim_end}"
+                "highpass=f=80,"
+                "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-40dB,"
                 "areverse,"
-                "silenceremove=start_periods=1:start_silence=0.10:start_threshold=-42dB,"
+                "silenceremove=start_periods=1:start_silence=0.08:start_threshold=-40dB,"
+                "afade=t=in:st=0:d=0.04,"
                 "areverse,"
+                "afade=t=in:st=0:d=0.02,"
                 "loudnorm=I=-16:TP=-1.5:LRA=11"
             )
             try:

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>單元 03：家中物品｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">🪑 單元 03：家中物品</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：關</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+      unitId: 'tw03_home',
+      title: '家中物品',
+      items: [
+        {
+          slug: 'tv',
+          zhWord: '電視',
+          zhuyin: 'ㄉㄧㄢˋ ㄕˋ',
+          twWord: '電視',
+          tailo: 'tiān-sī',
+          zhSent: '全家一起看電視，笑得好開心。',
+          twSent: '規家伙仔做伙看電視，笑甲足歡喜。',
+          img: '../images/home/tv.jpg',
+          zhWordAudio: '../audio/home/tv_zh_word.mp3',
+          zhSentAudio: '../audio/home/tv_zh_sent.mp3',
+          twAudio: '../audio/home/tv_tw.mp3',
+          twSentAudio: '../audio/home/tv_tw_sent.mp3'
+        },
+        {
+          slug: 'phone',
+          zhWord: '手機',
+          zhuyin: 'ㄕㄡˇ ㄐㄧ',
+          twWord: '手機仔',
+          tailo: 'tshiú-ki-á',
+          zhSent: '用手機跟家人視訊，心裡好溫暖。',
+          twSent: '用手機仔參家人講話，心內足溫暖。',
+          img: '../images/home/phone.jpg',
+          zhWordAudio: '../audio/home/phone_zh_word.mp3',
+          zhSentAudio: '../audio/home/phone_zh_sent.mp3',
+          twAudio: '../audio/home/phone_tw.mp3',
+          twSentAudio: '../audio/home/phone_tw_sent.mp3'
+        },
+        {
+          slug: 'glasses',
+          zhWord: '眼鏡',
+          zhuyin: 'ㄧㄢˇ ㄐㄧㄥˋ',
+          twWord: '目鏡',
+          tailo: 'ba̍k-kiànn',
+          zhSent: '戴上眼鏡看書看報，世界好清楚。',
+          twSent: '掛目鏡看冊看報，世界足清楚。',
+          img: '../images/home/glasses.jpg',
+          zhWordAudio: '../audio/home/glasses_zh_word.mp3',
+          zhSentAudio: '../audio/home/glasses_zh_sent.mp3',
+          twAudio: '../audio/home/glasses_tw.mp3',
+          twSentAudio: '../audio/home/glasses_tw_sent.mp3'
+        },
+        {
+          slug: 'ac',
+          zhWord: '冷氣',
+          zhuyin: 'ㄌㄥˇ ㄑㄧˋ',
+          twWord: '冷氣',
+          tailo: 'líng-khì',
+          zhSent: '夏天吹冷氣休息，真是太舒服了。',
+          twSent: '熱天吹冷氣歇睏，實在足四序。',
+          img: '../images/home/ac.jpg',
+          zhWordAudio: '../audio/home/ac_zh_word.mp3',
+          zhSentAudio: '../audio/home/ac_zh_sent.mp3',
+          twAudio: '../audio/home/ac_tw.mp3',
+          twSentAudio: '../audio/home/ac_tw_sent.mp3'
+        },
+        {
+          slug: 'fan',
+          zhWord: '電風扇',
+          zhuyin: 'ㄉㄧㄢˋ ㄈㄥ ㄕㄢˋ',
+          twWord: '電風',
+          tailo: 'tiān-hong',
+          zhSent: '開著電風扇吹微風，心情真輕鬆。',
+          twSent: '開電風吹涼風，心情足輕鬆。',
+          img: '../images/home/fan.jpg',
+          zhWordAudio: '../audio/home/fan_zh_word.mp3',
+          zhSentAudio: '../audio/home/fan_zh_sent.mp3',
+          twAudio: '../audio/home/fan_tw.mp3',
+          twSentAudio: '../audio/home/fan_tw_sent.mp3'
+        },
+        {
+          slug: 'fridge',
+          zhWord: '冰箱',
+          zhuyin: 'ㄅㄧㄥ ㄒㄧㄤ',
+          twWord: '冰箱',
+          tailo: 'ping-siunn',
+          zhSent: '打開冰箱滿滿的水果，生活真幸福。',
+          twSent: '拍開冰箱滿滿的水果，生活足幸福。',
+          img: '../images/home/fridge.jpg',
+          zhWordAudio: '../audio/home/fridge_zh_word.mp3',
+          zhSentAudio: '../audio/home/fridge_zh_sent.mp3',
+          twAudio: '../audio/home/fridge_tw.mp3',
+          twSentAudio: '../audio/home/fridge_tw_sent.mp3'
+        },
+        {
+          slug: 'sofa',
+          zhWord: '沙發',
+          zhuyin: 'ㄕㄚ ㄈㄚ',
+          twWord: '沙發',
+          tailo: 'sa-huat',
+          zhSent: '坐在軟軟的沙發上喝茶，好享受喔。',
+          twSent: '坐佇軟軟的沙發頂啉茶，足享受喔。',
+          img: '../images/home/sofa.jpg',
+          zhWordAudio: '../audio/home/sofa_zh_word.mp3',
+          zhSentAudio: '../audio/home/sofa_zh_sent.mp3',
+          twAudio: '../audio/home/sofa_tw.mp3',
+          twSentAudio: '../audio/home/sofa_tw_sent.mp3'
+        },
+        {
+          slug: 'pillow',
+          zhWord: '枕頭',
+          zhuyin: 'ㄓㄣˇ ㄊㄡˊ',
+          twWord: '枕頭',
+          tailo: 'tsím-thâu',
+          zhSent: '抱著乾淨的枕頭睡覺，每天都好眠。',
+          twSent: '靠清氣的枕頭睏覺，逐工攏好睏。',
+          img: '../images/home/pillow.jpg',
+          zhWordAudio: '../audio/home/pillow_zh_word.mp3',
+          zhSentAudio: '../audio/home/pillow_zh_sent.mp3',
+          twAudio: '../audio/home/pillow_tw.mp3',
+          twSentAudio: '../audio/home/pillow_tw_sent.mp3'
+        },
+        {
+          slug: 'keys',
+          zhWord: '鑰匙',
+          zhuyin: 'ㄧㄠˋ ㄕˊ',
+          twWord: '鎖匙',
+          tailo: 'só-sî',
+          zhSent: '帶好鑰匙出門散步，平安又快樂。',
+          twSent: '紮好鎖匙出門散步，平安閣快樂。',
+          img: '../images/home/keys.jpg',
+          zhWordAudio: '../audio/home/keys_zh_word.mp3',
+          zhSentAudio: '../audio/home/keys_zh_sent.mp3',
+          twAudio: '../audio/home/keys_tw.mp3',
+          twSentAudio: '../audio/home/keys_tw_sent.mp3'
+        },
+        {
+          slug: 'umbrella',
+          zhWord: '雨傘',
+          zhuyin: 'ㄩˇ ㄙㄢˇ',
+          twWord: '雨傘',
+          tailo: 'hōo-suànn',
+          zhSent: '撐著漂亮的雨傘出門，下雨天也很開心。',
+          twSent: '夯媠媠的雨傘出門，落雨天嘛足歡喜。',
+          img: '../images/home/umbrella.jpg',
+          zhWordAudio: '../audio/home/umbrella_zh_word.mp3',
+          zhSentAudio: '../audio/home/umbrella_zh_sent.mp3',
+          twAudio: '../audio/home/umbrella_tw.mp3',
+          twSentAudio: '../audio/home/umbrella_tw_sent.mp3'
+        },
+        {
+          slug: 'clock',
+          zhWord: '時鐘',
+          zhuyin: 'ㄕˊ ㄓㄨㄥ',
+          twWord: '時鐘',
+          tailo: 'sî-tsing',
+          zhSent: '看著時鐘過著規律的生活，每天都充實。',
+          twSent: '看時鐘過規律的生活，逐工攏足充實。',
+          img: '../images/home/clock.jpg',
+          zhWordAudio: '../audio/home/clock_zh_word.mp3',
+          zhSentAudio: '../audio/home/clock_zh_sent.mp3',
+          twAudio: '../audio/home/clock_tw.mp3',
+          twSentAudio: '../audio/home/clock_tw_sent.mp3'
+        },
+        {
+          slug: 'plant',
+          zhWord: '盆栽',
+          zhuyin: 'ㄆㄣˊ ㄗㄞ',
+          twWord: '盆栽',
+          tailo: 'phûn-tsai',
+          zhSent: '早上幫盆栽澆水，看到綠葉好有朝氣。',
+          twSent: '透早替盆栽沃水，看著青葉足有精神。',
+          img: '../images/home/plant.jpg',
+          zhWordAudio: '../audio/home/plant_zh_word.mp3',
+          zhSentAudio: '../audio/home/plant_zh_sent.mp3',
+          twAudio: '../audio/home/plant_tw.mp3',
+          twSentAudio: '../audio/home/plant_tw_sent.mp3'
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>
