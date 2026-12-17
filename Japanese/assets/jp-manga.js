@@ -297,6 +297,8 @@
       mUsage.textContent = '可直接套用於本單元的日本日常或旅遊情境。';
     }
     modalBackdrop.classList.add('open');
+    const bodyEl = modalBackdrop.querySelector('.jp-modal-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
   }
 
   function closeExplainModal() {

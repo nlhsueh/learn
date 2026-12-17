@@ -621,9 +621,9 @@ p, .qa-a, .sensei-tip {
 
 .speak-row {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -634,22 +634,40 @@ p, .qa-a, .sensei-tip {
 
 .spk-actions {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
+  width: 100%;
+  padding-top: 9px;
+  border-top: 1.5px dashed #e2e8f0;
   flex-shrink: 0;
+}
+
+.spk-actions .spk-icon {
+  order: 1;
+}
+
+.spk-actions .st-bm-btn {
+  order: 2;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .spk-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: #ffe4e6;
   color: var(--sakura);
-  font-size: 0.95rem;
+  font-size: 1.02rem;
   flex-shrink: 0;
   border: 1.8px solid var(--sakura);
 }
@@ -666,17 +684,19 @@ p, .qa-a, .sensei-tip {
 }
 
 .explain-btn {
+  order: 3;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-height: 30px;
-  padding: 4px 8px;
+  gap: 4px;
+  min-height: 38px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: #ede9fe;
   color: #5b21b6;
   border: 1.8px solid #7c3aed;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
   font-family: inherit;
@@ -691,12 +711,13 @@ p, .qa-a, .sensei-tip {
 
 @media (pointer: coarse) {
   .spk-icon {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
   }
+  .spk-actions .st-bm-btn,
   .explain-btn {
-    min-height: 34px;
-    padding: 5px 9px;
+    min-height: 40px;
+    padding: 7px 14px;
   }
 }
 
@@ -1154,7 +1175,7 @@ body.hide-romaji .romaji { display: none; }
   pointer-events: none;
 }
 
-/* ===== Grammar Explanation Modal (Mobile Bottom Sheet) ===== */
+/* ===== Grammar Explanation Modal (Mobile Top Sheet, Larger Text) ===== */
 .jp-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1162,7 +1183,7 @@ body.hide-romaji .romaji { display: none; }
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: none;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   padding: 0;
   z-index: 900;
@@ -1180,29 +1201,29 @@ body.hide-romaji .romaji { display: none; }
 
 .jp-modal-card {
   width: 100%;
-  max-width: 600px;
-  max-height: 88dvh;
+  max-width: 620px;
+  max-height: 92dvh;
   background: #fffdf7;
   border: 3px solid var(--ink);
-  border-bottom: none;
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.3);
+  border-top: none;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.34);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   user-select: text;
-  animation: sheetUp 0.18s ease-out;
+  animation: sheetDown 0.18s ease-out;
 }
 
-@keyframes sheetUp {
-  from { transform: translateY(24px); opacity: 0.6; }
+@keyframes sheetDown {
+  from { transform: translateY(-20px); opacity: 0.6; }
   to { transform: translateY(0); opacity: 1; }
 }
 
 .jp-modal-head {
   background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
   color: #ffffff;
-  padding: 12px 16px;
+  padding: max(14px, env(safe-area-inset-top, 0px)) 16px 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1212,7 +1233,7 @@ body.hide-romaji .romaji { display: none; }
 }
 
 .jp-modal-head h3 {
-  font-size: 0.98rem;
+  font-size: 1.14rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -1221,15 +1242,15 @@ body.hide-romaji .romaji { display: none; }
 }
 
 .jp-modal-close {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: 2px solid #ffffff;
   background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
   font-weight: 800;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.12rem;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -1238,10 +1259,10 @@ body.hide-romaji .romaji { display: none; }
 .jp-modal-close:hover { background: rgba(255, 255, 255, 0.32); }
 
 .jp-modal-body {
-  padding: 14px 15px max(20px, env(safe-area-inset-bottom, 0px));
+  padding: 14px 15px 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -1249,13 +1270,13 @@ body.hide-romaji .romaji { display: none; }
 .jp-modal-sentence {
   background: #fff1f2;
   border: 2px solid #fb7185;
-  border-radius: 12px;
-  padding: 11px 12px;
+  border-radius: 14px;
+  padding: 13px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .jp-modal-sentence > div {
@@ -1263,24 +1284,46 @@ body.hide-romaji .romaji { display: none; }
   min-width: 0;
 }
 
+.jp-modal-sentence .jp-main {
+  font-size: clamp(1.52rem, 1.35rem + 1.1vw, 1.9rem) !important;
+  line-height: 1.55;
+}
+
+.jp-modal-sentence .romaji {
+  font-size: 1.02rem;
+  margin-top: 4px;
+}
+
+.jp-modal-sentence .zh-meaning {
+  font-size: 1.08rem;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.jp-modal-sentence .tb-btn {
+  font-size: 0.96rem;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
 .jp-modal-sec {
   background: #ffffff;
   border: 2px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 10px 13px;
+  border-radius: 14px;
+  padding: 13px 15px;
 }
 
 .jp-modal-sec-title {
-  font-size: 0.78rem;
+  font-size: 0.98rem;
   font-weight: 800;
   color: #5b21b6;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .jp-modal-sec-text {
-  font-size: 0.9rem;
+  font-size: 1.12rem;
   color: #1e293b;
-  line-height: 1.62;
+  line-height: 1.72;
   font-weight: 600;
 }
 
@@ -1368,13 +1411,33 @@ body.hide-romaji .romaji { display: none; }
     padding: 20px;
   }
   .jp-modal-card {
+    border-top: 3px solid var(--ink);
     border-bottom: 3px solid var(--ink);
     border-radius: 18px;
     box-shadow: 8px 8px 0 var(--ink);
     animation: slideIn 0.16s ease-out;
   }
+  .jp-modal-head {
+    padding: 13px 18px;
+  }
+  .jp-modal-head h3 {
+    font-size: 1.06rem;
+  }
   .jp-modal-body {
     padding: 16px 20px 18px;
+  }
+  .jp-modal-sentence .romaji {
+    font-size: 0.9rem;
+  }
+  .jp-modal-sentence .zh-meaning {
+    font-size: 0.96rem;
+  }
+  .jp-modal-sec-title {
+    font-size: 0.86rem;
+  }
+  .jp-modal-sec-text {
+    font-size: 0.98rem;
+    line-height: 1.64;
   }
 
   .jump-menu {
@@ -1399,6 +1462,44 @@ body.hide-romaji .romaji { display: none; }
 @media (min-width: 960px) {
   .tb-label-full { display: inline; }
   .tb-label-short { display: none; }
+
+  /* Desktop side-by-side card actions, still clearly separating Explain from Play & Bookmark */
+  .speak-row {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .spk-actions {
+    width: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .spk-actions .spk-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+
+  .spk-actions .st-bm-btn {
+    min-height: 28px;
+    padding: 3px 9px;
+    font-size: 0.74rem;
+    border-radius: 8px;
+  }
+
+  .spk-actions .explain-btn {
+    margin-left: 0;
+    margin-top: 8px;
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+  }
 
   .manga-grid-3,
   .vocab-grid {
@@ -1614,6 +1715,9 @@ body.dark-mode ruby rt { color: #fda4af; }
 body.dark-mode .romaji { color: #7dd3fc; }
 body.dark-mode .zh-meaning { color: #cbd5e1; }
 body.dark-mode .speaker-name { color: #94a3b8; }
+body.dark-mode .spk-actions { border-top-color: #334155; }
+body.dark-mode .spk-actions .st-bm-btn { background: #1e293b; color: #e2e8f0; border-color: #64748b; box-shadow: 1.5px 1.5px 0 #020617; }
+body.dark-mode .spk-actions .st-bm-btn.marked { background: #eab308; color: #0f172a; border-color: #fde047; }
 body.dark-mode .spk-icon { background: #3f1729; color: #fda4af; border-color: #fb7185; }
 body.dark-mode .explain-btn { background: #2e1065; color: #ddd6fe; border-color: #a78bfa; }
 body.dark-mode .explain-btn:hover { background: #7c3aed; color: #ffffff; }
