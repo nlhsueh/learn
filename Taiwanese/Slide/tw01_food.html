@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>單元 01：日常食物｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">🍚 單元 01：日常食物</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">翻頁自動唸：關</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+      unitId: 'tw01_food',
+      title: '日常食物',
+      items: [
+        {
+          slug: 'rice',
+          zhWord: '白飯',
+          zhuyin: 'ㄅㄞˊ ㄈㄢˋ',
+          twWord: '白飯',
+          tailo: 'pe̍h-pn̄g',
+          zhSent: '這碗白飯很香。',
+          twSent: '這碗白飯足芳。',
+          img: '../images/food/rice.jpg',
+          zhWordAudio: '../audio/food/rice_zh_word.mp3',
+          zhSentAudio: '../audio/food/rice_zh_sent.mp3',
+          twAudio: '../audio/food/rice_tw.mp3',
+          twSentAudio: '../audio/food/rice_tw_sent.mp3'
+        },
+        {
+          slug: 'noodles',
+          zhWord: '麵條',
+          zhuyin: 'ㄇㄧㄢˋ ㄊㄧㄠˊ',
+          twWord: '麵',
+          tailo: 'mī',
+          zhSent: '我今天中午吃湯麵。',
+          twSent: '我今仔日中晝食湯麵。',
+          img: '../images/food/noodles.jpg',
+          zhWordAudio: '../audio/food/noodles_zh_word.mp3',
+          zhSentAudio: '../audio/food/noodles_zh_sent.mp3',
+          twAudio: '../audio/food/noodles_tw.mp3',
+          twSentAudio: '../audio/food/noodles_tw_sent.mp3'
+        },
+        {
+          slug: 'egg',
+          zhWord: '雞蛋',
+          zhuyin: 'ㄐㄧ ㄉㄢˋ',
+          twWord: '雞卵',
+          tailo: 'ke-nn̄g',
+          zhSent: '早上吃一顆荷包蛋。',
+          twSent: '透早食一粒荷包卵。',
+          img: '../images/food/egg.jpg',
+          zhWordAudio: '../audio/food/egg_zh_word.mp3',
+          zhSentAudio: '../audio/food/egg_zh_sent.mp3',
+          twAudio: '../audio/food/egg_tw.mp3',
+          twSentAudio: '../audio/food/egg_tw_sent.mp3'
+        },
+        {
+          slug: 'vegetables',
+          zhWord: '青菜',
+          zhuyin: 'ㄑㄧㄥ ㄘㄞˋ',
+          twWord: '青菜',
+          tailo: 'tshenn-tshài',
+          zhSent: '每天都要多吃青菜。',
+          twSent: '逐工攏愛加食青菜。',
+          img: '../images/food/vegetables.jpg',
+          zhWordAudio: '../audio/food/vegetables_zh_word.mp3',
+          zhSentAudio: '../audio/food/vegetables_zh_sent.mp3',
+          twAudio: '../audio/food/vegetables_tw.mp3',
+          twSentAudio: '../audio/food/vegetables_tw_sent.mp3'
+        },
+        {
+          slug: 'fish',
+          zhWord: '魚肉',
+          zhuyin: 'ㄩˊ ㄖㄡˋ',
+          twWord: '魚',
+          tailo: 'hî',
+          zhSent: '這條魚很新鮮。',
+          twSent: '這尾魚足鮮。',
+          img: '../images/food/fish.jpg',
+          zhWordAudio: '../audio/food/fish_zh_word.mp3',
+          zhSentAudio: '../audio/food/fish_zh_sent.mp3',
+          twAudio: '../audio/food/fish_tw.mp3',
+          twSentAudio: '../audio/food/fish_tw_sent.mp3'
+        },
+        {
+          slug: 'pork',
+          zhWord: '豬肉',
+          zhuyin: 'ㄓㄨ ㄖㄡˋ',
+          twWord: '豬肉',
+          tailo: 'ti-bah',
+          zhSent: '這盤滷豬肉很好吃。',
+          twSent: '這盤滷豬肉足好食。',
+          img: '../images/food/pork.jpg',
+          zhWordAudio: '../audio/food/pork_zh_word.mp3',
+          zhSentAudio: '../audio/food/pork_zh_sent.mp3',
+          twAudio: '../audio/food/pork_tw.mp3',
+          twSentAudio: '../audio/food/pork_tw_sent.mp3'
+        },
+        {
+          slug: 'soup',
+          zhWord: '熱湯',
+          zhuyin: 'ㄖㄜˋ ㄊㄤ',
+          twWord: '湯',
+          tailo: 'thng',
+          zhSent: '天冷喝一碗熱湯。',
+          twSent: '天冷啉一碗燒湯。',
+          img: '../images/food/soup.jpg',
+          zhWordAudio: '../audio/food/soup_zh_word.mp3',
+          zhSentAudio: '../audio/food/soup_zh_sent.mp3',
+          twAudio: '../audio/food/soup_tw.mp3',
+          twSentAudio: '../audio/food/soup_tw_sent.mp3'
+        },
+        {
+          slug: 'apple',
+          zhWord: '蘋果',
+          zhuyin: 'ㄆㄧㄥˊ ㄍㄨㄛˇ',
+          twWord: '蘋果',
+          tailo: 'phōng-kó',
+          zhSent: '這顆紅蘋果很甜。',
+          twSent: '這粒紅蘋果足甜。',
+          img: '../images/food/apple.jpg',
+          zhWordAudio: '../audio/food/apple_zh_word.mp3',
+          zhSentAudio: '../audio/food/apple_zh_sent.mp3',
+          twAudio: '../audio/food/apple_tw.mp3',
+          twSentAudio: '../audio/food/apple_tw_sent.mp3'
+        },
+        {
+          slug: 'banana',
+          zhWord: '香蕉',
+          zhuyin: 'ㄒㄧㄤ ㄐㄧㄠ',
+          twWord: '弓蕉',
+          tailo: 'king-tsio',
+          zhSent: '台灣香蕉又香又甜。',
+          twSent: '臺灣弓蕉閣芳閣甜。',
+          img: '../images/food/banana.jpg',
+          zhWordAudio: '../audio/food/banana_zh_word.mp3',
+          zhSentAudio: '../audio/food/banana_zh_sent.mp3',
+          twAudio: '../audio/food/banana_tw.mp3',
+          twSentAudio: '../audio/food/banana_tw_sent.mp3'
+        },
+        {
+          slug: 'watermelon',
+          zhWord: '西瓜',
+          zhuyin: 'ㄒㄧ ㄍㄨㄚ',
+          twWord: '西瓜',
+          tailo: 'si-kue',
+          zhSent: '夏天吃西瓜最清涼。',
+          twSent: '熱天食西瓜上涼。',
+          img: '../images/food/watermelon.jpg',
+          zhWordAudio: '../audio/food/watermelon_zh_word.mp3',
+          zhSentAudio: '../audio/food/watermelon_zh_sent.mp3',
+          twAudio: '../audio/food/watermelon_tw.mp3',
+          twSentAudio: '../audio/food/watermelon_tw_sent.mp3'
+        },
+        {
+          slug: 'tea',
+          zhWord: '茶',
+          zhuyin: 'ㄔㄚˊ',
+          twWord: '茶',
+          tailo: 'tê',
+          zhSent: '來泡一壺熱茶喝。',
+          twSent: '來泡一鈷燒茶啉。',
+          img: '../images/food/tea.jpg',
+          zhWordAudio: '../audio/food/tea_zh_word.mp3',
+          zhSentAudio: '../audio/food/tea_zh_sent.mp3',
+          twAudio: '../audio/food/tea_tw.mp3',
+          twSentAudio: '../audio/food/tea_tw_sent.mp3'
+        },
+        {
+          slug: 'water',
+          zhWord: '開水',
+          zhuyin: 'ㄎㄞ ㄕㄨㄟˇ',
+          twWord: '白滾水',
+          tailo: 'pe̍h-kún-tsuí',
+          zhSent: '記得每天多喝溫開水。',
+          twSent: '會記得逐工加啉燒滾水。',
+          img: '../images/food/water.jpg',
+          zhWordAudio: '../audio/food/water_zh_word.mp3',
+          zhSentAudio: '../audio/food/water_zh_sent.mp3',
+          twAudio: '../audio/food/water_tw.mp3',
+          twSentAudio: '../audio/food/water_tw_sent.mp3'
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>

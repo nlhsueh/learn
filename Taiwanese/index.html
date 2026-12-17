@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台語學中文｜大字有聲圖卡（平板友善版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --paper: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --accent: #c2410c;
+      --accent-dark: #9a3412;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 2.5px solid var(--ink);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero {
+      max-width: 1060px;
+      margin: 26px auto 18px;
+      padding: 26px 28px;
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 6px 6px 0 rgba(28, 25, 23, 0.14);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      color: #44403c;
+    }
+    .grid {
+      max-width: 1060px;
+      margin: 0 auto 48px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .topic-card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 rgba(28, 25, 23, 0.14);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topic-card.soon { opacity: 0.72; background: #f5f5f4; }
+    .topic-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.8px solid #15803d;
+    }
+    .topic-card.soon .topic-badge {
+      background: #e7e5e4;
+      color: #57534e;
+      border-color: #a8a29e;
+    }
+    .topic-title {
+      margin: 8px 0 6px;
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+    .topic-desc {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .start-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 900;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .start-btn:hover { background: var(--accent-dark); }
+    .start-btn.disabled {
+      background: #d6d3d1;
+      color: #57534e;
+      pointer-events: none;
+      box-shadow: none;
+    }
+    @media (max-width: 720px) {
+      .hero { margin: 16px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">🗣️ 台語學中文・大字有聲圖卡</a>
+    <nav class="nav-links" id="siteNav"></nav>
+  </header>
+
+  <section class="hero">
+    <h1>🗣️ 用熟悉的台語，輕鬆看圖學中文！</h1>
+    <p>專為長輩與平板閱讀設計：<strong>超大照片 ＋ 超大中文字 ＋ 預設慢速中文</strong>。點一下左邊大圖片，就會依序唸一遍「<strong>中文 → 中文造句 → 台語 → 台語造句</strong>」；點右邊中文字就能再聽一次中文與造句！</p>
+  </section>
+
+  <main class="grid">
+    <article class="topic-card">
+      <div>
+        <span class="topic-badge">✅ 單元 01 · 12 張大圖有聲卡＋小複習</span>
+        <h2 class="topic-title">🍚 日常食物</h2>
+        <p class="topic-desc">每天吃飯一定會遇到的 12 個常見食物：白飯、麵條、雞蛋、青菜、魚肉、豬肉、熱湯、蘋果、香蕉、西瓜、茶、開水。</p>
+      </div>
+      <a class="start-btn" href="./Slide/tw01_food.html">▶ 開始學「日常食物」</a>
+    </article>
+
+    <article class="topic-card soon">
+      <div>
+        <span class="topic-badge">🛠️ 單元 02 · 籌備中</span>
+        <h2 class="topic-title">📈 股票與理財</h2>
+        <p class="topic-desc">看盤與看新聞常用字詞：漲停、跌停、股價、買進、賣出、配息、大盤、存股、銀行、轉帳。</p>
+      </div>
+      <span class="start-btn disabled">即將推出</span>
+    </article>
+
+    <article class="topic-card soon">
+      <div>
+        <span class="topic-badge">🛠️ 單元 03 · 籌備中</span>
+        <h2 class="topic-title">🪑 家中物品</h2>
+        <p class="topic-desc">客廳、廚房與房間常見物品：電視、遙控器、冷氣、電風扇、冰箱、手機、眼鏡、鑰匙、雨傘。</p>
+      </div>
+      <span class="start-btn disabled">即將推出</span>
+    </article>
+
+    <article class="topic-card soon">
+      <div>
+        <span class="topic-badge">🛠️ 單元 04 · 籌備中</span>
+        <h2 class="topic-title">🏥 看醫生與身體</h2>
+        <p class="topic-desc">看診與保健實用字詞：掛號、藥袋、血壓、頭暈、感冒、回診、多休息、記得吃藥。</p>
+      </div>
+      <span class="start-btn disabled">即將推出</span>
+    </article>
+  </main>
+
+  <script src="../assets/site-nav.js"></script>
+  <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'taiwanese' });
+  </script>
+</body>
+</html>

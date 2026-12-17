@@ -52,6 +52,14 @@
           sub: '5 單元 · 100 頁有聲互動 · 積木拼字入門',
           path: 'Korean/index.html',
           accent: '#2563eb'
+        },
+        {
+          id: 'taiwanese',
+          emoji: '🗣️',
+          title: '台語學中文（大字有聲圖卡）',
+          sub: '平板友善 · 大照片＋中文造句＋台語真人對照',
+          path: 'Taiwanese/index.html',
+          accent: '#c2410c'
         }
       ]
     }
