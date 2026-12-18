@@ -14,7 +14,8 @@
     { id: 'kr_card_05_jobs', file: 'kr_card_05_jobs.html', title: '圖卡 05：各行各業' },
     { id: 'kr_card_06_seafood', file: 'kr_card_06_seafood.html', title: '圖卡 06：各式海鮮' },
     { id: 'kr_card_07_time', file: 'kr_card_07_time.html', title: '圖卡 07：日常時間用語' },
-    { id: 'kr_card_08_physio', file: 'kr_card_08_physio.html', title: '圖卡 08：物理治療常用語' }
+    { id: 'kr_card_08_physio', file: 'kr_card_08_physio.html', title: '圖卡 08：物理治療常用語' },
+    { id: 'kr_card_09_physio2', file: 'kr_card_09_physio2.html', title: '圖卡 09：物理治療 II' }
   ] : [
     { id: 'jp_card_01_food', file: 'jp_card_01_food.html', title: '圖卡 01：日常食物' },
     { id: 'jp_card_02_stocks', file: 'jp_card_02_stocks.html', title: '圖卡 02：台灣企業與理財' },
@@ -23,7 +24,8 @@
     { id: 'jp_card_05_jobs', file: 'jp_card_05_jobs.html', title: '圖卡 05：各行各業' },
     { id: 'jp_card_06_seafood', file: 'jp_card_06_seafood.html', title: '圖卡 06：各式海鮮' },
     { id: 'jp_card_07_time', file: 'jp_card_07_time.html', title: '圖卡 07：日常時間用語' },
-    { id: 'jp_card_08_physio', file: 'jp_card_08_physio.html', title: '圖卡 08：物理治療常用語' }
+    { id: 'jp_card_08_physio', file: 'jp_card_08_physio.html', title: '圖卡 08：物理治療常用語' },
+    { id: 'jp_card_09_physio2', file: 'jp_card_09_physio2.html', title: '圖卡 09：物理治療 II' }
   ];
 
   const LANG_META = lang === 'kr' ? {
@@ -122,7 +124,7 @@
   const topicSuffix = unitId.replace(/^(jp|kr)_card_/, ''); // e.g. '01_food'
   let langLinks = [];
   const topLeft = document.querySelector('.lc-top-left');
-  if (topLeft && /^\d{2}_[a-z]+$/.test(topicSuffix)) {
+  if (topLeft && /^\d{2}_[a-z0-9]+$/.test(topicSuffix)) {
     const sw = document.createElement('div');
     sw.className = 'lc-lang-switch';
     const targets = lang === 'jp'

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>🩺 單元 10：物理治療 II｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">🩺 單元 10：物理治療 II</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：關</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：開</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+  <main class="tw-stage" id="twStage"></main>
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+  <script>
+    window.TW_DECK = {
+  "unitId": "tw09_physio2",
+  "title": "物理治療 II",
+  "items": [
+    {
+      "slug": "six_sessions",
+      "zhWord": "六次治療",
+      "zhuyin": "ㄌㄧㄡˋ ㄘˋ ㄓˋ ㄌㄧㄠˊ",
+      "twWord": "六擺治療",
+      "tailo": "la̍k pái tī-liâu",
+      "zhSent": "每看診一次可以做六次治療。",
+      "twSent": "每看診一擺會當做六擺治療。",
+      "img": "../images/physio2/six_sessions.jpg",
+      "zhWordAudio": "../audio/physio2/six_sessions_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/six_sessions_zh_sent.mp3",
+      "twAudio": "../audio/physio2/six_sessions_tw.mp3",
+      "twSentAudio": "../audio/physio2/six_sessions_tw_sent.mp3"
+    },
+    {
+      "slug": "stamp_card",
+      "zhWord": "小卡蓋章",
+      "zhuyin": "ㄒㄧㄠˇ ㄎㄚˇ ㄍㄞˋ ㄓㄤ",
+      "twWord": "小卡蓋印仔",
+      "tailo": "sió-khah khàm ìn-á",
+      "zhSent": "每次做完要在小卡上蓋章。",
+      "twSent": "逐擺做完愛佇小卡頂蓋印仔。",
+      "img": "../images/physio2/stamp_card.jpg",
+      "zhWordAudio": "../audio/physio2/stamp_card_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/stamp_card_zh_sent.mp3",
+      "twAudio": "../audio/physio2/stamp_card_tw.mp3",
+      "twSentAudio": "../audio/physio2/stamp_card_tw_sent.mp3"
+    },
+    {
+      "slug": "three_items",
+      "zhWord": "三項治療",
+      "zhuyin": "ㄙㄢ ㄒㄧㄤˋ ㄓˋ ㄌㄧㄠˊ",
+      "twWord": "三項治療",
+      "tailo": "sann hāng tī-liâu",
+      "zhSent": "醫生總共開三項治療。",
+      "twSent": "醫生攏總開三項治療。",
+      "img": "../images/physio2/three_items.jpg",
+      "zhWordAudio": "../audio/physio2/three_items_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/three_items_zh_sent.mp3",
+      "twAudio": "../audio/physio2/three_items_tw.mp3",
+      "twSentAudio": "../audio/physio2/three_items_tw_sent.mp3"
+    },
+    {
+      "slug": "which_spot",
+      "zhWord": "哪個位置",
+      "zhuyin": "ㄋㄚˇ ˙ㄍㄜ ㄨㄟˋ ˙ㄓ",
+      "twWord": "佗一个所在",
+      "tailo": "tó tsi̍t-ê sóo-tsāi",
+      "zhSent": "請問今天哪個位置不舒服？",
+      "twSent": "請問今仔日佗一个所在無爽快？",
+      "img": "../images/physio2/which_spot.jpg",
+      "zhWordAudio": "../audio/physio2/which_spot_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/which_spot_zh_sent.mp3",
+      "twAudio": "../audio/physio2/which_spot_tw.mp3",
+      "twSentAudio": "../audio/physio2/which_spot_tw_sent.mp3"
+    },
+    {
+      "slug": "intensity_ok",
+      "zhWord": "這個強度",
+      "zhuyin": "ㄓㄜˋ ˙ㄍㄜ ㄑㄧㄤˊ ㄉㄨˋ",
+      "twWord": "這个強度",
+      "tailo": "tsit-ê kiông-tōo",
+      "zhSent": "請問這個強度可以嗎？",
+      "twSent": "請問這个強度會使無？",
+      "img": "../images/physio2/intensity_ok.jpg",
+      "zhWordAudio": "../audio/physio2/intensity_ok_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/intensity_ok_zh_sent.mp3",
+      "twAudio": "../audio/physio2/intensity_ok_tw.mp3",
+      "twSentAudio": "../audio/physio2/intensity_ok_tw_sent.mp3"
+    },
+    {
+      "slug": "raise_hand",
+      "zhWord": "手舉高",
+      "zhuyin": "ㄕㄡˇ ㄐㄩˇ ㄍㄠ",
+      "twWord": "手夯懸",
+      "tailo": "tshiú giâ kuân",
+      "zhSent": "請慢慢把手舉高。",
+      "twSent": "請慢慢仔共手夯懸。",
+      "img": "../images/physio2/raise_hand.jpg",
+      "zhWordAudio": "../audio/physio2/raise_hand_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/raise_hand_zh_sent.mp3",
+      "twAudio": "../audio/physio2/raise_hand_tw.mp3",
+      "twSentAudio": "../audio/physio2/raise_hand_tw_sent.mp3"
+    },
+    {
+      "slug": "raise_leg",
+      "zhWord": "腳舉高",
+      "zhuyin": "ㄐㄧㄠˇ ㄐㄩˇ ㄍㄠ",
+      "twWord": "跤夯懸",
+      "tailo": "kha giâ kuân",
+      "zhSent": "請慢慢把腳舉高。",
+      "twSent": "請慢慢仔共跤夯懸。",
+      "img": "../images/physio2/raise_leg.jpg",
+      "zhWordAudio": "../audio/physio2/raise_leg_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/raise_leg_zh_sent.mp3",
+      "twAudio": "../audio/physio2/raise_leg_tw.mp3",
+      "twSentAudio": "../audio/physio2/raise_leg_tw_sent.mp3"
+    },
+    {
+      "slug": "lift_hips",
+      "zhWord": "屁股抬高",
+      "zhuyin": "ㄆㄧˋ ˙ㄍㄨ ㄊㄞˊ ㄍㄠ",
+      "twWord": "尻川夯懸",
+      "tailo": "kha-tshng giâ kuân",
+      "zhSent": "躺平把屁股慢慢抬高。",
+      "twSent": "倒平共尻川慢慢仔夯懸。",
+      "img": "../images/physio2/lift_hips.jpg",
+      "zhWordAudio": "../audio/physio2/lift_hips_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/lift_hips_zh_sent.mp3",
+      "twAudio": "../audio/physio2/lift_hips_tw.mp3",
+      "twSentAudio": "../audio/physio2/lift_hips_tw_sent.mp3"
+    },
+    {
+      "slug": "electrotherapy",
+      "zhWord": "電療",
+      "zhuyin": "ㄉㄧㄢˋ ㄌㄧㄠˊ",
+      "twWord": "電療",
+      "tailo": "tiān-liâu",
+      "zhSent": "貼上貼片開始做電療。",
+      "twSent": "貼好貼片開始做電療。",
+      "img": "../images/physio2/electrotherapy.jpg",
+      "zhWordAudio": "../audio/physio2/electrotherapy_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/electrotherapy_zh_sent.mp3",
+      "twAudio": "../audio/physio2/electrotherapy_tw.mp3",
+      "twSentAudio": "../audio/physio2/electrotherapy_tw_sent.mp3"
+    },
+    {
+      "slug": "lumbar_traction",
+      "zhWord": "拉腰",
+      "zhuyin": "ㄌㄚ ㄧㄠ",
+      "twWord": "搝腰",
+      "tailo": "giú-io",
+      "zhSent": "拉腰可以放鬆下背。",
+      "twSent": "搝腰會當放鬆腰背。",
+      "img": "../images/physio2/lumbar_traction.jpg",
+      "zhWordAudio": "../audio/physio2/lumbar_traction_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/lumbar_traction_zh_sent.mp3",
+      "twAudio": "../audio/physio2/lumbar_traction_tw.mp3",
+      "twSentAudio": "../audio/physio2/lumbar_traction_tw_sent.mp3"
+    },
+    {
+      "slug": "neck_traction",
+      "zhWord": "拉脖子",
+      "zhuyin": "ㄌㄚ ㄅㄛˊ ˙ㄗ",
+      "twWord": "搝頷頸",
+      "tailo": "giú ām-kún",
+      "zhSent": "坐好開始拉脖子放鬆。",
+      "twSent": "坐好開始搝頷頸放鬆。",
+      "img": "../images/physio2/neck_traction.jpg",
+      "zhWordAudio": "../audio/physio2/neck_traction_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/neck_traction_zh_sent.mp3",
+      "twAudio": "../audio/physio2/neck_traction_tw.mp3",
+      "twSentAudio": "../audio/physio2/neck_traction_tw_sent.mp3"
+    },
+    {
+      "slug": "wax_therapy",
+      "zhWord": "蠟療",
+      "zhuyin": "ㄌㄚˋ ㄌㄧㄠˊ",
+      "twWord": "蠟療",
+      "tailo": "la̍h-liâu",
+      "zhSent": "把手放進溫熱蠟療槽。",
+      "twSent": "共手囥入去燒暖的蠟療槽。",
+      "img": "../images/physio2/wax_therapy.jpg",
+      "zhWordAudio": "../audio/physio2/wax_therapy_zh_word.mp3",
+      "zhSentAudio": "../audio/physio2/wax_therapy_zh_sent.mp3",
+      "twAudio": "../audio/physio2/wax_therapy_tw.mp3",
+      "twSentAudio": "../audio/physio2/wax_therapy_tw_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>
