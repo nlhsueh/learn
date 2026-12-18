@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 07：日常時間用語（Čas a dny）｜輕鬆學捷克語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="cz">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學捷克語</a>
+      <span class="lc-unit-title">⏰ 圖卡 07：日常時間用語（Čas a dny）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">發音提示：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "cz",
+  "unitId": "cz_card_07_time",
+  "title": "日常時間用語（Čas a dny）",
+  "items": [
+    {
+      "slug": "today",
+      "word": "dnes",
+      "reading": "",
+      "romaji": "[dnes]",
+      "sent": "Dnes je krásné počasí a mám skvělou náladu.",
+      "sentReading": "",
+      "sentRomaji": "[dnes ye KRAAS-nee PO-cha-sii a maam SKVYE-low NAA-la-du]",
+      "zhWord": "今天",
+      "zhSent": "今天天氣真好，心情很愉快。",
+      "img": "../../Taiwanese/images/time/today.jpg",
+      "wordAudio": "../audio/cards/time/today_word.mp3",
+      "sentAudio": "../audio/cards/time/today_sent.mp3"
+    },
+    {
+      "slug": "tomorrow",
+      "word": "zítra",
+      "reading": "",
+      "romaji": "[ZII-tra]",
+      "sent": "Zítra se spolu projdeme v parku.",
+      "sentReading": "",
+      "sentRomaji": "[ZII-tra se SPO-lu PROY-de-me f PAR-ku]",
+      "zhWord": "明天",
+      "zhSent": "明天我們一起去公園散步吧。",
+      "img": "../../Taiwanese/images/time/tomorrow.jpg",
+      "wordAudio": "../audio/cards/time/tomorrow_word.mp3",
+      "sentAudio": "../audio/cards/time/tomorrow_sent.mp3"
+    },
+    {
+      "slug": "yesterday",
+      "word": "včera",
+      "reading": "",
+      "romaji": "[FCHE-ra]",
+      "sent": "Včera jsme si s kamarádem u čaje krásně popovídali.",
+      "sentReading": "",
+      "sentRomaji": "[FCHE-ra ysme si s KA-ma-raa-dem u CHA-ye KRAAS-nye PO-po-vii-da-li]",
+      "zhWord": "昨天",
+      "zhSent": "昨天我和好朋友喝茶聊天很開心。",
+      "img": "../../Taiwanese/images/time/yesterday.jpg",
+      "wordAudio": "../audio/cards/time/yesterday_word.mp3",
+      "sentAudio": "../audio/cards/time/yesterday_sent.mp3"
+    },
+    {
+      "slug": "morning",
+      "word": "ráno",
+      "reading": "",
+      "romaji": "[RAA-no]",
+      "sent": "Výživná snídaně ráno dodá nejvíce energie.",
+      "sentReading": "",
+      "sentRomaji": "[VII-zhiv-naa SNYII-da-nye RAA-no DO-daa NEY-vii-tse E-ner-gi-ye]",
+      "zhWord": "早上",
+      "zhSent": "早上吃頓營養的早餐最有精神。",
+      "img": "../../Taiwanese/images/time/morning.jpg",
+      "wordAudio": "../audio/cards/time/morning_word.mp3",
+      "sentAudio": "../audio/cards/time/morning_sent.mp3"
+    },
+    {
+      "slug": "noon",
+      "word": "poledne",
+      "reading": "",
+      "romaji": "[PO-led-ne]",
+      "sent": "V poledne příjemně hřeje slunce a po jídle je nám blaze.",
+      "sentReading": "",
+      "sentRomaji": "[F PO-led-ne PRZHII-yem-nye HRZHE-ye SLUN-tse a PO YIID-le ye naam BLA-ze]",
+      "zhWord": "中午",
+      "zhSent": "中午陽光暖洋洋的，吃飽真滿足。",
+      "img": "../../Taiwanese/images/time/noon.jpg",
+      "wordAudio": "../audio/cards/time/noon_word.mp3",
+      "sentAudio": "../audio/cards/time/noon_sent.mp3"
+    },
+    {
+      "slug": "evening",
+      "word": "večer",
+      "reading": "",
+      "romaji": "[VE-cher]",
+      "sent": "Večer je celá rodina spolu a povídá si, to je největší štěstí.",
+      "sentReading": "",
+      "sentRomaji": "[VE-cher ye TSE-laa RO-dyi-na SPO-lu a PO-vii-daa si to ye NEY-vyet-shii SHTYES-tyii]",
+      "zhWord": "晚上",
+      "zhSent": "晚上全家團圓聊天最幸福。",
+      "img": "../../Taiwanese/images/time/evening.jpg",
+      "wordAudio": "../audio/cards/time/evening_word.mp3",
+      "sentAudio": "../audio/cards/time/evening_sent.mp3"
+    },
+    {
+      "slug": "week",
+      "word": "týden",
+      "reading": "",
+      "romaji": "[TII-den]",
+      "sent": "Týden má sedm dní a každý den je klidný.",
+      "sentReading": "",
+      "sentRomaji": "[TII-den maa SE-dm dnyii a KAZH-dii den ye KLID-nii]",
+      "zhWord": "星期",
+      "zhSent": "一個星期有七天，天天都平安。",
+      "img": "../../Taiwanese/images/time/week.jpg",
+      "wordAudio": "../audio/cards/time/week_word.mp3",
+      "sentAudio": "../audio/cards/time/week_sent.mp3"
+    },
+    {
+      "slug": "weekend",
+      "word": "víkend",
+      "reading": "",
+      "romaji": "[VII-kent]",
+      "sent": "O víkendu je výlet do přírody s rodinou moc krásný.",
+      "sentReading": "",
+      "sentRomaji": "[o VII-ken-du ye VII-let do PRZHII-ro-di s RO-dyi-now mots KRAAS-nii]",
+      "zhWord": "週末",
+      "zhSent": "週末和家人去郊外踏青真快樂。",
+      "img": "../../Taiwanese/images/time/weekend.jpg",
+      "wordAudio": "../audio/cards/time/weekend_word.mp3",
+      "sentAudio": "../audio/cards/time/weekend_sent.mp3"
+    },
+    {
+      "slug": "month",
+      "word": "měsíc",
+      "reading": "",
+      "romaji": "[MNYE-siits]",
+      "sent": "Jeden měsíc uteče rychle a úplněk je tu znovu.",
+      "sentReading": "",
+      "sentRomaji": "[YE-den MNYE-siits U-te-che RIKH-le a UU-pl-nyek ye tu ZNO-vu]",
+      "zhWord": "一個月",
+      "zhSent": "一個月過得很快，月亮又圓了。",
+      "img": "../../Taiwanese/images/time/month.jpg",
+      "wordAudio": "../audio/cards/time/month_word.mp3",
+      "sentAudio": "../audio/cards/time/month_sent.mp3"
+    },
+    {
+      "slug": "year",
+      "word": "rok",
+      "reading": "",
+      "romaji": "[rok]",
+      "sent": "Přeji všem do nového roku hodně zdraví a klidu.",
+      "sentReading": "",
+      "sentRomaji": "[PRZHE-yi fshem do NO-vee-ho RO-ku HOD-nye ZDRA-vii a KLI-du]",
+      "zhWord": "一年",
+      "zhSent": "祝大家新的一年健康又平安。",
+      "img": "../../Taiwanese/images/time/year.jpg",
+      "wordAudio": "../audio/cards/time/year_word.mp3",
+      "sentAudio": "../audio/cards/time/year_sent.mp3"
+    },
+    {
+      "slug": "now",
+      "word": "teď",
+      "reading": "",
+      "romaji": "[tety]",
+      "sent": "Žijte teď, každý okamžik je vzácný.",
+      "sentReading": "",
+      "sentRomaji": "[ZHIY-te tety KAZH-dii O-kam-zhik ye VZAATS-nii]",
+      "zhWord": "現在",
+      "zhSent": "把握現在，每一刻都很珍貴。",
+      "img": "../../Taiwanese/images/time/now.jpg",
+      "wordAudio": "../audio/cards/time/now_word.mp3",
+      "sentAudio": "../audio/cards/time/now_sent.mp3"
+    },
+    {
+      "slug": "everyday",
+      "word": "každý den",
+      "reading": "",
+      "romaji": "[KAZH-dii den]",
+      "sent": "Když chodíte každý den brzy ráno na procházku, tělo sílí.",
+      "sentReading": "",
+      "sentRomaji": "[gdish KHO-dyii-te KAZH-dii den BR-zi RAA-no na PRO-khaas-ku TYE-lo SII-lii]",
+      "zhWord": "每天",
+      "zhSent": "每天早起散步，身體越來越硬朗。",
+      "img": "../../Taiwanese/images/time/everyday.jpg",
+      "wordAudio": "../audio/cards/time/everyday_word.mp3",
+      "sentAudio": "../audio/cards/time/everyday_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards-explain.js"></script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

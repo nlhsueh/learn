@@ -3,7 +3,7 @@
   const deck = window.LANG_DECK;
   if (!deck || !Array.isArray(deck.items) || !deck.items.length) return;
 
-  const lang = deck.lang === 'kr' ? 'kr' : 'jp';
+  const lang = deck.lang === 'kr' ? 'kr' : (deck.lang === 'cz' ? 'cz' : 'jp');
   document.body.dataset.lang = lang;
 
   const UNITS = lang === 'kr' ? [
@@ -16,6 +16,16 @@
     { id: 'kr_card_07_time', file: 'kr_card_07_time.html', title: '圖卡 07：日常時間用語' },
     { id: 'kr_card_08_physio', file: 'kr_card_08_physio.html', title: '圖卡 08：物理治療常用語' },
     { id: 'kr_card_09_physio2', file: 'kr_card_09_physio2.html', title: '圖卡 09：物理治療 II' }
+  ] : lang === 'cz' ? [
+    { id: 'cz_card_01_food', file: 'cz_card_01_food.html', title: '圖卡 01：日常食物' },
+    { id: 'cz_card_02_stocks', file: 'cz_card_02_stocks.html', title: '圖卡 02：台灣企業與理財' },
+    { id: 'cz_card_03_home', file: 'cz_card_03_home.html', title: '圖卡 03：家中物品' },
+    { id: 'cz_card_04_places', file: 'cz_card_04_places.html', title: '圖卡 04：台灣地名與世界國家' },
+    { id: 'cz_card_05_jobs', file: 'cz_card_05_jobs.html', title: '圖卡 05：各行各業' },
+    { id: 'cz_card_06_seafood', file: 'cz_card_06_seafood.html', title: '圖卡 06：各式海鮮' },
+    { id: 'cz_card_07_time', file: 'cz_card_07_time.html', title: '圖卡 07：日常時間用語' },
+    { id: 'cz_card_08_physio', file: 'cz_card_08_physio.html', title: '圖卡 08：物理治療常用語' },
+    { id: 'cz_card_09_physio2', file: 'cz_card_09_physio2.html', title: '圖卡 09：物理治療 II' }
   ] : [
     { id: 'jp_card_01_food', file: 'jp_card_01_food.html', title: '圖卡 01：日常食物' },
     { id: 'jp_card_02_stocks', file: 'jp_card_02_stocks.html', title: '圖卡 02：台灣企業與理財' },
@@ -40,6 +50,19 @@
     retry: [
       { src: '../audio/cards/common/retry_1.mp3', text: '아쉬워요, 다시 한 번 들어 보세요!' },
       { src: '../audio/cards/common/retry_2.mp3', text: '괜찮아요, 다시 골라 보세요!' }
+    ]
+  } : lang === 'cz' ? {
+    name: '捷克語',
+    speechLang: 'cs-CZ',
+    progressKey: 'cz_cards_progress_v1',
+    praise: [
+      { src: '../audio/cards/common/praise_1.mp3', text: 'Výborně! To je správně!' },
+      { src: '../audio/cards/common/praise_2.mp3', text: 'Skvělá práce! Přesně tak!' },
+      { src: '../audio/cards/common/praise_3.mp3', text: 'Super! Jde vám to skvěle!' }
+    ],
+    retry: [
+      { src: '../audio/cards/common/retry_1.mp3', text: 'Nevadí, zkuste si to poslechnout ještě jednou!' },
+      { src: '../audio/cards/common/retry_2.mp3', text: 'Skoro! Zkuste vybrat jiný obrázek!' }
     ]
   } : {
     name: '日語',
@@ -124,22 +147,20 @@
     }
   }
 
-  // Desktop/tablet quick-switch buttons to the other two languages' matching topic
-  const topicSuffix = unitId.replace(/^(jp|kr)_card_/, ''); // e.g. '01_food'
+  // Desktop/tablet quick-switch buttons to the other languages' matching topic
+  const topicSuffix = unitId.replace(/^(jp|kr|cz)_card_/, ''); // e.g. '01_food'
   let langLinks = [];
   const topLeft = document.querySelector('.lc-top-left');
   if (topLeft && /^\d{2}_[a-z0-9]+$/.test(topicSuffix)) {
     const sw = document.createElement('div');
     sw.className = 'lc-lang-switch';
-    const targets = lang === 'jp'
-      ? [
-          { label: '🇹🇼 台語學中文', base: `../../Taiwanese/Slide/tw${topicSuffix}.html` },
-          { label: '🇰🇷 韓語版', base: `../../Korean/Slide/kr_card_${topicSuffix}.html` }
-        ]
-      : [
-          { label: '🇹🇼 台語學中文', base: `../../Taiwanese/Slide/tw${topicSuffix}.html` },
-          { label: '🇯🇵 日語版', base: `../../Japanese/Slide/jp_card_${topicSuffix}.html` }
-        ];
+    const allTargets = [
+      { id: 'tw', label: '🇹🇼 台語版', base: `../../Taiwanese/Slide/tw${topicSuffix}.html` },
+      { id: 'jp', label: '🇯🇵 日語版', base: `../../Japanese/Slide/jp_card_${topicSuffix}.html` },
+      { id: 'kr', label: '🇰🇷 韓語版', base: `../../Korean/Slide/kr_card_${topicSuffix}.html` },
+      { id: 'cz', label: '🇨🇿 捷克語版', base: `../../Czech/Slide/cz_card_${topicSuffix}.html` }
+    ];
+    const targets = allTargets.filter(t => t.id !== lang);
     targets.forEach((t) => {
       const a = document.createElement('a');
       a.className = 'lc-lang-link';

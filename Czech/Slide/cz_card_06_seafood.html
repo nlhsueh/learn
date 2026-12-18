@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 06：各式海鮮（Mořské plody）｜輕鬆學捷克語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="cz">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學捷克語</a>
+      <span class="lc-unit-title">🦐 圖卡 06：各式海鮮（Mořské plody）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">發音提示：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "cz",
+  "unitId": "cz_card_06_seafood",
+  "title": "各式海鮮（Mořské plody）",
+  "items": [
+    {
+      "slug": "shrimp",
+      "word": "kreveta",
+      "reading": "",
+      "romaji": "[KRE-ve-ta]",
+      "sent": "Tyto vařené krevety jsou sladké a pružné.",
+      "sentReading": "",
+      "sentRomaji": "[TI-to VA-rzhe-nee KRE-ve-ti ysou SLAT-kee a PRUZH-nee]",
+      "zhWord": "蝦子",
+      "zhSent": "這盤川燙白蝦鮮甜彈牙。",
+      "img": "../../Taiwanese/images/seafood/shrimp.jpg",
+      "wordAudio": "../audio/cards/seafood/shrimp_word.mp3",
+      "sentAudio": "../audio/cards/seafood/shrimp_sent.mp3"
+    },
+    {
+      "slug": "crab",
+      "word": "krab",
+      "reading": "",
+      "romaji": "[krap]",
+      "sent": "Krab v páře má plné a lahodné maso.",
+      "sentReading": "",
+      "sentRomaji": "[krap f PAA-rzhe maa PL-nee a LA-hod-nee MA-so]",
+      "zhWord": "螃蟹",
+      "zhSent": "清蒸紅蟳肉質飽滿真美味。",
+      "img": "../../Taiwanese/images/seafood/crab.jpg",
+      "wordAudio": "../audio/cards/seafood/crab_word.mp3",
+      "sentAudio": "../audio/cards/seafood/crab_sent.mp3"
+    },
+    {
+      "slug": "clam",
+      "word": "škeble",
+      "reading": "",
+      "romaji": "[SHKE-ble]",
+      "sent": "Polévka ze škeblí se zázvorem je sladká a zahřeje.",
+      "sentReading": "",
+      "sentRomaji": "[PO-leef-ka ze SHKEB-lii se ZAA-zvo-rem ye SLAT-kaa a ZA-hrzhe-ye]",
+      "zhWord": "蛤蜊",
+      "zhSent": "薑絲蛤蜊湯清甜暖胃。",
+      "img": "../../Taiwanese/images/seafood/clam.jpg",
+      "wordAudio": "../audio/cards/seafood/clam_word.mp3",
+      "sentAudio": "../audio/cards/seafood/clam_sent.mp3"
+    },
+    {
+      "slug": "oyster",
+      "word": "ústřice",
+      "reading": "",
+      "romaji": "[UUS-trzhi-tse]",
+      "sent": "Čerstvě osmažená ústřicová omeleta je křupavá a dobrá.",
+      "sentReading": "",
+      "sentRomaji": "[CHERST-vye OS-ma-zhe-naa UUS-trzhi-tso-vaa O-me-le-ta ye KSHU-pa-vaa a DOB-raa]",
+      "zhWord": "蚵仔",
+      "zhSent": "剛煎好的蚵仔煎香脆好吃。",
+      "img": "../../Taiwanese/images/seafood/oyster.jpg",
+      "wordAudio": "../audio/cards/seafood/oyster_word.mp3",
+      "sentAudio": "../audio/cards/seafood/oyster_sent.mp3"
+    },
+    {
+      "slug": "squid",
+      "word": "kalamár",
+      "reading": "",
+      "romaji": "[KA-la-maar]",
+      "sent": "Vařený kalamár je křupavý a sladký.",
+      "sentReading": "",
+      "sentRomaji": "[VA-rzhe-nii KA-la-maar ye KSHU-pa-vii a SLAT-kii]",
+      "zhWord": "透抽",
+      "zhSent": "川燙透抽清脆又鮮甜。",
+      "img": "../../Taiwanese/images/seafood/squid.jpg",
+      "wordAudio": "../audio/cards/seafood/squid_word.mp3",
+      "sentAudio": "../audio/cards/seafood/squid_sent.mp3"
+    },
+    {
+      "slug": "salmon",
+      "word": "losos",
+      "reading": "",
+      "romaji": "[LO-sos]",
+      "sent": "Losos na pánvi je zvenku křupavý, uvnitř jemný a výživný.",
+      "sentReading": "",
+      "sentRomaji": "[LO-sos na PAAN-vi ye ZVEN-ku KSHU-pa-vii UV-nyitrsh YEM-nii a VII-zhiv-nii]",
+      "zhWord": "鮭魚",
+      "zhSent": "香煎鮭魚外酥內嫩營養滿分。",
+      "img": "../../Taiwanese/images/seafood/salmon.jpg",
+      "wordAudio": "../audio/cards/seafood/salmon_word.mp3",
+      "sentAudio": "../audio/cards/seafood/salmon_sent.mp3"
+    },
+    {
+      "slug": "milkfish",
+      "word": "mléčná ryba",
+      "reading": "",
+      "romaji": "[MLEECH-naa RI-ba]",
+      "sent": "Tainanská kaše z mléčné ryby je skvělá pochoutka.",
+      "sentReading": "",
+      "sentRomaji": "[TAY-nan-skaa KA-she z MLEECH-nee RI-bi ye SKVYE-laa PO-khowt-ka]",
+      "zhWord": "虱目魚",
+      "zhSent": "台南虱目魚肚粥是人間美味。",
+      "img": "../../Taiwanese/images/seafood/milkfish.jpg",
+      "wordAudio": "../audio/cards/seafood/milkfish_word.mp3",
+      "sentAudio": "../audio/cards/seafood/milkfish_sent.mp3"
+    },
+    {
+      "slug": "tilapia",
+      "word": "tilapie",
+      "reading": "",
+      "romaji": "[TI-la-pi-ye]",
+      "sent": "Dušená tilapie s rýží chutná nejlépe.",
+      "sentReading": "",
+      "sentRomaji": "[DU-she-naa TI-la-pi-ye s RII-zhii KHUT-naa NEY-lee-pe]",
+      "zhWord": "吳郭魚",
+      "zhSent": "紅燒吳郭魚配白飯最對味。",
+      "img": "../../Taiwanese/images/seafood/tilapia.jpg",
+      "wordAudio": "../audio/cards/seafood/tilapia_word.mp3",
+      "sentAudio": "../audio/cards/seafood/tilapia_sent.mp3"
+    },
+    {
+      "slug": "scallop",
+      "word": "hřebenatka",
+      "reading": "",
+      "romaji": "[HRZHE-be-nat-ka]",
+      "sent": "Opékaná velká hřebenatka je jemná a šťavnatá.",
+      "sentReading": "",
+      "sentRomaji": "[O-pee-kaa-naa VEL-kaa HRZHE-be-nat-ka ye YEM-naa a SHTYAV-na-taa]",
+      "zhWord": "干貝",
+      "zhSent": "香煎大干貝鮮嫩多汁。",
+      "img": "../../Taiwanese/images/seafood/scallop.jpg",
+      "wordAudio": "../audio/cards/seafood/scallop_word.mp3",
+      "sentAudio": "../audio/cards/seafood/scallop_sent.mp3"
+    },
+    {
+      "slug": "lobster",
+      "word": "humr",
+      "reading": "",
+      "romaji": "[HU-mr]",
+      "sent": "Velký humr na slavnostní hostině vypadá bohatě.",
+      "sentReading": "",
+      "sentRomaji": "[VEL-kii HU-mr na SLAV-nost-nyii HOS-tyi-nye VI-pa-daa BO-ha-tye]",
+      "zhWord": "龍蝦",
+      "zhSent": "喜慶辦桌的大龍蝦好澎湃。",
+      "img": "../../Taiwanese/images/seafood/lobster.jpg",
+      "wordAudio": "../audio/cards/seafood/lobster_word.mp3",
+      "sentAudio": "../audio/cards/seafood/lobster_sent.mp3"
+    },
+    {
+      "slug": "eel",
+      "word": "úhoř",
+      "reading": "",
+      "romaji": "[UU-horzh]",
+      "sent": "Voňavý pečený úhoř s rýží dodá spoustu energie.",
+      "sentReading": "",
+      "sentRomaji": "[VO-nya-vii PE-che-nii UU-horzh s RII-zhii DO-daa SPOUS-tu E-ner-gi-ye]",
+      "zhWord": "鰻魚",
+      "zhSent": "香噴噴的烤鰻魚飯真補元氣。",
+      "img": "../../Taiwanese/images/seafood/eel.jpg",
+      "wordAudio": "../audio/cards/seafood/eel_word.mp3",
+      "sentAudio": "../audio/cards/seafood/eel_sent.mp3"
+    },
+    {
+      "slug": "kelp",
+      "word": "mořská řasa",
+      "reading": "",
+      "romaji": "[MORZH-skaa RSHA-sa]",
+      "sent": "Polévka z mořské řasy a žebírek je lehká a zdravá.",
+      "sentReading": "",
+      "sentRomaji": "[PO-leef-ka z MORZH-skee RSHA-si a ZHE-bii-rek ye LEH-kaa a ZDRA-vaa]",
+      "zhWord": "海帶",
+      "zhSent": "海帶排骨湯清爽又健康。",
+      "img": "../../Taiwanese/images/seafood/kelp.jpg",
+      "wordAudio": "../audio/cards/seafood/kelp_word.mp3",
+      "sentAudio": "../audio/cards/seafood/kelp_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards-explain.js"></script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 09：物理治療 II（Fyzioterapie II）｜輕鬆學捷克語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="cz">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學捷克語</a>
+      <span class="lc-unit-title">🩺 圖卡 09：物理治療 II（Fyzioterapie II）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">發音提示：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "cz",
+  "unitId": "cz_card_09_physio2",
+  "title": "物理治療 II（Fyzioterapie II）",
+  "items": [
+    {
+      "slug": "six_sessions",
+      "word": "šest terapií",
+      "reading": "",
+      "romaji": "[shest TE-ra-pi-ii]",
+      "sent": "Na jednu návštěvu lékaře připadá šest terapií.",
+      "sentReading": "",
+      "sentRomaji": "[na YED-nu NAAV-shtye-vu LEE-ka-rzhe PRZHI-pa-daa shest TE-ra-pi-ii]",
+      "zhWord": "六次治療",
+      "zhSent": "每看診一次可以做六次治療。",
+      "img": "../../Taiwanese/images/physio2/six_sessions.jpg",
+      "wordAudio": "../audio/cards/physio2/six_sessions_word.mp3",
+      "sentAudio": "../audio/cards/physio2/six_sessions_sent.mp3"
+    },
+    {
+      "slug": "stamp_card",
+      "word": "razítko na kartičku",
+      "reading": "",
+      "romaji": "[RA-ziit-ko na KAR-tyich-ku]",
+      "sent": "Po každé terapii dostanete razítko na kartičku.",
+      "sentReading": "",
+      "sentRomaji": "[po KAZH-dee TE-ra-pi-i DO-sta-ne-te RA-ziit-ko na KAR-tyich-ku]",
+      "zhWord": "小卡蓋章",
+      "zhSent": "每次做完要在小卡上蓋章。",
+      "img": "../../Taiwanese/images/physio2/stamp_card.jpg",
+      "wordAudio": "../audio/cards/physio2/stamp_card_word.mp3",
+      "sentAudio": "../audio/cards/physio2/stamp_card_sent.mp3"
+    },
+    {
+      "slug": "three_items",
+      "word": "tři procedury",
+      "reading": "",
+      "romaji": "[trzhi PRO-tse-du-ri]",
+      "sent": "Lékař celkem předepsal tři procedury.",
+      "sentReading": "",
+      "sentRomaji": "[LEE-karzh TSE-lkem PRZHE-dep-sal trzhi PRO-tse-du-ri]",
+      "zhWord": "三項治療",
+      "zhSent": "醫生總共開三項治療。",
+      "img": "../../Taiwanese/images/physio2/three_items.jpg",
+      "wordAudio": "../audio/cards/physio2/three_items_word.mp3",
+      "sentAudio": "../audio/cards/physio2/three_items_sent.mp3"
+    },
+    {
+      "slug": "which_spot",
+      "word": "které místo",
+      "reading": "",
+      "romaji": "[KTE-ree MIIS-to]",
+      "sent": "Prosím, které místo vás dnes bolí?",
+      "sentReading": "",
+      "sentRomaji": "[PRO-siim KTE-ree MIIS-to vaas dnes BO-lii]",
+      "zhWord": "哪個位置",
+      "zhSent": "請問今天哪個位置不舒服？",
+      "img": "../../Taiwanese/images/physio2/which_spot.jpg",
+      "wordAudio": "../audio/cards/physio2/which_spot_word.mp3",
+      "sentAudio": "../audio/cards/physio2/which_spot_sent.mp3"
+    },
+    {
+      "slug": "intensity_ok",
+      "word": "tato intenzita",
+      "reading": "",
+      "romaji": "[TA-to IN-ten-zi-ta]",
+      "sent": "Prosím, je tato intenzita v pořádku?",
+      "sentReading": "",
+      "sentRomaji": "[PRO-siim ye TA-to IN-ten-zi-ta f PO-rzhaat-ku]",
+      "zhWord": "這個強度",
+      "zhSent": "請問這個強度可以嗎？",
+      "img": "../../Taiwanese/images/physio2/intensity_ok.jpg",
+      "wordAudio": "../audio/cards/physio2/intensity_ok_word.mp3",
+      "sentAudio": "../audio/cards/physio2/intensity_ok_sent.mp3"
+    },
+    {
+      "slug": "raise_hand",
+      "word": "Zvedněte ruku vysoko",
+      "reading": "",
+      "romaji": "[ZVED-nye-te RU-ku VI-so-ko]",
+      "sent": "Pomalu prosím zvedněte ruku vysoko.",
+      "sentReading": "",
+      "sentRomaji": "[PO-ma-lu PRO-siim ZVED-nye-te RU-ku VI-so-ko]",
+      "zhWord": "手舉高",
+      "zhSent": "請慢慢把手舉高。",
+      "img": "../../Taiwanese/images/physio2/raise_hand.jpg",
+      "wordAudio": "../audio/cards/physio2/raise_hand_word.mp3",
+      "sentAudio": "../audio/cards/physio2/raise_hand_sent.mp3"
+    },
+    {
+      "slug": "raise_leg",
+      "word": "Zvedněte nohu vysoko",
+      "reading": "",
+      "romaji": "[ZVED-nye-te NO-hu VI-so-ko]",
+      "sent": "Pomalu prosím zvedněte nohu vysoko.",
+      "sentReading": "",
+      "sentRomaji": "[PO-ma-lu PRO-siim ZVED-nye-te NO-hu VI-so-ko]",
+      "zhWord": "腳舉高",
+      "zhSent": "請慢慢把腳舉高。",
+      "img": "../../Taiwanese/images/physio2/raise_leg.jpg",
+      "wordAudio": "../audio/cards/physio2/raise_leg_word.mp3",
+      "sentAudio": "../audio/cards/physio2/raise_leg_sent.mp3"
+    },
+    {
+      "slug": "lift_hips",
+      "word": "Zvedněte hýždě",
+      "reading": "",
+      "romaji": "[ZVED-nye-te HIIZH-dye]",
+      "sent": "Lehněte si rovně a pomalu zvedněte hýždě.",
+      "sentReading": "",
+      "sentRomaji": "[LEH-nye-te si ROV-nye a PO-ma-lu ZVED-nye-te HIIZH-dye]",
+      "zhWord": "屁股抬高",
+      "zhSent": "躺平把屁股慢慢抬高。",
+      "img": "../../Taiwanese/images/physio2/lift_hips.jpg",
+      "wordAudio": "../audio/cards/physio2/lift_hips_word.mp3",
+      "sentAudio": "../audio/cards/physio2/lift_hips_sent.mp3"
+    },
+    {
+      "slug": "electrotherapy",
+      "word": "elektroléčba",
+      "reading": "",
+      "romaji": "[E-lek-tro-leech-ba]",
+      "sent": "Nalepíme elektrody a začneme s elektroléčbou.",
+      "sentReading": "",
+      "sentRomaji": "[NA-le-pii-me E-lek-tro-di a ZACH-ne-me s E-lek-tro-leech-bow]",
+      "zhWord": "電療",
+      "zhSent": "貼上貼片開始做電療。",
+      "img": "../../Taiwanese/images/physio2/electrotherapy.jpg",
+      "wordAudio": "../audio/cards/physio2/electrotherapy_word.mp3",
+      "sentAudio": "../audio/cards/physio2/electrotherapy_sent.mp3"
+    },
+    {
+      "slug": "lumbar_traction",
+      "word": "bederní trakce",
+      "reading": "",
+      "romaji": "[BE-der-nyii TRAK-tse]",
+      "sent": "Bederní trakce uvolní spodní část zad.",
+      "sentReading": "",
+      "sentRomaji": "[BE-der-nyii TRAK-tse U-vol-nyii SPOD-nyii chaast zat]",
+      "zhWord": "拉腰",
+      "zhSent": "拉腰可以放鬆下背。",
+      "img": "../../Taiwanese/images/physio2/lumbar_traction.jpg",
+      "wordAudio": "../audio/cards/physio2/lumbar_traction_word.mp3",
+      "sentAudio": "../audio/cards/physio2/lumbar_traction_sent.mp3"
+    },
+    {
+      "slug": "neck_traction",
+      "word": "krční trakce",
+      "reading": "",
+      "romaji": "[KRCH-nyii TRAK-tse]",
+      "sent": "Pohodlně se posaďte, začneme s krční trakcí pro uvolnění.",
+      "sentReading": "",
+      "sentRomaji": "[PO-hodl-nye se PO-sat-tye ZACH-ne-me s KRCH-nyii TRAK-tsii pro U-vol-nye-nyii]",
+      "zhWord": "拉脖子",
+      "zhSent": "坐好開始拉脖子放鬆。",
+      "img": "../../Taiwanese/images/physio2/neck_traction.jpg",
+      "wordAudio": "../audio/cards/physio2/neck_traction_word.mp3",
+      "sentAudio": "../audio/cards/physio2/neck_traction_sent.mp3"
+    },
+    {
+      "slug": "wax_therapy",
+      "word": "parafínový zábal",
+      "reading": "",
+      "romaji": "[PA-ra-fii-no-vii ZAA-bal]",
+      "sent": "Ponořte ruku do teplé lázně na parafínový zábal.",
+      "sentReading": "",
+      "sentRomaji": "[PO-norzh-te RU-ku do TEP-lee LAAZ-nye na PA-ra-fii-no-vii ZAA-bal]",
+      "zhWord": "蠟療",
+      "zhSent": "把手放進溫熱蠟療槽。",
+      "img": "../../Taiwanese/images/physio2/wax_therapy.jpg",
+      "wordAudio": "../audio/cards/physio2/wax_therapy_word.mp3",
+      "sentAudio": "../audio/cards/physio2/wax_therapy_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards-explain.js"></script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 03：家中物品（Věci v domácnosti）｜輕鬆學捷克語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="cz">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學捷克語</a>
+      <span class="lc-unit-title">🪑 圖卡 03：家中物品（Věci v domácnosti）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">發音提示：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "cz",
+  "unitId": "cz_card_03_home",
+  "title": "家中物品（Věci v domácnosti）",
+  "items": [
+    {
+      "slug": "phone",
+      "word": "mobil",
+      "reading": "",
+      "romaji": "[mo-bil]",
+      "sent": "Mám radost z videohovoru s rodinou přes mobil.",
+      "sentReading": "",
+      "sentRomaji": "[mām ra-dost z vi-de-o-ho-vo-ru s ro-di-nou prshes mo-bil]",
+      "zhWord": "手機",
+      "zhSent": "用手機和家人視訊真開心。",
+      "img": "../../Taiwanese/images/home/phone.jpg",
+      "wordAudio": "../audio/cards/home/phone_word.mp3",
+      "sentAudio": "../audio/cards/home/phone_sent.mp3"
+    },
+    {
+      "slug": "tv",
+      "word": "televize",
+      "reading": "",
+      "romaji": "[te-le-vi-ze]",
+      "sent": "Večer se s rodinou v klidu díváme na televizi.",
+      "sentReading": "",
+      "sentRomaji": "[ve-cher se s ro-di-nou f kli-du dī-vā-me na te-le-vi-zi]",
+      "zhWord": "電視",
+      "zhSent": "晚上和家人一起看電視真輕鬆。",
+      "img": "../../Taiwanese/images/home/tv.jpg",
+      "wordAudio": "../audio/cards/home/tv_word.mp3",
+      "sentAudio": "../audio/cards/home/tv_sent.mp3"
+    },
+    {
+      "slug": "fridge",
+      "word": "lednice",
+      "reading": "",
+      "romaji": "[led-nyi-tse]",
+      "sent": "V lednici je vychlazené čerstvé ovoce.",
+      "sentReading": "",
+      "sentRomaji": "[v led-nyi-tsi ye vi-khla-ze-nē cherst-vē o-vo-tse]",
+      "zhWord": "冰箱",
+      "zhSent": "冰箱裡冰著新鮮水果。",
+      "img": "../../Taiwanese/images/home/fridge.jpg",
+      "wordAudio": "../audio/cards/home/fridge_word.mp3",
+      "sentAudio": "../audio/cards/home/fridge_sent.mp3"
+    },
+    {
+      "slug": "ac",
+      "word": "klimatizace",
+      "reading": "",
+      "romaji": "[kli-ma-ti-za-tse]",
+      "sent": "V létě je klimatizace příjemně chladná.",
+      "sentReading": "",
+      "sentRomaji": "[v lē-tye ye kli-ma-ti-za-tse prshī-yem-nye khlad-nā]",
+      "zhWord": "冷氣",
+      "zhSent": "夏天吹冷氣真涼快。",
+      "img": "../../Taiwanese/images/home/ac.jpg",
+      "wordAudio": "../audio/cards/home/ac_word.mp3",
+      "sentAudio": "../audio/cards/home/ac_sent.mp3"
+    },
+    {
+      "slug": "fan",
+      "word": "ventilátor",
+      "reading": "",
+      "romaji": "[ven-ti-lā-tor]",
+      "sent": "Jemný vánek od ventilátoru je moc příjemný.",
+      "sentReading": "",
+      "sentRomaji": "[yem-nī vā-nek od ven-ti-lā-to-ru ye mots prshī-yem-nī]",
+      "zhWord": "電風扇",
+      "zhSent": "微風吹來好舒服。",
+      "img": "../../Taiwanese/images/home/fan.jpg",
+      "wordAudio": "../audio/cards/home/fan_word.mp3",
+      "sentAudio": "../audio/cards/home/fan_sent.mp3"
+    },
+    {
+      "slug": "glasses",
+      "word": "brýle",
+      "reading": "",
+      "romaji": "[brī-le]",
+      "sent": "S brýlemi vidím při čtení úplně jasně.",
+      "sentReading": "",
+      "sentRomaji": "[s brī-le-mi vi-dyīm prshi chte-nyī ū-pl-nye yas-nye]",
+      "zhWord": "眼鏡",
+      "zhSent": "戴上眼鏡看書好清楚。",
+      "img": "../../Taiwanese/images/home/glasses.jpg",
+      "wordAudio": "../audio/cards/home/glasses_word.mp3",
+      "sentAudio": "../audio/cards/home/glasses_sent.mp3"
+    },
+    {
+      "slug": "keys",
+      "word": "klíče",
+      "reading": "",
+      "romaji": "[klī-che]",
+      "sent": "Před odchodem si dávám klíče do kapsy.",
+      "sentReading": "",
+      "sentRomaji": "[prshet ot-kho-dem si dā-vām klī-che do kap-si]",
+      "zhWord": "鑰匙",
+      "zhSent": "出門前把鑰匙放進口袋。",
+      "img": "../../Taiwanese/images/home/keys.jpg",
+      "wordAudio": "../audio/cards/home/keys_word.mp3",
+      "sentAudio": "../audio/cards/home/keys_sent.mp3"
+    },
+    {
+      "slug": "clock",
+      "word": "hodiny",
+      "reading": "",
+      "romaji": "[ho-dyi-ni]",
+      "sent": "Hodiny v obýváku jdou úplně přesně.",
+      "sentReading": "",
+      "sentRomaji": "[ho-dyi-ni v o-bī-vā-ku dou ū-pl-nye prshes-nye]",
+      "zhWord": "時鐘",
+      "zhSent": "客廳的時鐘走得很準時。",
+      "img": "../../Taiwanese/images/home/clock.jpg",
+      "wordAudio": "../audio/cards/home/clock_word.mp3",
+      "sentAudio": "../audio/cards/home/clock_sent.mp3"
+    },
+    {
+      "slug": "plant",
+      "word": "květináč",
+      "reading": "",
+      "romaji": "[kvye-tyi-nāch]",
+      "sent": "Zelené rostliny na balkoně vypadají velmi svěže.",
+      "sentReading": "",
+      "sentRomaji": "[ze-le-nē rost-li-ni na bal-ko-nye vi-pa-da-yī vel-mi svye-zhe]",
+      "zhWord": "盆栽",
+      "zhSent": "陽台的綠色盆栽充滿朝氣。",
+      "img": "../../Taiwanese/images/home/plant.jpg",
+      "wordAudio": "../audio/cards/home/plant_word.mp3",
+      "sentAudio": "../audio/cards/home/plant_sent.mp3"
+    },
+    {
+      "slug": "umbrella",
+      "word": "deštník",
+      "reading": "",
+      "romaji": "[desht-nyīk]",
+      "sent": "Vzít si s sebou deštník je dobrý nápad.",
+      "sentReading": "",
+      "sentRomaji": "[vzīt si s se-bou desht-nyīk ye dob-rī nā-pat]",
+      "zhWord": "雨傘",
+      "zhSent": "出門帶把雨傘好安心。",
+      "img": "../../Taiwanese/images/home/umbrella.jpg",
+      "wordAudio": "../audio/cards/home/umbrella_word.mp3",
+      "sentAudio": "../audio/cards/home/umbrella_sent.mp3"
+    },
+    {
+      "slug": "sofa",
+      "word": "pohovka",
+      "reading": "",
+      "romaji": "[po-hof-ka]",
+      "sent": "Sedět na měkké pohovce a odpočívat je báječné.",
+      "sentReading": "",
+      "sentRomaji": "[se-dyet na mnye-kē po-hof-tse a ot-po-chī-vat ye bā-yech-nē]",
+      "zhWord": "沙發",
+      "zhSent": "坐在軟軟的沙發上休息真好。",
+      "img": "../../Taiwanese/images/home/sofa.jpg",
+      "wordAudio": "../audio/cards/home/sofa_word.mp3",
+      "sentAudio": "../audio/cards/home/sofa_sent.mp3"
+    },
+    {
+      "slug": "pillow",
+      "word": "polštář",
+      "reading": "",
+      "romaji": "[pol-shtārzh]",
+      "sent": "Na tomhle polštáři se mi spí krásně.",
+      "sentReading": "",
+      "sentRomaji": "[na tom-hle pol-shtā-rzhi se mi spī krās-nye]",
+      "zhWord": "枕頭",
+      "zhSent": "這顆枕頭讓我睡得很香甜。",
+      "img": "../../Taiwanese/images/home/pillow.jpg",
+      "wordAudio": "../audio/cards/home/pillow_word.mp3",
+      "sentAudio": "../audio/cards/home/pillow_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards-explain.js"></script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

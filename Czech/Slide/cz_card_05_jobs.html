@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 05：各行各業（Povolání a profese）｜輕鬆學捷克語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="cz">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學捷克語</a>
+      <span class="lc-unit-title">👷 圖卡 05：各行各業（Povolání a profese）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">發音提示：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "cz",
+  "unitId": "cz_card_05_jobs",
+  "title": "各行各業（Povolání a profese）",
+  "items": [
+    {
+      "slug": "doctor",
+      "word": "lékař",
+      "reading": "",
+      "romaji": "[lē-karzh]",
+      "sent": "Lékař laskavě pečuje o zdraví nás všech.",
+      "sentReading": "",
+      "sentRomaji": "[lē-karzh las-ka-vye pe-chu-ye o zdra-vī nās fshekh]",
+      "zhWord": "醫生",
+      "zhSent": "醫生親切地守護大家的健康。",
+      "img": "../../Taiwanese/images/jobs/doctor.jpg",
+      "wordAudio": "../audio/cards/jobs/doctor_word.mp3",
+      "sentAudio": "../audio/cards/jobs/doctor_sent.mp3"
+    },
+    {
+      "slug": "nurse",
+      "word": "zdravotní sestra",
+      "reading": "",
+      "romaji": "[zdra-vot-nyī ses-tra]",
+      "sent": "Zdravotní sestra jemně a pečlivě pečuje o pacienty.",
+      "sentReading": "",
+      "sentRomaji": "[zdra-vot-nyī ses-tra yem-nye a pech-li-vye pe-chu-ye o pa-tsi-yen-ti]",
+      "zhWord": "護士",
+      "zhSent": "護士溫柔細心地照顧病人。",
+      "img": "../../Taiwanese/images/jobs/nurse.jpg",
+      "wordAudio": "../audio/cards/jobs/nurse_word.mp3",
+      "sentAudio": "../audio/cards/jobs/nurse_sent.mp3"
+    },
+    {
+      "slug": "teacher",
+      "word": "učitel",
+      "reading": "",
+      "romaji": "[u-chi-tel]",
+      "sent": "Učitel se s nadšením věnuje každému studentovi.",
+      "sentReading": "",
+      "sentRomaji": "[u-chi-tel se s nad-she-nyīm vye-nu-ye kazh-dē-mu stu-den-to-vi]",
+      "zhWord": "老師",
+      "zhSent": "老師用心教導每一位學生。",
+      "img": "../../Taiwanese/images/jobs/teacher.jpg",
+      "wordAudio": "../audio/cards/jobs/teacher_word.mp3",
+      "sentAudio": "../audio/cards/jobs/teacher_sent.mp3"
+    },
+    {
+      "slug": "police",
+      "word": "policista",
+      "reading": "",
+      "romaji": "[po-li-tsis-ta]",
+      "sent": "Policista dohlíží na bezpečnost silničního provozu.",
+      "sentReading": "",
+      "sentRomaji": "[po-li-tsis-ta do-hlī-zhī na bez-pech-nost sil-nyich-nyī-ho pro-vo-zu]",
+      "zhWord": "警察",
+      "zhSent": "警察維護大家的交通安全。",
+      "img": "../../Taiwanese/images/jobs/police.jpg",
+      "wordAudio": "../audio/cards/jobs/police_word.mp3",
+      "sentAudio": "../audio/cards/jobs/police_sent.mp3"
+    },
+    {
+      "slug": "chef",
+      "word": "kuchař",
+      "reading": "",
+      "romaji": "[ku-kharzh]",
+      "sent": "Kuchař připravuje stůl plný báječných jídel.",
+      "sentReading": "",
+      "sentRomaji": "[ku-kharzh prshi-pra-vu-ye stūl pl-nī bā-yech-nīkh yī-del]",
+      "zhWord": "廚師",
+      "zhSent": "廚師煮出滿桌幸福的料理。",
+      "img": "../../Taiwanese/images/jobs/chef.jpg",
+      "wordAudio": "../audio/cards/jobs/chef_word.mp3",
+      "sentAudio": "../audio/cards/jobs/chef_sent.mp3"
+    },
+    {
+      "slug": "driver",
+      "word": "řidič",
+      "reading": "",
+      "romaji": "[rzhi-dyich]",
+      "sent": "Řidič klidně veze všechny cestující do cíle.",
+      "sentReading": "",
+      "sentRomaji": "[rzhi-dyich klid-nye ve-ze fshekh-ni tses-tu-yī-tsī do tsī-le]",
+      "zhWord": "司機",
+      "zhSent": "司機平穩地載大家到達目的地。",
+      "img": "../../Taiwanese/images/jobs/driver.jpg",
+      "wordAudio": "../audio/cards/jobs/driver_word.mp3",
+      "sentAudio": "../audio/cards/jobs/driver_sent.mp3"
+    },
+    {
+      "slug": "farmer",
+      "word": "farmář",
+      "reading": "",
+      "romaji": "[far-mārzh]",
+      "sent": "Děkujeme farmářům za sladké ovoce a zeleninu.",
+      "sentReading": "",
+      "sentRomaji": "[dye-ku-ye-me far-mā-rzhūm za slat-kē o-vo-tse a ze-le-nyi-nu]",
+      "zhWord": "農夫",
+      "zhSent": "感謝農夫種出香甜的蔬果。",
+      "img": "../../Taiwanese/images/jobs/farmer.jpg",
+      "wordAudio": "../audio/cards/jobs/farmer_word.mp3",
+      "sentAudio": "../audio/cards/jobs/farmer_sent.mp3"
+    },
+    {
+      "slug": "postman",
+      "word": "pošťák",
+      "reading": "",
+      "romaji": "[posh-tyāk]",
+      "sent": "Pošťák každý den přesně doručuje dopisy a balíky.",
+      "sentReading": "",
+      "sentRomaji": "[posh-tyāk kazh-dī den prshes-nye do-ru-chu-ye do-pi-si a ba-lī-ki]",
+      "zhWord": "郵差",
+      "zhSent": "郵差每天準時送來信件與包裹。",
+      "img": "../../Taiwanese/images/jobs/postman.jpg",
+      "wordAudio": "../audio/cards/jobs/postman_word.mp3",
+      "sentAudio": "../audio/cards/jobs/postman_sent.mp3"
+    },
+    {
+      "slug": "barber",
+      "word": "kadeřník",
+      "reading": "",
+      "romaji": "[ka-derzh-nyīk]",
+      "sent": "Kadeřník mi ostříhal svěží nový účes.",
+      "sentReading": "",
+      "sentRomaji": "[ka-derzh-nyīk mi os-trshī-hal svye-zhī no-vī ū-ches]",
+      "zhWord": "理髮師",
+      "zhSent": "理髮師幫我剪了清爽的新髮型。",
+      "img": "../../Taiwanese/images/jobs/barber.jpg",
+      "wordAudio": "../audio/cards/jobs/barber_word.mp3",
+      "sentAudio": "../audio/cards/jobs/barber_sent.mp3"
+    },
+    {
+      "slug": "firefighter",
+      "word": "hasič",
+      "reading": "",
+      "romaji": "[ha-sich]",
+      "sent": "Odvážní hasiči chrání domovy nás všech.",
+      "sentReading": "",
+      "sentRomaji": "[od-vāzh-nyī ha-si-chi khrā-nyī do-mo-vi nās fshekh]",
+      "zhWord": "消防員",
+      "zhSent": "勇敢的消防員保護大家的家園。",
+      "img": "../../Taiwanese/images/jobs/firefighter.jpg",
+      "wordAudio": "../audio/cards/jobs/firefighter_word.mp3",
+      "sentAudio": "../audio/cards/jobs/firefighter_sent.mp3"
+    },
+    {
+      "slug": "boss",
+      "word": "šéf",
+      "reading": "",
+      "romaji": "[shēf]",
+      "sent": "Majitel stánku s ovocem se vždy usmívá.",
+      "sentReading": "",
+      "sentRomaji": "[ma-yi-tel stān-ku s o-vo-tsem se vzhdi us-mī-vā]",
+      "zhWord": "老闆",
+      "zhSent": "水果攤老闆總是笑臉迎人。",
+      "img": "../../Taiwanese/images/jobs/boss.jpg",
+      "wordAudio": "../audio/cards/jobs/boss_word.mp3",
+      "sentAudio": "../audio/cards/jobs/boss_sent.mp3"
+    },
+    {
+      "slug": "engineer",
+      "word": "inženýr",
+      "reading": "",
+      "romaji": "[in-zhe-nīr]",
+      "sent": "Inženýr navrhuje užitečné technologické produkty.",
+      "sentReading": "",
+      "sentRomaji": "[in-zhe-nīr na-vr-hu-ye u-zhi-tech-nē tekh-no-lo-gits-kē pro-duk-ti]",
+      "zhWord": "工程師",
+      "zhSent": "工程師設計出好用的科技產品。",
+      "img": "../../Taiwanese/images/jobs/engineer.jpg",
+      "wordAudio": "../audio/cards/jobs/engineer_word.mp3",
+      "sentAudio": "../audio/cards/jobs/engineer_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards-explain.js"></script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

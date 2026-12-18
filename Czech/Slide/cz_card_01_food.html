@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 01：日常食物（Každodenní jídlo）｜輕鬆學捷克語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="cz">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學捷克語</a>
+      <span class="lc-unit-title">🍚 圖卡 01：日常食物（Každodenní jídlo）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">發音提示：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "cz",
+  "unitId": "cz_card_01_food",
+  "title": "日常食物（Každodenní jídlo）",
+  "items": [
+    {
+      "slug": "rice",
+      "word": "rýže",
+      "reading": "",
+      "romaji": "[rī-zhe]",
+      "sent": "Ta miska rýže krásně voní.",
+      "sentReading": "",
+      "sentRomaji": "[ta mis-ka rī-zhe krās-nye vo-nyī]",
+      "zhWord": "白飯",
+      "zhSent": "這碗白飯很香。",
+      "img": "../../Taiwanese/images/food/rice.jpg",
+      "wordAudio": "../audio/cards/food/rice_word.mp3",
+      "sentAudio": "../audio/cards/food/rice_sent.mp3"
+    },
+    {
+      "slug": "noodles",
+      "word": "nudle",
+      "reading": "",
+      "romaji": "[nu-dle]",
+      "sent": "Dnes v poledne jím nudlovou polévku.",
+      "sentReading": "",
+      "sentRomaji": "[dnes f po-led-ne yīm nu-dlo-vou po-lēf-ku]",
+      "zhWord": "麵條",
+      "zhSent": "我今天中午吃湯麵。",
+      "img": "../../Taiwanese/images/food/noodles.jpg",
+      "wordAudio": "../audio/cards/food/noodles_word.mp3",
+      "sentAudio": "../audio/cards/food/noodles_sent.mp3"
+    },
+    {
+      "slug": "egg",
+      "word": "vejce",
+      "reading": "",
+      "romaji": "[vey-tse]",
+      "sent": "Ráno si dávám jedno volské oko.",
+      "sentReading": "",
+      "sentRomaji": "[rā-no si dā-vām yed-no vol-skē o-ko]",
+      "zhWord": "雞蛋",
+      "zhSent": "早上吃一顆荷包蛋。",
+      "img": "../../Taiwanese/images/food/egg.jpg",
+      "wordAudio": "../audio/cards/food/egg_word.mp3",
+      "sentAudio": "../audio/cards/food/egg_sent.mp3"
+    },
+    {
+      "slug": "vegetables",
+      "word": "zelenina",
+      "reading": "",
+      "romaji": "[ze-le-nyi-na]",
+      "sent": "Každý den musíme jíst hodně zeleniny.",
+      "sentReading": "",
+      "sentRomaji": "[kazh-dī den mu-sī-me yīst hod-nye ze-le-nyi-ni]",
+      "zhWord": "青菜",
+      "zhSent": "每天都要多吃青菜。",
+      "img": "../../Taiwanese/images/food/vegetables.jpg",
+      "wordAudio": "../audio/cards/food/vegetables_word.mp3",
+      "sentAudio": "../audio/cards/food/vegetables_sent.mp3"
+    },
+    {
+      "slug": "fish",
+      "word": "ryba",
+      "reading": "",
+      "romaji": "[ri-ba]",
+      "sent": "Tahle ryba je velmi čerstvá.",
+      "sentReading": "",
+      "sentRomaji": "[ta-hle ri-ba ye vel-mi cherst-vā]",
+      "zhWord": "魚肉",
+      "zhSent": "這條魚很新鮮。",
+      "img": "../../Taiwanese/images/food/fish.jpg",
+      "wordAudio": "../audio/cards/food/fish_word.mp3",
+      "sentAudio": "../audio/cards/food/fish_sent.mp3"
+    },
+    {
+      "slug": "pork",
+      "word": "vepřové maso",
+      "reading": "",
+      "romaji": "[ve-prsho-vē ma-so]",
+      "sent": "Tohle dušené vepřové je výborné.",
+      "sentReading": "",
+      "sentRomaji": "[to-hle du-she-nē ve-prsho-vē ye vī-bor-nē]",
+      "zhWord": "豬肉",
+      "zhSent": "這盤滷豬肉很好吃。",
+      "img": "../../Taiwanese/images/food/pork.jpg",
+      "wordAudio": "../audio/cards/food/pork_word.mp3",
+      "sentAudio": "../audio/cards/food/pork_sent.mp3"
+    },
+    {
+      "slug": "soup",
+      "word": "polévka",
+      "reading": "",
+      "romaji": "[po-lēf-ka]",
+      "sent": "Dát si teplou polévku je tak příjemné.",
+      "sentReading": "",
+      "sentRomaji": "[dāt si tep-lou po-lēf-ku ye tak prshī-yem-nē]",
+      "zhWord": "熱湯",
+      "zhSent": "喝一碗熱湯真舒服。",
+      "img": "../../Taiwanese/images/food/soup.jpg",
+      "wordAudio": "../audio/cards/food/soup_word.mp3",
+      "sentAudio": "../audio/cards/food/soup_sent.mp3"
+    },
+    {
+      "slug": "tea",
+      "word": "čaj",
+      "reading": "",
+      "romaji": "[chay]",
+      "sent": "Uvaříme si dobrý čaj a budeme si povídat s přáteli.",
+      "sentReading": "",
+      "sentRomaji": "[u-va-rzhī-me si dob-rī chay a bu-de-me si po-vī-dat s prshā-te-li]",
+      "zhWord": "熱茶",
+      "zhSent": "泡一壺好茶和朋友聊天。",
+      "img": "../../Taiwanese/images/food/tea.jpg",
+      "wordAudio": "../audio/cards/food/tea_word.mp3",
+      "sentAudio": "../audio/cards/food/tea_sent.mp3"
+    },
+    {
+      "slug": "water",
+      "word": "voda",
+      "reading": "",
+      "romaji": "[vo-da]",
+      "sent": "Pijte hodně vlažné vody pro zdraví.",
+      "sentReading": "",
+      "sentRomaji": "[piy-te hod-nye vlazh-nē vo-di pro zdra-vī]",
+      "zhWord": "開水",
+      "zhSent": "多喝溫開水身體健康。",
+      "img": "../../Taiwanese/images/food/water.jpg",
+      "wordAudio": "../audio/cards/food/water_word.mp3",
+      "sentAudio": "../audio/cards/food/water_sent.mp3"
+    },
+    {
+      "slug": "apple",
+      "word": "jablko",
+      "reading": "",
+      "romaji": "[ya-bl-ko]",
+      "sent": "Tohle jablko je sladké a křupavé.",
+      "sentReading": "",
+      "sentRomaji": "[to-hle ya-bl-ko ye slat-kē a krshu-pa-vē]",
+      "zhWord": "蘋果",
+      "zhSent": "這顆蘋果又甜又脆。",
+      "img": "../../Taiwanese/images/food/apple.jpg",
+      "wordAudio": "../audio/cards/food/apple_word.mp3",
+      "sentAudio": "../audio/cards/food/apple_sent.mp3"
+    },
+    {
+      "slug": "banana",
+      "word": "banán",
+      "reading": "",
+      "romaji": "[ba-nān]",
+      "sent": "Tchajwanské banány jsou voňavé a sladké.",
+      "sentReading": "",
+      "sentRomaji": "[tkhay-van-skē ba-nā-ni sou vo-nya-vē a slat-kē]",
+      "zhWord": "香蕉",
+      "zhSent": "台灣的香蕉香甜好吃。",
+      "img": "../../Taiwanese/images/food/banana.jpg",
+      "wordAudio": "../audio/cards/food/banana_word.mp3",
+      "sentAudio": "../audio/cards/food/banana_sent.mp3"
+    },
+    {
+      "slug": "watermelon",
+      "word": "meloun",
+      "reading": "",
+      "romaji": "[me-loun]",
+      "sent": "V létě je vychlazený meloun nejlepší na osvěžení.",
+      "sentReading": "",
+      "sentRomaji": "[v lē-tye ye vi-khla-ze-nī me-loun ney-lep-shī na o-svye-zhe-nī]",
+      "zhWord": "西瓜",
+      "zhSent": "夏天吃冰西瓜最消暑。",
+      "img": "../../Taiwanese/images/food/watermelon.jpg",
+      "wordAudio": "../audio/cards/food/watermelon_word.mp3",
+      "sentAudio": "../audio/cards/food/watermelon_sent.mp3"
+    }
+  ],
+  "story": {
+    "title": "四格生活小劇場：Babiččina večeře",
+    "img": "../../Taiwanese/images/food/story_4panel_clean.jpg",
+    "panels": [
+      {
+        "pos": "tr",
+        "text": "Pojď jíst!",
+        "romaji": "[poyt yeest]",
+        "zh": "來吃飯喔！",
+        "audio": "../audio/cards/food/story_p1.mp3"
+      },
+      {
+        "pos": "tl",
+        "text": "Zelenina, vajíčko a ryba!",
+        "romaji": "[ze-le-ni-na, va-yeetch-ko a ri-ba]",
+        "zh": "有青菜、雞蛋和魚！",
+        "audio": "../audio/cards/food/story_p2.mp3"
+      },
+      {
+        "pos": "tr",
+        "text": "Babiččino jídlo je výborné!",
+        "romaji": "[ba-bich-chi-no yee-dlo ye vee-bor-neh]",
+        "zh": "阿嬤煮的真好吃！",
+        "audio": "../audio/cards/food/story_p3.mp3"
+      },
+      {
+        "pos": "tr",
+        "text": "Po jídle si dej jablko!",
+        "romaji": "[po yee-dle si dey ya-bl-ko]",
+        "zh": "飯後吃蘋果喔！",
+        "audio": "../audio/cards/food/story_p4.mp3"
+      }
+    ]
+  }
+};
+  </script>
+  <script src="../../assets/lang-cards-explain.js"></script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

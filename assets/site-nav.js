@@ -46,6 +46,14 @@
           accent: '#2563eb'
         },
         {
+          id: 'czech',
+          emoji: '🇨🇿',
+          title: '輕鬆學捷克語（寫真圖卡）',
+          sub: '9 單元 · 108 張有聲寫真圖卡＋四格劇場',
+          path: 'Czech/index.html',
+          accent: '#11457e'
+        },
+        {
           id: 'taiwanese',
           emoji: '🗣️',
           title: '台語學中文（大字有聲圖卡）',

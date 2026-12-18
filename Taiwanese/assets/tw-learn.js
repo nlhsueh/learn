@@ -149,7 +149,8 @@
     sw.className = 'tw-lang-switch';
     const targets = [
       { label: '🇯🇵 日語版', base: `../../Japanese/Slide/jp_card_${twSuffix}.html` },
-      { label: '🇰🇷 韓語版', base: `../../Korean/Slide/kr_card_${twSuffix}.html` }
+      { label: '🇰🇷 韓語版', base: `../../Korean/Slide/kr_card_${twSuffix}.html` },
+      { label: '🇨🇿 捷克語版', base: `../../Czech/Slide/cz_card_${twSuffix}.html` }
     ];
     targets.forEach((t) => {
       const a = document.createElement('a');

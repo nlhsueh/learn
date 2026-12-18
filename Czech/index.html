@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🇨🇿 輕鬆學捷克語｜寫真有聲字卡與互動學習</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #11457e;
+      --accent-dark: #0c315a;
+      --crimson: #d7141a;
+      --soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(rgba(17, 69, 126, 0.06) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      color: var(--ink);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 18px;
+      padding: 28px 32px;
+      border-radius: 24px;
+      border: 3px solid var(--ink);
+      background: linear-gradient(135deg, #11457e 0%, #1d4ed8 58%, #b91c1c 100%);
+      color: #ffffff;
+      box-shadow: 7px 7px 0 rgba(15, 23, 42, 0.16);
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 900;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 820px;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .section-head span {
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .unit-card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 5px 5px 0 rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.18s ease;
+    }
+    .unit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 7px 7px 0 rgba(15, 23, 42, 0.2);
+    }
+    .unit-card:hover .card-thumb-wrap img {
+      transform: scale(1.04);
+    }
+    .unit-card.is-read {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2), 5px 5px 0 rgba(22, 163, 74, 0.16);
+    }
+    .card-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .card-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .unit-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.93);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .unit-meta {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+    .unit-card h3 {
+      margin: 2px 0 0;
+      font-size: 1.32rem;
+      font-weight: 900;
+    }
+    .unit-cz {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .btn-primary {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin-top: 6px;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    @media (max-width: 720px) {
+      .topbar { padding: 10px 14px; }
+      .hero { margin: 14px 12px; padding: 20px 18px; }
+      .container { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">🇨🇿 輕鬆學捷克語（Čeština）</a>
+    <nav class="nav-links" id="siteNav"></nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-badge">🌍 語文類 · 9 大生活主題 · 108 張有聲寫真圖卡</span>
+    <h1>🇨🇿 輕鬆學捷克語：看圖開口說與生活對話</h1>
+    <p>與日語、韓語、台語圖卡完全同步的 9 大日常主題！每張寫真卡皆附 <strong>捷克語母語語音（Vlasta）</strong>、<strong>發音提示</strong>、<strong>點擊例句逐詞文法解析</strong>、<strong>四格生活小劇場</strong>，以及聽音找圖與看圖開口說雙測驗，並支援一鍵切換台語／日語／韓語對照學習。</p>
+  </section>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>🖼️ 寫真有聲圖卡單元（全 9 單元）</h2>
+      <span>點任一張卡片即可進入學習（支援 <strong>← / →</strong> 翻頁、<strong>空白鍵</strong> 重聽、<strong>R</strong> 開關發音提示、點擊例句看解析）</span>
+    </div>
+
+    <div class="unit-grid">
+      <article class="unit-card" data-card-unit="cz_card_01_food">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 01</span>
+          <img src="../Taiwanese/images/food/rice.jpg" alt="日常食物" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 四格劇場 · 雙測驗</span>
+            <h3>🍚 日常食物</h3>
+            <div class="unit-cz">Každodenní jídlo</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_01_food.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_02_stocks">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 02</span>
+          <img src="../Taiwanese/images/stocks/tsmc.jpg" alt="台灣企業與理財" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>📈 台灣企業與理財</h3>
+            <div class="unit-cz">Tchajwanské firmy a finance</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_02_stocks.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_03_home">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 03</span>
+          <img src="../Taiwanese/images/home/tv.jpg" alt="家中物品" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>🪑 家中物品</h3>
+            <div class="unit-cz">Věci doma</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_03_home.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_04_places">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 04</span>
+          <img src="../Taiwanese/images/places/taichung.jpg" alt="台灣地名與世界國家" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>🗺️ 台灣地名與世界國家</h3>
+            <div class="unit-cz">Místa a země</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_04_places.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_05_jobs">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 05</span>
+          <img src="../Taiwanese/images/jobs/doctor.jpg" alt="各行各業" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>👷 各行各業</h3>
+            <div class="unit-cz">Povolání</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_05_jobs.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_06_seafood">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 06</span>
+          <img src="../Taiwanese/images/seafood/shrimp.jpg" alt="各式海鮮" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>🦐 各式海鮮</h3>
+            <div class="unit-cz">Mořské plody</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_06_seafood.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_07_time">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 07</span>
+          <img src="../Taiwanese/images/time/today.jpg" alt="日常時間用語" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>⏰ 日常時間用語</h3>
+            <div class="unit-cz">Časové výrazy</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_07_time.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_08_physio">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 08</span>
+          <img src="../Taiwanese/images/physio/where_hurt.jpg" alt="物理治療常用語" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>🩺 物理治療常用語</h3>
+            <div class="unit-cz">Fyzioterapie</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_08_physio.html">▶ 開始學</a>
+        </div>
+      </article>
+
+      <article class="unit-card" data-card-unit="cz_card_09_physio2">
+        <div class="card-thumb-wrap">
+          <span class="unit-num">圖卡 09</span>
+          <img src="../Taiwanese/images/physio2/six_sessions.jpg" alt="物理治療 II" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="unit-meta" data-card-prog>12 張寫真 · 雙測驗</span>
+            <h3>🩺 物理治療 II</h3>
+            <div class="unit-cz">Fyzioterapie II</div>
+          </div>
+          <a class="btn-primary" href="./Slide/cz_card_09_physio2.html">▶ 開始學</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="../assets/site-nav.js"></script>
+  <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'czech' });
+    (function () {
+      let prog = {};
+      try { prog = JSON.parse(localStorage.getItem('cz_cards_progress_v1') || '{}'); } catch (_) {}
+      document.querySelectorAll('.unit-card[data-card-unit]').forEach((card) => {
+        const uid = card.getAttribute('data-card-unit');
+        const link = card.querySelector('a.btn-primary[href]');
+        if (link) {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            window.location.href = link.getAttribute('href');
+          });
+        }
+        const rec = prog && prog[uid];
+        if (rec && Array.isArray(rec.read) && rec.read.length > 0) {
+          card.classList.add('is-read');
+          const meta = card.querySelector('[data-card-prog]');
+          if (meta) meta.textContent = `✅ 已學 ${rec.read.length} / ${rec.total || 12} 張`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

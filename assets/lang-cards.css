@@ -24,6 +24,14 @@ body[data-lang="kr"] {
   --sub-accent: #0284c7;
   --sub-soft: #e0f2fe;
 }
+body[data-lang="cz"] {
+  --accent: #11457e;
+  --accent-dark: #0c315a;
+  --accent-soft: #eff6ff;
+  --accent-glow: rgba(17, 69, 126, 0.28);
+  --sub-accent: #d7141a;
+  --sub-soft: #fee2e2;
+}
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 08：物理治療常用語（Fyzioterapie I）｜輕鬆學捷克語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="cz">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學捷克語</a>
+      <span class="lc-unit-title">🩺 圖卡 08：物理治療常用語（Fyzioterapie I）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">發音提示：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">⚡ 標準</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "cz",
+  "unitId": "cz_card_08_physio",
+  "title": "物理治療常用語（Fyzioterapie I）",
+  "items": [
+    {
+      "slug": "where_hurt",
+      "word": "Kde vás to bolí?",
+      "reading": "",
+      "romaji": "[gde vaas to BO-lii]",
+      "sent": "Kde vás to dnes bolí? Můžete mi to ukázat?",
+      "sentReading": "",
+      "sentRomaji": "[gde vaas to dnes BO-lii MUU-zhe-te mi to U-kaa-zat]",
+      "zhWord": "哪裡不舒服",
+      "zhSent": "請問今天哪裡不舒服？可以指給我看嗎？",
+      "img": "../../Taiwanese/images/physio/where_hurt.jpg",
+      "wordAudio": "../audio/cards/physio/where_hurt_word.mp3",
+      "sentAudio": "../audio/cards/physio/where_hurt_sent.mp3"
+    },
+    {
+      "slug": "relax",
+      "word": "Uvolněte se",
+      "reading": "",
+      "romaji": "[U-vol-nye-te se]",
+      "sent": "Uvolněte ramena, nezatínejte je a nechte to na mně.",
+      "sentReading": "",
+      "sentRomaji": "[U-vol-nye-te RA-me-na NE-za-tyii-ney-te ye a NEKH-te to na mnye]",
+      "zhWord": "放輕鬆",
+      "zhSent": "肩膀放輕鬆，不要用力，交給我喔。",
+      "img": "../../Taiwanese/images/physio/relax.jpg",
+      "wordAudio": "../audio/cards/physio/relax_word.mp3",
+      "sentAudio": "../audio/cards/physio/relax_sent.mp3"
+    },
+    {
+      "slug": "deep_breath",
+      "word": "Zhluboka se nadechněte",
+      "reading": "",
+      "romaji": "[ZHLU-bo-ka se NA-dekh-nye-te]",
+      "sent": "Nadechněte se, pomalu vydechněte a zhluboka se se mnou nadechněte.",
+      "sentReading": "",
+      "sentRomaji": "[NA-dekh-nye-te se PO-ma-lu VI-dekh-nye-te a ZHLU-bo-ka se se mnow NA-dekh-nye-te]",
+      "zhWord": "深呼吸",
+      "zhSent": "吸氣、慢慢吐氣，跟著我一起深呼吸。",
+      "img": "../../Taiwanese/images/physio/deep_breath.jpg",
+      "wordAudio": "../audio/cards/physio/deep_breath_word.mp3",
+      "sentAudio": "../audio/cards/physio/deep_breath_sent.mp3"
+    },
+    {
+      "slug": "lift_arm",
+      "word": "Zvedněte ruku",
+      "reading": "",
+      "romaji": "[ZVED-nye-te RU-ku]",
+      "sent": "Pomalu zvedněte ruku jen tak vysoko, jak je vám to příjemné.",
+      "sentReading": "",
+      "sentRomaji": "[PO-ma-lu ZVED-nye-te RU-ku yen tak VI-so-ko yak ye vaam to PRZHII-yem-nee]",
+      "zhWord": "把手舉起來",
+      "zhSent": "慢慢把手舉起來，舉到覺得舒服的高度就好。",
+      "img": "../../Taiwanese/images/physio/lift_arm.jpg",
+      "wordAudio": "../audio/cards/physio/lift_arm_word.mp3",
+      "sentAudio": "../audio/cards/physio/lift_arm_sent.mp3"
+    },
+    {
+      "slug": "bend_knee",
+      "word": "Pokrčte koleno",
+      "reading": "",
+      "romaji": "[PO-krch-te KO-le-no]",
+      "sent": "Pomalu pokrčte koleno a pak ho jemně natáhněte, jde vám to skvěle!",
+      "sentReading": "",
+      "sentRomaji": "[PO-ma-lu PO-krch-te KO-le-no a pak ho YEM-nye NA-taah-nye-te yde vaam to SKVYE-le]",
+      "zhWord": "膝蓋彎起來",
+      "zhSent": "慢慢把膝蓋彎起來，再輕輕伸直，做得很好喔！",
+      "img": "../../Taiwanese/images/physio/bend_knee.jpg",
+      "wordAudio": "../audio/cards/physio/bend_knee_word.mp3",
+      "sentAudio": "../audio/cards/physio/bend_knee_sent.mp3"
+    },
+    {
+      "slug": "stand_slow",
+      "word": "Pomalu vstaňte",
+      "reading": "",
+      "romaji": "[PO-ma-lu FSTAN-tye]",
+      "sent": "Nespěchejte, držte se madla a pomalu vstaňte.",
+      "sentReading": "",
+      "sentRomaji": "[NE-spye-khey-te DRZH-te se MAD-la a PO-ma-lu FSTAN-tye]",
+      "zhWord": "慢慢站起來",
+      "zhSent": "不急喔，扶好扶手，慢慢站起來。",
+      "img": "../../Taiwanese/images/physio/stand_slow.jpg",
+      "wordAudio": "../audio/cards/physio/stand_slow_word.mp3",
+      "sentAudio": "../audio/cards/physio/stand_slow_sent.mp3"
+    },
+    {
+      "slug": "walk_slow",
+      "word": "Jděte pomalu",
+      "reading": "",
+      "romaji": "[YDYE-te PO-ma-lu]",
+      "sent": "Dívejte se dopředu, jděte pomalu krok za krokem, jdete moc jistě!",
+      "sentReading": "",
+      "sentRomaji": "[DYII-vey-te se DO-przhe-du YDYE-te PO-ma-lu krok za KRO-kem YDE-te mots YIS-tye]",
+      "zhWord": "慢慢走",
+      "zhSent": "抬頭看前面，一步一步慢慢走，走得很穩喔！",
+      "img": "../../Taiwanese/images/physio/walk_slow.jpg",
+      "wordAudio": "../audio/cards/physio/walk_slow_word.mp3",
+      "sentAudio": "../audio/cards/physio/walk_slow_sent.mp3"
+    },
+    {
+      "slug": "hot_pack",
+      "word": "teplý obklad",
+      "reading": "",
+      "romaji": "[TEP-lii OP-klat]",
+      "sent": "Nejprve si dáme teplý obklad na patnáct minut, bude to příjemně hřát.",
+      "sentReading": "",
+      "sentRomaji": "[NEY-pr-ve si DAA-me TEP-lii OP-klat na PAT-naatst MI-nut BU-de to PRZHII-yem-nye hrzhaat]",
+      "zhWord": "熱敷",
+      "zhSent": "我們先熱敷十五分鐘，會暖暖的很舒服喔。",
+      "img": "../../Taiwanese/images/physio/hot_pack.jpg",
+      "wordAudio": "../audio/cards/physio/hot_pack_word.mp3",
+      "sentAudio": "../audio/cards/physio/hot_pack_sent.mp3"
+    },
+    {
+      "slug": "ice_pack",
+      "word": "ledový obklad",
+      "reading": "",
+      "romaji": "[LE-do-vii OP-klat]",
+      "sent": "Na čerstvé podvrtnutí si dejte ledový obklad, zmírní otok i bolest.",
+      "sentReading": "",
+      "sentRomaji": "[na CHERST-vee POD-vr-tnu-tyii si DEY-te LE-do-vii OP-klat ZMIIR-nyii O-tok i BO-lest]",
+      "zhWord": "冰敷",
+      "zhSent": "剛扭到可以先冰敷一下，幫助消腫止痛。",
+      "img": "../../Taiwanese/images/physio/ice_pack.jpg",
+      "wordAudio": "../audio/cards/physio/ice_pack_word.mp3",
+      "sentAudio": "../audio/cards/physio/ice_pack_sent.mp3"
+    },
+    {
+      "slug": "stretch",
+      "word": "protažení",
+      "reading": "",
+      "romaji": "[PRO-ta-zhe-nyii]",
+      "sent": "Protáhněte se jen do lehkého tahu, nesmí to bolet.",
+      "sentReading": "",
+      "sentRomaji": "[PRO-taah-nye-te se yen do LEH-kee-ho TA-hu NE-smii to BO-let]",
+      "zhWord": "拉筋伸展",
+      "zhSent": "拉到有點緊緊的就好，不要拉到痛喔。",
+      "img": "../../Taiwanese/images/physio/stretch.jpg",
+      "wordAudio": "../audio/cards/physio/stretch_word.mp3",
+      "sentAudio": "../audio/cards/physio/stretch_sent.mp3"
+    },
+    {
+      "slug": "tell_pain",
+      "word": "Řekněte, když to bolí",
+      "reading": "",
+      "romaji": "[RZHEK-nye-te gdish to BO-lii]",
+      "sent": "Pokud ucítíte bolest nebo nepohodlí, kdykoliv mi to řekněte.",
+      "sentReading": "",
+      "sentRomaji": "[PO-kut U-tsii-tyii-te BO-lest NE-bo NE-po-hod-lii GDI-ko-liv mi to RZHEK-nye-te]",
+      "zhWord": "會痛要說",
+      "zhSent": "如果覺得會痛或不舒服，隨時都要跟我說喔。",
+      "img": "../../Taiwanese/images/physio/tell_pain.jpg",
+      "wordAudio": "../audio/cards/physio/tell_pain_word.mp3",
+      "sentAudio": "../audio/cards/physio/tell_pain_sent.mp3"
+    },
+    {
+      "slug": "great_progress",
+      "word": "velký pokrok",
+      "reading": "",
+      "romaji": "[VEL-kii PO-krok]",
+      "sent": "Dnes vám to šlo skvěle, je to velký pokrok! Doma nezapomeňte cvičit.",
+      "sentReading": "",
+      "sentRomaji": "[dnes vaam to shlo SKVYE-le ye to VEL-kii PO-krok DO-ma NE-za-po-men-tye TSVI-chit]",
+      "zhWord": "進步很多",
+      "zhSent": "今天做得超棒，你進步很多喔！回家記得練習。",
+      "img": "../../Taiwanese/images/physio/great_progress.jpg",
+      "wordAudio": "../audio/cards/physio/great_progress_word.mp3",
+      "sentAudio": "../audio/cards/physio/great_progress_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards-explain.js"></script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

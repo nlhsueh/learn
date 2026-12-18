@@ -963,5 +963,547 @@ window.LANG_CARDS_EXPLAIN = {
       "grammar": "形容詞「따뜻하다」修飾名詞加「-ㄴ」變「따뜻한」，動詞「담그다（浸泡）」加「-아요」變成「담가요」。",
       "usage": "手部復健進行溫熱蠟療時最常聽到的操作引導。"
     }
+  },
+  "cz": {
+    "cz_card_01_food:rice": {
+      "breakdown": "Ta（那／這，陰性主格指示代名詞）＋ miska（碗，陰性單數主格）＋ rýže（白飯／米飯，陰性單數屬格，表「一碗的飯」）＋ krásně（美妙地／很香地，副詞）＋ voní（散發香氣，動詞 vonět 第三人稱單數現在式）",
+      "grammar": "rýže 是陰性名詞（字尾 -e），重音固定在第一音節 rý-，長音 ý 唸作拉長的「衣」。miska rýže 使用「屬格」（第二格）表達「一碗（的）白飯」。",
+      "usage": "點餐時可直接說 Jednu rýži, prosím.（請給我一份白飯），或把 miska 換成 talíř（盤）變成 talíř rýže。"
+    },
+    "cz_card_01_food:noodles": {
+      "breakdown": "Dnes（今天，副詞）＋ v poledne（在中午，介系詞 v＋poledne 第四格）＋ jím（我吃，動詞 jíst 第一人稱單數）＋ nudlovou（麵條的，陰性單數第四格形容詞）＋ polévku（湯，polévka 的陰性單數第四格受詞）",
+      "grammar": "nudle 常用作複數陰性名詞，重音在 nu-。作及物動詞 jím（我吃）的受詞時，陰性名詞 polévka 與修飾它的形容詞字尾 -á 會變成第四格（賓格）的 -u／-ou。",
+      "usage": "想單點炒麵或乾麵可說 smažené nudle（炒麵），「我吃…」用 Jím + 第四格名詞就能輕鬆套用。"
+    },
+    "cz_card_01_food:egg": {
+      "breakdown": "Ráno（早上，副詞）＋ si dávám（我點用／享用，反身動詞 dávat si 第一人稱單數）＋ jedno（一顆，中性單數第四格）＋ volské oko（荷包蛋／太陽蛋，字面為「牛眼」，中性單數）",
+      "grammar": "vejce 是中性名詞，字母 c 固定發「ts（滋）」的音，重音在 vej-。捷克語常以 dávat si（給自己拿／吃喝）表達用餐，比單用 jíst 更道地自然。",
+      "usage": "點早餐時把 volské oko 換成 míchaná vejce（炒蛋）或 vařené vejce（水煮蛋）都很實用。"
+    },
+    "cz_card_01_food:vegetables": {
+      "breakdown": "Každý den（每天，陽性時間第四格）＋ musíme（我們必須，動詞 muset 第一人稱複數）＋ jíst（吃，不定詞）＋ hodně（很多，數量副詞）＋ zeleniny（青菜／蔬菜，zelenina 的陰性單數屬格）",
+      "grammar": "zelenina 為陰性名詞，重音在第一音節 ze-，且 ni 遇上 i 會軟化唸作「nyi」。在 hodně（許多）這類數量副詞後面，名詞必須使用「屬格」，所以字尾 -a 變成 -y。",
+      "usage": "把 zeleniny 換成 ovoce（水果）即可說 hodně ovoce（很多水果）；買菜時也可說 čerstvá zelenina（新鮮蔬菜）。"
+    },
+    "cz_card_01_food:fish": {
+      "breakdown": "Tahle（這條，口語常用陰性指示代名詞）＋ ryba（魚，陰性單數主格）＋ je（是，動詞 být 第三人稱單數）＋ velmi（非常，副詞）＋ čerstvá（新鮮的，陰性單數主格形容詞）",
+      "grammar": "ryba 是陰性名詞（字尾 -a），形容詞 čerstvá 須與名詞性數格一致，因此也採陰性字尾 -á。字母 č 發音接近中文「吃」，重音都在每字第一音節。",
+      "usage": "想誇食材新鮮時，可用 Tahle + 陰性名詞 + je velmi čerstvá，例如 Tahle zelenina je velmi čerstvá。"
+    },
+    "cz_card_01_food:pork": {
+      "breakdown": "Tohle（這盤／這個，中性口語指示代名詞）＋ dušené（燉滷的，中性單數主格形容詞）＋ vepřové（豬肉料理，形容詞名詞化，中性）＋ je（是）＋ výborné（非常美味的，中性單數主格）",
+      "grammar": "vepřové maso 為中性名詞片語（maso「肉」為中性），日常常省略 maso 直接用 vepřové 指豬肉。特殊字母 ř 在清輔音 p 後會清化唸作「rsh」。",
+      "usage": "在餐廳菜單常見 vepřové（豬肉）、hovězí（牛肉）、kuřecí（雞肉），都可套入 Tohle ... je výborné! 稱讚美食。"
+    },
+    "cz_card_01_food:soup": {
+      "breakdown": "Dát si（喝／享用，不定詞作主詞）＋ teplou（溫熱的，陰性第四格形容詞）＋ polévku（湯，polévka 的陰性第四格受詞）＋ je（是）＋ tak příjemné（如此舒服／愜意，中性表語）",
+      "grammar": "polévka 中的 v 位於清輔音 k 前會發生清化，發音接近 f（[po-lēf-ka]）。當「不定詞片語」當主詞時，後面的形容詞表語 příjemné 固定採中性單數字尾 -é。",
+      "usage": "進捷克餐廳點湯可說 Jakou máte dnes polévku?（請問今天有什麼湯？），其中 teplá polévka 就是熱湯。"
+    },
+    "cz_card_01_food:tea": {
+      "breakdown": "Uvaříme si（我們來泡／煮，uvařit 第一人稱複數表提議）＋ dobrý čaj（好茶，無生命陽性第四格）＋ a（和／並）＋ budeme si povídat（我們將聊天）＋ s přáteli（和朋友們，介系詞 s＋複數第七格）",
+      "grammar": "čaj 為無生命陽性名詞，第四格受詞與主格同形。č 發「ch」，j 發「y」。介系詞 s（和…一起）後面必須接「工具格」（第七格），přítel（朋友）複數工具格為 přáteli。",
+      "usage": "常搭配 čaj s citronem（檸檬茶）或 zelený čaj（綠茶）；約朋友喝茶可簡短說 Zajdeme na čaj?（去喝杯茶嗎？）"
+    },
+    "cz_card_01_food:water": {
+      "breakdown": "Pijte（請多喝，動詞 pít 第二人稱複數／敬語祈使句）＋ hodně（很多）＋ vlažné vody（溫水，vlažná voda 的陰性單數屬格）＋ pro zdraví（為了健康，pro＋zdraví 第四格）",
+      "grammar": "voda 為陰性名詞，重音在 vo-。在 hodně 後面一樣要用屬格，因此 vlažná voda 改為 vlažné vody；ž 在此發濁化的「zh」音。",
+      "usage": "點水時常需區分 neperlivá voda（無氣泡礦泉水）與 perlivá voda（氣泡水），點一杯水可說 Sklenici vody, prosím."
+    },
+    "cz_card_01_food:apple": {
+      "breakdown": "Tohle（這顆，中性指示代名詞）＋ jablko（蘋果，中性單數主格）＋ je（是）＋ sladké（甜的，中性主格）＋ a（又／且）＋ křupavé（脆的，中性主格）",
+      "grammar": "jablko 字尾為 -o，屬典型中性名詞，因此搭配的中性形容詞字尾皆為 -é（sladké, křupavé）。j 發音為「y」，而 sladké 中的 d 在清輔音 k 前清化唸成 t。",
+      "usage": "去市場買蘋果時，複數是 jablka（多顆蘋果），可說 Kilo jablek, prosím.（請給我一公斤蘋果）。"
+    },
+    "cz_card_01_food:banana": {
+      "breakdown": "Tchajwanské（台灣的，無生命陽性複數主格）＋ banány（香蕉，banán 複數主格）＋ jsou（是，動詞 být 第三人稱複數）＋ voňavé（芳香的）＋ a sladké（又甜的）",
+      "grammar": "banán 是無生命陽性名詞，第二音節 á 需拉長音，但重音依然留在第一音節 ba-。動詞 jsou（是，複數）開頭的 j 在口語中幾乎不發音，聽起來像 [sou]。",
+      "usage": "說某種水果很好吃，常使用複數泛指：Banány jsou sladké.（香蕉很甜），也可替換為 Jahody jsou sladké.（草莓很甜）。"
+    },
+    "cz_card_01_food:watermelon": {
+      "breakdown": "V létě（在夏天，v＋léto 第六格）＋ je（是）＋ vychlazený meloun（冰鎮西瓜，陽性單數主格）＋ nejlepší（最好的，最高級形容詞）＋ na osvěžení（用來消暑／提神，na＋第四格）",
+      "grammar": "meloun 為無生命陽性名詞，雙母音 ou 唸作「歐嗚」。ch 在捷克語是單一字母，發氣音「kh」；vě 中的 ě 讓前面的 v 帶出輕微「y」滑音（[vye]）。",
+      "usage": "講到紅肉西瓜通常稱 vodní meloun（字面為水瓜），而 cukrový meloun 則是哈密瓜／甜瓜。"
+    },
+    "cz_card_02_stocks:tsmc": {
+      "breakdown": "Společnost（公司／企業，陰性單數主格）＋ TSMC（台積電）＋ je（是）＋ pýchou（驕傲／之光，pýcha 的陰性工具格第七格）＋ Tchaj-wanu（台灣的，Tchaj-wan 屬格）",
+      "grammar": "捷克語在「某人是某物的驕傲」這類句型中，常搭配 být（是）＋ 第七格（工具格），所以 pýcha（驕傲）變成 pýchou。專有名詞 TSMC 在捷克新聞中也常直接以縮寫稱呼。",
+      "usage": "想介紹任何代表台灣的企業或人物，都可套用「... je pýchou Tchaj-wanu.」（…是台灣之光）。"
+    },
+    "cz_card_02_stocks:honhai": {
+      "breakdown": "Hon Hai（鴻海，當地亦常用 Foxconn）＋ vyrábí（製造／生產，vyrábět 第三人稱單數）＋ mnoho（許多，數量副詞）＋ telefonů（手機，telefon 複數屬格）＋ a elektromobilů（和電動車，elektromobil 複數屬格）",
+      "grammar": "mnoho（許多）後方須接複數「屬格」，陽性複數屬格常見字尾為 -ů（長音 ū），如 telefonů、elektromobilů。鴻海在捷克設有大型廠區，當地人多半認識 Foxconn。",
+      "usage": "介紹企業產品時，「某公司＋vyrábí＋產品」是萬用商務句型，例如 Firma vyrábí čipy.（公司生產晶片）。"
+    },
+    "cz_card_02_stocks:mediatek": {
+      "breakdown": "MediaTek（聯發科）＋ navrhuje（設計／研發，navrhovat 第三人稱單數）＋ velmi výkonné（非常高效能／厲害的，陽性複數第四格）＋ čipy（晶片，čip 複數第四格）",
+      "grammar": "čipy 中的 č 發「ch」音，單數是 čip（晶片）。動詞 navrhuje 字尾 -uje 屬於捷克語常見的 -ovat 類動詞變化規則（navrhovat → navrhuje）。",
+      "usage": "討論科技業設計與研發時，可用 navrhuje（設計）搭配 čipy（晶片）或 aplikace（應用程式）。"
+    },
+    "cz_card_02_stocks:cht": {
+      "breakdown": "Chunghwa Telecom（中華電信）＋ zajišťuje（確保／提供，zajišťovat 第三人稱單數）＋ všem（給大家／所有人，všichni 第三格）＋ plynulý（流暢的，陽性第四格）＋ internet（網路，陽性第四格）",
+      "grammar": "zajišťuje 裡的 šť 唸作「shty」，是捷克語典型的軟化子音組合；všem 中的 v 在清音 š 前清化發 f（[fshem]）。internet 為無生命陽性名詞。",
+      "usage": "出國旅遊詢問網路穩不穩定，可問 Je tady dobrý internet?（這裡網路好嗎？）或 rychlý internet（高速網路）。"
+    },
+    "cz_card_02_stocks:fubon": {
+      "breakdown": "Fubon Financial（富邦金控）＋ nabízí（提供，nabízet 第三人稱單數）＋ vstřícné（親切友善的，陰性複數第四格）＋ finanční（理財／金融的，陰性複數第四格）＋ služby（服務，služba 複數）",
+      "grammar": "vstřícné 開頭有四個子音相連（v-s-t-ř），其中 v 清化為 f，tř 唸作「trsh」，讀時不急著搶音就能自然滑出。finanční 屬字尾 -í 的軟性形容詞。",
+      "usage": "金融與客服常用詞彙：finanční poradenství（理財諮詢）、zákaznická podpora（客戶服務）。"
+    },
+    "cz_card_02_stocks:cathay": {
+      "breakdown": "Logo（標誌，中性單數主格）＋ zeleného stromu（綠色大樹的，陽性單數屬格）＋ Cathay Financial（國泰金）＋ je（是）＋ snadno rozpoznatelné（很容易辨認的，副詞＋中性形容詞）",
+      "grammar": "logo 是外來中性名詞，本身不變格，但後方形容詞仍須配中性字尾 -é（rozpoznatelné）。zeleného stromu 使用第二格（屬格）表示「…的標誌」。",
+      "usage": "介紹企業識別時，可用 Logo + 屬格 + je známé po celém světě.（…的標誌聞名全球）。"
+    },
+    "cz_card_02_stocks:evergreen": {
+      "breakdown": "Kontejnerové lodě（貨櫃輪，陰性複數主格）＋ Evergreen（長榮）＋ plují（航行，動詞 plout 第三人稱複數）＋ po celém světě（在全世界各地，po＋第六格）",
+      "grammar": "loď（船）的複數為 lodě，d 遇上 ě 會軟化發「dye」。介系詞 po（沿著／遍及）接「位置格」（第六格），因此 celý svět（全世界）變成 celém světě。",
+      "usage": "「在世界各地」是極常用片語 po celém světě，也可替換為 po celém Tchaj-wanu（遍及全台灣）。"
+    },
+    "cz_card_02_stocks:fpc": {
+      "breakdown": "Formosa Plastics（台塑）＋ je（是）＋ průmyslová skupina（工業集團，陰性單數主格）＋ s dlouhou historií（擁有悠久歷史的，介系詞 s＋陰性第七格）",
+      "grammar": "skupina（集團）為陰性名詞，s（帶有／擁有）後方須接工具格（第七格），因此 dlouhá historie 變化成 dlouhou historií。字母 ů（帶圈的 u）發長音 [ū]。",
+      "usage": "形容老字號品牌或名店，都能套用 ... s dlouhou historií（歷史悠久的…）或 s tradicí（有傳統的）。"
+    },
+    "cz_card_02_stocks:csc": {
+      "breakdown": "Ocel（鋼鐵，陰性單數主格）＋ společnosti China Steel（中鋼公司的，陰性屬格）＋ má（擁有，mít 第三人稱單數）＋ spolehlivou kvalitu（可靠的品質，陰性單數第四格）",
+      "grammar": "ocel 是少數以子音 -l 結尾的陰性名詞。詞組「擁有高品質」習慣用 má dobrou / spolehlivou kvalitu（第四格），其中形容詞字尾 -á 變 -ou、名詞 -a 變 -u。",
+      "usage": "誇獎任何產品品質很好，可以直接說 Má to skvělou kvalitu!（這品質超棒！）"
+    },
+    "cz_card_02_stocks:uni": {
+      "breakdown": "Obchod 7-Eleven（7-Eleven 商店，陽性單數主格）＋ poblíž domu（在家附近，poblíž＋屬格）＋ je（是）＋ opravdu praktický（真的很方便／實用，陽性單數主格）",
+      "grammar": "obchod（商店）中的 b 在清輔音 ch 前清化發成 p，唸作 [op-khot]。介系詞 poblíž（在…附近）永遠搭配「屬格」，所以 dům（家／房子）變成 domu。",
+      "usage": "詢問附近有沒有超商可說 Je tady poblíž nějaký obchod?（這附近有商店嗎？）"
+    },
+    "cz_card_02_stocks:dividend": {
+      "breakdown": "Dostávat（持續領取／收到，反覆未完成體不定詞）＋ dividendy（股息／配息，dividenda 複數第四格）＋ je（是）＋ skvělý pocit（很棒的感覺，陽性單數主格）",
+      "grammar": "動詞 dostávat（反覆收到）與 dostat（收到一次）是捷克語「體」的對比；配息通常定期領取，故用 dostávat 更貼切。pocit 中的 c 發「ts」，重音在 po-。",
+      "usage": "理財討論常見 výplata dividend（配息發放）或 pasivní příjem（被動收入）。"
+    },
+    "cz_card_02_stocks:limitup": {
+      "breakdown": "Když（當…的時候，從屬連接詞）＋ akcie（股票，陰性複數主格）＋ rostou（上漲／成長，růst 第三人稱複數）＋ máme（我們有）＋ dobrou náladu（好心情，陰性第四格）",
+      "grammar": "horní limit růstu 字面為「上漲的上限」。když 中的 k 在濁音 d 前濁化唸成 g（[gdish]），結尾 ž 清化為 sh；růst 中的 ů 唸長音 [ū]。",
+      "usage": "表達心情好最道地的說法就是 Mám dobrou náladu.（我心情很好），反之則是 špatnou náladu。"
+    },
+    "cz_card_03_home:phone": {
+      "breakdown": "Mám radost（我感到開心）＋ z videohovoru（因為視訊通話，z＋屬格）＋ s rodinou（和家人，s＋rodina 第七格）＋ přes mobil（透過手機，přes＋第四格）",
+      "grammar": "捷克日常稱手機多說 mobil（來自 mobilní telefon），為無生命陽性名詞。přes（透過／經由）後接第四格，詞首 př 唸作「prsh」。",
+      "usage": "想打視訊給朋友可以問 Můžeme si zavolat přes videohovor?（我們可以開視訊嗎？）"
+    },
+    "cz_card_03_home:tv": {
+      "breakdown": "Večer（晚上，時間副詞）＋ se（與 dívat 連用的反身詞）＋ s rodinou（和家人）＋ v klidu（輕鬆悠閒地）＋ díváme na televizi（看電視，na＋陰性第四格）",
+      "grammar": "「看（某節目／電視）」固定使用 dívat se na + 第四格，televize 屬於以 -e 結尾的陰性名詞，第四格字尾變為 -i（televizi）。v klidu 的 v 在 k 前清化發 f。",
+      "usage": "除了 na televizi（看電視），也常說 dívat se na film（看電影），句型完全相同。"
+    },
+    "cz_card_03_home:fridge": {
+      "breakdown": "V lednici（在冰箱裡，v＋lednice 第六格）＋ je（有／是）＋ vychlazené čerstvé（冰涼新鮮的，中性單數主格）＋ ovoce（水果，中性集合名詞）",
+      "grammar": "lednice（來自 led「冰」）是陰性名詞，在位置格（第六格）字尾 -e 變為 -i（v lednici）。ovoce（水果）在捷克語是單數中性集合名詞，因此搭配單數動詞 je。",
+      "usage": "問東西放哪時常用 Kde je mléko? — V lednici.（牛奶在哪？——在冰箱裡。）"
+    },
+    "cz_card_03_home:ac": {
+      "breakdown": "V létě（在夏天）＋ je（是）＋ klimatizace（冷氣／空調，陰性單數主格）＋ příjemně（舒適地，副詞）＋ chladná（涼爽的，陰性單數主格形容詞）",
+      "grammar": "klimatizace 字尾 -e 為陰性名詞，最後兩個字母 ce 唸作「tse」，雖然長達五音節，重音仍牢牢落在第一音節 kli-。",
+      "usage": "請人開關冷氣可說 Zapněte prosím klimatizaci.（請開冷氣）或 Vypněte klimatizaci.（請關冷氣）。"
+    },
+    "cz_card_03_home:fan": {
+      "breakdown": "Jemný vánek（輕柔的微風，陽性單數主格）＋ od ventilátoru（從電風扇吹來的，od＋屬格）＋ je（是）＋ moc příjemný（非常舒服，副詞＋陽性形容詞）",
+      "grammar": "ventilátor 為無生命陽性名詞，介系詞 od（從／來自）固定接「屬格」（第二格），故字尾加上 -u 變成 ventilátoru。moc 在口語中等同於 velmi（非常），c 發「ts」。",
+      "usage": "口語稱某事物很讚或很舒服，直接說 Je to moc příjemné!（這真舒服！）最道地。"
+    },
+    "cz_card_03_home:glasses": {
+      "breakdown": "S brýlemi（戴著眼鏡，s＋brýle 複數第七格）＋ vidím（我看見，vidět 第一人稱單數）＋ při čtení（閱讀時，při＋第六格）＋ úplně jasně（完全清楚地，副詞）",
+      "grammar": "brýle 在捷克語永遠只有複數形式（成對物品如眼鏡、剪刀皆然）。při（在…期間）後接第六格，čtení 為中性名詞「閱讀」，čt 唸「cht」。",
+      "usage": "「戴眼鏡」常說 Nosím brýle.（我戴眼鏡）；出門前找眼鏡可問 Neviděl jsi moje brýle?（你有看到我的眼鏡嗎？）"
+    },
+    "cz_card_03_home:keys": {
+      "breakdown": "Před odchodem（出門前，před＋odchod 第七格）＋ si dávám（我放好，dávat si）＋ klíče（鑰匙，klíč 複數第四格）＋ do kapsy（進口袋裡，do＋kapsa 屬格）",
+      "grammar": "單數鑰匙是 klíč，複數是 klíče（重音在長音 klī-）。před（在…之前）接工具格，do（進入…裡面）後接屬格，所以 kapsa 變 kapsy。",
+      "usage": "出門防忘記可自言自語提醒：Mám klíče a mobil?（我有帶鑰匙和手機嗎？）"
+    },
+    "cz_card_03_home:clock": {
+      "breakdown": "Hodiny（時鐘，陰性複數名詞）＋ v obýváku（在客廳裡，v＋obývák 第六格）＋ jdou（走／運轉，動詞 jít 第三人稱複數）＋ úplně přesně（完全準時地）",
+      "grammar": "指掛鐘或座鐘時，hodiny 固定用複數形式（單數 hodina 指「一小時」），因此動詞「走」要用複數 jdou（開頭 j 不發音，唸 [dou]）。di 在捷克語永遠軟化唸成「dyi」。",
+      "usage": "若是戴在手腕上的「手錶」，則稱為 hodinky（也是常用複數詞）。"
+    },
+    "cz_card_03_home:plant": {
+      "breakdown": "Zelené rostliny（綠色植物／盆栽，陰性複數主格）＋ na balkoně（在陽台上，na＋balkon 第六格）＋ vypadají（看起來，vypadat 第三人稱複數）＋ velmi svěže（非常有朝氣／清新地）",
+      "grammar": "květináč 專指「花盆／盆栽」，而 rostlina 指「植物」。bě/vě/pě/fě 中的 ě 會在子音後產生輕微「y」音（kvě → [kvye]，svě → [svye]），ti 則軟化成「tyi」。",
+      "usage": "照顧植物時常用 zalévat květiny（澆花），balkon 則是「陽台」。"
+    },
+    "cz_card_03_home:umbrella": {
+      "breakdown": "Vzít si s sebou（隨身攜帶，不定詞片語）＋ deštník（雨傘，陽性單數第四格）＋ je（是）＋ dobrý nápad（好主意／令人安心的做法，陽性單數主格）",
+      "grammar": "deštník 衍生自 déšť（雨），其中的 š 唸「sh」、t 遇上 ní 軟化成「t-nyī」。詞尾 nápad 的 d 位於字尾會自然清化成 t（[nā-pat]），這是捷克語的重要發音規則。",
+      "usage": "下雨天出門前可提醒親友：Nezapomeň si deštník!（別忘了帶雨傘！）"
+    },
+    "cz_card_03_home:sofa": {
+      "breakdown": "Sedět（坐著，不定詞）＋ na měkké pohovce（在軟軟的沙發上，na＋pohovka 第六格）＋ a odpočívat（並休息）＋ je báječné（真是太棒了）",
+      "grammar": "pohovka 陰性名詞在第六格（位置格）時，字尾 -ka 會發生顎化音變成為 -ce（pohovce），且 v 在 c 前清化唸 f。另外 měkké 的 mě 固定唸作「mnye」。",
+      "usage": "捷克人家中也常稱沙發為 gauč（口語外來詞），休息一下可說 Chvíli si odpočinu na pohovce."
+    },
+    "cz_card_03_home:pillow": {
+      "breakdown": "Na tomhle polštáři（在這顆枕頭上，na＋polštář 第六格）＋ se mi spí（我睡起來覺得…，無人稱反身句型）＋ krásně（香甜地／美妙地）",
+      "grammar": "polštář 為無生命陽性軟輔音名詞，結尾 ř 是捷克語最具特色的捲舌擦音（[rzh]）。「se mi spí」是道地捷克語表達「我睡得…」的無人稱用法，不需用 já（我）作主詞。",
+      "usage": "住飯店想多要一顆枕頭，可說 Mohu dostat ještě jeden polštář?（請問可以再給我一顆枕頭嗎？）"
+    },
+    "cz_card_04_places:taichung": {
+      "breakdown": "V Tchaj-čungu（在台中，v＋第六格）＋ je teplé počasí（有溫暖的天氣，中性主格）＋ a（而且）＋ sluneční koláčky（太陽餅，陽性複數主格）＋ jsou výborné（非常好吃）",
+      "grammar": "捷克語對台灣地名常以 Tchaj- 對應「台」（Tchaj-wan）。地名作陽性名詞使用，加上位置格字尾 -u 表「在台中」，介系詞 v 在清音 t 前清化唸 f。",
+      "usage": "介紹城市氣候都可套用 V + 地名(第六格) + je teplé / chladné počasí.（在…天氣很溫暖／涼爽）。"
+    },
+    "cz_card_04_places:kaohsiung": {
+      "breakdown": "Přístavní scenérie（港灣風景，陰性單數主格）＋ v Kao-siungu（在高雄，v＋第六格）＋ je（是）＋ okouzlující（迷人的，軟性形容詞）",
+      "grammar": "scenérie 中的 sc 在前母音 e 前唸作「stse」。形容詞 okouzlující 屬於 -í 型軟性形容詞，無論主詞是陰陽中性，字尾都保持 -í 不變。",
+      "usage": "讚美風景迷人也可簡潔說 Výhled je okouzlující!（這景色真迷人！）"
+    },
+    "cz_card_04_places:hsinchu": {
+      "breakdown": "Sin-ču（新竹）＋ je proslulé（以…聞名，中性單數主格）＋ svými（以它的，反身物主代名詞複數第七格）＋ masovými kuličkami（貢丸／肉丸，第七格）＋ a rýžovými nudlemi（和米粉，第七格）",
+      "grammar": "外來音譯地名若以 -u 結尾（如 Sin-ču），通常視為不變格的中性名詞，所以形容詞 proslulé（聞名的）採中性字尾 -é，後方用第七格（-mi）表示「因某特產而聞名」。",
+      "usage": "介紹各地特產可用「地名 + je proslulé + 特產(第七格)」，非常適合做觀光導覽。"
+    },
+    "cz_card_04_places:tainan": {
+      "breakdown": "Tchaj-nan（台南）＋ má（擁有）＋ mnoho památek（許多古蹟，památka 複數屬格）＋ a（以及）＋ skvělé pouliční jídlo（很棒的街頭小吃，中性第四格）",
+      "grammar": "在 mnoho（許多）後面，陰性名詞 památka（古蹟）的複數屬格會去掉字尾母音並插入 e，變成 památek。pouliční（街頭的）中的 ní 軟化發「nyī」。",
+      "usage": "歐洲觀光時詢問古蹟與美食：Kde jsou tady památky?（這附近有哪些古蹟？）"
+    },
+    "cz_card_04_places:gangshan": {
+      "breakdown": "Skopový kotlík（羊肉鍋／爐，陽性單數主格）＋ z Kang-šanu（來自岡山的，z＋屬格）＋ zahřeje（溫暖，zahřát 第三人稱單數）＋ tělo i duši（身體與心靈，第四格）",
+      "grammar": "介系詞 z（來自）在清音 k 前清化發 s（[s kang-sha-nu]）。zahřeje 裡的 hř 唸作濁音「hrzh」；tělo 中的 tě 軟化成「tye」。",
+      "usage": "在捷克冬天點熱鍋或熱湯後，也可以說 To mě krásně zahřálo.（這讓我整個人都暖起來了）。"
+    },
+    "cz_card_04_places:taipei": {
+      "breakdown": "Mrakodrap（摩天大樓，字面為「刮雲之物」，陽性主格）＋ Taipei 101（台北 101）＋ je（是）＋ opravdu impozantní（真的很壯觀，副詞＋形容詞）",
+      "grammar": "台北在捷克語正式拼寫為 Tchaj-pej，搭配 101 大樓英文名稱 Taipei 101 唸起來一樣好懂。mrakodrap 是由 mrak（雲）與 drápat（抓／刮）組成的生動複合詞。",
+      "usage": "看到壯觀的建築或大教堂時，都可以脫口而出 To je impozantní!（真是太壯觀了！）"
+    },
+    "cz_card_04_places:hualien": {
+      "breakdown": "Hory a moře（山與海，複數主格）＋ v Chua-lienu（在花蓮，v＋第六格）＋ jsou（是，複數）＋ dechberoucí（令人屏息驚豔的，形容詞）",
+      "grammar": "hora（山）複數是 hory，moře（海）單複數同形，注意結尾是濁音 ř（[mo-rzhe]）。複合形容詞 dechberoucí 字尾為 -í，複數形不變。",
+      "usage": "看到絕美大自然景色，用 Ta příroda je dechberoucí!（這大自然太令人驚豔了！）最傳神。"
+    },
+    "cz_card_04_places:japan": {
+      "breakdown": "Cesta（旅行／旅程，陰性單數主格）＋ do Japonska（前往日本，do＋Japonsko 屬格）＋ na jarní sakury（去賞春天的櫻花，na＋第四格）＋ je tak romantická（是如此浪漫）",
+      "grammar": "捷克語許多國家名以 -sko 結尾，皆屬中性名詞（如 Japonsko）。表示「前往某國」用介系詞 do ＋ 屬格，字尾 -o 變為 -a（do Japonska）。",
+      "usage": "「我去…」最常用 Jedu do + 國名屬格（搭車去）或 Letím do + 國名屬格（搭機去），例如 Letím do Japonska."
+    },
+    "cz_card_04_places:korea": {
+      "breakdown": "Podzimní（秋天的，中性單數主格）＋ javorové listí（楓葉，中性集合名詞）＋ v Koreji（在韓國，v＋Korea 第六格）＋ je nádherné（美極了，中性單數主格）",
+      "grammar": "Korea 為陰性外來國名，字尾 -ea 在位置格（第六格）變為 -eji，所以「在韓國」是 v Koreji。listí（樹葉集合名詞）屬於中性名詞，詞尾為 -í。",
+      "usage": "想區分南韓與北韓時，南韓是 Jižní Korea；旅遊講「在秋天」則說 na podzim。"
+    },
+    "cz_card_04_places:usa": {
+      "breakdown": "Krajina（風景／地景，陰性單數主格）＋ ve Spojených státech（在美國，ve＋複數第六格）＋ je（是）＋ rozlehlá a velkolepá（開闊又壯麗的，陰性單數主格）",
+      "grammar": "Spojené státy（合眾國）永遠是陽性複數名詞。當介系詞 v 後面接著 s/z 開頭的複雜子音群時，會自動加母音變成 ve，後面搭配複數第六格 -ých / -ech。",
+      "usage": "口語常直接用縮寫 USA（唸 [ū-es-ā]），例如 V USA je krásná příroda.（美國有美麗的自然風光）。"
+    },
+    "cz_card_04_places:france": {
+      "breakdown": "Eiffelova věž（艾菲爾鐵塔，陰性單數主格）＋ v Paříži（在巴黎，v＋Paříž 第六格）＋ ve Francii（在法國，ve＋Francie 第六格）＋ je jako ze snu（簡直如夢似幻）",
+      "grammar": "Francie 為陰性國名，字尾 -ie 在第六格變成 -ii（ve Francii）。注意「巴黎」在捷克語有專屬名稱 Paříž，裡面包含兩個特殊子音 ř 和 ž。",
+      "usage": "稱讚某個地方或畫面「像夢一樣美好」，常用片語 Je to jako ze snu!（簡直像作夢一樣！）"
+    },
+    "cz_card_04_places:taiwan": {
+      "breakdown": "Tchaj-wan（台灣，陽性單數主格）＋ je（是）＋ krásný a přívětivý（美麗又溫暖親切的，陽性單數主格）＋ ostrov（島嶼，陽性單數主格）",
+      "grammar": "Tchaj-wan 與 ostrov 皆為無生命陽性名詞，因此修飾的形容詞 krásný、přívětivý 字尾皆使用硬性陽性字尾 -ý。字尾 ostrov 的 v 在詞尾清化發 f。",
+      "usage": "向外國朋友自我介紹最實用的句型：Jsem z Tchaj-wanu.（我來自台灣，z＋屬格）。"
+    },
+    "cz_card_05_jobs:doctor": {
+      "breakdown": "Lékař（醫生，有生命陽性主格）＋ laskavě（親切仁慈地，副詞）＋ pečuje（照顧／守護，pečovat 第三人稱單數）＋ o zdraví（關於健康，o＋zdraví 第四格）＋ nás všech（我們大家的，屬格）",
+      "grammar": "lékař 屬有生命陽性名詞（女性醫師為 lékařka）。片語 pečovat o + 第四格意為「悉心照顧…」。第一音節 lé- 帶長音且重讀。",
+      "usage": "看醫生常說 Jdu k lékaři.（我去看醫生，k＋第三格），口語也常稱醫生為 doktor / doktorka。"
+    },
+    "cz_card_05_jobs:nurse": {
+      "breakdown": "Zdravotní sestra（護理師／護士，陰性單數主格）＋ jemně a pečlivě（溫柔又細心地，副詞）＋ pečuje o pacienty（照顧病人們，o＋有生命陽性複數第四格）",
+      "grammar": "zdravotní sestra 字面為「醫療姊妹」，是捷克語對護理人員的正式稱呼（男護理師可稱 zdravotní bratr）。pacient（病人）複數第四格為 pacienty。",
+      "usage": "在醫院或診所可簡稱護理師為 sestřičko（親切呼格），請她幫忙說 Prosím, sestřičko...。"
+    },
+    "cz_card_05_jobs:teacher": {
+      "breakdown": "Učitel（老師，有生命陽性；女老師為 učitelka）＋ se věnuje（全心投入／教導，věnovat se 第三人稱單數）＋ s nadšením（滿懷熱忱地，s＋第七格）＋ každému studentovi（每位學生，第三格）",
+      "grammar": "věnovat se（投入／陪伴教導）固定搭配「第三格」（與格），有生命陽性單數第三格字尾常用 -ovi（student → studentovi），展現捷克語對生物的特別格位區分。",
+      "usage": "在學校稱呼老師直接用 Pan učitel（男老師）或 Paní učitelka（女老師）。"
+    },
+    "cz_card_05_jobs:police": {
+      "breakdown": "Policista（男警察；女警為 policistka；機關為 policie）＋ dohlíží na（維護／監督，dohlížet na＋第四格）＋ bezpečnost（安全，陰性第四格）＋ silničního provozu（道路交通的，陽性屬格）",
+      "grammar": "policista 雖以 -a 結尾，卻是有生命「陽性」名詞（類似 kolega「男同事」）。字中 ci 唸作「tsi」，重音仍在第一音節 po-。",
+      "usage": "遇到緊急狀況需報警，捷克警政緊急電話是 158 或歐洲通用 112，求助說 Zavolejte policii, prosím!（請幫忙叫警察！）"
+    },
+    "cz_card_05_jobs:chef": {
+      "breakdown": "Kuchař（廚師，有生命陽性；女廚師 kuchařka）＋ připravuje（準備／烹調，připravovat 第三人稱單數）＋ stůl（桌子，陽性第四格）＋ plný báječných jídel（擺滿美味佳餚的，陽性主格＋屬格）",
+      "grammar": "形容詞 plný（充滿…的）後方接「屬格」複數，中性名詞 jídlo（食物／餐點）在複數屬格時省略字尾 -o 並插入 -e-，變成 jídel。stůl 裡的 ů 發長音 [ū]。",
+      "usage": "想讚美主廚手藝，可說 Pochvalte prosím kuchaře!（請幫我向主廚致意誇獎！）"
+    },
+    "cz_card_05_jobs:driver": {
+      "breakdown": "Řidič（司機／駕駛，有生命陽性）＋ klidně（平穩冷靜地，副詞）＋ veze（載運／開車載，vézt 第三人稱單數）＋ všechny cestující（所有乘客，第四格）＋ do cíle（到達目的地，do＋cíl 屬格）",
+      "grammar": "řidič 一次出現多個特色音：開頭 ř 發「rzh」，中間 di 軟化成「dyi」，結尾 č 發「ch」。動詞 vézt（用交通工具載運）強調有交通工具移動，不同於走路帶人的 vést。",
+      "usage": "搭公車或計程車時，對司機有禮貌地說 Děkuji, pane řidiči.（謝謝您，司機先生）。"
+    },
+    "cz_card_05_jobs:farmer": {
+      "breakdown": "Děkujeme（我們感謝，děkovat 第一人稱複數）＋ farmářům（農夫們，farmář 複數第三格）＋ za（為了／感謝某事，za＋第四格）＋ sladké ovoce a zeleninu（香甜的水果與蔬菜，第四格）",
+      "grammar": "「感謝某人某事」在捷克語的標準句型為 děkovat + 對象（第三格）+ za + 事物（第四格）。陽性複數第三格字尾固定是 -ům（長音 ūm），非常好認。",
+      "usage": "向任何人道謝都可套用這個結構：Děkuji vám za pomoc.（謝謝您的幫忙）。"
+    },
+    "cz_card_05_jobs:postman": {
+      "breakdown": "Pošťák（郵差，口語親切說法；正式為 poštovní doručovatel）＋ každý den（每天）＋ přesně（準時地）＋ doručuje（投遞／送達）＋ dopisy a balíky（信件與包裹，陽性複數第四格）",
+      "grammar": "pošťák 的 ťá 唸作軟化音「tyā」，重音在第一音節 po-。無生命陽性複數第四格直接加 -y（dopisy, balíky），這比有生命陽性簡單許多。",
+      "usage": "想寄信或寄包裹會去 pošta（郵局），買郵票則是 známka。"
+    },
+    "cz_card_05_jobs:barber": {
+      "breakdown": "Kadeřník（美髮師／理髮師，女理髮師 kadeřnice）＋ mi（幫我，já 的第三格短形）＋ ostříhal（剪好了，ostříhat 陽性單數過去式）＋ svěží nový účes（清爽的新髮型，陽性第四格）",
+      "grammar": "捷克語過去式動詞需隨主詞性別變化，陽性字尾 -l（ostříhal）、陰性 -la（ostříhala）。詞中 tř 唸「trsh」，第一音節 ka- 為重音所在。",
+      "usage": "進理髮店常說 Chtěl bych se ostříhat.（男）／ Chtěla bych se ostříhat.（女）（我想剪頭髮）。"
+    },
+    "cz_card_05_jobs:firefighter": {
+      "breakdown": "Odvážní（勇敢的，有生命陽性複數主格）＋ hasiči（消防員們，hasič 複數主格）＋ chrání（保護，chránit 第三人稱複數）＋ domovy nás všech（我們大家的家園，陽性複數第四格）",
+      "grammar": "hasič 來自動詞 hasit（撲滅火勢），有生命陽性名詞變複數時常產生字尾軟化，如 odvážný → odvážní（žn 軟化）、hasič → hasiči。",
+      "usage": "在捷克看到消防車（hasičské auto），火警緊急專線是 150。"
+    },
+    "cz_card_05_jobs:boss": {
+      "breakdown": "Majitel（老闆／店主，有生命陽性；職場主管常稱 šéf）＋ stánku s ovocem（水果攤的，屬格＋第七格）＋ se vždy usmívá（總是面帶微笑，usmívat se 第三人稱單數）",
+      "grammar": "šéf 多指公司主管或老闆；商店、攤販的經營者常精準地稱為 majitel（店主／業者）。vždy 開頭的 v 在濁音 ž 前保持濁音（[vzhdi]）。",
+      "usage": "在職場跟主管打招呼或提起主管可用 Náš šéf je velmi milý.（我們老闆人很好）。"
+    },
+    "cz_card_05_jobs:engineer": {
+      "breakdown": "Inženýr（工程師，女工程師 inženýrka）＋ navrhuje（設計，navrhovat 第三人稱單數）＋ užitečné（實用的／好用的，陽性複數第四格）＋ technologické produkty（科技產品，陽性複數第四格）",
+      "grammar": "inženýr 雖為外來詞彙，在捷克語中仍完全遵守本國發音規則：重音在第一音節 in-，ž 發「zh」，ý 為長音「ī」。字尾 technologické 的 ck 唸作「tsk」。",
+      "usage": "在科技業自我介紹可說 Jsem softwarový inženýr.（我是軟體工程師，女性用 softwarová inženýrka）。"
+    },
+    "cz_card_06_seafood:shrimp": {
+      "breakdown": "Tyto（這些，陰性複數）＋ vařené（水煮的，陰性複數）＋ krevety（蝦子，陰性複數）＋ jsou（是，be 動詞第三人稱複數）＋ sladké（甜的）＋ a（和／又）＋ pružné（有彈性的）",
+      "grammar": "kreveta 為陰性名詞，複數型為 krevety；形容詞需隨名詞性數變化，因此 vařené、sladké、pružné 皆採陰性複數結尾 -é。發音上注意 vařené 中的 ř 需彈舌帶出輕微「rzh」音。",
+      "usage": "在餐廳點蝦料理時，常直接用複數 krevety，例如「grilované krevety」（烤蝦）。"
+    },
+    "cz_card_06_seafood:crab": {
+      "breakdown": "Krab（螃蟹，陽性主格）＋ v páře（在蒸氣中／清蒸，前置詞 v + pára 方位格）＋ má（有，mít 第三人稱單數）＋ plné（飽滿的）＋ a（和）＋ lahodné（美味的）＋ maso（肉，中性第四格）",
+      "grammar": "krab 為有生命陽性名詞，字尾的 b 在捷克語詞尾會清化發成 [p]。maso（肉）是中性名詞，前面的形容詞 plné 和 lahodné 須配合變成中性字尾 -é；前置詞 v 後方接 pára 的第六格（方位格）páře，發生 r→ř 軟化。",
+      "usage": "若想說「清蒸魚」或「清蒸蔬菜」，只要把 krab 換掉並保留「v páře」（清蒸）即可。"
+    },
+    "cz_card_06_seafood:clam": {
+      "breakdown": "Polévka（湯，陰性主格）＋ ze škeblí（用蛤蜊煮的，前置詞 z/ze + 複數第二格）＋ se zázvorem（加薑的，前置詞 s/se + 工具格）＋ je（是）＋ sladká（清甜的）＋ a（而且）＋ zahřeje（會暖身／暖胃，未來／習慣動作）",
+      "grammar": "škeblí 是陰性名詞 škeble 的複數第二格（屬格），接在前置詞 ze（由……製成）之後；se zázvorem 則使用第七格（工具格）表示「搭配薑」。重音一律落在每個單字的第一個音節，如 PO-leef-ka。",
+      "usage": "在捷克點湯品時，「polévka ze...」或「polévka s...」是最常見的菜單標示方式。"
+    },
+    "cz_card_06_seafood:oyster": {
+      "breakdown": "Čerstvě（剛／新鮮地，副詞）＋ osmažená（煎好的，陰性單數）＋ ústřicová（蚵仔的，形容詞）＋ omeleta（煎蛋餅，陰性主格）＋ je（是）＋ křupavá（香脆的）＋ a（又）＋ dobrá（好吃的）",
+      "grammar": "ústřice 為陰性名詞，加字尾 -ová 可轉成形容詞 ústřicová（蚵仔做的），用來修飾陰性名詞 omeleta；後面形容詞 křupavá、dobrá 也一致採陰性單數長音 -á。注意 č（ch）與 ř（rzh）的複合子音發音。",
+      "usage": "向捷克朋友介紹台灣小吃時，可以用「ústřicová omeleta」來解釋蚵仔煎。"
+    },
+    "cz_card_06_seafood:squid": {
+      "breakdown": "Vařený（水煮／川燙的，陽性單數）＋ kalamár（透抽／花枝，陽性主格）＋ je（是）＋ křupavý（脆彈的）＋ a（又）＋ sladký（鮮甜的）",
+      "grammar": "kalamár 為陽性名詞，因此修飾它的形容詞 vařený、křupavý、sladký 皆以長音 -ý 結尾。捷克語的長元音 á 與 ý 發音時間約為短音的兩倍，重音仍在第一音節 KA-la-maar。",
+      "usage": "在海鮮菜單上若看到複數「kalamáry」，通常指酥炸花枝圈或烤透抽。"
+    },
+    "cz_card_06_seafood:salmon": {
+      "breakdown": "Losos（鮭魚，陽性主格）＋ na pánvi（在平底鍋上／香煎，前置詞 na + pánev 方位格）＋ je（是）＋ zvenku（外面）＋ křupavý（酥脆的），＋ uvnitř（裡面）＋ jemný（軟嫩的）＋ a（且）＋ výživný（營養的）",
+      "grammar": "losos 為陽性名詞，形容詞 křupavý、jemný、výživný 一致用陽性字尾 -ý。「uvnitř」字尾的 ř 位於無聲環境，讀音接近輕柔的 [rsh]；na pánvi 中的單音節前置詞 na 會帶走該詞組的重音。",
+      "usage": "「na pánvi」代表平底鍋香煎，也可以替換成「pečený losos」（烤鮭魚）或「uzený losos」（煙燻鮭魚）。"
+    },
+    "cz_card_06_seafood:milkfish": {
+      "breakdown": "Tainanská（台南的，陰性單數）＋ kaše（粥，陰性主格）＋ z mléčné ryby（用虱目魚做的，前置詞 z + 陰性第二格）＋ je（是）＋ skvělá（絕妙的）＋ pochoutka（美食／佳餚，陰性主格）",
+      "grammar": "ryba（魚）為陰性名詞，主格搭配形容詞 mléčná（乳白的／牛奶的）；放在前置詞 z（由……製成）後方時，兩者同時變為陰性第二格 mléčné ryby。ou 在捷克語中念作雙母音 [ow]。",
+      "usage": "由於歐洲沒有虱目魚，對捷克人介紹時常以英語 milkfish 直譯為「mléčná ryba」。"
+    },
+    "cz_card_06_seafood:tilapia": {
+      "breakdown": "Dušená（紅燒／燉煮的，陰性單數）＋ tilapie（吳郭魚，陰性主格）＋ s rýží（配白飯，前置詞 s + 工具格）＋ chutná（吃起來／味道）＋ nejlépe（最好，副詞最高級）",
+      "grammar": "tilapie 是陰性名詞，因此前面形容詞 dušená 用陰性字尾 -á；「s rýží」使用第七格（工具格）表示「搭配米飯」。注意 ch 在捷克語發音類似中文的「赫」[kh]，而不是英文的 ch。",
+      "usage": "想稱讚料理「這樣配最好吃」，可以直接套用「... s rýží chutná nejlépe」。"
+    },
+    "cz_card_06_seafood:scallop": {
+      "breakdown": "Opékaná（香煎的，陰性）＋ velká（大的，陰性）＋ hřebenatka（干貝／扇貝，陰性主格）＋ je（是）＋ jemná（鮮嫩的）＋ a（且）＋ šťavnatá（多汁的）",
+      "grammar": "hřebenatka 為陰性名詞，全句形容詞均採陰性字尾 -á。字首的 hř 是先發濁喉音 h 再滑向彈舌音 ř，而 šťavnatá 中的 šť 則是 š（sh）加上軟化 ť（ty）的連音。",
+      "usage": "干貝在餐廳多以複數出現，若點多顆干貝會說「hřebenatky」。"
+    },
+    "cz_card_06_seafood:lobster": {
+      "breakdown": "Velký（大的，陽性）＋ humr（龍蝦，陽性主格）＋ na slavnostní hostině（在喜慶宴席上，前置詞 na + 方位格）＋ vypadá（看起來）＋ bohatě（豐盛／澎湃地，副詞）",
+      "grammar": "humr 的字母 r 在詞尾與子音 m 連用時自成一個音節（成音節輔音）。hostina（宴會）是陰性名詞，接在 na 後方變第六格 hostině，造成 n 軟化為 ň 音 [nye]；bohatě 是由形容詞 bohatý 變來的副詞。",
+      "usage": "形容餐點「看起來很豐盛澎湃」，非常適合用「vypadá bohatě」。"
+    },
+    "cz_card_06_seafood:eel": {
+      "breakdown": "Voňavý（香噴噴的，陽性）＋ pečený（烤的，陽性）＋ úhoř（鰻魚，陽性主格）＋ s rýží（配飯，工具格）＋ dodá（會補充／給予）＋ spoustu（大量的，第四格）＋ energie（精力／元氣，第二格）",
+      "grammar": "úhoř 是陽性名詞，字首的 ú 為長音 [uu]，字尾的 ř 維持特殊擦顫音 [rzh]。動詞 dodá（補充、提供）接賓語 spoustu（第四格），後方「能量」則依數量詞搭配第二格 energie。",
+      "usage": "想表達某道料理「很補元氣」，可以說「dodá spoustu energie」。"
+    },
+    "cz_card_06_seafood:kelp": {
+      "breakdown": "Polévka（湯，陰性主格）＋ z mořské řasy（用海帶煮的，前置詞 z + 陰性第二格）＋ a žebírek（和排骨，複數第二格）＋ je（是）＋ lehká（清爽的）＋ a（又）＋ zdravá（健康的）",
+      "grammar": "řasa（藻類）為陰性名詞，加形容詞 mořská（海洋的）合稱海帶；接在前置詞 z 後面全部轉為第二格 mořské řasy。žebírko（小排骨）為中性名詞，複數第二格變成 žebírek。",
+      "usage": "在亞洲超市或日韓餐廳找海帶類食材時，通常就會看到「mořská řasa」的標示。"
+    },
+    "cz_card_07_time:today": {
+      "breakdown": "Dnes（今天）＋ je（是）＋ krásné（美好的，中性）＋ počasí（天氣，中性）＋ a（而且）＋ mám（我有，mít 第一人稱單數）＋ skvělou（很棒的，陰性第四格）＋ náladu（心情，陰性第四格）",
+      "grammar": "počasí 為中性軟變化名詞，搭配形容詞 krásné（中性結尾 -é）。mám（我有）後接直接受詞需用第四格（賓格），因此陰性名詞 nálada 與形容詞 skvělá 分別變為 náladu 與 skvělou。",
+      "usage": "口語聊天時捷克人也常把 dnes 說成「dneska」，意思完全一樣。"
+    },
+    "cz_card_07_time:tomorrow": {
+      "breakdown": "Zítra（明天）＋ se（反身代名詞，與 projít se 連用）＋ spolu（一起）＋ projdeme（我們將去散步，第一人稱複數未來式）＋ v parku（在公園裡，前置詞 v + 方位格）",
+      "grammar": "projít se 是完整體動詞，現在式外形的 projdeme 本身就表示未來式「我們去散步吧」。注意反身代名詞 se 在捷克語句子裡通常固定放在第二順位（第一個重讀詞組 zítra 之後）。",
+      "usage": "約朋友明天見面或出遊時，可直接套用「Zítra se spolu...」（明天我們一起……）。"
+    },
+    "cz_card_07_time:yesterday": {
+      "breakdown": "Včera（昨天）＋ jsme（我們是，過去式助動詞）＋ si（相互／愉快地，與 popovídat si 連用）＋ s kamarádem（和朋友，工具格）＋ u čaje（邊喝茶，前置詞 u + 第二格）＋ krásně（開心地）＋ popovídali（聊了天，過去分詞複數）",
+      "grammar": "včera 字首的 v 因後方無聲子音 č 而同化發成 [f]。過去式「jsme ... popovídali」由第一人稱複數助動詞 jsme 與動詞過去分詞構成，助動詞 jsme 與反身詞 si 一樣須排在句子第二順位。",
+      "usage": "「u čaje」或「u kávy」在捷克語常表示「一邊喝茶／咖啡一邊聊天」。"
+    },
+    "cz_card_07_time:morning": {
+      "breakdown": "Výživná（營養的，陰性）＋ snídaně（早餐，陰性主格）＋ ráno（早上，時間副詞）＋ dodá（提供）＋ nejvíce（最多的，最高級副詞）＋ energie（精力／活力，第二格）",
+      "grammar": "ráno 可當名詞「早晨」，也常直接作時間副詞「在早上」，不需加前置詞。snídaně 中的 ní 屬於軟音節，念作 [nyii]；dodá 後方的不可數名詞 energie 搭配最高級數量副詞 nejvíce 使用第二格。",
+      "usage": "見面道早安是「Dobré ráno!」，而說「每天早上」則是「každé ráno」。"
+    },
+    "cz_card_07_time:noon": {
+      "breakdown": "V poledne（在中午，前置詞 v + 第四格）＋ příjemně（舒適地）＋ hřeje（照耀／溫暖）＋ slunce（太陽）＋ a（而且）＋ po jídle（飯後，前置詞 po + 方位格）＋ je nám blaze（我們覺得真滿足／舒暢）",
+      "grammar": "「在中午」固定搭配前置詞 v 說成 v poledne（v 在無聲子音 p 前讀作 [f]）。「je nám blaze」是捷克語道地的無主詞狀態句，使用第三格（與格）nám 表示「對我們而言感到舒暢滿足」。",
+      "usage": "問候午安是「Dobré poledne」，但捷克人白天最常用「Dobrý den」（日安）。"
+    },
+    "cz_card_07_time:evening": {
+      "breakdown": "Večer（在晚上）＋ je（是）＋ celá rodina（全家人，陰性單數）＋ spolu（在一起）＋ a povídá si（並且聊天），＋ to je（這就是）＋ největší（最大的）＋ štěstí（幸福，中性）",
+      "grammar": "večer 與 ráno 一樣，單獨放句首就能當時間副詞「在晚上」。rodina（家庭）在文法上為陰性單數，因此動詞用單數 je 與 povídá si。注意 štěstí 的 ř/š 音列與軟化 tí [tyii]。",
+      "usage": "晚上見面問候或道別時，可以說「Dobrý večer!」（晚安，見面用）或「Hezký večer!」（祝有個愉快的夜晚）。"
+    },
+    "cz_card_07_time:week": {
+      "breakdown": "Týden（星期，陽性主格）＋ má（有）＋ sedm（七）＋ dní（天，複數第二格）＋ a（而）＋ každý den（每天，陽性單數）＋ je（是）＋ klidný（平安／平靜的）",
+      "grammar": "捷克語數字 5 以上（如 sedm 七）後面的名詞必須改用複數第二格（屬格），所以 den（天）變成 dní。týden 裡是硬音 ý，因此前面的 t 維持硬音 [t]，不會軟化成 [ty]。",
+      "usage": "表示「下星期」可說「příští týden」，「上星期」則是「minulý týden」。"
+    },
+    "cz_card_07_time:weekend": {
+      "breakdown": "O víkendu（在週末，前置詞 o + 方位格）＋ je（是）＋ výlet（出遊／踏青，陽性主格）＋ do přírody（去大自然／郊外，前置詞 do + 第二格）＋ s rodinou（和家人，工具格）＋ moc krásný（非常快樂／美好）",
+      "grammar": "「在週末」固定使用前置詞 o 加第六格，成為 o víkendu；名詞 víkend 詞尾的 d 單獨念時清化為 [t]，但在 víkendu 中因後接母音 u 而保留濁音 [d]。s rodinou 為工具格，表示「與家人同行」。",
+      "usage": "星期五下班常互相祝福「Hezký víkend!」（週末愉快！）。"
+    },
+    "cz_card_07_time:month": {
+      "breakdown": "Jeden（一個，陽性）＋ měsíc（月，陽性主格）＋ uteče（一轉眼溜走／過得）＋ rychle（很快地）＋ a（而）＋ úplněk（滿月／月亮圓了）＋ je tu（在這裡／來了）＋ znovu（再次）",
+      "grammar": "měsíc 兼有「月曆上的月」與「天上的月亮」兩個意思，為陽性名詞，所以數詞「一」配陽性 jeden。注意字母組 mě 固定讀成 [mnye]，而 úplněk 中的 ň（軟化 n）讀成 [ny]。",
+      "usage": "如果表達「下個月」，可以說「příští měsíc」；「一個月後」則是「za měsíc」。"
+    },
+    "cz_card_07_time:year": {
+      "breakdown": "Přeji（我祝福，přát 第一人稱單數）＋ všem（大家／所有人，第三格）＋ do nového roku（迎接新的一年，前置詞 do + 第二格）＋ hodně（很多）＋ zdraví（健康，第二格）＋ a（和）＋ klidu（平安／平靜，第二格）",
+      "grammar": "rok 為陽性無生命名詞，接在 do 後面變第二格 roku，形容詞 nový 也變為 nového。všem 中的 v 在無聲子音 š 前同化讀為 [f]；數量副詞 hodně 後方的名詞 zdraví、klidu 均須使用第二格。",
+      "usage": "新年祝賀最道地的短句就是「Šťastný nový rok!」（新年快樂！）。"
+    },
+    "cz_card_07_time:now": {
+      "breakdown": "Žijte（請生活／把握，žít 複數／敬語祈使式）＋ teď（現在）＋ každý（每一個，陽性）＋ okamžik（時刻／瞬間，陽性）＋ je（是）＋ vzácný（珍貴的，陽性）",
+      "grammar": "teď 詞尾的軟音 ď 在字尾無聲化時聽起來像輕柔的 [ty]。žijte 是動詞 žít（活著）的禮貌祈使語氣，字尾 -te 同時可用於「你們」或對單人的禮貌敬稱（您）。",
+      "usage": "在對話中說「就是現在！」或「從現在起」，常用「Teď hned!」（馬上現在）或「Od teď」（從現在開始）。"
+    },
+    "cz_card_07_time:everyday": {
+      "breakdown": "Když（當……時）＋ chodíte（您常去，chodit 您／你們）＋ každý den（每天）＋ brzy ráno（一大早）＋ na procházku（去散步，前置詞 na + 第四格），＋ tělo（身體，中性）＋ sílí（變強壯／硬朗）",
+      "grammar": "každý den（每天）常直接作時間副詞使用（陽性第四格與主格同形）。連詞 když 開頭的 kd 因濁音同化念作 [gd]，ž 在詞尾清化為 [sh]。動詞 chodit 表示「重複、習慣性的步行」。",
+      "usage": "若想說「每週」或「每年」，只要替換成「každý týden」、「každý rok」即可。"
+    },
+    "cz_card_08_physio:where_hurt": {
+      "breakdown": "Kde（在哪裡）＋ vás（您，vy 第四格）＋ to（它／那個部位）＋ dnes（今天）＋ bolí（疼痛，bolet 第三人稱單數）？＋ Můžete（您可以……嗎）＋ mi（給我，já 第三格）＋ to（它）＋ ukázat（指出／給我看，不定詞）？",
+      "grammar": "捷克語表達身體疼痛常採用「Kde vás to bolí?」（哪裡讓您痛？），主詞是「那個痛感 to」，被痛的人用第四格 vás。疑問詞 kde 中的 k 在濁音 d 前同化讀成 [g]，變成 [gde]。",
+      "usage": "臨床問診非常實用的一句話；若知道對方是長輩或病患，用 vás／Můžete 的敬稱最禮貌。"
+    },
+    "cz_card_08_physio:relax": {
+      "breakdown": "Uvolněte（請放鬆，uvolnit 禮貌祈使式）＋ ramena（雙肩，中性複數第四格），＋ nezatínejte（請不要緊繃用力）＋ je（它們，指肩膀）＋ a（並且）＋ nechte to（把這件事交給……）＋ na mně（在我身上／交給我）",
+      "grammar": "動詞 uvolnit se（放輕鬆）搭配賓語 ramena（肩膀）時不需保留反身詞 se，直接說 Uvolněte ramena。否定祈使式是在動詞前加 ne-（如 nezatínejte），字首的 ne- 一樣承擔第一音節重音。",
+      "usage": "替換部位名詞就能引導患者放鬆不同部位，例如「Uvolněte krk」（脖子放輕鬆）或「Uvolněte záda」（背部放輕鬆）。"
+    },
+    "cz_card_08_physio:deep_breath": {
+      "breakdown": "Nadechněte se（請吸氣），＋ pomalu（慢慢地）＋ vydechněte（請吐氣）＋ a（然後）＋ zhluboka（深深地）＋ se（與 nadechnout se 連用）＋ se mnou（跟我一起，前置詞 se + 工具格）＋ nadechněte（深吸一口氣）",
+      "grammar": "句中連續出現兩個「se」但詞性不同：第一個 se 是動詞 nadechnout se（吸氣）的反身詞，第二個 se 則是前置詞 s（和）為了避開子音群 mnou 而加 -e 變成 se mnou。注意 dě/tě/ně 中的 ně 皆念作 [nye]。",
+      "usage": "治療中引導節奏時，只要簡短說「Nádech... výdech...」（吸氣……吐氣……）也非常自然。"
+    },
+    "cz_card_08_physio:lift_arm": {
+      "breakdown": "Pomalu（慢慢地）＋ zvedněte（請舉起，zvednout 禮貌祈使式）＋ ruku（手臂，ruka 陰性第四格）＋ jen（只）＋ tak vysoko（那麼高），＋ jak（如同／到）＋ je vám to příjemné（讓您覺得舒服的程度）",
+      "grammar": "ruka（手／手臂）為陰性名詞，作 zvedněte 的直接受詞時字尾變為第四格 ruku；若要舉起雙手則用複數 ruce。「tak..., jak...」是實用的程度比較句型，příjemné 為中性單數以配合主詞 to。",
+      "usage": "在治療室確認動作幅度時，「jen tak vysoko, jak je vám to příjemné」是很溫柔的安全提醒。"
+    },
+    "cz_card_08_physio:bend_knee": {
+      "breakdown": "Pomalu（慢慢地）＋ pokrčte（請彎曲，pokrčit 祈使式）＋ koleno（膝蓋，中性第四格）＋ a pak（然後）＋ ho（它，指 koleno）＋ jemně（輕輕地）＋ natáhněte（請伸直），＋ jde vám to skvěle!（您做得很好！）",
+      "grammar": "koleno（膝蓋）是中性名詞，第四格與主格同形，代名詞使用中性第四格 ho。pokrčte 中的 r 屬於成音節輔音，直接當母音撐起音節 [PO-krch-te]；「jde vám to skvěle」字面為「這件事在您身上進行得很棒」。",
+      "usage": "鼓勵患者時，「Jde vám to skvěle!」（您做得超棒！）是非常溫暖又通用的稱讚。"
+    },
+    "cz_card_08_physio:stand_slow": {
+      "breakdown": "Nespěchejte（別著急，spěchat 否定祈使式），＋ držte se（請扶好，držet se 祈使式）＋ madla（扶手，madlo 第二格）＋ a（並）＋ pomalu（慢慢地）＋ vstaňte（請站起來，vstát 祈使式）",
+      "grammar": "「držet se」（扶著／抓緊）這個反身動詞後方固定接第二格（屬格），所以 madlo（扶手）變為 madla。vstaňte 字首的 v 在無聲子音 s 前同化發作 [f]；držte 中的 r 同樣是成音節輔音。",
+      "usage": "請患者「慢慢坐下」時，可把 vstaňte 換成「si sedněte」（Pomalu si sedněte）。"
+    },
+    "cz_card_08_physio:walk_slow": {
+      "breakdown": "Dívejte se（請看）＋ dopředu（向前方），＋ jděte（請走，jít 祈使式）＋ pomalu（慢慢地）＋ krok za krokem（一步接一步，工具格），＋ jdete（您走得）＋ moc jistě（非常穩！）",
+      "grammar": "注意祈使式「jděte」（請走，dě 念 [dye]）與直述句「jdete」（您正在走，de 念 [de]）發音與寫法只有一音之差。「krok za krokem」（一步一步）利用「名詞＋za＋同詞工具格」表現連續動作。",
+      "usage": "「krok za krokem」（一步一步來）也很適合用來鼓勵復健需要耐心的學習者或患者。"
+    },
+    "cz_card_08_physio:hot_pack": {
+      "breakdown": "Nejprve（首先）＋ si dáme（我們來放／使用）＋ teplý obklad（熱敷墊／熱敷，陽性第四格）＋ na patnáct minut（十五分鐘，前置詞 na + 複數第二格），＋ bude to（這將會）＋ příjemně（舒服地）＋ hřát（發熱／暖暖的）",
+      "grammar": "obklad（敷料）在詞中 b 遇上無聲 k 同化為 [p]，詞尾 d 清化為 [t]，故讀作 [OP-klat]。數字 15（patnáct）屬於 5 以上數詞，後方 minuta 須用複數第二格 minut。bude + 不定詞 hřát 構成未來進行狀態。",
+      "usage": "在捷克語裡「dát si obklad」（敷一下）是居家與診所最常用的熱敷／冰敷說法。"
+    },
+    "cz_card_08_physio:ice_pack": {
+      "breakdown": "Na čerstvé podvrtnutí（對剛扭到的部位，na + 第四格）＋ si dejte（請自己敷上，dát si 祈使式）＋ ledový obklad（冰敷，陽性第四格），＋ zmírní（會減輕）＋ otok（腫脹）＋ i（以及）＋ bolest（疼痛）",
+      "grammar": "ledový（冰的）由名詞 led（冰）加上形容詞字尾 -ový 構成，與陽性名詞 obklad 一致。「i」在捷克語中除「也」之外，連接兩個名詞（otok i bolest）時表示「……以及……」，語氣比 a 更強調兩者兼具。",
+      "usage": "除 ledový obklad 外，也可以說「studený obklad」（冷敷）。"
+    },
+    "cz_card_08_physio:stretch": {
+      "breakdown": "Protáhněte se（請伸展，protáhnout se 祈使式）＋ jen（只）＋ do lehkého tahu（到輕微緊繃感為止，do + 第二格），＋ nesmí（不可以）＋ to（它）＋ bolet（痛，不定詞）",
+      "grammar": "動詞 protáhnout se（伸展）與名詞 protažení（拉筋伸展）同源，後者為中性動名詞（字尾 -ní 讀 [nyii]）。「nesmí to bolet」是極實用的醫療叮嚀句型，情態動詞 nesmí 後方直接接原型不定詞 bolet。",
+      "usage": "運動前熱身或復健伸展都可以用「protažení」；提醒不要硬拉就說「Nesmí to bolet!」。"
+    },
+    "cz_card_08_physio:tell_pain": {
+      "breakdown": "Pokud（如果）＋ ucítíte（您感覺到，未來完成式）＋ bolest（疼痛）＋ nebo（或者）＋ nepohodlí（不舒服），＋ kdykoliv（隨時）＋ mi（對我，第三格）＋ to（這件事）＋ řekněte（請告訴我，říct 祈使式）",
+      "grammar": "連詞 pokud（如果）結尾的 d 在字尾清化讀作 [t]。říct（說）的禮貌祈使式為 řekněte，字首為大寫 Ř，發音為 [rzh] 接 e，後面的 ň 搭配 ě 念 [nye]。代名詞 mi（給我）與 to（它）維持在動詞前。",
+      "usage": "做任何徒手治療或儀器調整前，先說這句「Kdykoliv mi to řekněte」（隨時告訴我）能讓對方很安心。"
+    },
+    "cz_card_08_physio:great_progress": {
+      "breakdown": "Dnes（今天）＋ vám to šlo（您進行得／做得）＋ skvěle（超棒地），＋ je to（這是）＋ velký pokrok（很大的進步）！＋ Doma（在家裡）＋ nezapomeňte（請別忘記，否定祈使式）＋ cvičit（練習／運動，不定詞）",
+      "grammar": "「šlo」是動詞 jít（走／進行）的中性過去式，搭配 vám to（對您來說）構成「您今天做得很順」。「Doma」表示在家的靜態位置（不需加前置詞），而 nezapomeňte 後接不定詞 cvičit 表示「別忘了做某事」。",
+      "usage": "這句不僅適用於復健療程結束時，學習外語或才藝課也很適合用來鼓勵同學！"
+    },
+    "cz_card_09_physio2:six_sessions": {
+      "breakdown": "Na jednu návštěvu（每一次看診，na + 陰性第四格）＋ lékaře（醫生的，陽性第二格）＋ připadá（對應／分配到）＋ šest（六）＋ terapií（次治療，terapie 複數第二格）",
+      "grammar": "數字 5 以上的 šest（六）後方名詞須用複數第二格，因此陰性名詞 terapie 變成雙長母音結尾的 terapií [TE-ra-pi-ii]。návštěva（看診／拜訪）接 na 後變第四格 návštěvu，表示「每一回」。",
+      "usage": "若要說「五次治療」或「十次治療」，只要換掉數字即可，terapií 的字尾不變（pět terapií / deset terapií）。"
+    },
+    "cz_card_09_physio2:stamp_card": {
+      "breakdown": "Po každé terapii（每次治療後，po + 陰性方位格）＋ dostanete（您會拿到／獲得）＋ razítko（印章，中性第四格）＋ na kartičku（在小卡上，na + 陰性第四格）",
+      "grammar": "kartička（小卡）是 karta 的指小詞，加上前置詞 na 接第四格 kartičku 表示「蓋到小卡上」的動作方向（注意單音節前置詞 na 會吸收後面詞組的第一重音）。razítko 則是中性名詞。",
+      "usage": "捷克診所或集點活動中，「razítko」（蓋章）是非常高頻的生活單字。"
+    },
+    "cz_card_09_physio2:three_items": {
+      "breakdown": "Lékař（醫生，陽性主格）＋ celkem（總共）＋ předepsal（開立處方，předepsat 過去式）＋ tři（三）＋ procedury（項治療／療程，陰性複數第四格）",
+      "grammar": "數字 2、3、4（如 tři 三）後方的名詞使用複數第一格／第四格，與 5 以上用複數第二格不同，因此 procedura 變成 procedury。注意 lékař 與 předepsal 皆含捷克語招牌音 ř。",
+      "usage": "在醫院或復健中心，治療師常問「Jaké procedury máte?」（您開了哪些治療項目？）。"
+    },
+    "cz_card_09_physio2:which_spot": {
+      "breakdown": "Prosím（請問／請），＋ které（哪一個，中性）＋ místo（位置／地方，中性主格）＋ vás（讓您，第四格）＋ dnes（今天）＋ bolí（疼痛）？",
+      "grammar": "místo（位置）為中性名詞，因此疑問代名詞 který 須配合變為中性 které。注意 Prosím（請問／不客氣／請）是捷克語最萬用的禮貌詞，放在句首能立刻讓問診語氣變得親切有禮。",
+      "usage": "若只想問「這裏痛嗎？」，可以精簡成「Bolí to tady?」。"
+    },
+    "cz_card_09_physio2:intensity_ok": {
+      "breakdown": "Prosím（請問），＋ je（是）＋ tato（這個，陰性指示代名詞）＋ intenzita（強度，陰性主格）＋ v pořádku（可以／沒問題嗎，v + 方位格）？",
+      "grammar": "intenzita 是陰性名詞，指示代名詞「這個」須使用陰性 tato（口語常簡說 tahle）。「v pořádku」字面為「在秩序中」，實務上等於「OK／沒問題」，d 在 k 前清化為 [t]。",
+      "usage": "調整電療或按摩力道時，「Je to v pořádku?」（這樣力道可以嗎？）是必學的確認句。"
+    },
+    "cz_card_09_physio2:raise_hand": {
+      "breakdown": "Pomalu（慢慢地）＋ prosím（請）＋ zvedněte（舉起，祈使式）＋ ruku（手／手臂，陰性第四格）＋ vysoko（高高地，副詞）",
+      "grammar": "vysoko 是由形容詞 vysoký（高的）變來的副詞，用來修飾動作 zvedněte（舉起）的幅度；ruka 作為受詞變為第四格 ruku。若要說「舉得更高」，則改用比較級副詞 výš。",
+      "usage": "把 ruku 換成 ruce（複數）就能變成「請慢慢把雙手舉高」。"
+    },
+    "cz_card_09_physio2:raise_leg": {
+      "breakdown": "Pomalu（慢慢地）＋ prosím（請）＋ zvedněte（舉起，祈使式）＋ nohu（腳／腿，noha 陰性第四格）＋ vysoko（高高地）",
+      "grammar": "noha（腳／腿）與 ruka（手）同為陰性名詞，在動作受詞（第四格）時字尾 -a 均變為 -u（nohu / ruku）。捷克語的 h 為濁喉音 [h]，跟帶摩擦感的 ch [kh] 不同。",
+      "usage": "只要記住「Zvedněte + 部位第四格」，就能組合出各種復健動作指令。"
+    },
+    "cz_card_09_physio2:lift_hips": {
+      "breakdown": "Lehněte si（請躺下，lehnout si 祈使式）＋ rovně（平直地）＋ a（並）＋ pomalu（慢慢地）＋ zvedněte（抬起）＋ hýždě（臀部／屁股，陰性複數第四格）",
+      "grammar": "hýždě（臀部）是醫護場合常用的禮貌說法（比口語 zadek 正式），在捷克語常以陰性複數型出現；字尾 dě 念成 [dye]。lehnout si（躺下）與 sednout si（坐下）都需要搭配反身詞 si。",
+      "usage": "做橋式核心訓練時，治療師常會接著說「Držte to chvíli」（撐住一下下）。"
+    },
+    "cz_card_09_physio2:electrotherapy": {
+      "breakdown": "Nalepíme（我們貼上，nalepit 第一人稱複數）＋ elektrody（電極貼片，複數第四格）＋ a（然後）＋ začneme（我們開始）＋ s elektroléčbou（電療，前置詞 s + 陰性工具格）",
+      "grammar": "elektroléčba 是複合詞（elektro 電 ＋ léčba 治療），為陰性名詞。動詞 začít（開始做某項療程）常搭配「s + 第七格（工具格）」，字尾 -a 因而變為 -ou（elektroléčbou）。",
+      "usage": "這個詞彙很長，發音時務必把重音放在最開頭的 E- 上，後面音節順暢滑過即可。"
+    },
+    "cz_card_09_physio2:lumbar_traction": {
+      "breakdown": "Bederní（腰部的，軟形容詞）＋ trakce（牽引治療，陰性主格）＋ uvolní（會放鬆）＋ spodní část（下半部，陰性第四格）＋ zad（背部，複數第二格）",
+      "grammar": "bederní 屬於軟變格形容詞（字尾長音 -í 不分性別皆相同）。「背部」záda 在捷克語永遠是中性複數名詞，因此「下背」要說「spodní část zad」（背的下方部分），zad（複數第二格）字尾的 d 清化為 [t]。",
+      "usage": "想表達「我下背痛」，可以說「Bolí mě bedra」（我腰部／下背痛）。"
+    },
+    "cz_card_09_physio2:neck_traction": {
+      "breakdown": "Pohodlně（舒適地）＋ se posaďte（請坐好，posadit se 祈使式），＋ začneme（我們開始）＋ s krční trakcí（頸部牽引／拉脖子，前置詞 s + 工具格）＋ pro uvolnění（為了放鬆，pro + 第四格）",
+      "grammar": "krční（頸部的）來自名詞 krk（脖子），因 k 在 ň 前發生顎化變成 č（krk → krční），而整個音節「krč」沒有任何母音，全靠成音節輔音 r 支撐發音。posaďte 中的 ď 在無聲 ť 前讀如輕 [t]。",
+      "usage": "「Pohodlně se posaďte」（請坐得舒服一點）在各類門診、餐廳與會談中都非常好用。"
+    },
+    "cz_card_09_physio2:wax_therapy": {
+      "breakdown": "Ponořte（請浸入／放進，ponořit 祈使式）＋ ruku（手，陰性第四格）＋ do teplé lázně（進溫熱槽／浴盆中，do + 陰性第二格）＋ na parafínový zábal（進行蠟療，na + 陽性第四格）",
+      "grammar": "lázeň（浴槽／溫泉）為陰性名詞，接在前置詞 do（進入……裡面）後變第二格 lázně。parafínový zábal（石蠟敷療／蠟療）是陽性無生命詞組，在 na 後方的第四格與主格同形。",
+      "usage": "捷克以溫泉與復健療法聞名，在當地水療中心（lázně）常能看到「parafínový zábal」這項經典療程。"
+    }
   }
 };
