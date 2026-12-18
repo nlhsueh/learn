@@ -57,10 +57,14 @@
   };
 
   const items = deck.items;
+  const hasStory = !!(deck.story && Array.isArray(deck.story.panels) && deck.story.panels.length === 4);
+  const storyIdx = hasStory ? items.length : -1;
+  const listenQuizIdx = hasStory ? items.length + 1 : items.length;
+  const speakQuizIdx = hasStory ? items.length + 2 : items.length + 1;
   const unitId = deck.unitId || UNITS[0].id;
   const unitIdx = UNITS.findIndex(u => u.id === unitId);
   const nextUnit = unitIdx >= 0 && unitIdx < UNITS.length - 1 ? UNITS[unitIdx + 1] : null;
-  const totalPages = items.length + 2; // 12 flashcards + 1 listening quiz + 1 speaking quiz
+  const totalPages = items.length + (hasStory ? 3 : 2); // optional 4-panel story + listening quiz + speaking quiz
 
   let current = 0;
   let autoPlay = true;
@@ -313,7 +317,9 @@
       btn.className = 'lc-dot';
       if (i < items.length && readSet.has(items[i].slug)) btn.classList.add('read');
       if (i === current) btn.classList.add('active');
-      btn.title = i < items.length ? items[i].zhWord : (i === items.length ? '聽音找圖測驗' : '看圖開口說測驗');
+      btn.title = i < items.length
+        ? items[i].zhWord
+        : (i === storyIdx ? '📖 四格生活小劇場' : (i === listenQuizIdx ? '聽音找圖測驗' : '看圖開口說測驗'));
       btn.addEventListener('click', () => goTo(i));
       dotsEl.appendChild(btn);
     }
@@ -603,6 +609,73 @@
     }, 1000);
   }
 
+  function renderStoryPage() {
+    stopAllTimersAndAudio();
+    const story = deck.story;
+    if (!story) return;
+    stage.innerHTML = `
+      <section class="lc-story-card">
+        <div class="lc-story-head">
+          <h2 class="lc-story-title">📖 ${story.title || '四格生活小劇場'}</h2>
+          <button type="button" class="lc-story-playall" id="lcStoryPlayAll">🔊 連播四格對話</button>
+        </div>
+        <div class="lc-story-stage">
+          <div class="lc-story-frame">
+            <img src="${story.img}" alt="${story.title || '四格生活小劇場'}">
+            <div class="lc-story-grid">
+              ${story.panels.map((p, i) => `
+                <button type="button" class="lc-story-quad" data-panel-idx="${i}" aria-label="第 ${i + 1} 格：${p.zh}">
+                  <div class="lc-sb pos-${p.pos || 'tr'}">
+                    <div class="lc-sb-main">${p.text}</div>
+                    ${p.reading ? `<div class="lc-sb-read">${p.reading}</div>` : ''}
+                    ${p.romaji ? `<div class="lc-sb-romaji">${p.romaji}</div>` : ''}
+                  </div>
+                  <span class="lc-story-num">${i + 1}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="lc-story-sub" id="lcStorySub">👆 點圖上任一格聽${LANG_META.name}對話與中文翻譯，或按「🔊 連播四格對話」</div>
+      </section>
+    `;
+
+    const subEl = document.getElementById('lcStorySub');
+    const quads = Array.from(stage.querySelectorAll('.lc-story-quad'));
+
+    function playPanel(idx, onDone) {
+      const p = story.panels[idx];
+      if (!p) return;
+      stopAllTimersAndAudio();
+      const myToken = playToken;
+      quads.forEach((q, k) => q.classList.toggle('is-speaking', k === idx));
+      if (subEl) subEl.textContent = `🔊 第 ${idx + 1} 格：${p.text}（中文：${p.zh}）`;
+      playClip(p.audio, p.text, currentRate(), () => {
+        if (myToken !== playToken) return;
+        quads.forEach((q) => q.classList.remove('is-speaking'));
+        if (typeof onDone === 'function') onDone();
+      });
+    }
+
+    function playAllPanels(startIdx) {
+      if (startIdx >= story.panels.length) {
+        if (subEl) subEl.textContent = '✅ 四格故事播放完成！點任一格可以再聽一次';
+        return;
+      }
+      playPanel(startIdx, () => {
+        const myToken = playToken;
+        seqTimer = setTimeout(() => {
+          if (myToken !== playToken) return;
+          playAllPanels(startIdx + 1);
+        }, 700);
+      });
+    }
+
+    quads.forEach((btn, i) => btn.addEventListener('click', () => playPanel(i)));
+    const playAllBtn = document.getElementById('lcStoryPlayAll');
+    if (playAllBtn) playAllBtn.addEventListener('click', () => playAllPanels(0));
+  }
+
   function goTo(idx, opts) {
     const clamped = Math.max(0, Math.min(totalPages - 1, idx));
     if (!(opts && opts.keepUnitAutoPlay) && unitAutoPlay) {
@@ -616,7 +689,9 @@
     if (counterEl) {
       if (current < items.length) {
         counterEl.textContent = `${current + 1} / ${items.length}`;
-      } else if (current === items.length) {
+      } else if (current === storyIdx) {
+        counterEl.textContent = '📖 劇場';
+      } else if (current === listenQuizIdx) {
         counterEl.textContent = '聽力測驗';
       } else {
         counterEl.textContent = '口說測驗';
@@ -628,8 +703,10 @@
       if (current === totalPages - 1) {
         nextBtn.textContent = nextUnit ? '下一單元 ➡' : '回首頁 🏠';
       } else if (current === items.length - 1) {
+        nextBtn.textContent = hasStory ? '📖 四格劇場 ➡' : '聽力測驗 ➡';
+      } else if (current === storyIdx) {
         nextBtn.textContent = '聽力測驗 ➡';
-      } else if (current === items.length) {
+      } else if (current === listenQuizIdx) {
         nextBtn.textContent = '口說測驗 ➡';
       } else {
         nextBtn.textContent = '下一個 ➡';
@@ -639,7 +716,9 @@
     renderDots();
     if (current < items.length) {
       renderCard(current);
-    } else if (current === items.length) {
+    } else if (current === storyIdx) {
+      renderStoryPage();
+    } else if (current === listenQuizIdx) {
       renderListenQuiz();
     } else {
       renderSpeakQuiz();
