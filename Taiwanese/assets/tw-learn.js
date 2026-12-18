@@ -20,10 +20,14 @@
   const PROGRESS_KEY = 'tw_progress_v1';
 
   const items = deck.items;
+  const hasStory = !!(deck.story && Array.isArray(deck.story.panels) && deck.story.panels.length === 4);
+  const storyIdx = hasStory ? items.length : -1;
+  const listenQuizIdx = hasStory ? items.length + 1 : items.length;
+  const speakQuizIdx = hasStory ? items.length + 2 : items.length + 1;
   const unitId = deck.unitId || 'tw_unit';
   const unitIdx = TW_UNITS.findIndex(u => u.id === unitId);
   const nextUnit = unitIdx >= 0 && unitIdx < TW_UNITS.length - 1 ? TW_UNITS[unitIdx + 1] : null;
-  const totalPages = items.length + 2; // +1 listening review, +1 speaking quiz (6s auto-advance)
+  const totalPages = items.length + (hasStory ? 3 : 2); // optional 4-panel story + listening review + speaking quiz
   const COMMON_LISTEN_PROMPT_AUDIO = '../audio/common/listen_quiz_prompt_tw.mp3';
   const COMMON_PROMPT_AUDIO = '../audio/common/quiz_prompt_tw.mp3';
   const GUIDE_WELCOME_AUDIO = '../audio/common/guide_welcome_tw.mp3';
@@ -822,6 +826,79 @@
     });
   }
 
+  function renderStoryPage() {
+    stopAudio();
+    const story = deck.story;
+    if (!story) return;
+    stage.innerHTML = `
+      <div class="tw-story-card">
+        <div class="tw-story-head">
+          <h2 class="tw-story-title">📖 ${story.title || '四格生活小劇場'}</h2>
+          <button type="button" class="tw-story-playall" id="twStoryPlayAll">🔊 連播四格對話</button>
+        </div>
+        <div class="tw-story-stage">
+          <div class="tw-story-frame">
+            <img src="${story.img}" alt="${story.title || '四格生活小劇場'}">
+            <div class="tw-story-grid">
+              ${story.panels.map((p, i) => `
+                <button type="button" class="tw-story-quad" data-panel-idx="${i}" aria-label="第 ${i + 1} 格：${p.zh}">
+                  <span class="tw-story-num">${i + 1}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="tw-story-sub" id="twStorySub">👆 點圖上任一格聽台語＋國語對話，或按上方「🔊 連播四格對話」</div>
+      </div>
+    `;
+
+    const subEl = document.getElementById('twStorySub');
+    const quads = Array.from(stage.querySelectorAll('.tw-story-quad'));
+
+    function playPanel(idx, onDone) {
+      const p = story.panels[idx];
+      if (!p) return;
+      stopAudio();
+      const myToken = playToken;
+      quads.forEach((q, k) => q.classList.toggle('is-speaking', k === idx));
+      if (subEl) subEl.textContent = `🗣️ 第 ${idx + 1} 格（台語）：${p.tw}`;
+      playClip(p.twAudio, '', TW_DEFAULT_RATE, () => {
+        if (myToken !== playToken) return;
+        seqTimer = setTimeout(() => {
+          if (myToken !== playToken) return;
+          if (subEl) subEl.textContent = `🔊 第 ${idx + 1} 格（國語）：${p.zh}`;
+          playClip(p.zhAudio, p.zh, zhSentRate(), () => {
+            if (myToken !== playToken) return;
+            quads.forEach((q) => q.classList.remove('is-speaking'));
+            if (typeof onDone === 'function') onDone();
+          });
+        }, 450);
+      });
+    }
+
+    function playAllPanels(startIdx) {
+      if (startIdx >= story.panels.length) {
+        if (subEl) subEl.textContent = '✅ 四格故事播放完成！點任一格可以再聽一次';
+        return;
+      }
+      playPanel(startIdx, () => {
+        const myToken = playToken;
+        seqTimer = setTimeout(() => {
+          if (myToken !== playToken) return;
+          playAllPanels(startIdx + 1);
+        }, 650);
+      });
+    }
+
+    quads.forEach((btn, i) => {
+      btn.addEventListener('click', () => playPanel(i));
+    });
+    const playAllBtn = document.getElementById('twStoryPlayAll');
+    if (playAllBtn) {
+      playAllBtn.addEventListener('click', () => playAllPanels(0));
+    }
+  }
+
   function renderDots() {
     if (!dotsWrap) return;
     dotsWrap.innerHTML = '';
@@ -831,7 +908,7 @@
       b.className = 'tw-dot' + (visited.has(i) ? ' visited' : '') + (i === current ? ' current' : '');
       b.title = i < items.length
         ? `${i + 1}. ${items[i].zhWord}`
-        : (i === items.length ? '聽音選圖複習' : '開口唸中文測驗');
+        : (i === storyIdx ? '📖 四格生活小劇場' : (i === listenQuizIdx ? '聽音選圖複習' : '開口唸中文測驗'));
       b.addEventListener('click', () => goTo(i));
       dotsWrap.appendChild(b);
     }
@@ -847,7 +924,7 @@
     if (counterEl) {
       counterEl.textContent = idx < items.length
         ? `${idx + 1} / ${items.length}`
-        : (idx === items.length ? '🎉 聽音' : '🎤 測驗');
+        : (idx === storyIdx ? '📖 劇場' : (idx === listenQuizIdx ? '🎉 聽音' : '🎤 測驗'));
     }
     if (prevBtn) prevBtn.disabled = idx === 0;
     if (nextBtn) {
@@ -855,24 +932,32 @@
         nextBtn.disabled = false;
         nextBtn.textContent = nextUnit ? `下一單元 ➡` : '🏠 回主題首頁';
         nextBtn.title = nextUnit ? `前往 ${nextUnit.title}` : '回到主題首頁';
-      } else if (idx === items.length) {
+      } else if (idx === listenQuizIdx) {
         nextBtn.disabled = false;
         nextBtn.textContent = '開口唸測驗 ➡';
         nextBtn.title = '前往隨機看字唸中文測驗';
+      } else if (idx === storyIdx) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = '去小複習 ➡';
+        nextBtn.title = '前往聽音選圖複習';
       } else {
         nextBtn.disabled = false;
-        nextBtn.textContent = idx === items.length - 1 ? '去小複習 ➡' : '下一個 ➡';
+        nextBtn.textContent = idx === items.length - 1 ? (hasStory ? '📖 四格劇場 ➡' : '去小複習 ➡') : '下一個 ➡';
         nextBtn.title = '';
       }
     }
     renderDots();
 
-    if (idx === items.length) {
+    if (idx === storyIdx) {
+      renderStoryPage();
+      return;
+    }
+    if (idx === listenQuizIdx) {
       listenPromptPlayed = false;
       startQuizRound();
       return;
     }
-    if (idx === items.length + 1) {
+    if (idx === speakQuizIdx) {
       speakStartedOnce = false;
       renderSpeakQuiz(true);
       return;
