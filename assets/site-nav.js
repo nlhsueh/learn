@@ -8,14 +8,6 @@
       label: '💻 電腦類',
       courses: [
         {
-          id: 'python',
-          emoji: '🐍',
-          title: 'Python 互動圖解講義',
-          sub: '3 章節 · 71 頁互動圖解 · 逐行解析 / 單步追蹤 / 閱讀證明',
-          path: 'Python/index.html',
-          accent: '#059669'
-        },
-        {
           id: 'infosec',
           emoji: '🛡️',
           title: '資訊安全',
