@@ -1,14 +1,14 @@
-/* nlh-learn Korean Manga Interactive Deck Runtime (Pre-generated Vlasta MP3 + Chapter Nav + Grammar Modal + Quiz) */
+/* nLearn Czech Interactive Deck Runtime (Pre-generated Vlasta MP3 + Chapter Nav + Grammar Modal + Quiz) */
 (function () {
   const slides = Array.from(document.querySelectorAll('.slide'));
   if (!slides.length) return;
 
   const CHAPTERS = [
-    { file: 'kr01_hangul_vowels.html', label: 'Unit 01：10 個基本母音與拼字積木' },
-    { file: 'kr02_hangul_consonants.html', label: 'Unit 02：14 個基本子音與組字實戰' },
-    { file: 'kr03_batchim_rules.html', label: 'Unit 03：收尾音、複合母音、緊音與連音' },
-    { file: 'kr04_greetings_intro.html', label: 'Unit 04：打招呼、感謝、道歉與自我介紹' },
-    { file: 'kr05_food_travel.html', label: 'Unit 05：韓國旅遊點餐、逛街、問路與救急' }
+    { file: 'cz01_alphabet_vowels.html', label: 'Unit 01：捷克語字母與長短母音密碼' },
+    { file: 'cz02_diacritics_consonants.html', label: 'Unit 02：小勾勾 Háček 與捲舌音 ř' },
+    { file: 'cz03_greetings_intro.html', label: 'Unit 03：打招呼、感謝、道歉與自我介紹' },
+    { file: 'cz04_numbers_time_money.html', label: 'Unit 04：數字、點餐與克朗結帳' },
+    { file: 'cz05_travel_survival.html', label: 'Unit 05：布拉格旅遊、搭車、問路與救急' }
   ];
 
   let current = 0;
@@ -227,38 +227,41 @@
     speakCZ(modalSayText, mSpeakBtn);
   });
 
-  // 3b. Quick English IPA/KK Reference Chart Button & Modal
+  const prevUnit = chIdx > 0 ? { file: CHAPTERS[chIdx - 1].file, label: 'Unit 0' + chIdx } : null;
+  const nextUnit = chIdx >= 0 && chIdx < CHAPTERS.length - 1 ? { file: CHAPTERS[chIdx + 1].file, label: 'Unit 0' + (chIdx + 2) } : null;
+
+  // 3b. Czech Pronunciation Quick-Reference Chart Modal
   const ipaRefBackdrop = document.createElement('div');
   ipaRefBackdrop.className = 'cz-modal-backdrop';
   ipaRefBackdrop.innerHTML = `
-    <div class="cz-modal-card" role="dialog" aria-modal="true" aria-label="捷克語英文音標對照表">
+    <div class="cz-modal-card" role="dialog" aria-modal="true" aria-label="捷克語發音速查表">
       <div class="cz-modal-head">
-        <h3>🔤 捷克語 ↔ 英文音標（KK / IPA）速查表</h3>
+        <h3>🔤 捷克語發音速查表（一字一音・重音永遠在第一音節）</h3>
         <button type="button" class="cz-modal-close" aria-label="關閉">✕</button>
       </div>
       <div class="cz-modal-body">
         <div class="cz-modal-sec">
-          <div class="cz-modal-sec-title">🅰️ 母音音標（用熟悉的英文單字一秒對照）</div>
+          <div class="cz-modal-sec-title">🅰️ 短母音 vs 長母音（加一撇 čárka 拉長兩拍）</div>
           <div class="ipa-ref-grid">
-            <div class="ipa-ref-item"><span><strong>ㅏ</strong> <span class="ipa-ref-sym">/ɑ/</span></span><span>像 <b>fa</b>ther</span></div>
-            <div class="ipa-ref-item"><span><strong>ㅓ</strong> <span class="ipa-ref-sym">/ʌ/</span></span><span>像 c<b>u</b>p（不嘟嘴）</span></div>
-            <div class="ipa-ref-item"><span><strong>ㅗ</strong> <span class="ipa-ref-sym">/o/</span></span><span>像 g<b>o</b>（嘴嘟圓）</span></div>
-            <div class="ipa-ref-item"><span><strong>ㅜ</strong> <span class="ipa-ref-sym">/u/</span></span><span>像 f<b>oo</b>d</span></div>
-            <div class="ipa-ref-item"><span><strong>ㅡ</strong> <span class="ipa-ref-sym">/ɯ/</span></span><span>微笑拉平嘴唇</span></div>
-            <div class="ipa-ref-item"><span><strong>ㅣ</strong> <span class="ipa-ref-sym">/i/</span></span><span>像 s<b>ee</b></span></div>
-            <div class="ipa-ref-item"><span><strong>ㅐ / ㅔ</strong> <span class="ipa-ref-sym">/ɛ, e/</span></span><span>像 b<b>e</b>d</span></div>
-            <div class="ipa-ref-item"><span><strong>ㅑ ㅕ ㅛ ㅠ</strong> <span class="ipa-ref-sym">/j-/</span></span><span>加 <b>y</b>es 的 y 音</span></div>
+            <div class="ipa-ref-item"><span><strong>a / á</strong> <span class="ipa-ref-sym">/a, aː/</span></span><span>像注音 <b>ㄚ</b>（á 拉長）</span></div>
+            <div class="ipa-ref-item"><span><strong>e / é</strong> <span class="ipa-ref-sym">/ɛ, ɛː/</span></span><span>像 <b>ㄝ</b>（é 拉長）</span></div>
+            <div class="ipa-ref-item"><span><strong>i, y / í, ý</strong> <span class="ipa-ref-sym">/ɪ, iː/</span></span><span>像 <b>ㄧ</b>（í/ý 拉長）</span></div>
+            <div class="ipa-ref-item"><span><strong>o / ó</strong> <span class="ipa-ref-sym">/o, oː/</span></span><span>像 <b>ㄛ</b>（ó 拉長）</span></div>
+            <div class="ipa-ref-item"><span><strong>u / ú, ů</strong> <span class="ipa-ref-sym">/u, uː/</span></span><span>像 <b>ㄨ</b>（ú/ů 拉長）</span></div>
+            <div class="ipa-ref-item"><span><strong>ě</strong> <span class="ipa-ref-sym">/jɛ/</span></span><span>軟化前音：dě=<b>ㄉㄧㄝ</b>、mě=<b>ㄇㄋㄧㄝ</b></span></div>
           </div>
         </div>
         <div class="cz-modal-sec">
-          <div class="cz-modal-sec-title">🅱️ 特殊發音記號（看懂捷克語音標關鍵）</div>
+          <div class="cz-modal-sec-title">🅱️ 小勾勾 Háček（ˇ）與台灣人最易混淆字母</div>
           <div class="ipa-ref-grid">
-            <div class="ipa-ref-item"><span><span class="ipa-ref-sym">/kʰ tʰ pʰ tʃʰ/</span></span><span><b>ʰ</b> = 送氣音（吹氣）</span></div>
-            <div class="ipa-ref-item"><span><span class="ipa-ref-sym">/kʼ tʼ pʼ sʼ tʃʼ/</span></span><span><b>ʼ</b> = 緊音（用力憋氣）</span></div>
-            <div class="ipa-ref-item"><span><span class="ipa-ref-sym">/k̚ t̚ p̚/</span></span><span><b>̚</b> = 收尾閉氣不爆破</span></div>
-            <div class="ipa-ref-item"><span><span class="ipa-ref-sym">/ŋ/</span>（收尾 ㅇ）</span><span>像 si<b>ng</b> 鼻音</span></div>
-            <div class="ipa-ref-item"><span><span class="ipa-ref-sym">/ʃ/</span>（시 / 샤）</span><span>像 <b>sh</b>e</span></div>
-            <div class="ipa-ref-item"><span><span class="ipa-ref-sym">/ɾ/</span>（母音間 ㄹ）</span><span>輕彈舌（像 r/l 間）</span></div>
+            <div class="ipa-ref-item"><span><strong>č</strong> <span class="ipa-ref-sym">/tʃ/</span></span><span>像 <b>ㄑ / ch</b>（čaj 茶）</span></div>
+            <div class="ipa-ref-item"><span><strong>š</strong> <span class="ipa-ref-sym">/ʃ/</span></span><span>像 <b>ㄕ / sh</b>（škola 學校）</span></div>
+            <div class="ipa-ref-item"><span><strong>ž</strong> <span class="ipa-ref-sym">/ʒ/</span></span><span>像 <b>ㄖ / zh</b>（žena 女人）</span></div>
+            <div class="ipa-ref-item"><span><strong>c</strong> <span class="ipa-ref-sym">/ts/</span></span><span>永遠唸 <b>ㄘ / ts</b>（cena 價格）</span></div>
+            <div class="ipa-ref-item"><span><strong>j</strong> <span class="ipa-ref-sym">/j/</span></span><span>永遠唸 <b>ㄧ / y</b>（já 我）</span></div>
+            <div class="ipa-ref-item"><span><strong>ch</strong> <span class="ipa-ref-sym">/x/</span></span><span>像 <b>ㄏ / kh</b>（chléb 麵包）</span></div>
+            <div class="ipa-ref-item"><span><strong>r / ř</strong> <span class="ipa-ref-sym">/r, r̝/</span></span><span>輕彈舌／邊彈舌邊帶 <b>ㄖ</b>（tři 三）</span></div>
+            <div class="ipa-ref-item"><span><strong>重音規則</strong></span><span>永遠落在<b>第一個音節</b>！</span></div>
           </div>
         </div>
       </div>
@@ -433,16 +436,35 @@
     current = idx;
     if (counterEl) counterEl.textContent = (current + 1) + ' / ' + slides.length;
     if (progressFill) progressFill.style.width = (((current + 1) / slides.length) * 100) + '%';
-    if (prevBtn) prevBtn.disabled = current === 0;
-    if (nextBtn) nextBtn.disabled = current === slides.length - 1;
+    if (prevBtn) {
+      prevBtn.disabled = current === 0 && !prevUnit;
+      prevBtn.textContent = (current === 0 && prevUnit) ? ('← 上一單元（' + prevUnit.label + '）') : '← 上一頁';
+    }
+    if (nextBtn) {
+      nextBtn.disabled = false;
+      if (current === slides.length - 1) {
+        nextBtn.textContent = nextUnit ? ('下一單元（' + nextUnit.label + '）→') : '🖼️ 進入寫真圖卡 →';
+      } else {
+        nextBtn.textContent = '下一頁 →';
+      }
+    }
     if (sidePrevBtn) sidePrevBtn.disabled = current === 0;
     if (sideNextBtn) sideNextBtn.disabled = current === slides.length - 1;
     if (jumpMenu) jumpMenu.querySelectorAll('.jump-item').forEach((it, i) => it.classList.toggle('current', i === current));
     history.replaceState(null, '', '#' + (current + 1));
   }
 
-  if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+  if (prevBtn) prevBtn.addEventListener('click', () => {
+    if (current === 0 && prevUnit) { window.location.href = prevUnit.file; return; }
+    goTo(current - 1);
+  });
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    if (current === slides.length - 1) {
+      window.location.href = nextUnit ? nextUnit.file : 'cz_card_01_food.html';
+      return;
+    }
+    goTo(current + 1);
+  });
   if (progressTrack) {
     progressTrack.addEventListener('click', (e) => {
       const rect = progressTrack.getBoundingClientRect();
@@ -452,9 +474,9 @@
   if (speedBtn) {
     speedBtn.addEventListener('click', () => {
       slowMode = !slowMode;
-      speedBtn.textContent = slowMode ? '🐢 更慢速 (0.58x)' : '🐇 標準語速';
+      speedBtn.textContent = slowMode ? '🐢 慢速 (0.72x)' : '🐇 標準語速';
       speedBtn.classList.toggle('active', slowMode);
-      if (currentAudio) currentAudio.playbackRate = slowMode ? 0.58 : 0.75;
+      if (currentAudio) currentAudio.playbackRate = slowMode ? 0.72 : 0.95;
     });
   }
   if (romajiBtn) {
