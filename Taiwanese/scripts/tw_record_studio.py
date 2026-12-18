@@ -145,6 +145,23 @@ UNITS = {
             {"slug": "everyday", "zhWord": "每天", "zhSent": "每天早起散步，身體越來越硬朗。", "twWord": "逐工", "tailo": "ta̍k-kang", "twSent": "逐工早起散步，身軀愈來愈勇健。", "twSentTailo": "Ta̍k-kang tsá-khí sàn-pōo, sin-khu jú-lâi-jú ióng-kiānn."},
         ],
     },
+    "physio": {
+        "title": "單元 08：物理治療常用語",
+        "items": [
+            {"slug": "where_hurt", "zhWord": "哪裡不舒服", "zhSent": "請問今天哪裡不舒服？可以指給我看嗎？", "twWord": "佗位無爽快", "tailo": "tó-uī bô sóng-khuài", "twSent": "請問今仔日佗位無爽快？會當指予我看無？", "twSentTailo": "Tshiánn-mn̄g kin-á-ji̍t tó-uī bô sóng-khuài? Ē-tàng kí hōo guá khuànn bô?"},
+            {"slug": "relax", "zhWord": "放輕鬆", "zhSent": "肩膀放輕鬆，不要用力，交給我喔。", "twWord": "放輕鬆", "tailo": "pàng khin-sang", "twSent": "肩胛頭放輕鬆，毋免出力，交予我喔。", "twSentTailo": "King-kah-thâu pàng khin-sang, m̄-bián tshut-la̍t, kau hōo guá ooh."},
+            {"slug": "deep_breath", "zhWord": "深呼吸", "zhSent": "吸氣、慢慢吐氣，跟著我一起深呼吸。", "twWord": "深深喘氣", "tailo": "tshim-tshim tshuán-khuì", "twSent": "吸氣、沓沓仔吐氣，綴我做伙深深喘氣。", "twSentTailo": "Khip-khì, ta̍uh-ta̍uh-á thòo-khì, tuè guá tsò-hué tshim-tshim tshuán-khuì."},
+            {"slug": "lift_arm", "zhWord": "把手舉起來", "zhSent": "慢慢把手舉起來，舉到覺得舒服的高度就好。", "twWord": "手攑起來", "tailo": "tshiú gia̍h khí-lâi", "twSent": "沓沓仔共手攑起來，攑到感覺四序就好。", "twSentTailo": "Ta̍uh-ta̍uh-á kā tshiú gia̍h khí-lâi, gia̍h kàu kám-kak sù-sī tiō hó."},
+            {"slug": "bend_knee", "zhWord": "膝蓋彎起來", "zhSent": "慢慢把膝蓋彎起來，再輕輕伸直，做得很好喔！", "twWord": "跤頭趺彎起來", "tailo": "kha-thâu-u uan khí-lâi", "twSent": "沓沓仔共跤頭趺彎起來，閣輕輕伸直，做甲足好喔！", "twSentTailo": "Ta̍uh-ta̍uh-á kā kha-thâu-u uan khí-lâi, koh khin-khin tshun-ti̍t, tsò kah tsiok hó ooh!"},
+            {"slug": "stand_slow", "zhWord": "慢慢站起來", "zhSent": "不急喔，扶好扶手，慢慢站起來。", "twWord": "沓沓仔徛起來", "tailo": "ta̍uh-ta̍uh-á khiā khí-lâi", "twSent": "免趕喔，牽好扶手，沓沓仔徛起來。", "twSentTailo": "Bián kuánn ooh, khan hó hû-tshiú, ta̍uh-ta̍uh-á khiā khí-lâi."},
+            {"slug": "walk_slow", "zhWord": "慢慢走", "zhSent": "抬頭看前面，一步一步慢慢走，走得很穩喔！", "twWord": "沓沓仔行", "tailo": "ta̍uh-ta̍uh-á kiânn", "twSent": "頭攑起來看頭前，一步一步沓沓仔行，行甲足穩喔！", "twSentTailo": "Thâu gia̍h khí-lâi khuànn thâu-tsîng, tsi̍t pōo tsi̍t pōo ta̍uh-ta̍uh-á kiânn, kiânn kah tsiok ún ooh!"},
+            {"slug": "hot_pack", "zhWord": "熱敷", "zhSent": "我們先熱敷十五分鐘，會暖暖的很舒服喔。", "twWord": "熱敷", "tailo": "jia̍t-hu", "twSent": "咱先熱敷十五分鐘，會燒暖暖足四序喔。", "twSentTailo": "Lán sing jia̍t-hu tsa̍p-gōo hun-tsing, ē sio-luán-luán tsiok sù-sī ooh."},
+            {"slug": "ice_pack", "zhWord": "冰敷", "zhSent": "剛扭到可以先冰敷一下，幫助消腫止痛。", "twWord": "冰敷", "tailo": "ping-hu", "twSent": "拄著傷會當先冰敷一下，幫贊消腫止疼。", "twSentTailo": "Tú tio̍h-siong ē-tàng sing ping-hu tsi̍t-ē, pang-tsān siau-tsíng tsí-thiànn."},
+            {"slug": "stretch", "zhWord": "拉筋伸展", "zhSent": "拉到有點緊緊的就好，不要拉到痛喔。", "twWord": "伸筋", "tailo": "tshun-kun", "twSent": "伸到有一點仔絚絚就好，毋通伸到會疼喔。", "twSentTailo": "Tshun kàu ū tsi̍t-tiám-á ân-ân tiō hó, m̄-thang tshun kàu ē thiànn ooh."},
+            {"slug": "tell_pain", "zhWord": "會痛要說", "zhSent": "如果覺得會痛或不舒服，隨時都要跟我說喔。", "twWord": "會疼愛講", "tailo": "ē thiànn ài kóng", "twSent": "若感覺會疼抑是無爽快，隨時攏愛共我講喔。", "twSentTailo": "Nā kám-kak ē thiànn ia̍h-sī bô sóng-khuài, suî-sî lóng ài kā guá kóng ooh."},
+            {"slug": "great_progress", "zhWord": "進步很多", "zhSent": "今天做得超棒，你進步很多喔！回家記得練習。", "twWord": "進步足濟", "tailo": "tsìn-pōo tsiok tsē", "twSent": "今仔日做甲足讚，你進步足濟喔！轉去厝會記得練習。", "twSentTailo": "Kin-á-ji̍t tsò kah tsiok tsán, lí tsìn-pōo tsiok tsē ooh! Tńg-khì tshù ē-kì-tit liān-si̍p."},
+        ],
+    },
 }
 
 HTML_PAGE = """<!DOCTYPE html>

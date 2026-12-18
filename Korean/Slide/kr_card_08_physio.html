@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 08：物理治療常用語（물리치료 표현）｜輕鬆學韓語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="kr">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學韓語</a>
+      <span class="lc-unit-title">🩺 圖卡 08：物理治療常用語（물리치료 표현）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">🐇 正常</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "kr",
+  "unitId": "kr_card_08_physio",
+  "title": "物理治療常用語（물리치료 표현）",
+  "items": [
+    {
+      "slug": "where_hurt",
+      "word": "어디가 불편하세요?",
+      "reading": "",
+      "romaji": "eodiga bulpyeonhaseyo?",
+      "sent": "오늘 어디가 불편하세요? 손으로 가리켜 주세요.",
+      "sentReading": "",
+      "sentRomaji": "Oneul eodiga bulpyeonhaseyo? Soneuro garikyeo juseyo.",
+      "zhWord": "哪裡不舒服",
+      "zhSent": "請問今天哪裡不舒服？可以指給我看嗎？",
+      "img": "../../Taiwanese/images/physio/where_hurt.jpg",
+      "wordAudio": "../audio/cards/physio/where_hurt_word.mp3",
+      "sentAudio": "../audio/cards/physio/where_hurt_sent.mp3"
+    },
+    {
+      "slug": "relax",
+      "word": "힘을 빼세요",
+      "reading": "",
+      "romaji": "himeul ppaeseyo",
+      "sent": "어깨에 힘을 빼시고 편하게 계세요.",
+      "sentReading": "",
+      "sentRomaji": "Eokkaee himeul ppaesigo pyeonhage gyeseyo.",
+      "zhWord": "放輕鬆",
+      "zhSent": "肩膀放輕鬆，不要用力，交給我喔。",
+      "img": "../../Taiwanese/images/physio/relax.jpg",
+      "wordAudio": "../audio/cards/physio/relax_word.mp3",
+      "sentAudio": "../audio/cards/physio/relax_sent.mp3"
+    },
+    {
+      "slug": "deep_breath",
+      "word": "심호흡하세요",
+      "reading": "",
+      "romaji": "simhoheupaseyo",
+      "sent": "숨을 깊게 들이마시고 천천히 내쉬어 보세요.",
+      "sentReading": "",
+      "sentRomaji": "Sumeul gipge deurimasigo cheoncheonhi naeswieo boseyo.",
+      "zhWord": "深呼吸",
+      "zhSent": "吸氣、慢慢吐氣，跟著我一起深呼吸。",
+      "img": "../../Taiwanese/images/physio/deep_breath.jpg",
+      "wordAudio": "../audio/cards/physio/deep_breath_word.mp3",
+      "sentAudio": "../audio/cards/physio/deep_breath_sent.mp3"
+    },
+    {
+      "slug": "lift_arm",
+      "word": "팔을 들어 올리세요",
+      "reading": "",
+      "romaji": "pareul deureo olliseyo",
+      "sent": "편한 높이까지만 천천히 팔을 들어 올리세요.",
+      "sentReading": "",
+      "sentRomaji": "Pyeonhan nopikkajiman cheoncheonhi pareul deureo olliseyo.",
+      "zhWord": "把手舉起來",
+      "zhSent": "慢慢把手舉起來，舉到覺得舒服的高度就好。",
+      "img": "../../Taiwanese/images/physio/lift_arm.jpg",
+      "wordAudio": "../audio/cards/physio/lift_arm_word.mp3",
+      "sentAudio": "../audio/cards/physio/lift_arm_sent.mp3"
+    },
+    {
+      "slug": "bend_knee",
+      "word": "무릎을 구부리세요",
+      "reading": "",
+      "romaji": "mureupeul guburiseyo",
+      "sent": "천천히 무릎을 구부렸다가 부드럽게 펴 보세요.",
+      "sentReading": "",
+      "sentRomaji": "Cheoncheonhi mureupeul guburyeotdaga budeureopge pyeo boseyo.",
+      "zhWord": "膝蓋彎起來",
+      "zhSent": "慢慢把膝蓋彎起來，再輕輕伸直，做得很好喔！",
+      "img": "../../Taiwanese/images/physio/bend_knee.jpg",
+      "wordAudio": "../audio/cards/physio/bend_knee_word.mp3",
+      "sentAudio": "../audio/cards/physio/bend_knee_sent.mp3"
+    },
+    {
+      "slug": "stand_slow",
+      "word": "천천히 일어나세요",
+      "reading": "",
+      "romaji": "cheoncheonhi ireonaseyo",
+      "sent": "급하지 않아요, 손잡이를 잡고 천천히 일어나세요.",
+      "sentReading": "",
+      "sentRomaji": "Geupaji anayo, sonjabireul japgo cheoncheonhi ireonaseyo.",
+      "zhWord": "慢慢站起來",
+      "zhSent": "不急喔，扶好扶手，慢慢站起來。",
+      "img": "../../Taiwanese/images/physio/stand_slow.jpg",
+      "wordAudio": "../audio/cards/physio/stand_slow_word.mp3",
+      "sentAudio": "../audio/cards/physio/stand_slow_sent.mp3"
+    },
+    {
+      "slug": "walk_slow",
+      "word": "천천히 걸으세요",
+      "reading": "",
+      "romaji": "cheoncheonhi georeuseyo",
+      "sent": "앞을 보시고 한 걸음씩 천천히 걸으세요. 아주 잘 걷고 계세요!",
+      "sentReading": "",
+      "sentRomaji": "Apeul bosigo han georeumssik cheoncheonhi georeuseyo. Aju jal geotgo gyeseyo!",
+      "zhWord": "慢慢走",
+      "zhSent": "抬頭看前面，一步一步慢慢走，走得很穩喔！",
+      "img": "../../Taiwanese/images/physio/walk_slow.jpg",
+      "wordAudio": "../audio/cards/physio/walk_slow_word.mp3",
+      "sentAudio": "../audio/cards/physio/walk_slow_sent.mp3"
+    },
+    {
+      "slug": "hot_pack",
+      "word": "온찜질",
+      "reading": "",
+      "romaji": "onjjimjil",
+      "sent": "먼저 십오 분 정도 온찜질을 할게요. 따뜻하고 편안할 거예요.",
+      "sentReading": "",
+      "sentRomaji": "Meonjeo sibo bun jeongdo onjjimjireul halgeyo. Ttatteuthago pyeonanhalkkeoyeyo.",
+      "zhWord": "熱敷",
+      "zhSent": "我們先熱敷十五分鐘，會暖暖的很舒服喔。",
+      "img": "../../Taiwanese/images/physio/hot_pack.jpg",
+      "wordAudio": "../audio/cards/physio/hot_pack_word.mp3",
+      "sentAudio": "../audio/cards/physio/hot_pack_sent.mp3"
+    },
+    {
+      "slug": "ice_pack",
+      "word": "냉찜질",
+      "reading": "",
+      "romaji": "naengjjimjil",
+      "sent": "부기를 빼기 위해 먼저 냉찜질을 조금 해 드릴게요.",
+      "sentReading": "",
+      "sentRomaji": "Bugireul ppaegi wihae meonjeo naengjjimjireul jogeum hae deurilgeyo.",
+      "zhWord": "冰敷",
+      "zhSent": "剛扭到可以先冰敷一下，幫助消腫止痛。",
+      "img": "../../Taiwanese/images/physio/ice_pack.jpg",
+      "wordAudio": "../audio/cards/physio/ice_pack_word.mp3",
+      "sentAudio": "../audio/cards/physio/ice_pack_sent.mp3"
+    },
+    {
+      "slug": "stretch",
+      "word": "스트레칭",
+      "reading": "",
+      "romaji": "seuteureching",
+      "sent": "조금 당기는 느낌이 들 정도만 부드럽게 스트레칭하세요.",
+      "sentReading": "",
+      "sentRomaji": "Jogeum danggineun neukkimi deul jeongdoman budeureopge seuteurechinghaseyo.",
+      "zhWord": "拉筋伸展",
+      "zhSent": "拉到有點緊緊的就好，不要拉到痛喔。",
+      "img": "../../Taiwanese/images/physio/stretch.jpg",
+      "wordAudio": "../audio/cards/physio/stretch_word.mp3",
+      "sentAudio": "../audio/cards/physio/stretch_sent.mp3"
+    },
+    {
+      "slug": "tell_pain",
+      "word": "아프면 말씀하세요",
+      "reading": "",
+      "romaji": "apeumyeon malsseumhaseyo",
+      "sent": "조금이라도 아프거나 불편하시면 언제든지 바로 말씀해 주세요.",
+      "sentReading": "",
+      "sentRomaji": "Jogeumirado apeugeona bulpyeonhasimyeon eonjedeunji baro malsseumhae juseyo.",
+      "zhWord": "會痛要說",
+      "zhSent": "如果覺得會痛或不舒服，隨時都要跟我說喔。",
+      "img": "../../Taiwanese/images/physio/tell_pain.jpg",
+      "wordAudio": "../audio/cards/physio/tell_pain_word.mp3",
+      "sentAudio": "../audio/cards/physio/tell_pain_sent.mp3"
+    },
+    {
+      "slug": "great_progress",
+      "word": "많이 좋아지셨어요",
+      "reading": "",
+      "romaji": "mani joajisyeosseoyo",
+      "sent": "오늘 정말 잘하셨어요! 저번보다 훨씬 많이 좋아지셨어요.",
+      "sentReading": "",
+      "sentRomaji": "Oneul jeongmal jalhasyeosseoyo! Jeobeonboda hwolssin mani joajisyeosseoyo.",
+      "zhWord": "進步很多",
+      "zhSent": "今天做得超棒，你進步很多喔！回家記得練習。",
+      "img": "../../Taiwanese/images/physio/great_progress.jpg",
+      "wordAudio": "../audio/cards/physio/great_progress_word.mp3",
+      "sentAudio": "../audio/cards/physio/great_progress_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

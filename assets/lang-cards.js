@@ -13,7 +13,8 @@
     { id: 'kr_card_04_places', file: 'kr_card_04_places.html', title: '圖卡 04：台灣地名與世界國家' },
     { id: 'kr_card_05_jobs', file: 'kr_card_05_jobs.html', title: '圖卡 05：各行各業' },
     { id: 'kr_card_06_seafood', file: 'kr_card_06_seafood.html', title: '圖卡 06：各式海鮮' },
-    { id: 'kr_card_07_time', file: 'kr_card_07_time.html', title: '圖卡 07：日常時間用語' }
+    { id: 'kr_card_07_time', file: 'kr_card_07_time.html', title: '圖卡 07：日常時間用語' },
+    { id: 'kr_card_08_physio', file: 'kr_card_08_physio.html', title: '圖卡 08：物理治療常用語' }
   ] : [
     { id: 'jp_card_01_food', file: 'jp_card_01_food.html', title: '圖卡 01：日常食物' },
     { id: 'jp_card_02_stocks', file: 'jp_card_02_stocks.html', title: '圖卡 02：台灣企業與理財' },
@@ -21,7 +22,8 @@
     { id: 'jp_card_04_places', file: 'jp_card_04_places.html', title: '圖卡 04：台灣地名與世界國家' },
     { id: 'jp_card_05_jobs', file: 'jp_card_05_jobs.html', title: '圖卡 05：各行各業' },
     { id: 'jp_card_06_seafood', file: 'jp_card_06_seafood.html', title: '圖卡 06：各式海鮮' },
-    { id: 'jp_card_07_time', file: 'jp_card_07_time.html', title: '圖卡 07：日常時間用語' }
+    { id: 'jp_card_07_time', file: 'jp_card_07_time.html', title: '圖卡 07：日常時間用語' },
+    { id: 'jp_card_08_physio', file: 'jp_card_08_physio.html', title: '圖卡 08：物理治療常用語' }
   ];
 
   const LANG_META = lang === 'kr' ? {

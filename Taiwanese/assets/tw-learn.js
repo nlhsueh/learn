@@ -13,7 +13,8 @@
     { id: 'tw05_jobs', file: 'tw05_jobs.html', title: '單元 05：各行各業' },
     { id: 'tw06_seafood', file: 'tw06_seafood.html', title: '單元 06：各式海鮮' },
     { id: 'tw07_time', file: 'tw07_time.html', title: '單元 07：日常時間用語' },
-    { id: 'tw08_health', file: 'tw08_health.html', title: '單元 08：看醫生與身體' }
+    { id: 'tw08_health', file: 'tw08_health.html', title: '單元 08：看醫生與身體' },
+    { id: 'tw08_physio', file: 'tw08_physio.html', title: '單元 09：物理治療常用語' }
   ];
   const PROGRESS_KEY = 'tw_progress_v1';
 

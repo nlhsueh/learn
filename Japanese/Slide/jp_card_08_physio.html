@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>圖卡 08：物理治療常用語（リハビリの表現）｜輕鬆學日語寫真有聲字卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/lang-cards.css">
+</head>
+<body data-lang="jp">
+  <header class="lc-topbar">
+    <div class="lc-top-left">
+      <a class="lc-chip-btn" href="../index.html">🏠 回輕鬆學日語</a>
+      <span class="lc-unit-title">🩺 圖卡 08：物理治療常用語（リハビリの表現）</span>
+    </div>
+    <div class="lc-top-right">
+      <button type="button" class="lc-chip-btn" id="lcRomajiBtn">拼音：開</button>
+      <button type="button" class="lc-chip-btn" id="lcSpeedBtn">🐇 正常</button>
+      <button type="button" class="lc-chip-btn" id="lcAutoBtn">自動唸：開</button>
+      <span class="lc-counter" id="lcCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="lc-stage" id="lcStage"></main>
+
+  <footer class="lc-bottombar">
+    <button type="button" class="lc-nav-btn" id="lcPrevBtn">⬅ 上一個</button>
+    <div class="lc-dots" id="lcDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="lc-nav-btn next" id="lcNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.LANG_DECK = {
+  "lang": "jp",
+  "unitId": "jp_card_08_physio",
+  "title": "物理治療常用語（リハビリの表現）",
+  "items": [
+    {
+      "slug": "where_hurt",
+      "word": "どこが痛いですか",
+      "reading": "どこがいたいですか",
+      "romaji": "doko ga itai desu ka",
+      "sent": "今日はどこが痛いですか？指で教えてくださいね。",
+      "sentReading": "きょうはどこがいたいですか？ゆびでおしえてくださいね。",
+      "sentRomaji": "Kyou wa doko ga itai desu ka? Yubi de oshiete kudasai ne.",
+      "zhWord": "哪裡不舒服",
+      "zhSent": "請問今天哪裡不舒服？可以指給我看嗎？",
+      "img": "../../Taiwanese/images/physio/where_hurt.jpg",
+      "wordAudio": "../audio/cards/physio/where_hurt_word.mp3",
+      "sentAudio": "../audio/cards/physio/where_hurt_sent.mp3"
+    },
+    {
+      "slug": "relax",
+      "word": "リラックスして",
+      "reading": "りらっくすして",
+      "romaji": "rirakkusu shite",
+      "sent": "肩の力を抜いて、リラックスしてくださいね。",
+      "sentReading": "かたのちからをぬいて、りらっくすしてくださいね。",
+      "sentRomaji": "Kata no chikara o nuite, rirakkusu shite kudasai ne.",
+      "zhWord": "放輕鬆",
+      "zhSent": "肩膀放輕鬆，不要用力，交給我喔。",
+      "img": "../../Taiwanese/images/physio/relax.jpg",
+      "wordAudio": "../audio/cards/physio/relax_word.mp3",
+      "sentAudio": "../audio/cards/physio/relax_sent.mp3"
+    },
+    {
+      "slug": "deep_breath",
+      "word": "深呼吸",
+      "reading": "しんこきゅう",
+      "romaji": "shinkokyuu",
+      "sent": "ゆっくり息を吸って、吐きましょう。深呼吸ですよ。",
+      "sentReading": "ゆっくりいきをすって、はきましょう。しんこきゅうですよ。",
+      "sentRomaji": "Yukkuri iki o sutte, hakimashou. Shinkokyuu desu yo.",
+      "zhWord": "深呼吸",
+      "zhSent": "吸氣、慢慢吐氣，跟著我一起深呼吸。",
+      "img": "../../Taiwanese/images/physio/deep_breath.jpg",
+      "wordAudio": "../audio/cards/physio/deep_breath_word.mp3",
+      "sentAudio": "../audio/cards/physio/deep_breath_sent.mp3"
+    },
+    {
+      "slug": "lift_arm",
+      "word": "腕を上げて",
+      "reading": "うでをあげて",
+      "romaji": "ude o agete",
+      "sent": "無理のない高さまで、ゆっくり腕を上げてください。",
+      "sentReading": "むりのないたかさまで、ゆっくりうでをあげてください。",
+      "sentRomaji": "Muri no nai takasa made, yukkuri ude o agete kudasai.",
+      "zhWord": "把手舉起來",
+      "zhSent": "慢慢把手舉起來，舉到覺得舒服的高度就好。",
+      "img": "../../Taiwanese/images/physio/lift_arm.jpg",
+      "wordAudio": "../audio/cards/physio/lift_arm_word.mp3",
+      "sentAudio": "../audio/cards/physio/lift_arm_sent.mp3"
+    },
+    {
+      "slug": "bend_knee",
+      "word": "膝を曲げて",
+      "reading": "ひざをまげて",
+      "romaji": "hiza o magete",
+      "sent": "ゆっくり膝を曲げて、それから伸ばしましょう。上手ですよ。",
+      "sentReading": "ゆっくりひざをまげて、それからのばしましょう。じょうずですよ。",
+      "sentRomaji": "Yukkuri hiza o magete, sorekara nobashimashou. Jouzu desu yo.",
+      "zhWord": "膝蓋彎起來",
+      "zhSent": "慢慢把膝蓋彎起來，再輕輕伸直，做得很好喔！",
+      "img": "../../Taiwanese/images/physio/bend_knee.jpg",
+      "wordAudio": "../audio/cards/physio/bend_knee_word.mp3",
+      "sentAudio": "../audio/cards/physio/bend_knee_sent.mp3"
+    },
+    {
+      "slug": "stand_slow",
+      "word": "ゆっくり立って",
+      "reading": "ゆっくりたって",
+      "romaji": "yukkuri tatte",
+      "sent": "焦らなくて大丈夫です。手すりを持ってゆっくり立ちましょう。",
+      "sentReading": "あせらなくてだいじょうぶです。てすりをもってゆっくりたちましょう。",
+      "sentRomaji": "Aseranakute daijoubu desu. Tesuri o motte yukkuri tachimashou.",
+      "zhWord": "慢慢站起來",
+      "zhSent": "不急喔，扶好扶手，慢慢站起來。",
+      "img": "../../Taiwanese/images/physio/stand_slow.jpg",
+      "wordAudio": "../audio/cards/physio/stand_slow_word.mp3",
+      "sentAudio": "../audio/cards/physio/stand_slow_sent.mp3"
+    },
+    {
+      "slug": "walk_slow",
+      "word": "ゆっくり歩いて",
+      "reading": "ゆっくりあるいて",
+      "romaji": "yukkuri aruite",
+      "sent": "前を見て、一歩ずつゆっくり歩きましょう。とても安定していますよ。",
+      "sentReading": "まえをみて、いっぽずつゆっくりあるきましょう。とてもあんていしていますよ。",
+      "sentRomaji": "Mae o mite, ippo zutsu yukkuri arukimashou. Totemo antei shite imasu yo.",
+      "zhWord": "慢慢走",
+      "zhSent": "抬頭看前面，一步一步慢慢走，走得很穩喔！",
+      "img": "../../Taiwanese/images/physio/walk_slow.jpg",
+      "wordAudio": "../audio/cards/physio/walk_slow_word.mp3",
+      "sentAudio": "../audio/cards/physio/walk_slow_sent.mp3"
+    },
+    {
+      "slug": "hot_pack",
+      "word": "温湿布",
+      "reading": "おんしっぷ",
+      "romaji": "onshippu",
+      "sent": "まず十五分ほど温めましょう。ぽかぽかして気持ちいいですよ。",
+      "sentReading": "まずじゅうごふんほどあたためましょう。ぽかぽかしてきもちいいですよ。",
+      "sentRomaji": "Mazu juugo-fun hodo atatamemashou. Pokapoka shite kimochi ii desu yo.",
+      "zhWord": "熱敷",
+      "zhSent": "我們先熱敷十五分鐘，會暖暖的很舒服喔。",
+      "img": "../../Taiwanese/images/physio/hot_pack.jpg",
+      "wordAudio": "../audio/cards/physio/hot_pack_word.mp3",
+      "sentAudio": "../audio/cards/physio/hot_pack_sent.mp3"
+    },
+    {
+      "slug": "ice_pack",
+      "word": "アイシング",
+      "reading": "あいしんぐ",
+      "romaji": "aishingu",
+      "sent": "腫れを引かせるために、少しアイシングをしましょうね。",
+      "sentReading": "はれをひかせるために、すこしあいしんぐをしましょうね。",
+      "sentRomaji": "Hare o hikaseru tame ni, sukoshi aishingu o shimashou ne.",
+      "zhWord": "冰敷",
+      "zhSent": "剛扭到可以先冰敷一下，幫助消腫止痛。",
+      "img": "../../Taiwanese/images/physio/ice_pack.jpg",
+      "wordAudio": "../audio/cards/physio/ice_pack_word.mp3",
+      "sentAudio": "../audio/cards/physio/ice_pack_sent.mp3"
+    },
+    {
+      "slug": "stretch",
+      "word": "ストレッチ",
+      "reading": "すとれっち",
+      "romaji": "sutorecchi",
+      "sent": "少し伸びて気持ちいいくらいで止めて、痛くないようにしましょう。",
+      "sentReading": "すこしのびてきもちいいくらいでとめて、いたくないようにしましょう。",
+      "sentRomaji": "Sukoshi nobite kimochi ii kurai de tomete, itakunai you ni shimashou.",
+      "zhWord": "拉筋伸展",
+      "zhSent": "拉到有點緊緊的就好，不要拉到痛喔。",
+      "img": "../../Taiwanese/images/physio/stretch.jpg",
+      "wordAudio": "../audio/cards/physio/stretch_word.mp3",
+      "sentAudio": "../audio/cards/physio/stretch_sent.mp3"
+    },
+    {
+      "slug": "tell_pain",
+      "word": "痛かったら言って",
+      "reading": "いたかったらいって",
+      "romaji": "itakattara itte",
+      "sent": "もし痛かったり辛かったりしたら、いつでも教えてくださいね。",
+      "sentReading": "もしいたかったりつらかったりしたら、いつでもおしえてくださいね。",
+      "sentRomaji": "Moshi itakattari tsurakattari shitara, itsudemo oshiete kudasai ne.",
+      "zhWord": "會痛要說",
+      "zhSent": "如果覺得會痛或不舒服，隨時都要跟我說喔。",
+      "img": "../../Taiwanese/images/physio/tell_pain.jpg",
+      "wordAudio": "../audio/cards/physio/tell_pain_word.mp3",
+      "sentAudio": "../audio/cards/physio/tell_pain_sent.mp3"
+    },
+    {
+      "slug": "great_progress",
+      "word": "とても上達しました",
+      "reading": "とてもじょうたつしました",
+      "romaji": "totemo joutatsu shimashita",
+      "sent": "今日は本当に素晴らしかったです！すごく良くなっていますよ。",
+      "sentReading": "きょうはほんとうにすばらしかったです！すごくよくなっていますよ。",
+      "sentRomaji": "Kyou wa hontou ni subarashikatta desu! Sugoku yoku natte imasu yo.",
+      "zhWord": "進步很多",
+      "zhSent": "今天做得超棒，你進步很多喔！回家記得練習。",
+      "img": "../../Taiwanese/images/physio/great_progress.jpg",
+      "wordAudio": "../audio/cards/physio/great_progress_word.mp3",
+      "sentAudio": "../audio/cards/physio/great_progress_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../../assets/lang-cards.js"></script>
+</body>
+</html>

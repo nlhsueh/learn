@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>單元 09：物理治療常用語｜台語學中文大字有聲圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tw-learn.css">
+</head>
+<body>
+  <header class="tw-topbar">
+    <div class="tw-top-left">
+      <a class="tw-chip-btn" href="../index.html">🏠 回主題</a>
+      <span class="tw-unit-title">🩺 單元 09：物理治療常用語</span>
+    </div>
+    <div class="tw-top-right">
+      <button type="button" class="tw-chip-btn" id="twZhuyinBtn">注音：開</button>
+      <button type="button" class="tw-chip-btn" id="twAutoBtn">自動唸：開</button>
+      <span class="tw-counter" id="twCounter">1 / 12</span>
+    </div>
+  </header>
+
+  <main class="tw-stage" id="twStage"></main>
+
+  <footer class="tw-bottombar">
+    <button type="button" class="tw-nav-btn" id="twPrevBtn">⬅ 上一個</button>
+    <div class="tw-dots" id="twDots" aria-label="頁碼導覽"></div>
+    <button type="button" class="tw-nav-btn next" id="twNextBtn">下一個 ➡</button>
+  </footer>
+
+  <script>
+    window.TW_DECK = {
+  "unitId": "tw08_physio",
+  "title": "物理治療常用語",
+  "items": [
+    {
+      "slug": "where_hurt",
+      "zhWord": "哪裡不舒服",
+      "zhuyin": "ㄋㄚˇ ㄌㄧˇ ㄅㄨˋ ㄕㄨ ㄈㄨˊ",
+      "twWord": "佗位無爽快",
+      "tailo": "tó-uī bô sóng-khuài",
+      "zhSent": "請問今天哪裡不舒服？可以指給我看嗎？",
+      "twSent": "請問今仔日佗位無爽快？會當指予我看無？",
+      "img": "../images/physio/where_hurt.jpg",
+      "zhWordAudio": "../audio/physio/where_hurt_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/where_hurt_zh_sent.mp3",
+      "twAudio": "../audio/physio/where_hurt_tw.mp3",
+      "twSentAudio": "../audio/physio/where_hurt_tw_sent.mp3"
+    },
+    {
+      "slug": "relax",
+      "zhWord": "放輕鬆",
+      "zhuyin": "ㄈㄤˋ ㄑㄧㄥ ㄙㄨㄥ",
+      "twWord": "放輕鬆",
+      "tailo": "pàng khin-sang",
+      "zhSent": "肩膀放輕鬆，不要用力，交給我喔。",
+      "twSent": "肩胛頭放輕鬆，毋免出力，交予我喔。",
+      "img": "../images/physio/relax.jpg",
+      "zhWordAudio": "../audio/physio/relax_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/relax_zh_sent.mp3",
+      "twAudio": "../audio/physio/relax_tw.mp3",
+      "twSentAudio": "../audio/physio/relax_tw_sent.mp3"
+    },
+    {
+      "slug": "deep_breath",
+      "zhWord": "深呼吸",
+      "zhuyin": "ㄕㄣ ㄏㄨ ㄒㄧ",
+      "twWord": "深深喘氣",
+      "tailo": "tshim-tshim tshuán-khuì",
+      "zhSent": "吸氣、慢慢吐氣，跟著我一起深呼吸。",
+      "twSent": "吸氣、沓沓仔吐氣，綴我做伙深深喘氣。",
+      "img": "../images/physio/deep_breath.jpg",
+      "zhWordAudio": "../audio/physio/deep_breath_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/deep_breath_zh_sent.mp3",
+      "twAudio": "../audio/physio/deep_breath_tw.mp3",
+      "twSentAudio": "../audio/physio/deep_breath_tw_sent.mp3"
+    },
+    {
+      "slug": "lift_arm",
+      "zhWord": "把手舉起來",
+      "zhuyin": "ㄅㄚˇ ㄕㄡˇ ㄐㄩˇ ㄑㄧˇ ㄌㄞˊ",
+      "twWord": "手攑起來",
+      "tailo": "tshiú gia̍h khí-lâi",
+      "zhSent": "慢慢把手舉起來，舉到覺得舒服的高度就好。",
+      "twSent": "沓沓仔共手攑起來，攑到感覺四序就好。",
+      "img": "../images/physio/lift_arm.jpg",
+      "zhWordAudio": "../audio/physio/lift_arm_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/lift_arm_zh_sent.mp3",
+      "twAudio": "../audio/physio/lift_arm_tw.mp3",
+      "twSentAudio": "../audio/physio/lift_arm_tw_sent.mp3"
+    },
+    {
+      "slug": "bend_knee",
+      "zhWord": "膝蓋彎起來",
+      "zhuyin": "ㄒㄧ ㄍㄞˋ ㄨㄢ ㄑㄧˇ ㄌㄞˊ",
+      "twWord": "跤頭趺彎起來",
+      "tailo": "kha-thâu-u uan khí-lâi",
+      "zhSent": "慢慢把膝蓋彎起來，再輕輕伸直，做得很好喔！",
+      "twSent": "沓沓仔共跤頭趺彎起來，閣輕輕伸直，做甲足好喔！",
+      "img": "../images/physio/bend_knee.jpg",
+      "zhWordAudio": "../audio/physio/bend_knee_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/bend_knee_zh_sent.mp3",
+      "twAudio": "../audio/physio/bend_knee_tw.mp3",
+      "twSentAudio": "../audio/physio/bend_knee_tw_sent.mp3"
+    },
+    {
+      "slug": "stand_slow",
+      "zhWord": "慢慢站起來",
+      "zhuyin": "ㄇㄢˋ ㄇㄢˋ ㄓㄢˋ ㄑㄧˇ ㄌㄞˊ",
+      "twWord": "沓沓仔徛起來",
+      "tailo": "ta̍uh-ta̍uh-á khiā khí-lâi",
+      "zhSent": "不急喔，扶好扶手，慢慢站起來。",
+      "twSent": "免趕喔，牽好扶手，沓沓仔徛起來。",
+      "img": "../images/physio/stand_slow.jpg",
+      "zhWordAudio": "../audio/physio/stand_slow_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/stand_slow_zh_sent.mp3",
+      "twAudio": "../audio/physio/stand_slow_tw.mp3",
+      "twSentAudio": "../audio/physio/stand_slow_tw_sent.mp3"
+    },
+    {
+      "slug": "walk_slow",
+      "zhWord": "慢慢走",
+      "zhuyin": "ㄇㄢˋ ㄇㄢˋ ㄗㄡˇ",
+      "twWord": "沓沓仔行",
+      "tailo": "ta̍uh-ta̍uh-á kiânn",
+      "zhSent": "抬頭看前面，一步一步慢慢走，走得很穩喔！",
+      "twSent": "頭攑起來看頭前，一步一步沓沓仔行，行甲足穩喔！",
+      "img": "../images/physio/walk_slow.jpg",
+      "zhWordAudio": "../audio/physio/walk_slow_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/walk_slow_zh_sent.mp3",
+      "twAudio": "../audio/physio/walk_slow_tw.mp3",
+      "twSentAudio": "../audio/physio/walk_slow_tw_sent.mp3"
+    },
+    {
+      "slug": "hot_pack",
+      "zhWord": "熱敷",
+      "zhuyin": "ㄖㄜˋ ㄈㄨ",
+      "twWord": "熱敷",
+      "tailo": "jia̍t-hu",
+      "zhSent": "我們先熱敷十五分鐘，會暖暖的很舒服喔。",
+      "twSent": "咱先熱敷十五分鐘，會燒暖暖足四序喔。",
+      "img": "../images/physio/hot_pack.jpg",
+      "zhWordAudio": "../audio/physio/hot_pack_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/hot_pack_zh_sent.mp3",
+      "twAudio": "../audio/physio/hot_pack_tw.mp3",
+      "twSentAudio": "../audio/physio/hot_pack_tw_sent.mp3"
+    },
+    {
+      "slug": "ice_pack",
+      "zhWord": "冰敷",
+      "zhuyin": "ㄅㄧㄥ ㄈㄨ",
+      "twWord": "冰敷",
+      "tailo": "ping-hu",
+      "zhSent": "剛扭到可以先冰敷一下，幫助消腫止痛。",
+      "twSent": "拄著傷會當先冰敷一下，幫贊消腫止疼。",
+      "img": "../images/physio/ice_pack.jpg",
+      "zhWordAudio": "../audio/physio/ice_pack_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/ice_pack_zh_sent.mp3",
+      "twAudio": "../audio/physio/ice_pack_tw.mp3",
+      "twSentAudio": "../audio/physio/ice_pack_tw_sent.mp3"
+    },
+    {
+      "slug": "stretch",
+      "zhWord": "拉筋伸展",
+      "zhuyin": "ㄌㄚ ㄐㄧㄣ ㄕㄣ ㄓㄢˇ",
+      "twWord": "伸筋",
+      "tailo": "tshun-kun",
+      "zhSent": "拉到有點緊緊的就好，不要拉到痛喔。",
+      "twSent": "伸到有一點仔絚絚就好，毋通伸到會疼喔。",
+      "img": "../images/physio/stretch.jpg",
+      "zhWordAudio": "../audio/physio/stretch_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/stretch_zh_sent.mp3",
+      "twAudio": "../audio/physio/stretch_tw.mp3",
+      "twSentAudio": "../audio/physio/stretch_tw_sent.mp3"
+    },
+    {
+      "slug": "tell_pain",
+      "zhWord": "會痛要說",
+      "zhuyin": "ㄏㄨㄟˋ ㄊㄨㄥˋ ㄧㄠˋ ㄕㄨㄛ",
+      "twWord": "會疼愛講",
+      "tailo": "ē thiànn ài kóng",
+      "zhSent": "如果覺得會痛或不舒服，隨時都要跟我說喔。",
+      "twSent": "若感覺會疼抑是無爽快，隨時攏愛共我講喔。",
+      "img": "../images/physio/tell_pain.jpg",
+      "zhWordAudio": "../audio/physio/tell_pain_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/tell_pain_zh_sent.mp3",
+      "twAudio": "../audio/physio/tell_pain_tw.mp3",
+      "twSentAudio": "../audio/physio/tell_pain_tw_sent.mp3"
+    },
+    {
+      "slug": "great_progress",
+      "zhWord": "進步很多",
+      "zhuyin": "ㄐㄧㄣˋ ㄅㄨˋ ㄏㄣˇ ㄉㄨㄛ",
+      "twWord": "進步足濟",
+      "tailo": "tsìn-pōo tsiok tsē",
+      "zhSent": "今天做得超棒，你進步很多喔！回家記得練習。",
+      "twSent": "今仔日做甲足讚，你進步足濟喔！轉去厝會記得練習。",
+      "img": "../images/physio/great_progress.jpg",
+      "zhWordAudio": "../audio/physio/great_progress_zh_word.mp3",
+      "zhSentAudio": "../audio/physio/great_progress_zh_sent.mp3",
+      "twAudio": "../audio/physio/great_progress_tw.mp3",
+      "twSentAudio": "../audio/physio/great_progress_tw_sent.mp3"
+    }
+  ]
+};
+  </script>
+  <script src="../assets/tw-learn.js"></script>
+</body>
+</html>
