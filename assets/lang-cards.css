@@ -941,30 +941,30 @@ body.hide-romaji .lc-sent-romaji {
 }
 .lc-sb {
   position: absolute;
-  max-width: 56%;
-  padding: 7px 12px;
-  background: rgba(255, 254, 250, 0.95);
-  border: 2.5px solid #292524;
-  border-radius: 18px;
-  box-shadow: 2px 3px 0 rgba(41, 37, 36, 0.18);
+  max-width: 48%;
+  padding: 6px 11px;
+  background: rgba(255, 254, 250, 0.94);
+  border: 2.2px solid #292524;
+  border-radius: 16px;
+  box-shadow: 2px 2px 0 rgba(41, 37, 36, 0.16);
   color: #1c1917;
   transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
-.lc-sb.pos-tr { top: 8%; right: 5%; }
-.lc-sb.pos-tl { top: 8%; left: 5%; }
+.lc-sb.pos-tr { top: 5%; right: 4%; }
+.lc-sb.pos-tl { top: 5%; left: 4%; }
 .lc-sb::after {
   content: '';
   position: absolute;
-  bottom: -9px;
-  width: 14px;
-  height: 14px;
-  background: rgba(255, 254, 250, 0.95);
-  border-right: 2.5px solid #292524;
-  border-bottom: 2.5px solid #292524;
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  background: rgba(255, 254, 250, 0.94);
+  border-right: 2.2px solid #292524;
+  border-bottom: 2.2px solid #292524;
   transform: rotate(45deg);
 }
-.lc-sb.pos-tr::after { left: 22px; }
-.lc-sb.pos-tl::after { right: 22px; }
+.lc-sb.pos-tr::after { left: 18px; }
+.lc-sb.pos-tl::after { right: 18px; }
 .lc-story-quad:hover .lc-sb { transform: scale(1.03); }
 .lc-story-quad.is-speaking .lc-sb {
   background: #fef9c3;
@@ -976,26 +976,11 @@ body.hide-romaji .lc-sent-romaji {
   border-color: var(--accent);
 }
 .lc-sb-main {
-  font-size: clamp(0.84rem, 1.32vw, 1.12rem);
+  font-size: clamp(0.8rem, 1.2vw, 1.05rem);
   font-weight: 900;
-  line-height: 1.32;
+  line-height: 1.28;
   color: #1c1917;
 }
-.lc-sb-read {
-  margin-top: 2px;
-  font-size: clamp(0.66rem, 0.92vw, 0.78rem);
-  font-weight: 700;
-  color: var(--accent-dark);
-  line-height: 1.25;
-}
-.lc-sb-romaji {
-  margin-top: 2px;
-  font-size: clamp(0.64rem, 0.85vw, 0.74rem);
-  font-weight: 600;
-  color: #475569;
-  line-height: 1.2;
-}
-body.hide-romaji .lc-sb-romaji { display: none; }
 .lc-story-num {
   position: absolute;
   bottom: 8px;

@@ -627,8 +627,6 @@
                 <button type="button" class="lc-story-quad" data-panel-idx="${i}" aria-label="第 ${i + 1} 格：${p.zh}">
                   <div class="lc-sb pos-${p.pos || 'tr'}">
                     <div class="lc-sb-main">${p.text}</div>
-                    ${p.reading ? `<div class="lc-sb-read">${p.reading}</div>` : ''}
-                    ${p.romaji ? `<div class="lc-sb-romaji">${p.romaji}</div>` : ''}
                   </div>
                   <span class="lc-story-num">${i + 1}</span>
                 </button>
@@ -649,7 +647,10 @@
       stopAllTimersAndAudio();
       const myToken = playToken;
       quads.forEach((q, k) => q.classList.toggle('is-speaking', k === idx));
-      if (subEl) subEl.textContent = `🔊 第 ${idx + 1} 格：${p.text}（中文：${p.zh}）`;
+      if (subEl) {
+        const extra = [p.reading, showRomaji ? p.romaji : ''].filter(Boolean).join(' · ');
+        subEl.textContent = `🔊 第 ${idx + 1} 格：${p.text}${extra ? `（${extra}）` : ''}｜中文：${p.zh}`;
+      }
       playClip(p.audio, p.text, currentRate(), () => {
         if (myToken !== playToken) return;
         quads.forEach((q) => q.classList.remove('is-speaking'));
