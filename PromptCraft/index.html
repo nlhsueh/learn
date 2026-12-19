@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ AI 風格與提示詞圖鑑｜Prompt Engineering 視覺・網頁・簡報・語音・影像</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/prompt-craft.css">
+</head>
+<body>
+  <header class="pc-topbar">
+    <div class="pc-top-left">
+      <button type="button" class="pc-menu-btn" id="pcMenuBtn">☰ 目錄</button>
+      <a class="pc-brand" href="./index.html">✨ AI 風格與提示詞圖鑑</a>
+    </div>
+    <nav class="nav-links" id="siteNav"></nav>
+  </header>
+
+  <div class="pc-shell">
+    <!-- Left Sticky Index Sidebar -->
+    <aside class="pc-sidebar" id="pcSidebar" aria-label="課程章節目錄">
+      <div class="pc-search-wrap">
+        <span class="pc-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="pcSearch" class="pc-search" placeholder="搜尋風格（水彩、Bento、運鏡…）">
+      </div>
+
+      <nav class="pc-nav-group">
+        <div class="pc-nav-heading">快速導覽</div>
+        <a class="pc-nav-link active" href="#sec-art">🎨 1. 繪畫與插畫風格圖鑑</a>
+        <a class="pc-nav-link" href="#sec-usecase">📊 2. 實戰用途視覺模板</a>
+        <a class="pc-nav-link" href="#sec-web">🖥️ 3. 網頁設計與 UI 流派</a>
+        <a class="pc-nav-link" href="#sec-slides">📑 4. 簡報版型與美學詞典</a>
+        <a class="pc-nav-link" href="#sec-voice">🎙️ 5. AI 語音與口吻導演</a>
+        <a class="pc-nav-link" href="#sec-video">🎬 6. AI 影像與電影運鏡</a>
+        <a class="pc-nav-link" href="#sec-builder">🧪 7. 互動提示詞組合器</a>
+      </nav>
+
+      <div style="margin-top:auto;padding:12px;border-radius:12px;background:#f5f3ff;border:1.5px solid #ddd6fe;font-size:0.8rem;color:#4c1d95;font-weight:700;line-height:1.55;">
+        💡 <strong>怎麼用這本圖鑑？</strong><br>
+        看到喜歡的風格直接按 <strong>「📋 複製」</strong>，把括號裡的主題換成你的需求就能直接貼給 AI！
+      </div>
+    </aside>
+
+    <!-- Right Content Pane -->
+    <main class="pc-main">
+      <section class="pc-hero">
+        <span class="pc-hero-pill">✨ Prompt Engineering 實戰視覺辭典</span>
+        <h1>叫得出名字，AI 就畫得出來、做得出來！</h1>
+        <p>
+          是不是常常腦中有畫面——看過那種超美的淡彩插畫、蘋果簡報、便當盒網頁或電影推鏡——卻不知道怎麼跟 AI 形容？這門網頁圖鑑一次整理 <strong>圖像、實戰用途、網頁 UI、簡報美學、語音口吻、影片運鏡</strong> 六大領域的專有名詞、真實範例與可一鍵複製的提示詞公式。
+        </p>
+        <div class="pc-hero-chips">
+          <span class="pc-hero-chip">🎨 同題 6 風格對照</span>
+          <span class="pc-hero-chip">🖥️ 網頁與簡報即時實景</span>
+          <span class="pc-hero-chip">🎙️ 語音口吻試聽</span>
+          <span class="pc-hero-chip">🎬 電影運鏡術語表</span>
+          <span class="pc-hero-chip">📋 全部一鍵複製</span>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1: ART & ILLUSTRATION STYLES -->
+      <section class="pc-section" id="sec-art">
+        <div class="pc-sec-head">
+          <h2>🎨 一、繪畫與插畫風格圖鑑（同主題 6 風格對照）</h2>
+          <span class="pc-sec-sub">同樣都是「台灣溫馨茶館一角」，換一組風格關鍵字，氣質瞬間大不同！</span>
+        </div>
+
+        <div class="pc-grid">
+          <article class="pc-card" data-tags="水彩 淡彩 日系 繪本 watercolor pastel storybook">
+            <div class="pc-media">
+              <span class="pc-media-badge">繪本・溫馨療癒</span>
+              <img src="./images/style_watercolor.jpg" alt="日式淡彩水彩繪本風格" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">日式淡彩水彩繪本</h3>
+              <div class="pc-card-en">Japanese Pastel Watercolor Storybook</div>
+              <p class="pc-card-desc">柔和透明水彩暈染搭配細膩溫潤線條，留有紙張紋理與呼吸留白。最適合旅遊札記、親子教材、生活故事。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">pastel watercolor</span>
+                <span class="pc-kw">soft washes</span>
+                <span class="pc-kw">paper texture</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Prompt 範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Japanese light pastel watercolor storybook illustration of [a cozy Taiwanese tea café corner], delicate ink outlines, soft transparent washes, warm sunlight, textured watercolor paper, clean uncluttered composition.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="3D 等角 微縮 模型 黏土 isometric diorama claymation blender">
+            <div class="pc-media">
+              <span class="pc-media-badge">科技・產品展示</span>
+              <img src="./images/style_isometric.jpg" alt="等角微縮 3D 模型風格" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">等角微縮 3D 模型（公仔感）</h3>
+              <div class="pc-card-en">Isometric 3D Diorama / Claymation</div>
+              <p class="pc-card-desc">45 度俯視剖面小房間，帶有圓潤黏土質感與棚拍柔光。極適合簡報主視覺、App 介紹頁、可愛概念圖。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">isometric 3D diorama</span>
+                <span class="pc-kw">clay render</span>
+                <span class="pc-kw">studio softbox</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Prompt 範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Cute isometric 3D diorama miniature cutaway of [a cozy Taiwanese tea café], smooth claymation Blender C4D style, warm glowing lamps, floating on a clean pastel cream background, studio softbox lighting.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="復古 昭和 孔版 印刷 海報 risograph retro print">
+            <div class="pc-media">
+              <span class="pc-media-badge">文創・海報主視覺</span>
+              <img src="./images/style_risograph.jpg" alt="孔版印刷復古海報風格" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">孔版印刷復古海報（Riso 風）</h3>
+              <div class="pc-card-en">Risograph Print / Showa Retro</div>
+              <p class="pc-card-desc">只用 2～3 種油墨套色疊印（如藍綠＋朱紅＋米白），帶有迷人網點顆粒感。文青展覽、音樂祭、封面圖最愛。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">risograph print</span>
+                <span class="pc-kw">limited 3-color</span>
+                <span class="pc-kw">halftone grain</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Prompt 範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Vintage Japanese Risograph print poster of [a cozy Taiwanese tea café corner], limited 3-color palette (teal, warm vermilion red, cream), subtle halftone grain texture, charming mid-century flat shapes.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="鋼筆 速寫 建築 旅遊 淡彩 ink and wash urban sketch">
+            <div class="pc-media">
+              <span class="pc-media-badge">旅遊・建築速寫</span>
+              <img src="./images/style_sketch.jpg" alt="鋼筆淡彩城市速寫風格" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">鋼筆淡彩城市速寫</h3>
+              <div class="pc-card-en">Ink &amp; Wash Urban Sketch</div>
+              <p class="pc-card-desc">隨性俐落的黑色鋼筆線稿，隨意點綴幾筆透明水彩。極具手作職人溫度，適合旅遊手帳、老街紀錄、專欄配圖。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">urban sketch</span>
+                <span class="pc-kw">fountain pen ink</span>
+                <span class="pc-kw">watercolor splash</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Prompt 範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Urban ink-and-wash pen sketch of [a Taiwanese tea café street corner], expressive loose black fountain pen linework, light transparent amber and sky-blue watercolor splashes on textured sketchbook paper.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="扁平 幾何 向量 科普 簡報 flat vector kurzgesagt">
+            <div class="pc-media">
+              <span class="pc-media-badge">科普・簡報配圖</span>
+              <img src="./images/style_flat_vector.jpg" alt="扁平幾何向量插畫風格" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">扁平幾何向量插畫</h3>
+              <div class="pc-card-en">Modern Flat Geometric Vector</div>
+              <p class="pc-card-desc">乾淨俐落的色塊與幾何圓角（類似知名科普頻道與科技大廠部落格配圖），資訊清晰不雜亂，最百搭簡報與網頁。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">flat vector</span>
+                <span class="pc-kw">geometric shapes</span>
+                <span class="pc-kw">editorial tech</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Prompt 範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Modern flat geometric vector illustration of [a cozy café and creative workspace], clean bold shapes, harmonious pastel teal, coral, and navy color palette, crisp minimalist editorial design.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="攝影 寫實 電影 自然光 底片 editorial documentary film portra">
+            <div class="pc-media">
+              <span class="pc-media-badge">雜誌・紀實寫真</span>
+              <img src="./images/style_cinematic.jpg" alt="電影級底片紀實攝影風格" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">底片自然光紀實攝影</h3>
+              <div class="pc-card-en">Editorial Film Photography (Portra 400)</div>
+              <p class="pc-card-desc">告別塑膠假臉感！加上「底片型號＋黃金時刻自然光＋淺景深」，AI 立刻拍出像《Kinfolk》生活雜誌般的真實溫度。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">Kodak Portra 400</span>
+                <span class="pc-kw">golden hour</span>
+                <span class="pc-kw">shallow DOF</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Prompt 範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Editorial documentary film photograph of [a sunlit Taiwanese tea café corner] at golden hour, warm sunbeams through wooden window, shallow depth of field, Kodak Portra 400 subtle film grain, authentic natural lighting.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: PRACTICAL USE-CASE VISUALS -->
+      <section class="pc-section" id="sec-usecase">
+        <div class="pc-sec-head">
+          <h2>📊 二、實戰用途視覺模板（資訊圖表・旅遊地圖・簡報・教學）</h2>
+          <span class="pc-sec-sub">不只講風格，更要講「用途構圖」——告訴 AI 怎麼排版，成品才直接可用！</span>
+        </div>
+
+        <div class="pc-grid">
+          <article class="pc-card" data-tags="資訊圖表 懶人包 步驟 流程 infographic visual summary">
+            <div class="pc-media">
+              <span class="pc-media-badge">資訊圖表・懶人包</span>
+              <img src="./images/use_infographic.jpg" alt="資訊圖表視覺懶人包範例" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">資訊圖表與視覺步驟卡</h3>
+              <div class="pc-card-en">Clean Editorial Infographic</div>
+              <p class="pc-card-desc">關鍵訣竅：明確指定網格結構（如 2×2 或 4 步驟橫排）＋要求「極簡文字與清晰圖示」，避免 AI 把畫面塞滿小字。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>可直接套用模板</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Clean modern editorial infographic showing 4 steps of [手沖咖啡四步驟] arranged in a neat 2x2 grid, flat minimal icons with clear numbers 1-4 and directional arrows, warm beige background, generous whitespace, easy to scan.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="旅遊 地圖 手繪 景點 打卡 travel map illustrated">
+            <div class="pc-media">
+              <span class="pc-media-badge">旅遊攻略・手繪地圖</span>
+              <img src="./images/use_travel_map.jpg" alt="手繪旅遊地圖範例" loading="lazy">
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">手繪插畫旅遊地圖</h3>
+              <div class="pc-card-en">Illustrated Watercolor Travel Map</div>
+              <p class="pc-card-desc">點名 3～5 個代表地標＋虛線旅遊路線（dotted travel routes），就能做出超吸睛的行程封面或旅遊手冊插圖。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>可直接套用模板</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Charming hand-drawn illustrated watercolor travel map of [Taiwan] highlighting [Taipei 101, Sun Moon Lake, Alishan train, Taroko Gorge] with cute miniature landmark icons, dotted travel routes, warm pastel cream background.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="簡報 配圖 留白 主視覺 presentation hero negative space">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">📑 簡報主視覺（預留文字留白區）</h3>
+              <div class="pc-card-en">Presentation Hero with Negative Space</div>
+              <p class="pc-card-desc">做簡報最怕背景太花導致標題看不清楚！加上 <strong>「left side clean negative space for title text」</strong>，AI 會自動把主體放右邊、左邊留乾淨給你壓大字。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">16:9 widescreen</span>
+                <span class="pc-kw">negative space on left</span>
+                <span class="pc-kw">clean gradient backdrop</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>可直接套用模板</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">16:9 widescreen presentation cover visual for [AI 時代的數位轉型], main visual element positioned cleanly on the right third, generous smooth negative space on the left two-thirds for slide title overlay, soft indigo-to-teal gradient, crisp modern aesthetic, no text.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="教學 四格 故事 分鏡 storyboard 4-panel">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">📖 教學情境四格小劇場</h3>
+              <div class="pc-card-en">4-Panel Illustrated Storyboard (2x2 Grid)</div>
+              <p class="pc-card-desc">適合語言教學、職場溝通或產品使用情境。若要多語共用，可指定 <strong>「no text, clean open sky/wall at top of each panel」</strong> 事後用網頁疊加對話框。</p>
+              <div class="pc-kw-list">
+                <span class="pc-kw">2x2 grid 4-panel</span>
+                <span class="pc-kw">consistent character</span>
+                <span class="pc-kw">clean white gutters</span>
+              </div>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>可直接套用模板</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Warm 4-panel (2x2 grid, 4:3) picture-book illustration with clean white gutters, consistent character design across all panels: Panel 1 [情境開場], Panel 2 [遇到問題], Panel 3 [解決動作], Panel 4 [開心結果]. Cozy watercolor-and-ink style, leave clean open space at top of each panel for speech bubbles.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: WEB DESIGN & UI STYLES (LIVE RENDERED PREVIEWS!) -->
+      <section class="pc-section" id="sec-web">
+        <div class="pc-sec-head">
+          <h2>🖥️ 三、網頁設計與 UI 風格實景圖鑑（即時渲染預覽）</h2>
+          <span class="pc-sec-sub">叫不出網站設計風格名字？直接看這 6 個即時渲染實景，複製對應流派關鍵字給 AI 寫網頁！</span>
+        </div>
+
+        <div class="pc-grid">
+          <!-- Bento Grid -->
+          <article class="pc-card" data-tags="網頁 UI bento grid 便當盒 蘋果 apple 卡片">
+            <div class="ui-preview pv-bento">
+              <div class="pv-bento-grid">
+                <div class="pv-bento-cell span2">
+                  <span style="opacity:0.7;font-size:0.68rem;">FEATURED</span>
+                  <div style="font-size:1.05rem;">Apple 發表會最愛<br>便當盒格線</div>
+                </div>
+                <div class="pv-bento-cell"><span>⚡ 99.9%</span><span style="color:#64748b;font-size:0.68rem;">高速載入</span></div>
+                <div class="pv-bento-cell" style="background:#ede9fe;color:#5b21b6;"><span>✨ AI 驅動</span><span style="font-size:0.68rem;">模組化卡片</span></div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">Bento Grid 便當盒卡片風</h3>
+              <div class="pc-card-en">Bento Grid Layout (Apple / Linear Style)</div>
+              <p class="pc-card-desc">把不同大小的圓角卡片像日式便當盒一樣整齊拼合，一眼呈現多個亮點數據與功能，現代產品介紹頁首選。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>給 AI 寫網頁咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請用 Bento Grid（日式便當盒不規則網格卡片）風格設計一個「[個人作品集 / 產品特色]」頁面：大圓角（20px）、柔和淺灰底色（#f1f5f9）、純白卡片搭配微陰影，重點卡片跨兩列並以深色漸層突顯。</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Glassmorphism -->
+          <article class="pc-card" data-tags="毛玻璃 霧面 半透明 glassmorphism backdrop blur">
+            <div class="ui-preview pv-glass">
+              <div class="pv-glass-card">
+                <div style="font-size:0.7rem;opacity:0.85;font-weight:800;">GLASSMORPHISM</div>
+                <div style="font-size:1.05rem;font-weight:900;margin:4px 0;">半透明毛玻璃霧面感</div>
+                <div style="font-size:0.75rem;opacity:0.9;">backdrop-filter: blur(12px) ＋ 細白亮邊</div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">Glassmorphism 毛玻璃霧面風</h3>
+              <div class="pc-card-en">Glassmorphism / Frosted Glass UI</div>
+              <p class="pc-card-desc">在夢幻漸層背景上疊加半透明高斯模糊卡片與 1px 透亮邊框，營造輕盈通透的未來科技感（macOS / visionOS 質感）。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>給 AI 寫網頁咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請採用 Glassmorphism（毛玻璃霧面）風格設計介面：背景為柔和紫藍粉漸層，主卡片使用 rgba(255,255,255,0.22) 搭配 backdrop-filter: blur(12px) 與細微白色半透明邊框，呈現通透懸浮感。</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Neo-Brutalism -->
+          <article class="pc-card" data-tags="新粗野 粗黑框 貼紙 可愛 高對比 neo-brutalism hard shadow">
+            <div class="ui-preview pv-brutal">
+              <div class="pv-brutal-card">
+                <div style="font-size:0.98rem;font-weight:900;">醒目粗黑框 ＋ 硬陰影！</div>
+                <div style="font-size:0.76rem;color:#475569;margin-top:3px;">活潑、高對比、超有記憶點</div>
+                <span class="pv-brutal-btn">點我體驗 →</span>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">Neo-Brutalism 粗框硬陰影風</h3>
+              <div class="pc-card-en">Neo-Brutalism / Gumroad Playful UI</div>
+              <p class="pc-card-desc">粗黑實線外框（2.5–3px）、不模糊的實心硬陰影（box-shadow: 5px 5px 0）搭配高飽和撞色，活潑年輕、互動感極強。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>給 AI 寫網頁咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請採用 Neo-Brutalism（新粗野／趣味貼紙）風格設計：米黃或亮色背景、純白卡片加上 3px 深黑實線邊框與實心偏移硬陰影（6px 6px 0 #0f172a），按鈕點擊時有下壓位移動畫。</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Editorial / Morandi -->
+          <article class="pc-card" data-tags="雜誌 留白 日系 極簡 莫蘭迪 editorial serif morandi">
+            <div class="ui-preview pv-editorial">
+              <div class="pv-editorial-inner">
+                <div style="font-size:0.68rem;letter-spacing:0.14em;color:#78716c;">ISSUE NO. 04 · EDITORIAL</div>
+                <div style="font-size:1.18rem;font-weight:700;margin:4px 0;">溫潤留白的日系雜誌感</div>
+                <div style="font-size:0.75rem;color:#57534e;">大襯線標題 × 莫蘭迪大地色 × 優雅細分隔線</div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">Editorial 雜誌留白・莫蘭迪風</h3>
+              <div class="pc-card-en">Editorial Minimalist / Kinfolk Serif</div>
+              <p class="pc-card-desc">以低飽和米白暖灰為底，搭配優雅襯線字體（Serif）、大量留白與纖細線條，散發文青品牌與高級紙本雜誌氣質。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>給 AI 寫網頁咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請採用 Editorial Minimalist（日系雜誌留白）風格：暖米色背景（#f6f3ee）、深炭灰文字、標題使用優雅襯線體（Noto Serif TC）、搭配大量留白與 1px 細線分隔，避免厚重陰影與刺眼亮色。</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dark SaaS Glow -->
+          <article class="pc-card" data-tags="深色 科技 發光 dark mode saas glow linear vercel">
+            <div class="ui-preview pv-dark">
+              <div class="pv-dark-card">
+                <div style="font-size:0.68rem;color:#818cf8;font-weight:800;">DARK SAAS · LINEAR STYLE</div>
+                <div style="font-size:1.05rem;font-weight:900;margin:4px 0;">深邃夜空 × 微光邊框</div>
+                <div style="font-size:0.74rem;color:#94a3b8;">AI 工具、開發者平台與高階軟體最愛</div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">Dark SaaS 科技微光深色風</h3>
+              <div class="pc-card-en">Dark Mode SaaS / Subtle Glow (Vercel / Linear)</div>
+              <p class="pc-card-desc">極深藍黑底色搭配極細半透明邊框與柔和徑向微光（radial glow），充滿頂尖 AI 軟體與開發者工具的專業俐落感。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>給 AI 寫網頁咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請採用 Linear / Vercel 風格的 Dark SaaS 介面：極深藍黑背景（#090d16）、卡片帶 1px 低調半透明亮邊與柔和靛藍微光（radial-gradient glow），搭配高對比純白主標題與冷灰副文。</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Swiss Grid -->
+          <article class="pc-card" data-tags="瑞士 網格 海報 紅黑 國際主義 swiss grid typography">
+            <div class="ui-preview pv-swiss">
+              <div class="pv-swiss-inner">
+                <div style="font-size:1.55rem;font-weight:900;line-height:1;">01<br><span style="font-size:0.75rem;color:#dc2626;">SWISS GRID</span></div>
+                <div style="font-size:0.76rem;font-weight:700;line-height:1.45;">嚴謹對齊網格<br>超大無襯線字體<br>紅・黑・白極致對比</div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">Swiss Grid 瑞士國際主義海報風</h3>
+              <div class="pc-card-en">Swiss International Typographic Style</div>
+              <p class="pc-card-desc">講求嚴謹網格對齊、巨大數字標號、純黑粗體無襯線字與高純度紅色點綴，極度適合設計展、研討會與建築簡報。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>給 AI 寫網頁咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請採用 Swiss International Style（瑞士國際主義網格）設計：純白底色、嚴格多欄對齊網格、超大粗體無襯線標題與醒目編號，僅使用黑、白與鮮紅（#dc2626）三色強調資訊結構。</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: PRESENTATION SLIDE STYLES -->
+      <section class="pc-section" id="sec-slides">
+        <div class="pc-sec-head">
+          <h2>📑 四、簡報設計美學與版型詞典</h2>
+          <span class="pc-sec-sub">做簡報不要只說「幫我做好看一點」，直接指定這 4 種經典簡報流派！</span>
+        </div>
+
+        <div class="pc-grid">
+          <article class="pc-card" data-tags="簡報 蘋果 keynote 極簡 大字 留白">
+            <div class="ui-preview" style="background:#e2e8f0;">
+              <div class="pv-slide keynote">
+                <div style="font-size:0.68rem;color:#38bdf8;letter-spacing:0.12em;">KEYNOTE MINIMALIST</div>
+                <div style="font-size:1.55rem;font-weight:900;margin:4px 0;">一句話，就是一頁。</div>
+                <div style="font-size:0.72rem;color:#94a3b8;">每頁 1 核心金句 × 60% 留白</div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">蘋果發表會大字留白風</h3>
+              <div class="pc-card-en">Keynote Minimalist / Zen Presentation</div>
+              <p class="pc-card-desc">適合舞台演講、TED 分享與產品發表。一頁只講一件事，字大到最後一排都看得見，視覺衝擊力最強。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>簡報生成咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請以 Apple Keynote 極簡演講風格規劃簡報：深色高對比背景，每頁只放 1 句核心標題（不超過 12 字）＋ 1 個關鍵數字或滿版主圖，保留 50% 以上留白，不要密密麻麻的條列段落。</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="簡報 顧問 麥肯錫 商務 結論先行 consulting mece">
+            <div class="ui-preview" style="background:#e2e8f0;">
+              <div class="pv-slide consulting">
+                <div style="font-size:0.78rem;font-weight:900;color:#1d4ed8;">結論先行：導入 AI 讓客服回應速度提升 3.2 倍</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;">
+                  <div style="background:#eff6ff;padding:6px;border-radius:6px;font-size:0.65rem;font-weight:800;">01 痛點分析</div>
+                  <div style="background:#eff6ff;padding:6px;border-radius:6px;font-size:0.65rem;font-weight:800;">02 導入方案</div>
+                  <div style="background:#dbeafe;padding:6px;border-radius:6px;font-size:0.65rem;font-weight:800;">03 量化成效</div>
+                </div>
+                <div style="font-size:0.62rem;color:#64748b;">Source: 2026 Q1 內部測試數據</div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">麥肯錫商務顧問風（結論先行）</h3>
+              <div class="pc-card-en">Management Consulting / Action-Title Deck</div>
+              <p class="pc-card-desc">頂部標題直接寫出「核心結論（Action Title）」，下方採 3 欄 MECE 結構圖表＋底部資料來源，提案與主管匯報必勝。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>簡報生成咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請以麥肯錫顧問簡報風格撰寫：每頁頂部標題必須是一句「結論先行（Action Title）」的完整洞察，內容依 MECE 原則分成三欄結構或流程圖，白底搭配深藍商務主色，底部標註資料假設與下一步行動。</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="簡報 教學 暖色 互動 卡片 漸進呈現 educational warm">
+            <div class="ui-preview" style="background:#e2e8f0;">
+              <div class="pv-slide warmedu">
+                <div style="font-size:0.78rem;font-weight:900;color:#0f766e;">📘 Ch 01：用生活比喻看懂演算法</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+                  <div style="background:#fef3c7;border:1.5px solid #1e293b;border-radius:8px;padding:6px;font-size:0.66rem;font-weight:800;">💡 生活情境圖解</div>
+                  <div style="background:#ccfbf1;border:1.5px solid #1e293b;border-radius:8px;padding:6px;font-size:0.66rem;font-weight:800;">🎯 隨堂小檢核</div>
+                </div>
+                <div style="font-size:0.64rem;color:#475569;font-weight:700;">留白漸進呈現 × 輕鬆無壓力</div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">暖色教學互動圖解風</h3>
+              <div class="pc-card-en">Warm Educational Visual Deck</div>
+              <p class="pc-card-desc">暖米白底色降低閱讀疲勞，雙欄對照「生活比喻＋實作重點」，搭配漸進呈現與隨堂互動，最適合大學與跨領域教學。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>簡報生成咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請以暖色教學互動圖解風格設計課程簡報：米白護眼底色、左欄生活化比喻與情境圖、右欄精簡重點卡片，每點不超過兩行字，並於每章結尾設計 3 題觀念檢核測驗。</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="簡報 科技 數據 儀表板 深色 pitch deck dark">
+            <div class="ui-preview" style="background:#e2e8f0;">
+              <div class="pv-slide techdark">
+                <div style="font-size:0.72rem;color:#a5b4fc;font-weight:800;">SERIES A PITCH DECK</div>
+                <div style="display:flex;gap:10px;align-items:baseline;">
+                  <span style="font-size:1.5rem;font-weight:900;color:#38bdf8;">+240%</span>
+                  <span style="font-size:0.75rem;">年成長率（YoY）</span>
+                </div>
+                <div style="height:8px;border-radius:99px;background:#312e81;overflow:hidden;"><div style="width:76%;height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);"></div></div>
+              </div>
+            </div>
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">深色科技數據募資風</h3>
+              <div class="pc-card-en">Dark Tech Pitch / Data Dashboard</div>
+              <p class="pc-card-desc">深藍靛紫底色配霓虹藍紫漸層強調關鍵 KPI 大數字與進度條，最適合新創募資（Pitch Deck）、AI 產品與年度戰報。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>簡報生成咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請以深色科技數據 Pitch Deck 風格設計：深藍黑漸層背景，以發光青藍色超大字體突顯 1～2 個核心 KPI 數字，搭配簡潔條狀圖或架構圖，整體呈現俐落、高信任感的科技新創氛圍。</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: AI VOICE & AUDIO PROMPTING -->
+      <section class="pc-section" id="sec-voice">
+        <div class="pc-sec-head">
+          <h2>🎙️ 五、AI 語音與口吻導演指南（Voice &amp; Audio Prompting）</h2>
+          <span class="pc-sec-sub">為什麼 AI 唸起來像機器人？因為你只給了文字，沒有「導演它的語氣、停頓與角色」！</span>
+        </div>
+
+        <div class="pc-formula-box">
+          <h3>🎯 黃金語音提示詞 4 要素公式</h3>
+          <div class="pc-formula-steps">
+            <span class="pc-formula-pill">1. 角色人設（誰在講）</span>
+            <span>＋</span>
+            <span class="pc-formula-pill">2. 聽眾對象（講給誰聽）</span>
+            <span>＋</span>
+            <span class="pc-formula-pill">3. 語速與停頓節奏</span>
+            <span>＋</span>
+            <span class="pc-formula-pill">4. 禁唸條列／改口語規則</span>
+          </div>
+        </div>
+
+        <div class="pc-grid">
+          <article class="pc-card" data-tags="語音 教授 講課 自然 台灣口音 說書人 voice professor">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">🎓 親切台灣教授・自然說書口吻</h3>
+              <div class="pc-card-en">Warm Conversational Lecturer (Taiwanese Mandarin)</div>
+              <p class="pc-card-desc">嚴禁照唸投影片條列或逐字唸程式碼符號！改用聊天開場、生活比喻與自然語氣詞，聽起來像老師站在你旁邊講解。</p>
+              <button type="button" class="pc-voice-btn" data-rate="0.96" data-pitch="0.95" data-speak="嗨大家好！今天我們不用背任何死板公式，先想想你平常去早餐店點餐的經驗，其實電腦運作的邏輯跟這完全一樣喔！">🔊 試聽語氣範例</button>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>語音生成／寫稿咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請以親切、幽默、帶台灣口吻的教授風格講解本頁重點：語速適中偏從容，嚴禁照唸條列編號或逐字唸英文符號；用一個生活比喻開場，重點前停頓半秒，語尾自然親切（如「對不對」、「其實很簡單喔」）。</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="語音 雙人 podcast 對談 聊天 助教 voice podcast">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">🎧 雙人 Podcast 輕鬆對談風</h3>
+              <div class="pc-card-en">Two-Host Conversational Podcast</div>
+              <p class="pc-card-desc">設定一位「好奇提問的新手」與一位「點破盲點的達人」，穿插簡短附和（像「真的假的！」「原來如此」），大幅提升專注度。</p>
+              <button type="button" class="pc-voice-btn" data-rate="1.08" data-pitch="1.12" data-speak="欸你剛才說的風格詞典太實用了吧！以前我都只能跟 AI 說畫漂亮一點，難怪每次結果都像開盲盒！">🔊 試聽活潑語氣</button>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Podcast 腳本＋語音咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">請將這份資料改寫成 2 分鐘台灣雙人 Podcast 對話（主持人 A 活潑好奇、來賓 B 沉穩專業）：每輪發言不超過 2 句，自然穿插「真的嗎？」「這點超關鍵」等口語互動，用聊天方式把核心觀念講透。</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="語音 長輩 慢速 清晰 溫柔 引導 elder slow clear">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">👵 長輩／兒童友善慢速跟讀風</h3>
+              <div class="pc-card-en">Slow, Clear &amp; Encouraging Guided Voice</div>
+              <p class="pc-card-desc">語速放慢至 0.75x–0.85x、咬字飽滿清楚、多用短句並預留 3 秒跟讀空白，避免冰冷指令感。</p>
+              <button type="button" class="pc-voice-btn" data-rate="0.78" data-pitch="1.0" data-speak="這碗白飯很香。來，慢慢跟著我唸一次：這碗白飯很香。很棒喔！">🔊 試聽慢速引導</button>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>語音導演咒語</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Speak in a warm, patient, encouraging tone suitable for a 70-year-old learner. Slow pacing (0.8x), crystal-clear articulation, gentle smile in voice, pause clearly between phrases so the listener can repeat aloud comfortably.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: AI VIDEO & CINEMA PROMPTING -->
+      <section class="pc-section" id="sec-video">
+        <div class="pc-sec-head">
+          <h2>🎬 六、AI 影像與電影運鏡詞典（Sora / Veo / Runway 通用）</h2>
+          <span class="pc-sec-sub">影片生成最怕畫面亂飄或平淡無奇！學會這 6 個專業運鏡詞，立刻拍出電影質感。</span>
+        </div>
+
+        <div class="pc-formula-box">
+          <h3>🎥 電影級 AI 影片 5 段式提示詞公式</h3>
+          <div class="pc-formula-steps">
+            <span class="pc-formula-pill">1. 鏡頭運鏡（怎麼拍）</span>
+            <span>＋</span>
+            <span class="pc-formula-pill">2. 主體與微動作（動什麼）</span>
+            <span>＋</span>
+            <span class="pc-formula-pill">3. 場景與光影時間</span>
+            <span>＋</span>
+            <span class="pc-formula-pill">4. 景深與色調</span>
+            <span>＋</span>
+            <span class="pc-formula-pill">5. 節奏氛圍</span>
+          </div>
+        </div>
+
+        <div class="pc-grid">
+          <article class="pc-card" data-tags="影片 運鏡 推鏡 聚焦 dolly in push in camera">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">🎬 Dolly In（緩慢推鏡聚焦）</h3>
+              <div class="pc-card-en">Slow Dolly-In / Push-In Shot</div>
+              <p class="pc-card-desc">攝影機平穩地慢慢朝主角或商品靠近，營造「情緒升溫、引導觀眾聚焦細節」的電影儀式感。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Veo / Sora 運鏡範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Slow cinematic dolly-in shot toward a steaming ceramic cup of Taiwanese oolong tea on a sunlit wooden table, delicate wisps of steam rising in golden hour sunbeams, shallow depth of field, warm cozy atmosphere, 4K film grain.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="影片 運鏡 環繞 旋轉 商品 360 orbital arc shot">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">🔄 Orbital / Arc Shot（環繞運鏡）</h3>
+              <div class="pc-card-en">Smooth 180° Orbital Camera Movement</div>
+              <p class="pc-card-desc">鏡頭繞著主體平滑旋轉半圈，立體感爆棚！最常用於英雄登場、建築地標、3D 商品廣告展示。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Veo / Sora 運鏡範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Smooth orbital arc shot circling around a sleek minimalist smartwatch resting on a dark basalt stone, dramatic rim lighting with subtle teal and orange reflections, macro studio commercial quality, crisp slow motion.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="影片 運鏡 空拍 俯視 旅遊 aerial drone fpv">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">🚁 Aerial Drone（空拍拉遠／俯衝）</h3>
+              <div class="pc-card-en">Sweeping Aerial Drone Pull-Back</div>
+              <p class="pc-card-desc">從近景緩緩拉高拉遠展現壯闊全貌，旅遊宣傳片、城市風景、開場氣勢鏡頭必用！</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Veo / Sora 運鏡範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Sweeping aerial drone pull-back shot starting from a red lantern street in Jiufen at dusk, gradually ascending to reveal misty mountain ridges and glowing Pacific Ocean horizon, cinematic teal-and-amber color grading.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card" data-tags="影片 運鏡 跟拍 手持 紀實 tracking shot handheld rack focus">
+            <div class="pc-card-body">
+              <h3 class="pc-card-title">🏃 Tracking Shot &amp; Rack Focus（跟拍／焦點切換）</h3>
+              <div class="pc-card-en">Steadicam Tracking + Rack Focus</div>
+              <p class="pc-card-desc"><strong>Tracking</strong> 跟著人物行走移動很有代入感；<strong>Rack Focus</strong> 把模糊背景瞬間拉清晰對焦，敘事張力滿分。</p>
+              <div class="pc-prompt-box">
+                <div class="pc-prompt-head"><span>Veo / Sora 運鏡範例</span><button type="button" class="pc-copy-btn">📋 複製</button></div>
+                <div class="pc-prompt-text">Smooth steadicam tracking shot following a traveler walking across Prague Charles Bridge at sunrise, gentle rack focus from glowing streetlamp in foreground to historic castle skyline, natural handheld documentary warmth.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7: INTERACTIVE PROMPT BUILDER -->
+      <section class="pc-section" id="sec-builder">
+        <div class="pc-sec-head">
+          <h2>🧪 七、互動提示詞組合器（即時拼出你的專屬咒語）</h2>
+          <span class="pc-sec-sub">選好領域、輸入主題、挑一個風格與氛圍，馬上產生可直接複製的完整 Prompt！</span>
+        </div>
+
+        <div class="pc-builder">
+          <div class="pc-builder-grid">
+            <div class="pc-field">
+              <label for="bMode">1. 製作領域</label>
+              <select id="bMode">
+                <option value="image">🎨 圖片／插畫生成</option>
+                <option value="web">🖥️ 網頁設計（HTML/CSS）</option>
+                <option value="slide">📑 簡報版面設計</option>
+                <option value="voice">🎙️ 語音講稿與口吻</option>
+                <option value="video">🎬 電影短片運鏡</option>
+              </select>
+            </div>
+            <div class="pc-field">
+              <label for="bTopic">2. 你的主題</label>
+              <input type="text" id="bTopic" value="台灣九份老街下午茶" placeholder="例如：AI 課程首頁、布拉格旅遊地圖…">
+            </div>
+            <div class="pc-field">
+              <label for="bStyle">3. 指定風格／流派</label>
+              <select id="bStyle">
+                <option value="日式淡彩水彩繪本（Japanese pastel watercolor storybook）">日式淡彩水彩繪本</option>
+                <option value="等角微縮 3D 模型（Isometric 3D diorama clay render）">等角微縮 3D 模型</option>
+                <option value="孔版印刷復古海報（Risograph 3-color halftone print）">孔版印刷復古海報</option>
+                <option value="鋼筆淡彩城市速寫（Ink and wash urban sketch）">鋼筆淡彩城市速寫</option>
+                <option value="Bento Grid 便當盒卡片風（Apple / Linear style）">Bento Grid 便當盒網頁</option>
+                <option value="Glassmorphism 毛玻璃霧面風（Frosted glass UI）">Glassmorphism 毛玻璃</option>
+                <option value="Neo-Brutalism 粗黑框硬陰影風">Neo-Brutalism 粗框貼紙</option>
+                <option value="Editorial 日系雜誌留白・莫蘭迪風">Editorial 雜誌留白</option>
+                <option value="麥肯錫顧問結論先行簡報風（Action Title + MECE）">麥肯錫顧問簡報風</option>
+                <option value="親切台灣教授自然說書口吻（不唸條列）">親切台灣教授口吻</option>
+                <option value="Slow Dolly-In 電影緩慢推鏡＋淺景深">Dolly-In 電影推鏡</option>
+                <option value="Sweeping Aerial Drone 空拍拉遠運鏡">Aerial Drone 空拍運鏡</option>
+              </select>
+            </div>
+            <div class="pc-field">
+              <label for="bMood">4. 光影／色調／節奏</label>
+              <select id="bMood">
+                <option value="黃金時刻溫暖自然光（Golden hour warm sunlight）、療癒舒適">黃金時刻溫暖自然光</option>
+                <option value="莫蘭迪低飽和大地色、柔和大量留白">莫蘭迪低飽和留白</option>
+                <option value="高對比活潑撞色、輕快有活力">高對比活潑輕快</option>
+                <option value="深邃夜空藍紫微光、專業俐落科技感">深色科技微光感</option>
+                <option value="Kodak Portra 400 底片自然顆粒、真實紀錄片溫度">底片紀實自然感</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pc-prompt-box">
+            <div class="pc-prompt-head">
+              <span>即時生成的提示詞（可直接貼給 Gemini / ChatGPT / Midjourney / Veo）</span>
+              <button type="button" class="pc-copy-btn">📋 複製完整提示詞</button>
+            </div>
+            <div class="pc-prompt-text" id="bOutput"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/site-nav.js"></script>
+  <script src="./assets/prompt-craft.js"></script>
+  <script>
+    window.NLearnNav && window.NLearnNav.mount('#siteNav', { base: '../', current: 'promptcraft' });
+  </script>
+</body>
+</html>

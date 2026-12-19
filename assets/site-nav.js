@@ -22,6 +22,14 @@
           sub: '5 單元 · 110 頁互動簡報 · Qubit / 演算法 / PQC',
           path: 'Quantum/index.html',
           accent: '#0284c7'
+        },
+        {
+          id: 'promptcraft',
+          emoji: '✨',
+          title: 'AI 風格與提示詞圖鑑',
+          sub: '網頁圖鑑 · 繪圖 / 網頁 UI / 簡報 / 語音 / 運鏡範例',
+          path: 'PromptCraft/index.html',
+          accent: '#6d28d9'
         }
       ]
     },
